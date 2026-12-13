@@ -39,9 +39,21 @@ offer `xrayhunt` to them as a skill.
 ### Data pulled
 - Container network blocks the astronomy archives. A personal cloud environment
   "Astronomy archives (X-ray)" now exists with the archive hosts allowed; select it in project settings.
-- The first run (blind known-MSP recovery plus 40 unassociated 4FGL fields) was started on Kevin's Mac
-  in `~/Git/xrayhunt`. **No candidate results were returned before this PR was opened.**
-  Results land in `xrayhunt_runs/` (git-ignored); commit `summary.json` and `candidates.json` when ready.
+- First run on Kevin's Mac (2026-12-13), after fixing table/column names against live HEASARC TAP_SCHEMA:
+  - **Smoke test (Crab):** 4XMM cone returns `5XMM J053431.2+220101` (HEASARC `xmmssc` is now 5XMM);
+    known-checks find ATNF `PSR J0534+2200`, SIMBAD `V* CM Tau` (the Crab pulsar) and its Gaia DR3 source.
+  - **Blind recovery check: 10/10.** The 10 most significant 4FGL-DR4 PSR/MSP sources passing the same
+    cuts (minus the unassociated filter) all have >= 1 X-ray source in the 95% ellipse (5XMM 10/10, CSC 6/10,
+    2SXPS 6/10, eRASS1 2/10), and every one is flagged as a known pulsar by both ATNF and SIMBAD. Zero
+    lookup errors. Raw output: `results/blind_psr/blind.json`.
+  - **The 40-field unassociated run was not done** (wrap-up requested). Next command:
+    `xrayhunt hunt fermi-unassoc --limit 40 --out xrayhunt_runs/fermi_unassoc_r1` (~20-30 min; the blind
+    check took ~5 min for 10 fields).
+- **CDS Strasbourg (SIMBAD, VizieR) is degraded since 2026-12-07** (security incident). The toolkit now uses
+  the SIMBAD CfA mirror and HEASARC copies of ATNF (`atnfpulsar`) and eRASS1 (`erass1main`).
+- HEASARC `fermilpsc` is 4FGL-DR4 (7,195 sources). DR4 uses 14 one-year bins, so the 99% variability
+  threshold is ~27.69, not the DR3 value 24.725 still used in `select()`; worth updating.
+- System Python 3.9 is too old (the package needs >= 3.10); `uv venv -p 3.12` works.
 
 ## First case: X-ray counterparts of unassociated Fermi sources (pulsar candidates)
 1. Select 4FGL unassociated sources: |b| >= 10 deg, 95% semi-major <= 0.08 deg, steady (variability index
@@ -67,5 +79,4 @@ xrayhunt cone 4xmm 83.633 22.014 --radius 60        # smoke test (Crab)
 xrayhunt hunt fermi-unassoc --limit 40
 claude mcp add xrayhunt -- xrayhunt-mcp
 ```
-Table and column names in `xrayhunt/registry.py` have not yet been checked against the live services;
-fix any mismatches with `xrayhunt columns <catalog>`.
+Table and column names in `xrayhunt/registry.py` were checked against the live services on 2026-12-13.

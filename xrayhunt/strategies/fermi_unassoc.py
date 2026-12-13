@@ -24,16 +24,20 @@ from ..registry import get
 XCATS = ["4xmm", "csc", "2sxps", "erass1"]
 
 
-def select(min_abs_b=10.0, max_semimajor_deg=0.08, max_var=24.725, require_curved=True, limit=None) -> Table:
+def select(min_abs_b=10.0, max_semimajor_deg=0.08, max_var=24.725, require_curved=True, limit=None,
+           class_filter=None) -> Table:
     c = get("4fgl")
+    # HEASARC fermilpsc (4FGL-DR4) column names, aliased to the 4FGL FITS names used downstream.
     cols = "name, ra, dec, lii, bii, semi_major_axis_95, semi_minor_axis_95, position_angle_95, " \
-           "assoc_name_1, class_1, variability_index, lp_beta, lp_sig_curv, signif_avg, flux_1000_100000"
+           "assoc_name AS assoc_name_1, source_type AS class_1, variability_index, lp_beta, " \
+           "lp_curve_significance AS lp_sig_curv, detection_significance AS signif_avg, " \
+           "flux_1_100_gev AS flux_1000_100000"
     where = [f"ABS(bii) >= {min_abs_b}", f"semi_major_axis_95 <= {max_semimajor_deg}",
              f"variability_index <= {max_var}",
-             "(class_1 IS NULL OR class_1 = '' OR class_1 = 'unk' OR class_1 = 'spp')"]
+             class_filter or "(source_type IS NULL OR source_type = '' OR source_type = 'unk' OR source_type = 'spp')"]
     if require_curved:
-        where.append("lp_sig_curv >= 3")
-    q = f"SELECT {cols} FROM {c.table} WHERE " + " AND ".join(where) + " ORDER BY signif_avg DESC"
+        where.append("lp_curve_significance >= 3")
+    q = f"SELECT {cols} FROM {c.table} WHERE " + " AND ".join(where) + " ORDER BY detection_significance DESC"
     t = tap.run(c.service, q)
     return t[:limit] if limit else t
 
