@@ -1,0 +1,3579 @@
+{
+ "targets": [
+  {
+   "name": "4FGL J1836.2+5925",
+   "class": "PSR",
+   "assoc": "PSR J1836+5925"
+  },
+  {
+   "name": "4FGL J0007.0+7303",
+   "class": "PSR",
+   "assoc": "PSR J0007+7303"
+  },
+  {
+   "name": "4FGL J0614.1-3329",
+   "class": "MSP",
+   "assoc": "PSR J0614-3329"
+  },
+  {
+   "name": "4FGL J0030.4+0451",
+   "class": "MSP",
+   "assoc": "PSR J0030+0451"
+  },
+  {
+   "name": "4FGL J2055.8+2540",
+   "class": "PSR",
+   "assoc": "PSR J2055+2539"
+  },
+  {
+   "name": "4FGL J1311.7-3430",
+   "class": "MSP",
+   "assoc": "PSR J1311-3430"
+  },
+  {
+   "name": "4FGL J2302.7+4443",
+   "class": "MSP",
+   "assoc": "PSR J2302+4442"
+  },
+  {
+   "name": "4FGL J2214.6+3000",
+   "class": "MSP",
+   "assoc": "PSR J2214+3000"
+  },
+  {
+   "name": "4FGL J2124.7-3358",
+   "class": "MSP",
+   "assoc": "PSR J2124-3358"
+  },
+  {
+   "name": "4FGL J0218.1+4232",
+   "class": "MSP",
+   "assoc": "PSR J0218+4232"
+  }
+ ],
+ "stats": [
+  {
+   "fermi": "4FGL J1836.2+5925",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J1836.2+5925",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J1836.2+5925",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J1836.2+5925",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 3,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0614.1-3329",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J0614.1-3329",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0614.1-3329",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0614.1-3329",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0030.4+0451",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 2,
+   "expected_chance": 0.667
+  },
+  {
+   "fermi": "4FGL J0030.4+0451",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0030.4+0451",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0030.4+0451",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 3,
+   "n_annulus": 5,
+   "expected_chance": 1.667
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 4,
+   "n_annulus": 7,
+   "expected_chance": 2.333
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 2,
+   "n_annulus": 3,
+   "expected_chance": 1.0
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 5,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2302.7+4443",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2302.7+4443",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2302.7+4443",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2302.7+4443",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 5,
+   "n_annulus": 2,
+   "expected_chance": 0.667
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 4,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 2,
+   "n_annulus": 1,
+   "expected_chance": 0.333
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 3,
+   "n_annulus": 6,
+   "expected_chance": 2.0
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0218.1+4232",
+   "catalog": "4xmm",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 2,
+   "expected_chance": 0.667
+  },
+  {
+   "fermi": "4FGL J0218.1+4232",
+   "catalog": "csc",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0218.1+4232",
+   "catalog": "2sxps",
+   "status": "ok",
+   "n_in": 1,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  },
+  {
+   "fermi": "4FGL J0218.1+4232",
+   "catalog": "erass1",
+   "status": "ok",
+   "n_in": 0,
+   "n_annulus": 0,
+   "expected_chance": 0.0
+  }
+ ],
+ "ranked": [
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "4xmm",
+   "xname": "5XMM J221442.4+295940",
+   "ra": 333.676843300947,
+   "dec": 29.9944696032246,
+   "poserr_arcsec": 1.42623,
+   "r_norm": 0.891,
+   "x_ep_flux": "9.79348e-15",
+   "x_ep_hr2": "-0.0657981",
+   "x_ep_hr3": "-0.676784",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 4.27869,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 4.27869,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    }
+   },
+   "score": 2.0,
+   "reasons": [
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "4xmm",
+   "xname": "5XMM J221444.1+300005",
+   "ra": 333.683893500055,
+   "dec": 30.0014957507202,
+   "poserr_arcsec": 1.40218,
+   "r_norm": 0.901,
+   "x_ep_flux": "8.66785e-15",
+   "x_ep_hr2": "0.500066",
+   "x_ep_hr3": "-0.394181",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 4.20654,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 4.20654,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    }
+   },
+   "score": 2.0,
+   "reasons": [
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "4xmm",
+   "xname": "5XMM J212447.6-335923",
+   "ra": 321.198493796655,
+   "dec": -33.9899190036645,
+   "poserr_arcsec": 2.84877,
+   "r_norm": 0.923,
+   "x_ep_flux": "6.49568e-15",
+   "x_ep_hr2": "0.641063",
+   "x_ep_hr3": "0.532787",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 8.54631,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 8.54631,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    }
+   },
+   "score": 2.0,
+   "reasons": [
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "csc",
+   "xname": "2CXO J212448.0-335922",
+   "ra": 321.2001704578764,
+   "dec": -33.98948408572103,
+   "poserr_arcsec": 0.2537747093372276,
+   "r_norm": 0.943,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "T",
+   "x_b_flux_ap": "3.2817816054309e-15",
+   "x_hardness_ratio_hm": "0.30730793254216",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    }
+   },
+   "score": 2.0,
+   "reasons": [
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "erass1",
+   "xname": "1eRASS J131146.3-343035",
+   "ra": 197.94333069084863,
+   "dec": -34.50990101765828,
+   "poserr_arcsec": 2.45147061,
+   "r_norm": 0.329,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": "1.66015557e-13",
+   "x_b0_detect_likelihood": "53.2583427",
+   "x_extent_likelihood": "0.0",
+   "known": {
+    "simbad": {
+     "radius_arcsec": 7.35441183,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 7.35441183,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "csc",
+   "xname": "2CXO J205549.6+254041",
+   "ra": 313.95694975488834,
+   "dec": 25.678274545980674,
+   "poserr_arcsec": 0.3555568438419518,
+   "r_norm": 0.367,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "3.6811983620318e-15",
+   "x_hardness_ratio_hm": "-0.0087445346658339",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "csc",
+   "xname": "2CXO J131146.4-343050",
+   "ra": 197.94355091418913,
+   "dec": -34.513980672185696,
+   "poserr_arcsec": 0.5181630846044106,
+   "r_norm": 0.465,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "8.2525042368385e-15",
+   "x_hardness_ratio_hm": "0.67582760774516",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "csc",
+   "xname": "2CXO J000701.5+730308",
+   "ra": 1.7566254176982738,
+   "dec": 73.05221236381311,
+   "poserr_arcsec": 0.2288779452572701,
+   "r_norm": 0.475,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": null,
+   "x_hardness_ratio_hm": null,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0007+7303",
+       "ra": "1.75708333",
+       "dec": "73.05205556",
+       "period": "0.3158731909",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "csc",
+   "xname": "2CXO J000701.9+730256",
+   "ra": 1.758011943057852,
+   "dec": 73.04899024139992,
+   "poserr_arcsec": 0.4685297432392486,
+   "r_norm": 0.501,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": null,
+   "x_hardness_ratio_hm": null,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0007+7303",
+       "ra": "1.75708333",
+       "dec": "73.05205556",
+       "period": "0.3158731909",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "csc",
+   "xname": "2CXO J221442.7+300020",
+   "ra": 333.6782385132582,
+   "dec": 30.00568118045725,
+   "poserr_arcsec": 0.4945435944434917,
+   "r_norm": 0.515,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "5.664247083576e-15",
+   "x_hardness_ratio_hm": "0.012492192379763",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 2,
+     "rows": [
+      {
+       "source_id": "1895115359714744448",
+       "ra": "333.678079662514",
+       "dec": "30.00570409447298",
+       "phot_g_mean_mag": "18.460138",
+       "parallax": "--",
+       "parallax_over_error": "--",
+       "bp_rp": "--"
+      },
+      {
+       "source_id": "1895115359711828608",
+       "ra": "333.6782244199389",
+       "dec": "30.005641808471523",
+       "phot_g_mean_mag": "18.0197",
+       "parallax": "--",
+       "parallax_over_error": "--",
+       "bp_rp": "3.0923862"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2214+3000",
+       "ra": "333.66189046",
+       "dec": "30.01060878",
+       "period": "0.003119226581323024",
+       "dm": "22.55644"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "4xmm",
+   "xname": "5XMM J221442.8+300019",
+   "ra": 333.678358132611,
+   "dec": 30.0053991840314,
+   "poserr_arcsec": 0.984205,
+   "r_norm": 0.524,
+   "x_ep_flux": "4.44447e-15",
+   "x_ep_hr2": "-0.0995493",
+   "x_ep_hr3": "-0.868623",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 2,
+     "rows": [
+      {
+       "source_id": "1895115359714744448",
+       "ra": "333.678079662514",
+       "dec": "30.00570409447298",
+       "phot_g_mean_mag": "18.460138",
+       "parallax": "--",
+       "parallax_over_error": "--",
+       "bp_rp": "--"
+      },
+      {
+       "source_id": "1895115359711828608",
+       "ra": "333.6782244199389",
+       "dec": "30.005641808471523",
+       "phot_g_mean_mag": "18.0197",
+       "parallax": "--",
+       "parallax_over_error": "--",
+       "bp_rp": "3.0923862"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2214+3000",
+       "ra": "333.66189046",
+       "dec": "30.01060878",
+       "period": "0.003119226581323024",
+       "dm": "22.55644"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "csc",
+   "xname": "2CXO J000700.9+730253",
+   "ra": 1.7539739803407315,
+   "dec": 73.04803462285051,
+   "poserr_arcsec": 0.5600102664929407,
+   "r_norm": 0.708,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": null,
+   "x_hardness_ratio_hm": null,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0007+7303",
+       "ra": "1.75708333",
+       "dec": "73.05205556",
+       "period": "0.3158731909",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "csc",
+   "xname": "2CXO J212443.2-335837",
+   "ra": 321.18001993176347,
+   "dec": -33.977114664352875,
+   "poserr_arcsec": 0.36204696309882384,
+   "r_norm": 0.722,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "1.2046085056819e-16",
+   "x_hardness_ratio_hm": "0.99937539038101",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2124-3358",
+       "ra": "321.18264643",
+       "dec": "-33.97930438",
+       "period": "0.00493111494511372",
+       "dm": "4.5954"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "4xmm",
+   "xname": "5XMM J205547.6+254040",
+   "ra": 313.948566744932,
+   "dec": 25.6778443397817,
+   "poserr_arcsec": 4.40648,
+   "r_norm": 0.795,
+   "x_ep_flux": "3.72368e-14",
+   "x_ep_hr2": "0.423824",
+   "x_ep_hr3": "-0.255329",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 13.21944,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 13.21944,
+     "status": "ok",
+     "n": 5,
+     "rows": [
+      {
+       "source_id": "1844576337806291968",
+       "ra": "313.94910273850013",
+       "dec": "25.67461188005288",
+       "phot_g_mean_mag": "19.489746",
+       "parallax": "-0.14294444418988284",
+       "parallax_over_error": "-0.44681573",
+       "bp_rp": "1.0944118"
+      },
+      {
+       "source_id": "1844576406525779968",
+       "ra": "313.9480489761421",
+       "dec": "25.678389000879832",
+       "phot_g_mean_mag": "17.162579",
+       "parallax": "0.15612842435932778",
+       "parallax_over_error": "2.1698508",
+       "bp_rp": "1.344984"
+      },
+      {
+       "source_id": "1844576342103485056",
+       "ra": "313.9515576805091",
+       "dec": "25.676754936056827",
+       "phot_g_mean_mag": "17.132042",
+       "parallax": "0.7398309555838287",
+       "parallax_over_error": "10.412375",
+       "bp_rp": "1.4474182"
+      },
+      {
+       "source_id": "1844576406529707520",
+       "ra": "313.946884946043",
+       "dec": "25.677609452277323",
+       "phot_g_mean_mag": "19.3076",
+       "parallax": "0.5714161506420361",
+       "parallax_over_error": "1.9424416",
+       "bp_rp": "1.452776"
+      },
+      {
+       "source_id": "1844576337806295808",
+       "ra": "313.9465046875159",
+       "dec": "25.67551489356276",
+       "phot_g_mean_mag": "17.888393",
+       "parallax": "0.3311602877717103",
+       "parallax_over_error": "2.9760232",
+       "bp_rp": "1.2518196"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "csc",
+   "xname": "2CXO J131150.5-343028",
+   "ra": 197.96051886115038,
+   "dec": -34.50808460562155,
+   "poserr_arcsec": 0.7719424073959192,
+   "r_norm": 0.797,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "5.2916553144756e-15",
+   "x_hardness_ratio_hm": "0.26233603997502",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "csc",
+   "xname": "2CXO J221442.5+300058",
+   "ra": 333.6774688176828,
+   "dec": 30.01630289024929,
+   "poserr_arcsec": 0.31995124129119484,
+   "r_norm": 0.831,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "1.6246316786572e-14",
+   "x_hardness_ratio_hm": "0.5946283572767",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2214+3000",
+       "ra": "333.66189046",
+       "dec": "30.01060878",
+       "period": "0.003119226581323024",
+       "dm": "22.55644"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "4xmm",
+   "xname": "5XMM J221442.5+300059",
+   "ra": 333.677307320376,
+   "dec": 30.016463382313,
+   "poserr_arcsec": 0.738463,
+   "r_norm": 0.835,
+   "x_ep_flux": "3.04626e-14",
+   "x_ep_hr2": "0.858652",
+   "x_ep_hr3": "0.354334",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2214+3000",
+       "ra": "333.66189046",
+       "dec": "30.01060878",
+       "period": "0.003119226581323024",
+       "dm": "22.55644"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "csc",
+   "xname": "2CXO J221437.5+295955",
+   "ra": 333.65641482193723,
+   "dec": 29.998844344528237,
+   "poserr_arcsec": 1.9788045688232279,
+   "r_norm": 0.913,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "4.3775256566713e-15",
+   "x_hardness_ratio_hm": "0.99937539038101",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 5.936413706469684,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 5.936413706469684,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2214+3000",
+       "ra": "333.66189046",
+       "dec": "30.01060878",
+       "period": "0.003119226581323024",
+       "dm": "22.55644"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "csc",
+   "xname": "2CXO J131144.6-343100",
+   "ra": 197.9361261596108,
+   "dec": -34.516975201118825,
+   "poserr_arcsec": 0.8568039727756726,
+   "r_norm": 0.987,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "8.2850785003715e-15",
+   "x_hardness_ratio_hm": "0.45971267957527",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -8.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "no SIMBAD object within 3 sigma"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "2sxps",
+   "xname": "2SXPS J205550.5+254051",
+   "ra": 313.9607,
+   "dec": 25.68085,
+   "poserr_arcsec": 5.0,
+   "r_norm": 0.497,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": "0.003773",
+   "x_hardness_ratio_1": "0.219",
+   "x_hardness_ratio_2": "0.046",
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 15.0,
+     "status": "ok",
+     "n": 2,
+     "rows": [
+      {
+       "main_id": "XMMU J205550.8+254048",
+       "ra": "313.9616666666667",
+       "dec": "25.68",
+       "otype": "X",
+       "sep_arcsec": "4.381751749073181"
+      },
+      {
+       "main_id": "ATO J313.9596+25.6820",
+       "ra": "313.9596352309413",
+       "dec": "25.68209636682195",
+       "otype": "V*",
+       "sep_arcsec": "5.662697866925405"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 15.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "1844576342103483776",
+       "ra": "313.9596607453488",
+       "dec": "25.682073913426304",
+       "phot_g_mean_mag": "15.446114",
+       "parallax": "2.2021847511698236",
+       "parallax_over_error": "75.45148",
+       "bp_rp": "1.5722504"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -9.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD types ['X', 'V*']",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "csc",
+   "xname": "2CXO J205550.3+254055",
+   "ra": 313.95965182257555,
+   "dec": 25.682044423671385,
+   "poserr_arcsec": 0.4218007352604217,
+   "r_norm": 0.581,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "2.8805414264654e-15",
+   "x_hardness_ratio_hm": "-0.67332916926921",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "ATO J313.9596+25.6820",
+       "ra": "313.9596352309413",
+       "dec": "25.68209636682195",
+       "otype": "V*",
+       "sep_arcsec": "0.19621391556268575"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "1844576342103483776",
+       "ra": "313.9596607453488",
+       "dec": "25.682073913426304",
+       "phot_g_mean_mag": "15.446114",
+       "parallax": "2.2021847511698236",
+       "parallax_over_error": "75.45148",
+       "bp_rp": "1.5722504"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -9.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD types ['V*']",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "csc",
+   "xname": "2CXO J205550.8+254047",
+   "ra": 313.96184325119634,
+   "dec": 25.679985765347837,
+   "poserr_arcsec": 0.22902236201711643,
+   "r_norm": 0.449,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "T",
+   "x_b_flux_ap": "3.4211797682504e-14",
+   "x_hardness_ratio_hm": "0.16989381636477",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "XMMU J205550.8+254048",
+       "ra": "313.9616666666667",
+       "dec": "25.68",
+       "otype": "X",
+       "sep_arcsec": "0.5743155265477176"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -10.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD types ['X']"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "4xmm",
+   "xname": "5XMM J205550.8+254048",
+   "ra": 313.961710767847,
+   "dec": 25.6800610215312,
+   "poserr_arcsec": 0.0953599,
+   "r_norm": 0.452,
+   "x_ep_flux": "1.95893e-13",
+   "x_ep_hr2": "0.199617",
+   "x_ep_hr3": "-0.274349",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "XMMU J205550.8+254048",
+       "ra": "313.9616666666667",
+       "dec": "25.68",
+       "otype": "X",
+       "sep_arcsec": "0.2625127744501697"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -10.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD types ['X']"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "csc",
+   "xname": "2CXO J131147.0-342953",
+   "ra": 197.9460783474808,
+   "dec": -34.49831868715763,
+   "poserr_arcsec": 0.7215217508415147,
+   "r_norm": 0.923,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "3.322689224338e-15",
+   "x_hardness_ratio_hm": "0.1736414740787",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "CXOU J131147.0-342953",
+       "ra": "197.9464583333333",
+       "dec": "-34.49819444444445",
+       "otype": "MIR",
+       "sep_arcsec": "1.2142437465488867"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -10.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD types ['MIR']"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0614.1-3329",
+   "catalog": "erass1",
+   "xname": "1eRASS J061410.3-332959",
+   "ra": 93.54332715399862,
+   "dec": -33.49997294804866,
+   "poserr_arcsec": 3.77377009,
+   "r_norm": 0.28,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": "4.80304341e-14",
+   "x_b0_detect_likelihood": "14.0292225",
+   "x_extent_likelihood": "0.0",
+   "known": {
+    "simbad": {
+     "radius_arcsec": 11.321310270000001,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J0614-3329",
+       "ra": "93.54311625",
+       "dec": "-33.49836555555556",
+       "otype": "Psr",
+       "sep_arcsec": "5.821282694130422"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 11.321310270000001,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "2892530701420980736",
+       "ra": "93.54360860404965",
+       "dec": "-33.502344630492495",
+       "phot_g_mean_mag": "21.373304",
+       "parallax": "--",
+       "parallax_over_error": "--",
+       "bp_rp": "1.4090157"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0614-3329",
+       "ra": "93.54311755",
+       "dec": "-33.49836819",
+       "period": "0.00314866958536681",
+       "dm": "37.05245"
+      }
+     ]
+    }
+   },
+   "score": -19.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "csc",
+   "xname": "2CXO J131145.7-343030",
+   "ra": 197.94047907229947,
+   "dec": -34.5083264363411,
+   "poserr_arcsec": 0.24977871799120613,
+   "r_norm": 0.525,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "3.7853570924132e-14",
+   "x_hardness_ratio_hm": "0.27607745159275",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J1311-3430",
+       "ra": "197.94053858838998",
+       "dec": "-34.5084150416",
+       "otype": "Psr",
+       "sep_arcsec": "0.36606092480392166"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "6179115508262195200",
+       "ra": "197.94050550830738",
+       "dec": "-34.50843790660204",
+       "phot_g_mean_mag": "20.442053",
+       "parallax": "1.931193654662938",
+       "parallax_over_error": "1.9913586",
+       "bp_rp": "0.74237823"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -19.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "4xmm",
+   "xname": "5XMM J131145.6-343030",
+   "ra": 197.940372037035,
+   "dec": -34.5084525193822,
+   "poserr_arcsec": 0.0967806,
+   "r_norm": 0.53,
+   "x_ep_flux": "1.80029e-13",
+   "x_ep_hr2": "0.195752",
+   "x_ep_hr3": "-0.234969",
+   "x_var_flag": "T",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J1311-3430",
+       "ra": "197.94053858838998",
+       "dec": "-34.5084150416",
+       "otype": "Psr",
+       "sep_arcsec": "0.5127382121679563"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "6179115508262195200",
+       "ra": "197.94050550830738",
+       "dec": "-34.50843790660204",
+       "phot_g_mean_mag": "20.442053",
+       "parallax": "1.931193654662938",
+       "parallax_over_error": "1.9913586",
+       "bp_rp": "0.74237823"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -19.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1836.2+5925",
+   "catalog": "2sxps",
+   "xname": "2SXPS J183613.5+592526",
+   "ra": 279.05665,
+   "dec": 59.42399,
+   "poserr_arcsec": 4.7,
+   "r_norm": 0.541,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": "0.001463",
+   "x_hardness_ratio_1": "-0.304",
+   "x_hardness_ratio_2": "-0.337",
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 14.100000000000001,
+     "status": "ok",
+     "n": 5,
+     "rows": [
+      {
+       "main_id": "PSR J1836+5925",
+       "ra": "279.0569208333334",
+       "dec": "59.42493611111111",
+       "otype": "Psr",
+       "sep_arcsec": "3.441919430354403"
+      },
+      {
+       "main_id": "[TKK2002] B",
+       "ra": "279.05791666666676",
+       "dec": "59.42475",
+       "otype": "?",
+       "sep_arcsec": "3.5869277816665868"
+      },
+      {
+       "main_id": "[TKK2002] A",
+       "ra": "279.05620833333336",
+       "dec": "59.42502777777778",
+       "otype": "?",
+       "sep_arcsec": "3.822543372299972"
+      },
+      {
+       "main_id": "[TKK2002] C",
+       "ra": "279.05779166666673",
+       "dec": "59.42544444444444",
+       "otype": "?",
+       "sep_arcsec": "5.637946973125695"
+      },
+      {
+       "main_id": "[TKK2002] D",
+       "ra": "279.0580416666667",
+       "dec": "59.425555555555555",
+       "otype": "?",
+       "sep_arcsec": "6.185386446401109"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 14.100000000000001,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "2154824610399660800",
+       "ra": "279.0507322024912",
+       "dec": "59.42526866706319",
+       "phot_g_mean_mag": "20.145586",
+       "parallax": "0.3795869396303961",
+       "parallax_over_error": "1.0743288",
+       "bp_rp": "2.0108013"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1836+5925",
+       "ra": "279.056975",
+       "dec": "59.42504167",
+       "period": "0.173263836028",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -19.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "2sxps",
+   "xname": "2SXPS J131145.6-343028",
+   "ra": 197.9403,
+   "dec": -34.50796,
+   "poserr_arcsec": 3.5,
+   "r_norm": 0.544,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": "0.003644",
+   "x_hardness_ratio_1": "0.257",
+   "x_hardness_ratio_2": "0.001",
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 10.5,
+     "status": "ok",
+     "n": 2,
+     "rows": [
+      {
+       "main_id": "PSR J1311-3430",
+       "ra": "197.94053858838998",
+       "dec": "-34.5084150416",
+       "otype": "Psr",
+       "sep_arcsec": "1.7845161032213095"
+      },
+      {
+       "main_id": "[MKN2011b] 1FGL J1311.7-3429 src A",
+       "ra": "197.939",
+       "dec": "-34.508",
+       "otype": "X",
+       "sep_arcsec": "3.8592288146730276"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 10.5,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "6179115508262195200",
+       "ra": "197.94050550830738",
+       "dec": "-34.50843790660204",
+       "phot_g_mean_mag": "20.442053",
+       "parallax": "1.931193654662938",
+       "parallax_over_error": "1.9913586",
+       "bp_rp": "0.74237823"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -19.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "csc",
+   "xname": "2CXO J205548.9+253958",
+   "ra": 313.95399985667177,
+   "dec": 25.666279721798045,
+   "poserr_arcsec": 0.24094246023297022,
+   "r_norm": 0.691,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "T",
+   "x_b_flux_ap": "1.3945241448812e-14",
+   "x_hardness_ratio_hm": "-0.18863210493442",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J2055+25",
+       "ra": "313.95394999999996",
+       "dec": "25.666369444444445",
+       "otype": "Psr",
+       "sep_arcsec": "0.3605630665492567"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "1844576337806270464",
+       "ra": "313.9546131906524",
+       "dec": "25.66654702465039",
+       "phot_g_mean_mag": "19.017302",
+       "parallax": "0.07063014768244082",
+       "parallax_over_error": "0.29174647",
+       "bp_rp": "1.7693176"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -19.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2055.8+2540",
+   "catalog": "4xmm",
+   "xname": "5XMM J205548.9+253958",
+   "ra": 313.953911784989,
+   "dec": 25.6662461980291,
+   "poserr_arcsec": 0.326974,
+   "r_norm": 0.697,
+   "x_ep_flux": "2.36683e-14",
+   "x_ep_hr2": "0.273248",
+   "x_ep_hr3": "-0.433062",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J2055+25",
+       "ra": "313.95394999999996",
+       "dec": "25.666369444444445",
+       "otype": "Psr",
+       "sep_arcsec": "0.461188456710077"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "source_id": "1844576337806270464",
+       "ra": "313.9546131906524",
+       "dec": "25.66654702465039",
+       "phot_g_mean_mag": "19.017302",
+       "parallax": "0.07063014768244082",
+       "parallax_over_error": "0.29174647",
+       "bp_rp": "1.7693176"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2055+2539",
+       "ra": "313.95375",
+       "dec": "25.66638889",
+       "period": "0.319561441417",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -19.5,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar",
+    "single Gaia counterpart (spider companion or star; check parallax/colour)"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0614.1-3329",
+   "catalog": "2sxps",
+   "xname": "2SXPS J061410.2-332953",
+   "ra": 93.54268,
+   "dec": -33.49813,
+   "poserr_arcsec": 4.0,
+   "r_norm": 0.073,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": "0.003703",
+   "x_hardness_ratio_1": "-0.221",
+   "x_hardness_ratio_2": "-0.567",
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 12.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J0614-3329",
+       "ra": "93.54311625",
+       "dec": "-33.49836555555556",
+       "otype": "Psr",
+       "sep_arcsec": "1.5602153407327708"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 12.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0614-3329",
+       "ra": "93.54311755",
+       "dec": "-33.49836819",
+       "period": "0.00314866958536681",
+       "dm": "37.05245"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0614.1-3329",
+   "catalog": "4xmm",
+   "xname": "5XMM J061410.3-332953",
+   "ra": 93.5431332418919,
+   "dec": -33.4981708582368,
+   "poserr_arcsec": 0.287611,
+   "r_norm": 0.106,
+   "x_ep_flux": "8.05084e-14",
+   "x_ep_hr2": "-0.275321",
+   "x_ep_hr3": "-0.810547",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J0614-3329",
+       "ra": "93.54311625",
+       "dec": "-33.49836555555556",
+       "otype": "Psr",
+       "sep_arcsec": "0.7022027292468221"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0614-3329",
+       "ra": "93.54311755",
+       "dec": "-33.49836819",
+       "period": "0.00314866958536681",
+       "dm": "37.05245"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0030.4+0451",
+   "catalog": "4xmm",
+   "xname": "5XMM J003027.3+045140",
+   "ra": 7.61413803859846,
+   "dec": 4.86119628214789,
+   "poserr_arcsec": 0.0844665,
+   "r_norm": 0.303,
+   "x_ep_flux": "2.76416e-13",
+   "x_ep_hr2": "-0.225206",
+   "x_ep_hr3": "-0.853956",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J0030+0451",
+       "ra": "7.614264500000001",
+       "dec": "4.861031777777777",
+       "otype": "Psr",
+       "sep_arcsec": "0.7452632699511899"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0030+0451",
+       "ra": "7.61428125",
+       "dec": "4.861031",
+       "period": "0.00486545328635212",
+       "dm": "4.33235"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1836.2+5925",
+   "catalog": "4xmm",
+   "xname": "5XMM J183613.7+592530",
+   "ra": 279.057212038476,
+   "dec": 59.4250388860679,
+   "poserr_arcsec": 0.191317,
+   "r_norm": 0.408,
+   "x_ep_flux": "4.9485e-14",
+   "x_ep_hr2": "-0.0913642",
+   "x_ep_hr3": "-0.35453",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 5,
+     "rows": [
+      {
+       "main_id": "PSR J1836+5925",
+       "ra": "279.0569208333334",
+       "dec": "59.42493611111111",
+       "otype": "Psr",
+       "sep_arcsec": "0.6492156822467599"
+      },
+      {
+       "main_id": "[TKK2002] B",
+       "ra": "279.05791666666676",
+       "dec": "59.42475",
+       "otype": "?",
+       "sep_arcsec": "1.6575680520061937"
+      },
+      {
+       "main_id": "[TKK2002] C",
+       "ra": "279.05779166666673",
+       "dec": "59.42544444444444",
+       "otype": "?",
+       "sep_arcsec": "1.8047614517938015"
+      },
+      {
+       "main_id": "[TKK2002] A",
+       "ra": "279.05620833333336",
+       "dec": "59.42502777777778",
+       "otype": "?",
+       "sep_arcsec": "1.8383534201881153"
+      },
+      {
+       "main_id": "[TKK2002] D",
+       "ra": "279.0580416666667",
+       "dec": "59.425555555555555",
+       "otype": "?",
+       "sep_arcsec": "2.4013105727862603"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1836+5925",
+       "ra": "279.056975",
+       "dec": "59.42504167",
+       "period": "0.173263836028",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1836.2+5925",
+   "catalog": "csc",
+   "xname": "2CXO J183613.7+592530",
+   "ra": 279.0570208204931,
+   "dec": 59.425006896673835,
+   "poserr_arcsec": 0.23444428868037395,
+   "r_norm": 0.408,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "2.5679680362898e-14",
+   "x_hardness_ratio_hm": "-0.043722673329169",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 5,
+     "rows": [
+      {
+       "main_id": "PSR J1836+5925",
+       "ra": "279.0569208333334",
+       "dec": "59.42493611111111",
+       "otype": "Psr",
+       "sep_arcsec": "0.3142797887259546"
+      },
+      {
+       "main_id": "[TKK2002] A",
+       "ra": "279.05620833333336",
+       "dec": "59.42502777777778",
+       "otype": "?",
+       "sep_arcsec": "1.4900305695261389"
+      },
+      {
+       "main_id": "[TKK2002] B",
+       "ra": "279.05791666666676",
+       "dec": "59.42475",
+       "otype": "?",
+       "sep_arcsec": "1.8831038540963467"
+      },
+      {
+       "main_id": "[TKK2002] C",
+       "ra": "279.05779166666673",
+       "dec": "59.42544444444444",
+       "otype": "?",
+       "sep_arcsec": "2.1146095527396556"
+      },
+      {
+       "main_id": "[TKK2002] D",
+       "ra": "279.0580416666667",
+       "dec": "59.425555555555555",
+       "otype": "?",
+       "sep_arcsec": "2.719024368250032"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1836+5925",
+       "ra": "279.056975",
+       "dec": "59.42504167",
+       "period": "0.173263836028",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "csc",
+   "xname": "2CXO J221438.8+300038",
+   "ra": 333.6618728421397,
+   "dec": 30.010586305529767,
+   "poserr_arcsec": 0.2534580939034823,
+   "r_norm": 0.54,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "F",
+   "x_b_flux_ap": "4.4679634130797e-14",
+   "x_hardness_ratio_hm": "-0.36227357901312",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J2214+3000",
+       "ra": "333.6618666666667",
+       "dec": "30.01061361111111",
+       "otype": "Psr",
+       "sep_arcsec": "0.10134178162762149"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2214+3000",
+       "ra": "333.66189046",
+       "dec": "30.01060878",
+       "period": "0.003119226581323024",
+       "dm": "22.55644"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2214.6+3000",
+   "catalog": "4xmm",
+   "xname": "5XMM J221438.8+300037",
+   "ra": 333.661707381708,
+   "dec": 30.0104893805502,
+   "poserr_arcsec": 0.271888,
+   "r_norm": 0.545,
+   "x_ep_flux": "4.09755e-14",
+   "x_ep_hr2": "-0.199175",
+   "x_ep_hr3": "-0.879168",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J2214+3000",
+       "ra": "333.6618666666667",
+       "dec": "30.01061361111111",
+       "otype": "Psr",
+       "sep_arcsec": "0.6700638344737347"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2214+3000",
+       "ra": "333.66189046",
+       "dec": "30.01060878",
+       "period": "0.003119226581323024",
+       "dm": "22.55644"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "4xmm",
+   "xname": "5XMM J212443.8-335844",
+   "ra": 321.182795550125,
+   "dec": -33.9789667735136,
+   "poserr_arcsec": 0.214801,
+   "r_norm": 0.549,
+   "x_ep_flux": "1.13804e-13",
+   "x_ep_hr2": "-0.0559652",
+   "x_ep_hr3": "-0.745153",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 3,
+     "rows": [
+      {
+       "main_id": "FRB 180309",
+       "ra": "321.18249999999995",
+       "dec": "-33.97902777777777",
+       "otype": "rB",
+       "sep_arcsec": "0.910326596680594"
+      },
+      {
+       "main_id": "PSR J2124-3358",
+       "ra": "321.18264554166666",
+       "dec": "-33.97930331944445",
+       "otype": "Psr",
+       "sep_arcsec": "1.2913786796917732"
+      },
+      {
+       "main_id": "MALS J212443.80-335845.9",
+       "ra": "321.1825416666667",
+       "dec": "-33.97941666666667",
+       "otype": "Rad",
+       "sep_arcsec": "1.7880095338501936"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2124-3358",
+       "ra": "321.18264643",
+       "dec": "-33.97930438",
+       "period": "0.00493111494511372",
+       "dm": "4.5954"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0007.0+7303",
+   "catalog": "4xmm",
+   "xname": "5XMM J000701.0+730307",
+   "ra": 1.75434845852254,
+   "dec": 73.0519568021022,
+   "poserr_arcsec": 0.241156,
+   "r_norm": 0.555,
+   "x_ep_flux": "3.19063e-13",
+   "x_ep_hr2": "0.274327",
+   "x_ep_hr3": "-0.187563",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J0007+7303",
+       "ra": "1.7525000572000002",
+       "dec": "73.051902771",
+       "otype": "Psr",
+       "sep_arcsec": "1.949065161655193"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0007+7303",
+       "ra": "1.75708333",
+       "dec": "73.05205556",
+       "period": "0.3158731909",
+       "dm": "--"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2124.7-3358",
+   "catalog": "csc",
+   "xname": "2CXO J212443.8-335844",
+   "ra": 321.1826528637346,
+   "dec": -33.97920582981808,
+   "poserr_arcsec": 0.2212384074529433,
+   "r_norm": 0.559,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": "T",
+   "x_b_flux_ap": "7.8577286170701e-14",
+   "x_hardness_ratio_hm": "-0.51717676452217",
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 3,
+     "rows": [
+      {
+       "main_id": "PSR J2124-3358",
+       "ra": "321.18264554166666",
+       "dec": "-33.97930331944445",
+       "otype": "Psr",
+       "sep_arcsec": "0.35105677163477395"
+      },
+      {
+       "main_id": "FRB 180309",
+       "ra": "321.18249999999995",
+       "dec": "-33.97902777777777",
+       "otype": "rB",
+       "sep_arcsec": "0.7875706846471203"
+      },
+      {
+       "main_id": "MALS J212443.80-335845.9",
+       "ra": "321.1825416666667",
+       "dec": "-33.97941666666667",
+       "otype": "Rad",
+       "sep_arcsec": "0.8280296944741024"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2124-3358",
+       "ra": "321.18264643",
+       "dec": "-33.97930438",
+       "period": "0.00493111494511372",
+       "dm": "4.5954"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0218.1+4232",
+   "catalog": "4xmm",
+   "xname": "5XMM J021806.2+423218",
+   "ra": 34.5259749119571,
+   "dec": 42.5384196933305,
+   "poserr_arcsec": 0.164689,
+   "r_norm": 0.647,
+   "x_ep_flux": "5.34444e-13",
+   "x_ep_hr2": "0.375022",
+   "x_ep_hr3": "-0.0532564",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 3,
+     "rows": [
+      {
+       "main_id": "[BVK2003] Y",
+       "ra": "34.52580833333333",
+       "dec": "42.53805555555555",
+       "otype": "*",
+       "sep_arcsec": "1.3844828200983321"
+      },
+      {
+       "main_id": "PSR J0218+42",
+       "ra": "34.52650166666666",
+       "dec": "42.53815694444444",
+       "otype": "Psr",
+       "sep_arcsec": "1.687743511333194"
+      },
+      {
+       "main_id": "[BVK2003] X",
+       "ra": "34.526516666666666",
+       "dec": "42.53816666666666",
+       "otype": "*",
+       "sep_arcsec": "1.7018128564686184"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0218+4232",
+       "ra": "34.52649404",
+       "dec": "42.53815976",
+       "period": "0.00232309053151224",
+       "dm": "61.252"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J0218.1+4232",
+   "catalog": "2sxps",
+   "xname": "2SXPS J021806.3+423215",
+   "ra": 34.52647,
+   "dec": 42.53754,
+   "poserr_arcsec": 3.9,
+   "r_norm": 0.68,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": "0.01149",
+   "x_hardness_ratio_1": "-0.062",
+   "x_hardness_ratio_2": "0.254",
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 11.7,
+     "status": "ok",
+     "n": 5,
+     "rows": [
+      {
+       "main_id": "WN B0214.9+4218",
+       "ra": "34.52708333333334",
+       "dec": "42.53777777777778",
+       "otype": "Rad",
+       "sep_arcsec": "1.838376801937126"
+      },
+      {
+       "main_id": "PSR J0218+42",
+       "ra": "34.52650166666666",
+       "dec": "42.53815694444444",
+       "otype": "Psr",
+       "sep_arcsec": "2.222587857710344"
+      },
+      {
+       "main_id": "[BVK2003] X",
+       "ra": "34.526516666666666",
+       "dec": "42.53816666666666",
+       "otype": "*",
+       "sep_arcsec": "2.2593935834804095"
+      },
+      {
+       "main_id": "[BVK2003] Y",
+       "ra": "34.52580833333333",
+       "dec": "42.53805555555555",
+       "otype": "*",
+       "sep_arcsec": "2.554452288931637"
+      },
+      {
+       "main_id": "[BVK2003] A",
+       "ra": "34.529287499999995",
+       "dec": "42.535780555555554",
+       "otype": "*",
+       "sep_arcsec": "9.796811267080688"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 11.7,
+     "status": "ok",
+     "n": 3,
+     "rows": [
+      {
+       "source_id": "339407046084595456",
+       "ra": "34.5276100833962",
+       "dec": "42.5345233656564",
+       "phot_g_mean_mag": "19.974499",
+       "parallax": "-0.9342022409021664",
+       "parallax_over_error": "-1.2664847",
+       "bp_rp": "--"
+      },
+      {
+       "source_id": "339407041787799424",
+       "ra": "34.52927915661729",
+       "dec": "42.535762221483466",
+       "phot_g_mean_mag": "19.670784",
+       "parallax": "0.6293248477217177",
+       "parallax_over_error": "1.6547096",
+       "bp_rp": "1.8378811"
+      },
+      {
+       "source_id": "339407046082742528",
+       "ra": "34.52787011572624",
+       "dec": "42.53446340080366",
+       "phot_g_mean_mag": "20.81794",
+       "parallax": "--",
+       "parallax_over_error": "--",
+       "bp_rp": "--"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J0218+4232",
+       "ra": "34.52649404",
+       "dec": "42.53815976",
+       "period": "0.00232309053151224",
+       "dm": "61.252"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2302.7+4443",
+   "catalog": "2sxps",
+   "xname": "2SXPS J230246.5+444221",
+   "ra": 345.69378,
+   "dec": 44.70604,
+   "poserr_arcsec": 5.1,
+   "r_norm": 0.95,
+   "x_ep_flux": 0.0,
+   "x_ep_hr2": 0.0,
+   "x_ep_hr3": 0.0,
+   "x_var_flag": 0.0,
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": "0.0008854",
+   "x_hardness_ratio_1": "-0.318",
+   "x_hardness_ratio_2": "-0.466",
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 15.299999999999999,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J2302+4442",
+       "ra": "345.6957454166667",
+       "dec": "44.706139444444446",
+       "otype": "Psr",
+       "sep_arcsec": "5.0414597444543165"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 15.299999999999999,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2302+4442",
+       "ra": "345.69574328",
+       "dec": "44.70613348",
+       "period": "0.00519232464875420",
+       "dm": "13.71841"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J1311.7-3430",
+   "catalog": "4xmm",
+   "xname": "5XMM J131145.2-343106",
+   "ra": 197.938539040891,
+   "dec": -34.5185274411377,
+   "poserr_arcsec": 20.1154,
+   "r_norm": 0.953,
+   "x_ep_flux": "2.77631e-14",
+   "x_ep_hr2": "0.410869",
+   "x_ep_hr3": "-0.268247",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 60.3462,
+     "status": "ok",
+     "n": 4,
+     "rows": [
+      {
+       "main_id": "PSR J1311-3430",
+       "ra": "197.94053858838998",
+       "dec": "-34.5084150416",
+       "otype": "Psr",
+       "sep_arcsec": "36.883127549949975"
+      },
+      {
+       "main_id": "[MKN2011b] 1FGL J1311.7-3429 src A",
+       "ra": "197.939",
+       "dec": "-34.508",
+       "otype": "X",
+       "sep_arcsec": "37.92186480176431"
+      },
+      {
+       "main_id": "UCAC4 278-068982",
+       "ra": "197.92098367063124",
+       "dec": "-34.52292693038389",
+       "otype": "*",
+       "sep_arcsec": "54.42703770903936"
+      },
+      {
+       "main_id": "[MKN2011b] 1FGL J1311.7-3429 src B",
+       "ra": "197.942",
+       "dec": "-34.534",
+       "otype": "X",
+       "sep_arcsec": "56.64073719028907"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 60.3462,
+     "status": "ok",
+     "n": 16,
+     "rows": [
+      {
+       "source_id": "6179115095946002304",
+       "ra": "197.91828326162343",
+       "dec": "-34.5181718109239",
+       "phot_g_mean_mag": "17.116905",
+       "parallax": "0.16151633901210738",
+       "parallax_over_error": "2.1122122",
+       "bp_rp": "0.9305191"
+      },
+      {
+       "source_id": "6179115057290442880",
+       "ra": "197.94557909382422",
+       "dec": "-34.527986019459824",
+       "phot_g_mean_mag": "19.59795",
+       "parallax": "0.8082660132421574",
+       "parallax_over_error": "2.3342583",
+       "bp_rp": "2.3918037"
+      },
+      {
+       "source_id": "6179115061584900096",
+       "ra": "197.9392122073529",
+       "dec": "-34.52625834918073",
+       "phot_g_mean_mag": "20.036509",
+       "parallax": "0.7281520239898334",
+       "parallax_over_error": "1.433412",
+       "bp_rp": "2.1109657"
+      },
+      {
+       "source_id": "6179115130305135744",
+       "ra": "197.93107530601995",
+       "dec": "-34.50789551625958",
+       "phot_g_mean_mag": "20.768732",
+       "parallax": "1.5340192794736818",
+       "parallax_over_error": "1.2000492",
+       "bp_rp": "2.0913696"
+      },
+      {
+       "source_id": "6179115095946328576",
+       "ra": "197.92092941141823",
+       "dec": "-34.522957883331195",
+       "phot_g_mean_mag": "12.849723",
+       "parallax": "1.2545120821183993",
+       "parallax_over_error": "69.91592",
+       "bp_rp": "0.90274525"
+      },
+      {
+       "source_id": "6179115130304883712",
+       "ra": "197.9251665681217",
+       "dec": "-34.50752574468518",
+       "phot_g_mean_mag": "20.195446",
+       "parallax": "0.8559029317996436",
+       "parallax_over_error": "1.4392325",
+       "bp_rp": "1.7845726"
+      },
+      {
+       "source_id": "6179115229089140608",
+       "ra": "197.95557016674013",
+       "dec": "-34.52251184602391",
+       "phot_g_mean_mag": "19.235008",
+       "parallax": "1.4769071264147495",
+       "parallax_over_error": "5.528848",
+       "bp_rp": "2.5819016"
+      },
+      {
+       "source_id": "6179115233384095872",
+       "ra": "197.95359927798435",
+       "dec": "-34.521097844697",
+       "phot_g_mean_mag": "20.538828",
+       "parallax": "1.2304930468090554",
+       "parallax_over_error": "1.4541385",
+       "bp_rp": "0.96770287"
+      },
+      {
+       "source_id": "6179115503967071744",
+       "ra": "197.9413935836503",
+       "dec": "-34.50435443957151",
+       "phot_g_mean_mag": "18.044006",
+       "parallax": "0.2904538685144546",
+       "parallax_over_error": "2.35779",
+       "bp_rp": "1.0171509"
+      },
+      {
+       "source_id": "6179115126009939200",
+       "ra": "197.93590092309978",
+       "dec": "-34.51150545716097",
+       "phot_g_mean_mag": "18.84583",
+       "parallax": "1.4639857999463344",
+       "parallax_over_error": "3.3666549",
+       "bp_rp": "2.0871506"
+      }
+     ]
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J1311-3430",
+       "ra": "197.9405175",
+       "dec": "-34.50843056",
+       "period": "0.0025603710316720",
+       "dm": "37.8"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  },
+  {
+   "fermi": "4FGL J2302.7+4443",
+   "catalog": "4xmm",
+   "xname": "5XMM J230246.7+444221",
+   "ra": 345.694978843482,
+   "dec": 44.7058516743225,
+   "poserr_arcsec": 0.434922,
+   "r_norm": 0.974,
+   "x_ep_flux": "3.12952e-14",
+   "x_ep_hr2": "-0.108573",
+   "x_ep_hr3": "-0.732252",
+   "x_var_flag": "F",
+   "x_b_flux_ap": 0.0,
+   "x_hardness_ratio_hm": 0.0,
+   "x_count_rate_fb": 0.0,
+   "x_hardness_ratio_1": 0.0,
+   "x_hardness_ratio_2": 0.0,
+   "x_b1_flux": 0.0,
+   "x_b0_detect_likelihood": 0.0,
+   "x_extent_likelihood": 0.0,
+   "known": {
+    "simbad": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "main_id": "PSR J2302+4442",
+       "ra": "345.6957454166667",
+       "dec": "44.706139444444446",
+       "otype": "Psr",
+       "sep_arcsec": "2.2172482465652825"
+      }
+     ]
+    },
+    "gaia": {
+     "radius_arcsec": 3.0,
+     "status": "ok",
+     "n": 0,
+     "rows": []
+    },
+    "psrcat": {
+     "radius_arcsec": 60.0,
+     "status": "ok",
+     "n": 1,
+     "rows": [
+      {
+       "name": "PSR J2302+4442",
+       "ra": "345.69574328",
+       "dec": "44.70613348",
+       "period": "0.00519232464875420",
+       "dm": "13.71841"
+      }
+     ]
+    }
+   },
+   "score": -20.0,
+   "reasons": [
+    "known pulsar within 60\" -> recovery/control, not new",
+    "SIMBAD already lists a pulsar"
+   ],
+   "lookup_errors": []
+  }
+ ]
+}
