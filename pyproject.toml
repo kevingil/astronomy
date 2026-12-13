@@ -1,0 +1,20 @@
+[project]
+name = "xrayhunt"
+version = "0.1.0"
+description = "CLI + MCP tools for agents hunting new X-ray objects in public archives"
+requires-python = ">=3.10"
+dependencies = ["astropy>=6", "pyvo>=1.5", "numpy", "requests"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+
+[project.scripts]
+xrayhunt = "xrayhunt.cli:main"
+xrayhunt-mcp = "xrayhunt.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["xrayhunt", "xrayhunt.strategies"]
