@@ -1,5 +1,9 @@
 # Plan and findings so far (2026-12-13)
 
+## Current tooling
+
+This file records the original plan. For current commands and thresholds see the [harness guide](xrayhunt/README.md). The original 10/10 result measured field recovery. With pulsar labels hidden the current first-ranked positions fall within 3″ in 7/10 saved fields. The DR4 selection now uses 27.69 and rejects nonempty associations. Review [existing investigations](research/) before starting another run.
+
 ## Goal
 Get Kevin (@kevingil) credited on [skydex](https://github.com/macrogrants/skydex) with a vetted
 X-ray finding, while building reusable tools (CLI + MCP) and swarm skills rather than a custom harness.

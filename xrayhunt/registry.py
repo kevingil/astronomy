@@ -19,7 +19,7 @@ class Catalog:
     ra: str
     dec: str
     name: str = "name"
-    poserr: str | None = None       # 1-sigma positional error column (arcsec) if any
+    poserr: str | None = None       # positional radius (arcsec), confidence varies by survey
     poserr_default: float = 2.0     # arcsec used when poserr is None/NULL
     extra: list[str] = field(default_factory=list)
     band: str = "x-ray"
@@ -29,7 +29,7 @@ class Catalog:
 CATALOGS: dict[str, Catalog] = {c.key: c for c in [
     # --- X-ray ---
     Catalog("4xmm", HEASARC_TAP, "xmmssc", "ra", "dec", "name", "error_radius", 2.0,
-            ["ep_flux", "ep_hr2", "ep_hr3", "var_flag"], note="4XMM serendipitous source catalog (latest DR on HEASARC)"),
+            ["ep_flux", "ep_hr2", "ep_hr3", "var_flag"], note="HEASARC xmmssc (5XMM at last check, legacy CLI key 4xmm)"),
     Catalog("csc", HEASARC_TAP, "csc", "ra", "dec", "name", "error_ellipse_r0", 1.0,
             ["b_flux_ap", "hardness_ratio_hm", "var_flag"], note="Chandra Source Catalog (HEASARC mirror)"),
     Catalog("2sxps", HEASARC_TAP, "swift2sxps", "ra", "dec", "name", "error_radius", 5.0,

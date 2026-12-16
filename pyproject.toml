@@ -1,12 +1,12 @@
 [project]
 name = "xrayhunt"
-version = "0.1.0"
+version = "0.2.0"
 description = "CLI + MCP tools for agents hunting new X-ray objects in public archives"
 requires-python = ">=3.10"
-dependencies = ["astropy>=6", "pyvo>=1.5", "numpy", "requests"]
+dependencies = ["astropy>=6", "pyvo>=1.5", "numpy", "requests", "scipy>=1.10"]
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.2"]
+mcp = ["mcp>=1.2,<2"]
 
 [project.scripts]
 xrayhunt = "xrayhunt.cli:main"

@@ -18,6 +18,14 @@ Start with coordinates, frame, epoch, positional uncertainty and its confidence 
 
 Two reductions of the same photons or agreement between reviewers supply checks on method. Count each independent exposure once.
 
+## Review harness outputs
+
+Follow the [run guide](../../xrayhunt/README.md) for column meanings and units. Verify the run, inspect raw responses and requeue incomplete checks. A successful empty table still requires evidence of footprint, sensitivity and date coverage. Compare prior upper limits with the expected counts in the same band and exposure before inferring variability.
+
+- **Fermi.** Inspect each member of `detections` and the catalog-specific confidence radii. A 60″ ATNF neighbor is a review flag. Check whether Gaia parallax, color, an unrelated radio source or a crowded field explains the coincidence. Compare the X-ray and gamma-ray fluxes in stated bands.
+- **Chandra.** Use `field` plus peak `id` within the recorded run. Check the complete peak list and the survey-wide trial count. Repeat photometry on cleaned event files, retain zero visits and distinguish image boundaries from detector exposure. Register against independent field objects, leave the candidate out and repeat after dropping each reference in turn. A shifted galaxy control requires the surrounding comparison sample and its selection function.
+- **Physical interpretation.** Use `xrayhunt hardness` only with specified soft and hard bands, on/off counts and matched exposure scaling. Model low counts and background uncertainty. For a credible host, compare band-matched luminosity with `xrayhunt stellar`. Test stellar binaries, hot gas and a projected background source. Check redshift quality and prior AGN identifications. Keep the host association and compact-object classification as separate claims.
+
 ## Offline use
 
 The checklist works with supplied files. Without live access, date the supplied catalog snapshots and leave current novelty open. The [visit diagnostic](scripts/visit_test.py) uses Python 3, NumPy and SciPy. Run `python scripts/check.py` from this folder to check the installation. The diagnostic accepts a CSV and has no archive, CIAO or xrayhunt dependency. Generating calibrated input from raw Chandra files requires CIAO and the relevant CALDB products.
