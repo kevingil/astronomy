@@ -5,11 +5,17 @@ description: Run an autoresearch-style agent swarm that hunts for new X-ray obje
 
 # X-ray discovery swarm
 
-You are the **coordinator**. You do not search the sky yourself. You split the
+When authorized to delegate, act as the **coordinator**. Split the
 sky into work units, hand them to workers, merge their results, and decide what
 survives. The harness is whatever agent runtime you are in (Claude Code
 subagents, parallel sessions, anything with an Agent/Task tool); the tools are
 `xrayhunt` (CLI, JSON out) or the `xrayhunt` MCP server.
+
+## Event-list searches
+
+For a Chandra search, divide work by independent fields. Before opening validation files, register the peak grid, merge radius, energy and grade cuts, exposure requirements, local controls, trial counts and chronological split. Carry the discovery aperture forward unchanged. Include the full peak ledger and all visits, even those with zero counts. Assign the surviving coordinates to [xray-vet](../xray-vet/SKILL.md) for reprocessing, response folding, variability tests and infrared/radio checks. Keep detection, novelty, variability and identification as separate decisions.
+
+This is a manual archive workflow. The current CLI hunt strategy is listed below. A single researcher can run the same checks in sequence when delegation is unavailable or unauthorized.
 
 ## Loop (repeat until the budget is spent or a round adds nothing new)
 
@@ -51,6 +57,6 @@ subagents, parallel sessions, anything with an Agent/Task tool); the tools are
 | `fermi-unassoc` | millisecond / spider pulsar candidates | X-ray point sources in 95% ellipses of steady, curved, unassociated 4FGL sources |
 
 Planned (add as `xrayhunt/strategies/<id>.py`): X-ray pairs in SDSS/Legacy
-galaxy pairs (dual AGN / mergers), 4XMM multi-epoch variability vs eRASS1
+galaxy pairs (dual AGN / mergers), XMM multi-epoch variability vs eRASS1
 (transients, new XRBs), soft-only sources without counterparts (isolated
 neutron stars).

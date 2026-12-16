@@ -10,9 +10,19 @@ An index of our astronomy research. Each project brings together the observation
 
 For each new project, create `findings/<project-name>/` and add a row above. Write the report in the folder’s `README.md`, put figures in `images/`, and keep analysis code and supporting measurements in `analysis/` and `data/`. Link any public submission from the report.
 
+## Skills
+
+| Skill | When to use it | What it does |
+| --- | --- | --- |
+| [xray-swarm](skills/xray-swarm/SKILL.md) | Starting an X-ray search across many fields | Divides the search into fields, sets selection criteria, and reserves observations for independent checks. Records which candidates passed or failed and why. |
+| [xray-vet](skills/xray-vet/SKILL.md) | Evaluating one X-ray candidate | Checks catalogs and prior reports, tests for detector artifacts, and assesses the evidence for variability, pulsations, and possible counterparts. |
+| [infrared-vet](skills/infrared-vet/SKILL.md) | Checking for infrared light at a known position | Calibrates images with field stars, measures flux at the target and comparison positions, and tests whether noise or nearby sources could explain the signal. |
+
+The [X-ray visit test](skills/xray-vet/references/low-count.md#reproduce-a-temporal-diagnostic) and [infrared photometry guide](skills/infrared-vet/references/photometry.md) include examples that run offline with Python, NumPy, and SciPy.
+
 ## Research tools
 
-[Search plan](PLAN.md) · [X-ray search workflow](skills/xray-swarm/SKILL.md) · [Candidate review](skills/xray-vet/SKILL.md)
+The [xrayhunt Python package](xrayhunt/) provides the CLI and MCP server used in the [X-ray search plan](PLAN.md).
 
 <details>
 <summary>Run the xrayhunt CLI and MCP server</summary>
