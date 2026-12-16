@@ -33,7 +33,7 @@ The [X-ray visit test](skills/xray-vet/references/low-count.md#reproduce-a-tempo
 
 ## Research tools
 
-The [xrayhunt Python package](xrayhunt/) provides the CLI and MCP server used in the [X-ray search plan](PLAN.md).
+The [xrayhunt guide](xrayhunt/) covers offline benchmarks, Chandra image screening, Fermi counterpart ranking, hardness estimates and reproducible CLI and MCP runs. The [original X-ray search plan](PLAN.md) records the first experiments.
 
 <details>
 <summary>Run the xrayhunt CLI and MCP server</summary>
