@@ -1,0 +1,2 @@
+combined_spectra_fk,combined_spectra_product_fk,datalabs_path,dec_obj,dith_num,file_name,file_path,hdu_index,ra_obj,source_id,spectra_source_oid,to_be_published
+6886,573013,/data/euclid_idr1/DR1/R2/SIR_COMBINED_SPECTRA/102024510,-44.808625789059,4,EUC_SIR_W-COMBSPEC_102024510_20250903T144117.895361Z.fits,/data/euclid/repository_dr1/DR1/R2/SIR_COMBINED_SPECTRA/102024510,2576,73.5074626868637,-735074626448086257,133568797,1
