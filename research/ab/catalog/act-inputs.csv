@@ -1,0 +1,4 @@
+name,url,sha256
+ACT-SIA.csv,https://irsa.ipac.caltech.edu/SIA?COLLECTION=euclid_dr1_deep_DpdMerBksMosaic&POS=CIRCLE+63.5506+-46.2075+0.0001&RESPONSEFORMAT=CSV,68c3def8c1bfcc0de40d201085ee1d3e0e473f351cd8717d8c1198d9f29325fc
+ACT-LS.fits,https://www.legacysurvey.org/viewer/fits-cutout?ra=63.5506&dec=-46.2075&size=210&pixscale=0.2&layer=ls-dr10&bands=griz,a6c8e24f01418b5c95d712a0091b75ee1fe0b84f8f8b4a5fc2ad21067a059de4
+ACT-SIA-Q1.csv,https://irsa.ipac.caltech.edu/SIA?COLLECTION=euclid_DpdMerBksMosaic&POS=CIRCLE+63.5506+-46.2075+0.0001&RESPONSEFORMAT=CSV,4ae84f431b512db765ac463eda9acaedf8732c0c63a815161478a78f047265d6

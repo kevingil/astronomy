@@ -1,0 +1,245 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-16T20:20:10 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-16T20:20:10	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII%2F250%2CVII%2F259%2CVII%2F283%2CVII%2F291&-c=63.5506+-46.2075&-c.rs=20&-out.max=99&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=4
+#  4 catalogues with potential matches were examined.
+#
+#INFO	-c=063.550600-46.207500,rs=20.
+#Constraint -sort=_r
+
+#RESOURCE=yCat_7250
+#Name: VII/250
+#Title: The 2dF Galaxy Redshift Survey (2dFGRS) (2dFGRS Team, 1998-2003)
+#INFO	ivoid=ivo://cds.vizier/vii/250	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/vii/250	    IVOID of underlying data collection
+#INFO	creator=Colless M.	    First author or institution
+#INFO	cites=bibcode:2001MNRAS.328.1039C	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2001	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/250	    Dataset landing page
+#INFO	publication_date=2017-06-22	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	B1950:	eq_FK4 B1950
+#Table	VII_250_2dfgrs:
+#Name: VII/250/2dfgrs
+#Title: Best observations of 2dFGRS
+#Column	_r	(F5.2)	Distance from center (04 14 12.14-46 12 27.0)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SeqNum	(A6)	2dFGRS serial number (SEQNUM)	[ucd=meta.id]
+#Column	Name	(A10)	2dFGRS name (NAME)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000, hours)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000, degrees)	[ucd=pos.eq.dec;meta.main]
+#Column	Bjmag	(F6.3)	Final bj magnitude (BJG) (1)	[ucd=phot.mag;em.opt.B]
+#Column	Bjsel	(F6.3)	Final bj magnitude corrected from extinction (BJSEL) (G2)	[ucd=phot.mag;em.opt.B]
+#Column	z	(F7.4)	? Best redshift (heliocentric) (Z_HELIO) (2)	[ucd=src.redshift]
+#Column	q_z	(I1)	[1,5] Redshift quality for best spectrum (reliable redshifts have quality>=3) (2)	[ucd=meta.code.qual;src.redshift]
+#Column	n_z	(I1)	Redshift type (abs=1, emi=2, man=3) (ABEMMA)	[ucd=meta.note]
+#Column	SNR	(F5.1)	Median signal to noise ratio per pixel (2)	[ucd=em.wl.central;stat.median]
+#Column	Sp	(A2)	Show the Image and annotated Spectrum of this 2dF Object	[ucd=meta.ref.url]
+_r	_RAJ2000	_DEJ2000	SeqNum	Name	RAJ2000	DEJ2000	Bjmag	Bjsel	z	q_z	n_z	SNR	Sp
+arcsec	deg	deg	 	 	"h:m:s"	"d:m:s"	mag	mag
+-----	-----------	-----------	------	----------	-----------	-----------	------	------	-------	-	-	-----	--
+ 6.73	063.5494583	-46.2091944	363332	TGS864Z602	04 14 11.87	-46 12 33.1	17.276	17.200	 0.1898	4	1	 30.4	Sp
+
+#Table	VII_250_parent:
+#Name: VII/250/parent
+#Title: Details of source observations
+#Column	_r	(F4.1)	Distance from center (063.1702-46.3324)[FK4/B1950]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F10.6)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F10.6)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SeqNum	(A6)	Assigned sequence number to this object; determines the FITS filename (SEQNUM.fits)	[ucd=meta.id]
+#Column	RArad	(F8.4)	Right ascension (B1950), radians	[ucd=pos.eq.ra;meta.main]
+#Column	DErad	(F8.4)	Declination (B1950), radians	[ucd=pos.eq.dec;meta.main]
+#Column	Bjsel	(F6.3)	(BJSEL) Final bj magnitude (1)	[ucd=phot.mag;em.opt.B]
+#Column	z	(F8.5)	? Best redshift (heliocentric)	[ucd=src.redshift]
+#Column	q_z	(I3)	[1,5]? Redshift quality parameter (reliable redshifts have quality>=3)	[ucd=meta.code.qual;src.redshift]
+#Column	Bjmag	(F6.3)	Final bj without extinction correction (BJG)	[ucd=phot.mag;em.opt.B]
+#Column	GRSdate	(A10)	? Observation date (GRSDATE)	[ucd=time.epoch]
+#Column	eta	(F8.3)	? Spectral type parameter (ETA_TYPE) (G1)	[ucd=stat.fit.param]
+#Column	e	(F6.3)	Eccentricity of the image (ECCENT)	[ucd=src.orbital.eccentricity]
+#Column	jon	(I2)	? Eyeball classification (JON) (G3)	[ucd=src.morph]
+#Column	area	(I5)	Isophotal area in pixels (AREA)	[ucd=phys.angSize]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) (computed by VizieR, not part of the original data)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) (computed by VizieR, not part of the original data)	[ucd=pos.eq.dec]
+_r	_RAJ2000	_DEJ2000	SeqNum	RArad	DErad	Bjsel	z	q_z	Bjmag	GRSdate	eta	e	jon	area	_RA.icrs	_DE.icrs
+arcsec	deg	deg	 	deg	deg	mag	 	 	mag	"Y:M:D"	 	 	 	pix	deg	deg
+----	----------	----------	------	--------	--------	------	--------	---	------	----------	--------	------	--	-----	--------	--------
+ 6.8	063.549442	-46.209208	363332	063.1689	-46.3341	17.200	 0.18985	  4	17.276	1999-11-10	  -2.560	 0.430	  	 1202	063.5494	-46.2092
+
+#Table	VII_250_photo:
+#Name: VII/250/photo
+#Title: Photometric catalog
+#Column	_r	(F5.2)	Distance from center (04 12 40.84-46 19 56.6)[FK4/B1950]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SeqNum	(A6)	Database serial number (SEQNUM)	[ucd=meta.id]
+#Column	RAB1950	(A11)	Right Ascension B1950	[ucd=pos.eq.ra;meta.main]
+#Column	DEB1950	(A11)	Declination B1950	[ucd=pos.eq.dec;meta.main]
+#Column	Bjsel	(F6.3)	Final bj magnitude with extinction correction (BJSEL) (G2)	[ucd=phot.mag;em.opt.B]
+#Column	Cl	(I2)	[-4,2] Final classification (IGAL) (3)	[ucd=src.class.starGalaxy]
+#Column	jon	(I2)	[0,9]? Eyeball classification (JON) (G3)	[ucd=src.morph]
+#Column	e	(F6.3)	Eccentricity (ECCENT)	[ucd=src.orbital.eccentricity]
+#Column	Area	(I5)	Isophotal area in pixels (AREA)	[ucd=phys.area]
+#Column	Bjmag	(F6.3)	Final bj magnitude (BJG) (1)	[ucd=phot.mag;em.opt.B]
+#Column	Bjmag.1	(F5.2)	bj magnitude in 100k (VII/226) (100_BJG) (1)	[ucd=phot.mag;em.opt.B]
+#Column	Bjsel.1	(F5.2)	bj magnitude in 100k release (VII/226) with extinction correction (100BJSEL)	[ucd=phot.mag;em.opt.B]
+#Column	_RA.icrs	(A11)	Right ascension (ICRS) (computed by VizieR, not part of the original data)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(A11)	Declination (ICRS) (computed by VizieR, not part of the original data)	[ucd=pos.eq.dec]
+_r	_RAJ2000	_DEJ2000	SeqNum	RAB1950	DEB1950	Bjsel	Cl	jon	e	Area	Bjmag	Bjmag.1	Bjsel.1	_RA.icrs	_DE.icrs
+arcsec	deg	deg	 	"h:m:s"	"d:m:s"	mag	 	 	 	pix	mag	mag	mag	"h:m:s"	"d:m:s"
+-----	-----------	-----------	------	-----------	-----------	------	--	--	------	-----	------	-----	-----	-----------	-----------
+ 6.76	063.5494597	-46.2091979	363332	04 12 40.55	-46 20 02.6	17.200	 1	  	 0.430	 1202	17.276	17.34	17.27	04 14 11.85	-46 12 33.0
+
+
+#RESOURCE=yCat_7259
+#Name: VII/259
+#Title: 6dF galaxy survey final redshift release (Jones+, 2009)
+#INFO	ivoid=ivo://cds.vizier/vii/259	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/vii/259	    IVOID of underlying data collection
+#INFO	creator=Jones D.H.	    First author or institution
+#INFO	cites=bibcode:2009MNRAS.399..683J	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2009	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/259	    Dataset landing page
+#INFO	publication_date=2017-12-15	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	VII_259_6dfgs:
+#Name: VII/259/6dfgs
+#Title: The 6dF Galaxy Survey Redshift Catalogue Data Release 3 (final release)
+#Column	_r	(F5.2)	Distance from center (04 14 12.14-46 12 27.0)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	6dFGS	(a15)	Galaxy survey target ID (gHHMMSSs+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	Nm	(I1)	Number of 6dFGS measurements (of any quality)	[ucd=meta.number]
+#Column	bJmag	(F5.2)	Recalibrated b_J_ magnitude (BMAG)	[ucd=phot.mag;em.opt.B]
+#Column	rFmag	(F5.2)	Recalibrated r_F_ magnitude (RMAG)	[ucd=phot.mag;em.opt.R]
+#Column	S/G	(I1)	[0/4] SuperCOSMOS star/galaxy classifier: 1=galaxy, 2=star, 3=unclassifiable, 4=noise	[ucd=meta.id]
+#Column	f_cz	(I2)	Comparison flags between z measurements (2)	[ucd=meta.code]
+#Column	cz	(I7)	Best available combined recession velocity cz	[ucd=phys.veloc;meta.modelled]
+#Column	e_cz	(I3)	Combined uncertainty in cz (3)	[ucd=stat.error]
+#Column	q_cz	(I1)	Best redshift quality value available (5)	[ucd=meta.code.qual]
+#Column	AV	(F5.2)	Galactic extinction in V magnitudes (from Schlegel et al., 1998ApJ...500..525S)	[ucd=phys.absorption.gal]
+#Column	Sp	(A2)	show the spectrum (if existing) and thumbnails of associated target	[ucd=meta.ref.url]
+#Column	Obs	(A3)	show the parameters of the spectra available for this target	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+_r	_RAJ2000	_DEJ2000	6dFGS	Nm	bJmag	rFmag	S/G	f_cz	cz	e_cz	q_cz	AV	Sp	Obs	Simbad	RAJ2000	DEJ2000
+arcsec	deg	deg	 	 	mag	mag	 	 	km/s	km/s	 	mag	 	 	 	"h:m:s"	"d:m:s"
+-----	-----------	-----------	---------------	-	-----	-----	-	--	-------	---	-	-----	--	---	------	-----------	-----------
+ 3.36	063.5499167	-46.2083056	g0414120-461230	0	17.71	16.00	1	 0	  56900	 89	4	 0.06	Sp	Obs	Simbad	04 14 11.98	-46 12 29.9
+
+#Table	VII_259_spectra:
+#Name: VII/259/spectra
+#Title: Table of spectral observations
+#Column	_r	(F5.2)	Distance from center (04 14 12.14-46 12 27.0)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SpecID	(I6)	Unique ID number used for spectrum image	[ucd=meta.id;meta.file]
+#Column	6dFGS	(a15)	Matching name in target table, used to name FITS files and generate thumbnail images	[ucd=meta.id;meta.main]
+#Column	dr	(F6.3)	? Position match error (arcsec)	[ucd=stat.error]
+#Column	z	(F8.5)	? Heliocentric redshift	[ucd=src.redshift]
+#Column	q_z	(I1)	[0/6] Redshift measurement quality: 4=good to 1=bad (6=star)	[ucd=meta.code.qual;src.redshift]
+#Column	Rcor	(F6.2)	? Cross-correlation peak	[ucd=stat.correlation]
+#Column	MJD.V	(F8.2)	? MJD of observation in V band	[ucd=time.epoch;obs]
+#Column	MJD.R	(F8.2)	? MJD of observation in R band	[ucd=time.epoch;obs]
+#Column	Com	(a29)	Comments on redshift	[ucd=meta.note;src.redshift]
+#Column	Sp	(A2)	show the spectrum and thumbnails of associated target	[ucd=meta.ref.url]
+#Column	FITS	(A4)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	RAJ2000	(A11)	Observed right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Observed Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_7283
+#Name: VII/283
+#Title: The Million Quasars (Milliquas) catalog (6.3) (Flesch, 2019)
+#INFO	ivoid=ivo://cds.vizier/vii/283	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/vii/283	    IVOID of underlying data collection
+#INFO	creator=Flesch E.W.	    First author or institution
+#INFO	cites=bibcode:2015PASA...32...10F	    Article or Data origin sources
+#INFO	journal=PASA	    Journal name
+#INFO	original_date=2015	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/283	    Dataset landing page
+#INFO	publication_date=2021-06-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	VII_283_catalog:
+#Name: VII/283/catalog
+#Title: The Milliquas catalogue, V6.3 (16 June 2019)
+#Column	_r	(F6.3)	Distance from center (063.550600-46.207500)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F12.8)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F12.8)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	RAJ2000	(F10.6)	Right ascension J2000 (degrees)(1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination J2000 (degrees)(1)	[ucd=pos.eq.dec;meta.main]
+#Column	Name	(A25)	ID from the literature, or J2000 (2)	[ucd=meta.id;meta.main]
+#Column	Cl+Ass	(A4)	[ABKQqNGL 2RX] Classification of object, and associations (3)	[ucd=meta.code.class;src.class]
+#Column	Rmag	(F5.2)	? Red optical magnitude (4)	[ucd=phot.mag;em.opt.R]
+#Column	Bmag	(F5.2)	? Blue optical magnitude (4)	[ucd=phot.mag;em.opt.B]
+#Column	Com	(A3)	Comment on optical object (5)	[ucd=meta.note;spect.dopplerVeloc.opt;em.opt]
+#Column	R	(A1)	Red optical PSF class (6)	[ucd=src.class.starGalaxy]
+#Column	B	(A1)	Blue optical PSF class (6)	[ucd=src.class.starGalaxy]
+#Column	z	(F6.3)	? Redshift from the literature or estimated (7)	[ucd=src.redshift]
+#Column	Qpct	(I3)	? Probability that this object is a QSO (9)	[ucd=stat.fit.goodness]
+#Column	XName	(A22)	X-ray ID, if any (10)	[ucd=meta.id.assoc]
+#Column	RName	(A22)	Radio ID, if any (10)	[ucd=meta.id.assoc]
+
+#RESOURCE=yCat_7291
+#Name: VII/291
+#Title: GLADE+ (Galaxy List for the Advanced Detector Era) (Dalya+, 2022)
+#INFO	ivoid=ivo://cds.vizier/vii/291	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/vii/291	    IVOID of underlying data collection
+#INFO	creator=Dalya G.	    First author or institution
+#INFO	cites=bibcode:2022MNRAS.514.1403D	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/291	    Dataset landing page
+#INFO	publication_date=2022-11-09	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	VII_291_gladep:
+#Name: VII/291/gladep
+#Title: GLADE+ catalog (updated version, 31/10/2022)
+#Column	_r	(F6.3)	Distance from center ( 63.550600-46.207500)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F12.8)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F12.8)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	GLADE+	(I8)	GLADE+ catalog number	[ucd=meta.id;meta.main]
+#Column	PGC	(I7)	? Principal Galaxies Catalogue number	[ucd=meta.id]
+#Column	GWGC	(a28)	Name in the GWGC catalog	[ucd=meta.id]
+#Column	HyperLEDA	(a29)	Name in the HyperLEDA catalog	[ucd=meta.id]
+#Column	2MASS	(A16)	Name in the 2MASS XSC catalog	[ucd=meta.id]
+#Column	WISExSCOS	(A19)	Name in the WISExSuperCOSMOS catalog (wiseX)	[ucd=meta.id]
+#Column	SDSS-DR16Q	(a18)	Name in the SDSS-DR16Q catalog	[ucd=meta.id]
+#Column	Type	(A1)	[QG] Object type flag (1)	[ucd=meta.code.error;src.class]
+#Column	RAJ2000	(F10.6)	[] Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Bmag	(F9.6)	? B magnitude	[ucd=phot.mag;em.opt.B]
+#Column	f_Bmag	(I1)	[0/1]? B magnitude flag: (0) measured or (1) calculated from B_J_magnitude	[ucd=meta.code]
+#Column	BMAG	(F10.6)	? Absolute B magnitude	[ucd=phys.magAbs]
+#Column	Jmag	(F9.6)	? Apparent J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F9.6)	? Apparent H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Kmag	(F9.6)	? Apparent K magnitude	[ucd=phot.mag;em.IR.K]
+#Column	W1mag	(F9.6)	? Apparent W1 magnitude	[ucd=phot.mag;em.IR.3-4um]
+#Column	W2mag	(F9.6)	? Apparent W2 magnitude	[ucd=phot.mag;em.IR.4-8um]
+#Column	f_W1mag	(I1)	[0/1] W1 magnitude flag: (0) measured or (1) W1 magnitude calculated from K_s_ magnitude	[ucd=meta.code]
+#Column	Bjmag	(F9.6)	? Apparent B_J magnitude	[ucd=phot.mag;em.opt.B]
+#Column	zhelio	(F18.15)	? Redshift in the heliocentric frame	[ucd=src.redshift]
+#Column	zcmb	(F18.15)	? Redshift converted to the Cosmic Microwave Background (CMB) frame	[ucd=src.redshift]
+#Column	f_zcmb	(I1)	[0/1]? Redshift flag (2)	[ucd=meta.code]
+#Column	dL	(F12.6)	? Luminosity distance	[ucd=pos.distance]
+#Column	f_dL	(I1)	[0/3] Distance flag (3)	[ucd=meta.code]
+#Column	M*	(F10.5)	? Stellar mass	[ucd=phys.mass]
+#Column	f_M*	(I1)	[0/1]? Stellar mass flag (4)	[ucd=meta.code]
+#Column	logRate	(F4.1)	? Base-10 logarithm of estimated BNS merger rate in the galaxy	[ucd=stat.fit.param]
+_r	_RAJ2000	_DEJ2000	GLADE+	PGC	GWGC	HyperLEDA	2MASS	WISExSCOS	SDSS-DR16Q	Type	RAJ2000	DEJ2000	Bmag	f_Bmag	BMAG	Jmag	Hmag	Kmag	W1mag	W2mag	f_W1mag	Bjmag	zhelio	zcmb	f_zcmb	dL	f_dL	M*	f_M*	logRate
+arcsec	deg	deg	 	 	 	 	 	 	 	 	deg	deg	mag	 	mag	mag	mag	mag	mag	mag	 	mag	 	 	 	Mpc	 	10+10Msun	 	[Gyr]
+------	------------	------------	--------	-------	----------------------------	-----------------------------	----------------	-------------------	------------------	-	----------	----------	---------	-	----------	---------	---------	---------	---------	---------	-	---------	------------------	------------------	-	------------	-	----------	-	----
+ 3.261	 63.54983889	-46.20823694	 1368337	       	-                           	517711                       	04141196-4612296	J041411.95-461230.3	-                 	G	 63.549839	-46.208237	17.180000	0	-22.651600	14.200000	13.434000	12.857000	12.747000	12.544000	0	         	 0.184486562243000	 0.184373000000000	0	  925.388648	1	  50.00000	0
+12.791	 63.54983889	-46.21101389	 1615620	       	-                           	-                            	04141196-4612396	-                  	-                 	G	 63.549839	-46.211014	         	0	          	15.385000	         	14.023000	         	         	0	         	                  	                  	0	            	0

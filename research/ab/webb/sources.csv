@@ -1,0 +1,6 @@
+product,url,sha256
+PRIMER-S,https://s3.amazonaws.com/grizli-v2/JwstMosaics/v7/primer-uds-south-grizli-v7.2-ir.cat.fits,ff04d9ddca59dc89bf404607176c7b24dc858f34518d3dd6c1a5c367ed44761c
+PRIMER-N,https://s3.amazonaws.com/grizli-v2/JwstMosaics/v7/primer-uds-north-grizli-v7.2-ir.cat.fits,11fdf4f6bf32677718619f290ffd997a78ad3b1b0013d666dd19ffb27b4c2482
+NIRSP,https://s3.amazonaws.com/msaexp-nirspec/extractions/dja_msaexp_emission_lines_v4.4.csv.gz,728afcdd5ec4d164b9d816ea903e648b1d4937ae52c8a271056c9119cabf1ccf
+UDS,https://www.nottingham.ac.uk/astronomy/UDS/DR11/DR11-2arcsec-Jun-30-2019.fits,71a8d38354f8c3014e858ae4d08454642feea52c5117ae3bdff2f50d7545bf6f
+photoz,https://owncloud.ia2.inaf.it/index.php/s/2N29s4Cp3hUKEEE/download?path=%2F&files=ASTRODEEP-JWST_photoz.tar.gz,01cabda75dc9dd74d93de65a1ac1bd2e475dfe3d7ce4925e979f0139a68e1dca

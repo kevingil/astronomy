@@ -1,0 +1,17 @@
+model,position,sky_sep,source_sep,B_has_A,A_has_B
+outer,peak,6.3655,0.2219,1,1
+outer,aperture,6.5299,0.1887,1,1
+joint,peak,6.3655,0.0034,1,1
+joint,aperture,6.5299,0.0295,1,1
+light,peak,6.3655,0.0067,1,1
+light,aperture,6.5299,0.0261,1,1
+heavy,peak,6.3655,0.0126,1,1
+heavy,aperture,6.5299,0.0324,1,1
+extended,peak,6.3655,0.2777,0,1
+extended,aperture,6.5299,0.2543,0,1
+weakmass,peak,6.3655,0.248,0,1
+weakmass,aperture,6.5299,0.1793,0,1
+strongmass,peak,6.3655,0.2098,1,1
+strongmass,aperture,6.5299,0.1799,1,1
+tied,peak,6.3655,0.0042,1,1
+tied,aperture,6.5299,0.065,1,1

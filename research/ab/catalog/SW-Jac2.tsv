@@ -1,0 +1,60 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-16T20:11:38 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-16T20:11:38	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F243%2F17&-c=62.79567+-48.3276&-c.rs=60&-out.max=99&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=062.795670-48.327600,rs=60.
+#Constraint -sort=_r
+
+#RESOURCE=yCat_22430017
+#Name: J/ApJS/243/17
+#Title: Strong DES lens candidates from neural networks (Jacobs+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/243/17	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/243/17	    IVOID of underlying data collection
+#INFO	creator=Jacobs C.	    First author or institution
+#INFO	cites=bibcode:2019ApJS..243...17J	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/243/17	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22430017	    Dataset identifier that can be used for citation
+#INFO	publication_date=2021-08-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_243_17_table1:
+#Name: J/ApJS/243/17/table1
+#Title: Strong lens candidates from visual inspection of the neural network-selected sources
+#Column	_r	(F5.2)	Distance from center (062.79567-48.32760)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	Cand	(A14)	Candidate identifier (DESJHHMM+DDMM)	[ucd=meta.id;meta.main]
+#Column	objID	(I9)	[61748499/508636686] Object ID, DES Y3A1 coadd object tables	[ucd=meta.id]
+#Column	RAJ2000	(F9.5)	Right Ascension, decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination, decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Grade	(F4.1)	[2/3] Grade	[ucd=meta.code.qual]
+#Column	z	(F5.2)	[0.04/1.6] Redshift (1)	[ucd=src.redshift]
+#Column	imag	(F5.1)	[15.6/21] DES Y3A1 catalog i band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	Notes	(A3)	Note(s) (2)	[ucd=meta.note]
+#Column	r_z	(A8)	Reference(s) for spectroscopic redshifts (3)	[ucd=meta.ref;pos.frame]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+_r	_RAJ2000	_DEJ2000	Cand	objID	RAJ2000	DEJ2000	Grade	z	imag	Notes	r_z	SimbadName
+arcsec	deg	deg	 	 	deg	deg	 	 	mag
+-----	-----------	-----------	--------------	---------	---------	---------	----	-----	-----	---	--------	------------------------------
+ 0.29	062.7956900	-48.3276800	DESJ0411-4819 	400940211	062.79569	-48.32768	 2.7	 0.46	 17.7	a,c	    1,13	[BRS2016] J041110.98-481939.3
+
+#Table	J_ApJS_243_17_table5:
+#Name: J/ApJS/243/17/table5
+#Title: *Possible strong lens systems selected by convolutional neural network (CNN)
+#Column	_r	(F6.3)	Distance from center (04 11 10.96-48 19 39.36)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	objID	(I9)	[61622068/508867520] Object ID, DES Y3A1 coadd object tables	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Notes	(A1)	Sources previously flagged as potential lens (1)	[ucd=meta.note]

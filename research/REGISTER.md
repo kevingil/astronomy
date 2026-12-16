@@ -2,9 +2,9 @@
 
 [Research home](README.md) · [Machine-readable table](cases.csv) · [Report codes](sources.csv) · [Findings](../findings/)
 
-63 research decisions, including grouped searches. Positions are ICRS in degrees unless marked as offsets. A dash indicates an unavailable or inapplicable value. Redshifts can refer to gas, a catalog object or a tested hypothesis. Read the decision before using them.
+72 research decisions, including grouped searches. Positions are ICRS in degrees unless marked as offsets. A dash indicates an unavailable or inapplicable value. Redshifts can refer to gas, a catalog object or a tested hypothesis. Read the decision before using them.
 
-[Reopen (8)](#reopen) / [Watch (3)](#watch) / [Hold (21)](#hold) / [Gas only (3)](#gas-only) / [Known (19)](#known) / [Control (3)](#control) / [Rejected (6)](#rejected)
+[Reopen (10)](#reopen) / [Watch (3)](#watch) / [Hold (24)](#hold) / [Gas only (4)](#gas-only) / [Known (21)](#known) / [Control (3)](#control) / [Rejected (7)](#rejected)
 
 ## Reopen
 
@@ -20,6 +20,8 @@ A specific follow-up could resolve the ambiguity.
 | **[E0525–5274 (B)](lines/)**<br>Distant emitters<br>150.135339 +2.284396 | Three blocks over two nights. No entry within 1″ in the searches. | A corrected fit revived the oxygen option. Lyα, C III] and [O II] fit similarly. The infrared excess depends on one visit. | Measure another transition, testing the low-redshift [O II] interpretation alongside the distant options. |
 | **[F15-031](xray/)**<br>X-ray<br>355.3031536 0.320394 | 12 + 19 events against 2.095 expected. 19 later events after edge cut. | Survives the 32-pixel edge test. Check DES neighbor at 2.62″ and local bright structures. | Obtain an on-target spectrum only after source checks. |
 | **[F13-027](xray/)**<br>X-ray<br>181.5380544 52.6724381 | 16 + 13 events against 1.757 expected. 13 later events after edge cut. | Survives the 32-pixel edge test. Separate the CatWISE neighbor at 3.85″. | Obtain an on-target spectrum only after source checks. |
+| **[UDS16442 and UDS28473 blind patches](ab/alma/)**<br>Millimeter<br>— | Two continuum annuli and 10.6 square arcseconds in spectral patches. | No new line above the adopted threshold in those patches. Remaining areas unsearched spectrally. | Tile remaining frequency cubes with the same signed controls and injection tests. |
+| **[ACT J0414 trials 191 and 192](ab/muse/)**<br>MUSE<br>63.553752 -46.207327<br>z = 1.1465? | Features near 7999 and 8004 Å. A faint VIS peak is 0.19″ away. | Possible [O II] doublet. Other species lack independent support. | Obtain infrared Hβ and [O III] spectroscopy. |
 
 ## Watch
 
@@ -58,6 +60,9 @@ Evidence is incomplete or a competing explanation remains.
 | **[F06-023](xray/)**<br>X-ray<br>158.6248913 59.9862053 | 14 + 16 events against 2.476 expected. 16 later events after edge cut. | Near a catalog entry. Association uncertain. Pan-STARRS DR2 single detection at 0.494″. | Validate the catalog pixels and registration. |
 | **[F10-022](xray/)**<br>X-ray<br>173.3858054 48.2629638 | 13 + 14 events against 1.27 expected. 14 later events after edge cut. | Near a catalog entry. Association uncertain. Pan-STARRS DR2 single detection at 1.787″. | Validate the catalog pixels and registration. |
 | **[F07-024](xray/)**<br>X-ray<br>162.909267 58.3139481 | 10 + 12 events against 1.46 expected. 12 later events after edge cut. | Near a catalog entry. Association uncertain. Pan-STARRS DR2 single detection at 0.707″. | Validate the catalog pixels and registration. |
+| **[SPT northeast 14 and 236](ab/muse/)**<br>MUSE<br>62.814444 -48.311696<br>z = 0.431 | Extended oxygen south of WISEA J041115.33−481837.8. Hβ supports the gas redshift near 14. | Clumpy light and neighboring emitters complicate a stripped-gas interpretation. | Fit resolved doublet velocities and compare stellar continuum and gas. |
+| **[ACT J0414 trials 228–230](ab/muse/)**<br>MUSE<br>63.542834 -46.209827<br>z = 1.486? | Multiple peaks around 9269 Å near Legacy 0635m462-5807. | Possible [O II] beside a known object. Conflicting photometric estimate and limited wavelength range. | Check second transition in infrared and deblend the source. |
+| **[SPT J0411 A and B identity](ab/decision/)**<br>MUSE<br>62.796127 -48.327938<br>z = 0.9219 | Four nights support the paired gas redshift. The outer magnesium arc constrains the lens independently. | Redshift ready for review. Equally good outer fits disagree on whether B repeats. Two velocity fields fit the oxygen spectra comparably. | Resolve matching stellar and gas knots with predicted positions and parity. |
 
 ## Gas only
 
@@ -68,6 +73,7 @@ Line emission is supported. A separate object is unproven.
 | **J1319 southeast**<br>Quasar environments<br>199.797234 +9.847367<br>z = 6.128 | All six detector placements retain the oxygen excess. It is about 200 km/s bluer than inner gas. Emission at a cosmic age of about 904 Myr. | The connection to the host is inconclusive. A known eastern companion complicates priority. A missing bridge cannot demonstrate separation. | Look for a separate stellar core and a resolved independent gas tracer. Compare to the published companion coordinates. |
 | **P184+01 east**<br>Quasar environments<br>0.349″ E 0.073″ N from QSO<br>z = 6.2136 | JWST oxygen and independent ALMA carbon both shift east with velocity. | Gas motion in the system is supported. No distinct continuum core. Rotation, outflow and interaction remain viable. | Obtain matched-resolution kinematics and stellar or dust imaging. |
 | **COSMOS-Web 676074 outskirts**<br>Galaxy measurements<br>150.127744 +2.292665<br>z = 0.27893 | Five lines agree 1.54″ from the galaxy center. | Extended light connects to the galaxy and no second core is visible. | Reopen only if distinct stellar or kinematic evidence appears. |
+| **[SPT northeast 224, 223 and 226](ab/muse/)**<br>MUSE<br>62.814360 -48.317362<br>z = 0.40975 | At 226 the strong oxygen and Hα lines are displaced by about +166 km/s relative to 224 across four blocks. | A separate galaxy is uncertain in the overlapping foreground light. Peak 223 appears connected to 224. | Resolve the continuum and compare a common velocity field with separate gas knots. |
 
 ## Known
 
@@ -94,6 +100,8 @@ Cataloged object or published association. Some measurements might merit further
 | **E0441–5173**<br>Galaxy measurements<br>— | Three-night line and nearby faint JWST peak. | DAWN PRIMER-COSMOS west 55439, previously 28080, lies 0.019″ from the infrared peak. The line host remains ambiguous. | Deblend from 55370. Do not call the infrared source uncataloged. |
 | **Coma field A, B, C and Nancy x156y57**<br>Galaxy measurements<br>— | Gas redshifts about 0.40957, 0.50272, 0.51576 and 0.8438 respectively. | Useful measurements of previously imaged targets. Blending complicates A and an XMM match alone cannot establish an AGN. | Keep as controls for size and redshift measurements. |
 | **GS347 and Abell S1063**<br>Distant emitters<br>— | The known GS_4891 group was recovered at about 3.703. | Seven extra GS347 trial redshifts failed convincing repetition. The additional slit checks gave no new identification. | Keep the group as a control and require independent spectra for new members. |
+| **[AS2UDS0116.0](ab/alma/)**<br>Millimeter<br>34.333457 -5.218260<br>z = 2.2225 | CO(3–2) in three independent observations. KAOSS reports Hα at 2.223 and earlier CO at 2.222. | Known source. Direct spectra resolve a conflicting 2.3855 catalog value. | Use as a positive control for line and velocity recovery. |
+| **[SPT central 258](ab/muse/)**<br>MUSE<br>62.796377 -48.330882<br>z = 1.4736 | Oxygen doublet near 9224 Å. Euclid SPE already gives 1.47354 at 0.37″. | Existing spectroscopic estimate, moderate reliability. | Use as a control. Verify with other lines if refining the redshift. |
 
 ## Control
 
@@ -117,3 +125,4 @@ The proposed interpretation failed a check.
 | **MACS J2129 M024**<br>Rejected tests<br>— | An apparent repeat lay beside a deep negative trough. | Likely processing residual at the position of M003. Other screened positives had Hubble neighbors. | Preserve the negative feature as an artifact control. |
 | **MUSE-JELS recurring pattern**<br>Rejected tests<br>— | A repeat looked real in multiple fields. | A similar position relative to the field center recurs in 11 different pointings. Sky coordinates differ. | Reject a celestial interpretation of the repeated pattern. Check detector coordinates routinely. |
 | **NIRSpec adjacent traces**<br>Rejected tests<br>— | Seven positive pair hypotheses in four spectra out of 969 processed. | Negative controls reached a stronger maximum. 204 of 1,173 spectra remain untested after archive errors. | Keep failed downloads separate from negative results. Retry only with improved quality controls. |
+| **[UDS16442 eastern knot](ab/alma/)**<br>Millimeter<br>0.60″ east of AS2UDS0116.0 | Discovery contrast 7.30. Independent cubes give 2.11 and −0.02. | The fixed peak failed both independent tests. Webb shows extended light. | Reconsider only with additional resolved molecular gas imaging. |

@@ -1,0 +1,10 @@
+url,n,key,title
+https://inspirehep.net/api/literature?q=fulltext+%22J0414.2-4612%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22Abell+3236%22+and+fulltext+%22lens%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22A3236%22+and+fulltext+%22lens%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22J0414-4612%22+and+fulltext+%22lens%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22J041411%22+and+fulltext+%224612%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22Abell+3236%22+and+fulltext+%22MUSE%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22A3236%22+and+fulltext+%22MUSE%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22Abell+3236%22+and+fulltext+%220.711%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,
+https://inspirehep.net/api/literature?q=fulltext+%22J0414.2-4612%22+and+fulltext+%220.711%22&size=100&fields=titles%2Carxiv_eprints%2Cdois,0,,

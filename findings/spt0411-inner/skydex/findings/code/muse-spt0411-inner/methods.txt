@@ -1,0 +1,70 @@
+SPT J0411 · extended measurement and model notes
+
+The foreground cluster galaxy hides much of region A in ordinary light. Isolating the light of ionized oxygen reveals a curved structure across its southeast side. Region B sits on the opposite side of the galaxy. Four nights of spectroscopy place the gas at nearly the same redshift in both regions. The new measurement proposed for review is the paired gas redshift. A might show part of the source seen in B.
+
+There is substantial prior work here. [SPT-GMOS](https://arxiv.org/abs/1609.05211) identified the strong lens. [Euclid Q1, Fig. 8b](https://arxiv.org/pdf/2503.15330) already labels a **lensed spiral** near B. [Euclid DR1, Fig. 1](https://arxiv.org/pdf/2611.15891#page=4) measured z = 1.771 ± 0.006 for the larger arc. That arc lies outside the two regions studied here. B is close to the spiral in projection. The association with its stellar light remains tentative. We claim no new lens, confirmed counterimage or second source plane.
+
+## Measured
+
+| Fixed aperture | A · southeast | B · northwest |
+|---|---:|---:|
+| RA, Dec in degrees | 62.796127, −48.327938 | 62.794372, −48.326549 |
+| [O II] fit, z | 0.921886 | 0.921936 |
+| Four individual fits, range | 0.921857–0.921912 | 0.921901–0.921971 |
+| Free doublet spacing in air | 5.397 Å | 5.350 Å |
+| Fitted red / blue amplitude | 1.37 | 1.47 |
+| Observed Gaussian width σ | 1.06 Å | 1.72 Å |
+| Hβ contrast, first / last two nights | 12.31 / 5.67 | 8.54 / 4.27 |
+
+These are fit outputs. Calibration, blending and spatial gradients limit the precision. The fixed apertures are 6.53″ apart. Their radial velocity difference from the fits is about 8 km/s, below a MUSE spectral pixel. The measured widths include seeing, velocity mixing and instrumental broadening. The two line profiles differ substantially.
+
+We fit a linear continuum and two Gaussians with common width, using vacuum [O II] wavelengths 3727.092 and 3729.875 Å converted to observed air wavelengths. The predicted separation is 5.35 Å. Allowing the spacing to vary gives the independent check above. The weaker Hβ line appears near 9343 Å on the short remaining baseline at the red end of MUSE. Sky residuals are a concern there. Hδ and Hγ add support in A. In B the combined Hδ contrast is about 4 and Hγ is marginal. The line contrasts are relative to the local median absolute deviation scaled to Gaussian noise. They carry no global false-alarm probability.
+
+### Selection and checks
+
+Within 17″ of the central pointing, the first two nights yielded 136 positive and 140 negative extrema above five robust spatial scatters over the searched channels from 4800 to 9300 Å. We excluded 5778–5990 Å and high-noise channels. At the fixed positions and wavelengths, 36 positive and 17 negative trials exceeded four spectral scatters in each half with a consistent sign across nights. These include multiple lines, sky residuals and absorption features. See selection.csv, trials 189 and 190. The original unresolved oxygen template did not select a multi-line solution. We recognized the resolved pair after seeing both halves. The line fits, Hβ extension and lens tests are exploratory.
+
+The four blocks contain eight distinct raw exposures. We aligned their continuum images and tied the first to 26 Euclid sources with median residual 0.087″. A and B are present in each oxygen map. Against the same wavelength elsewhere in each block, both exceed 43 robust scatters and the most negative excursion reaches −6.58. We repeated extraction with 0.5″, 0.7″ and 1.0″ radii and a local sky annulus. The fitted combined redshifts remain within 0.0001 of 0.9219. These tests support real line emission. The observations share one instrument and pipeline.
+
+## Inferred
+
+In Planck18 cosmology the light left the gas about **7.61 billion years ago**. This dates the light. The age, magnification and intrinsic size of the source are unknown.
+
+### Can a lens explain both regions?
+
+We measured local maxima in a doublet map separately from the original fixed apertures. They lie 1.48″ and 4.89″ from the central galaxy, within 4.7° of opposition. Their radial velocity gradients have the same sign and their tangential gradients have opposite signs in 1″ apertures. The latter test weakens at 1.5″.
+
+A circular isothermal model needs an Einstein radius of 3.18″. Scaling an assumed 7.5″ outer arc radius to the smaller source redshift predicts 5.38″. **That model fails.** A shallower circular surface density proportional to radius to the power −0.435 can fit the radii by construction. Its predicted inner positions have sufficiently bright emission at only **22 of 40** sampled points. The median absolute velocity mismatch for those 22 is 10 km/s. The samples are correlated and the count depends on threshold. The model's possible third image lies in blended light. We cannot count it as a detection.
+
+### A stronger test
+
+We also explored a cored elliptical halo, a central galaxy, nearby galaxy deflections and shear. We varied the central galaxy strength from 1.00″ to 2.35″ at the outer arc redshift. One set fits the mass using the outer magnesium absorption map only. A second fits the outer absorption and inner oxygen light jointly. Both allow the source brightness and projected motion to fit the early oxygen data. A comparison model gives four light clumps two velocity fields on the sky without requiring a repeated image.
+
+We fitted on 21–22 October and scored 24–25 October. All nights had been inspected before this retrospective test. Across the 7.7″ radius field, the best oxygen spectral RMS in native units was 1.625 for the magnesium-constrained set, 1.587 for the joint set and 1.633 for the two-flow alternative. These are minima over different model families and correlated samples. The comparison gives no reliable identification of the two peaks as one source. The attached fixed-model replay checks those errors without optimizing on the later nights.
+
+## Confidence
+
+The gas redshift is well supported. The interpretation as multiple images remains uncertain. A continuous galaxy, interacting galaxies at a common redshift or a projection could also produce this structure. A stronger test would require independent mass constraints and several resolved knots with predicted positions, orientations and spectral signatures.
+
+## Prior checks and limitations
+
+B lies 0.39″ from Legacy Surveys DR10 brick 0626m482 object 16842. A is projected on the brightest cluster galaxy. Euclid Q1's illustration already draws attention to this region. We checked nearby catalog objects and redshifts, lens lists including Diehl and Jacobs, SPT-GMOS, the Euclid papers, programme bibliography and SkyDex. Those searches can miss unpublished models, untabulated positions or a different identifier. We welcome earlier references. We make no claim of priority for the galaxy or lens.
+
+## Reproduce
+
+Use Python 3.12 and requirements.txt. Run the following from the repository root. The first check refits the bundled spectra. The second retrieves about 0.75 GB of public FITS cutouts, checks science-array hashes and raw exposure identities and redoes the extraction. The remaining commands check the fixed model predictions, replay the circular geometry and redraw the figures. The model check uses supplied parameters and does not refit the outer arc.
+
+```bash
+d=findings/code/muse-spt0411-inner
+python3 "$d/verify.py"
+python3 "$d/verify.py" --archive muse-cache
+python3 "$d/lens_check.py" muse-cache
+python3 "$d/geometry.py" muse-cache
+python3 "$d/figure.py" .
+```
+
+The cyan overlay uses a 15.6 Å full selection window centered at 7163.6 Å with nearby continuum subtracted, smoothed with σ = 0.22″ and displayed with an inverse hyperbolic sine stretch. The underlying amber image is nearby continuum. These display choices do not enter the spectral fits.
+
+## Corrections
+
+No corrections recorded.
