@@ -1,0 +1,9 @@
+field,service,url,sha,total,error
+SPT,INSPIRE,https://inspirehep.net/api/literature?q=fulltext+%22SPT-CLJ0411-4819%22+OR+fulltext+%22SPT-CL+J0411-4819%22+OR+fulltext+%22SPT0411-4819%22&fields=titles%2Carxiv_eprints&size=80,83421e0f5d1a60c49083d725ac04c1ae362f757a8b6cae08e7759c4d7acc8874,30,
+ACT,INSPIRE,https://inspirehep.net/api/literature?q=fulltext+%22ACT-CL+J0414.2-4612%22+OR+fulltext+%22ACT-CLJ0414.2-4612%22+OR+fulltext+%22J0414-4612%22&fields=titles%2Carxiv_eprints&size=80,9383d4585b19ce2d4af8225805bee662bb51a733d367045af899076007ac884a,1,
+ALMA,INSPIRE,https://inspirehep.net/api/literature?q=fulltext+%22UDS16442%22+OR+fulltext+%22UDS28473%22+OR+fulltext+%222024.1.00100.L%22&fields=titles%2Carxiv_eprints&size=80,eccac5f81c7f1aa4b5a6b3ab4484d697d78dc59729cf72242b2f7bddcab352bd,2,
+FCC,INSPIRE,https://inspirehep.net/api/literature?q=fulltext+%22FCC120%22+OR+fulltext+%22FCC+120%22&fields=titles%2Carxiv_eprints&size=80,e57c679cd43648ec01659e35e6077471daa2529172553e1512f4fd0b797cf093,4,
+SPT,arXiv,https://export.arxiv.org/api/query?search_query=all%3A%22SPT-CLJ0411-4819%22+OR+all%3A%22SPT-CL+J0411-4819%22+OR+all%3A%22SPT0411-4819%22&max_results=40,36962fbe5b3ccbded9b2acb782a3120c25816d1dceea72f4ba3174abcd6c86a4,2,
+ACT,arXiv,https://export.arxiv.org/api/query?search_query=all%3A%22ACT-CL+J0414.2-4612%22+OR+all%3A%22ACT-CLJ0414.2-4612%22+OR+all%3A%22J0414-4612%22&max_results=40,eb68e479de56f751c85394e9dc1ee56cb80e795855e93f59accdccd2d33d19ca,0,
+ALMA,arXiv,https://export.arxiv.org/api/query?search_query=all%3A%22UDS16442%22+OR+all%3A%22UDS28473%22+OR+all%3A%222024.1.00100.L%22&max_results=40,6febe39482fda43df541aebe8e929f02d5fa611223a53895cbdcc30eb3e99316,0,
+FCC,arXiv,https://export.arxiv.org/api/query?search_query=all%3A%22FCC120%22+OR+all%3A%22FCC+120%22&max_results=40,ce3bcd4fa58068b52a7d3ca4a4819433211b9f06d72a5410e01d9ae36234fc7f,0,

@@ -1,14 +1,21 @@
 # Astro
 
-An index of our astronomy research. Each project brings together the observations, analysis, and open questions in one folder.
+Observations, measurements and reproducible searches for astronomical sources. The [research register](research/) keeps unresolved cases, known matches and rejected tests available for follow-up.
 
-## Investigations
+## Findings
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
+| [<img src="findings/j0454-sw/skydex/findings/assets/jwst-j0454-sw/sky.png" width="240" alt="JWST continuum, oxygen map and line profiles at J0454 SW">](findings/j0454-sw/) | **J0454 SW** | **Ready for submission.** Three JWST lines support a candidate emitter at z ≈ 6.333 behind a known quasar. One visit. Host and discovery priority remain open. | [Read investigation](findings/j0454-sw/) |
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 
-For each new project, create `findings/<project-name>/` and add a row above. Write the report in the folder’s `README.md`, put figures in `images/`, and keep analysis code and supporting measurements in `analysis/` and `data/`. Link any public submission from the report.
+## Open research
+
+- [Research handoffs](research/) include J0148 peak 8, F02-003 and previously cataloged galaxies with potential redshift measurements.
+- [Search register](research/REGISTER.md) lists what repeated, why a claim stopped and what could change the decision. [Download the CSV](research/cases.csv).
+- [Next searches](research/next/) lists public ALMA and MUSE observations, prior reports and tests to run before interpreting a signal.
+
+Start work in `research/`. When a claim is ready to share, put the report and reproducible evidence under `findings/<project-name>/` and add it above. Keep a link to any public submission in the report.
 
 ## Skills
 
@@ -16,6 +23,7 @@ For each new project, create `findings/<project-name>/` and add a row above. Wri
 | --- | --- | --- |
 | [xray-swarm](skills/xray-swarm/SKILL.md) | Starting an X-ray search across many fields | Divides the search into fields, sets selection criteria, and reserves observations for independent checks. Records which candidates passed or failed and why. |
 | [xray-vet](skills/xray-vet/SKILL.md) | Evaluating one X-ray candidate | Checks catalogs and prior reports, tests for detector artifacts, and assesses the evidence for variability, pulsations, and possible counterparts. |
+| [emission-line-vet](skills/emission-line-vet/SKILL.md) | Checking faint galaxies and possible lensed images | Isolates oxygen and hydrogen lines, tests nearby contaminants and checks whether a lens model explains repeated images. |
 | [infrared-vet](skills/infrared-vet/SKILL.md) | Checking for infrared light at a known position | Calibrates images with field stars, measures flux at the target and comparison positions, and tests whether noise or nearby sources could explain the signal. |
 
 The [X-ray visit test](skills/xray-vet/references/low-count.md#reproduce-a-temporal-diagnostic) and [infrared photometry guide](skills/infrared-vet/references/photometry.md) include examples that run offline with Python, NumPy, and SciPy.

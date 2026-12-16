@@ -1,0 +1,4 @@
+model,n,params,weighted_ss,offset,amplitude,center_air,sigma_A,ratio_or_red_sigma
+single,21,4,18.06,0.1999,2.9648,7382.3692,2.798,
+doublet,21,5,16.39,0.0527,3.0332,7381.6955,2.397,0.35
+split,21,5,8.9,0.2124,3.0301,7380.765,1.325,4.166

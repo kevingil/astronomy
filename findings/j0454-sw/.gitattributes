@@ -1,0 +1,2 @@
+# Keep the precise bytes validated by SkyDex across platform checkouts.
+skydex/** -text whitespace=cr-at-eol

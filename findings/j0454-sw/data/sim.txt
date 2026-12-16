@@ -1,0 +1,2 @@
+main_id,ra,dec,rvz_redshift,otype
+"VDES J0454-4448",73.50745,-44.80864,6.1,"QSO"
