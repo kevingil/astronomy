@@ -7,11 +7,12 @@
 | A · [ALMA](alma/) and [Webb](webb/) | Two CONDOR fields. Continuum over two annuli, spectral searches in small patches, catalog predictions and independent observations. | Recovered AS2UDS0116.0. The eastern peak failed two independent tests. |
 | B · [VLT/MUSE](muse/) | Two SPT pointings and one ACT pointing. Held-out nights, negative extrema and spectra at the original positions. | [ACT emission knot](../../findings/act0414-200/) and [SPT candidate counterimage](../../findings/spt0411-inner/) prepared separately. |
 | B · [Source checks](catalog/) and [lens modeling](model/) | Euclid, Legacy, literature, redshift tables and counterimage predictions. | Spectral evidence is stronger than the lens interpretations. Both cluster lenses have prior publications. |
+| B · [SPT J0411 reconstructions](inversion/) | Separate gas maps, eight lens fits and later-night spectral tests. | Partial repetition is plausible. Two velocity fields explain the data about as well. The number of galaxies remains open. |
 
 ## What to try next
 
 1. Resolve the ACT knot and check the [fainter 8000 Å doublet](catalog/ACT.md) against deeper spectroscopy. Neither proximity to a lens nor a matching position alone establishes a second image.
-2. For SPT, test resolved source structure against a mass model that includes cluster galaxies and shear. Hold back a velocity channel for prediction. The current fit misses 18 of 40 bright samples.
+2. For SPT, constrain the mass independently with additional secure arc matches and galaxy velocity dispersions. Then predict repeated features before inspecting higher-resolution data.
 3. Revisit [northeast knots and extended gas](muse/). Require independent evidence for discrete objects before promoting a satellite or gas-stripping claim.
 4. Extend the ALMA search in small spatial tiles. Only 10.6 square arcseconds have been searched blindly at individual frequencies. Preserve line-free injections, inverted controls and primary-beam masks.
 

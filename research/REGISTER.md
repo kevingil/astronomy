@@ -2,9 +2,9 @@
 
 [Research home](README.md) · [Machine-readable table](cases.csv) · [Report codes](sources.csv) · [Findings](../findings/)
 
-71 research decisions, including grouped searches. Positions are ICRS in degrees unless marked as offsets. A dash indicates an unavailable or inapplicable value. Redshifts can refer to gas, a catalog object or a tested hypothesis. Read the decision before using them.
+72 research decisions, including grouped searches. Positions are ICRS in degrees unless marked as offsets. A dash indicates an unavailable or inapplicable value. Redshifts can refer to gas, a catalog object or a tested hypothesis. Read the decision before using them.
 
-[Reopen (10)](#reopen) / [Watch (3)](#watch) / [Hold (23)](#hold) / [Gas only (4)](#gas-only) / [Known (21)](#known) / [Control (3)](#control) / [Rejected (7)](#rejected)
+[Reopen (10)](#reopen) / [Watch (3)](#watch) / [Hold (24)](#hold) / [Gas only (4)](#gas-only) / [Known (21)](#known) / [Control (3)](#control) / [Rejected (7)](#rejected)
 
 ## Reopen
 
@@ -62,6 +62,7 @@ Evidence is incomplete or a competing explanation remains.
 | **[F07-024](xray/)**<br>X-ray<br>162.909267 58.3139481 | 10 + 12 events against 1.46 expected. 12 later events after edge cut. | Near a catalog entry. Association uncertain. Pan-STARRS DR2 single detection at 0.707″. | Validate the catalog pixels and registration. |
 | **[SPT northeast 14 and 236](ab/muse/)**<br>MUSE<br>62.814444 -48.311696<br>z = 0.431 | Extended oxygen south of WISEA J041115.33−481837.8. Hβ supports the gas redshift near 14. | Clumpy light and neighboring emitters complicate a stripped-gas interpretation. | Fit resolved doublet velocities and compare stellar continuum and gas. |
 | **[ACT J0414 trials 228–230](ab/muse/)**<br>MUSE<br>63.542834 -46.209827<br>z = 1.486? | Multiple peaks around 9269 Å near Legacy 0635m462-5807. | Possible [O II] beside a known object. Conflicting photometric estimate and limited wavelength range. | Check second transition in infrared and deblend the source. |
+| **[SPT J0411 A and B identity](ab/inversion/)**<br>MUSE<br>62.796127 -48.327938<br>z = 0.9219 | Two oxygen peaks and a faint curved bridge recur across four nights. Separate source reconstructions allow partial lensing. | Changing the foreground mass changes whether B’s peak repeats. Two gas velocity fields also predict the spectra. | Constrain the lens from other arcs and resolve matching stellar or gas knots on opposite sides. |
 
 ## Gas only
 

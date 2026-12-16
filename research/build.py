@@ -30,6 +30,8 @@ def clean(s):
 
 def link(t):
     k = t["id"]
+    if k == "SPT J0411 A and B identity":
+        return "ab/inversion/"
     if "ab" in t["reports"].split():
         return "ab/alma/" if t["track"] == "Millimeter" else "ab/muse/"
     if k == "J0148 peak 8":

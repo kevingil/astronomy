@@ -1,0 +1,17 @@
+model,emission,total,counterpart,peak,flux_fraction
+outer,B,233,153,1,0.705
+outer,A,261,214,1,0.873
+joint,B,233,125,1,0.536
+joint,A,261,222,1,0.895
+light,B,233,119,1,0.511
+light,A,261,251,1,0.979
+heavy,B,233,138,1,0.633
+heavy,A,261,192,1,0.806
+extended,B,233,100,0,0.402
+extended,A,261,261,1,1.0
+weakmass,B,233,76,0,0.262
+weakmass,A,261,261,1,1.0
+strongmass,B,233,132,1,0.607
+strongmass,A,261,259,1,0.996
+tied,B,233,147,1,0.684
+tied,A,261,259,1,0.996
