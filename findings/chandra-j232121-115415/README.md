@@ -6,11 +6,19 @@
 
 [Skydex report](https://skydex.org/chandra-j232121-115415.md) · [Merged submission #1825](https://github.com/macrogrants/skydex/pull/1825) · [Report at merge](https://github.com/macrogrants/skydex/blob/1acb0548ed630f18dca312a2ae7fb4607d75b346/findings/chandra-j232121-115415.md)
 
+## One source or two?
+
+Follow the gold marks from the Great Square of Pegasus to the faint point in the 2012 CFHT image. The animation then overlays the 2024 Chandra observations on the same patch of sky.
+
+![Zoom into Pegasus showing 38 X-ray events in the first four visits and 29 in the last four inside the same gold circle, clustered near a faint optical source](images/pegasus.gif)
+
+Each blue dot marks one recorded X-ray event. The gold circle stays fixed between the two groups of visits. The changing layers compare observations taken at different wavelengths. A chance alignment remains possible.
+
+## Where to look
+
 ![First four and last four Chandra visits alongside the 2012 CFHT r-band image](images/events.png)
 
 *Skydex submission figure. Each dot in the first two panels is an X-ray event. The circles mark the same 2″ search aperture. North is up and east is left.*
-
-## Where to look
 
 | Quantity | Value |
 | --- | --- |
@@ -106,3 +114,5 @@ python "$code/fxt.py"
 The [analysis folder](analysis/) contains the Skydex scripts and reference tables. The [full reproduction notes](https://github.com/macrogrants/skydex/blob/1acb0548ed630f18dca312a2ae7fb4607d75b346/findings/chandra-j232121-115415.md#reproduce) cover the separate CIAO reduction and catalog checks. Use the local `code` path above for this repository. The five additional figures and [supporting tables](data/) document follow-up work. The three commands above regenerate only the submission figure, core count tables, variability test, and FXT measurements.
 
 **Data credits** — NASA/CXC and the Chandra observing team, CFHT/MegaPipe and CADC, ESO VLT/FORS2 (113.26BF.002), Einstein Probe (CAS, ESA, and MPE) and the ESA archive, UKIDSS/WFCAM, and the DESI Legacy Imaging Surveys.
+
+**Animation credits** — The wide view uses the Digitized Sky Survey 2 (STScI) via CDS Aladin HiPS and Pegasus line coordinates from Olaf Frohn’s [D3-Celestial](https://github.com/ofrohn/d3-celestial). The optical image is smoothed and contrast stretched for display. The blue dots show event positions, with size and glow added for visibility.
