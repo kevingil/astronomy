@@ -16,4 +16,8 @@ The stronger oxygen line appears in all five products across four observing bloc
 
 The [cluster is a known lens](https://arxiv.org/pdf/2503.15330v1). The apparent shape changes with aperture and image processing. Independent spectroscopy and a lens model would help establish the host and possible magnification. No intrinsic size, age or galaxy classification is claimed.
 
-**Submission status** · Prepared for review. No public SkyDex submission yet.
+## Submission decision
+
+**Ready for submission as a candidate compact emission-line source.** The [SkyDex draft](skydex/findings/muse-act0414-200.md) covers peak 200 only. The [separate peak 192](../../research/ab/catalog/ACT.md) still lacks a confirming line. No public SkyDex submission has been made.
+
+The archive replay reproduced z = 0.710852 from the stronger oxygen line and the controls on both nights. See the [verification script](skydex/findings/code/muse-act0414-200/verify.py) and [original catalog checks](../../research/ab/prior/checker.md).

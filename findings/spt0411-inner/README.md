@@ -26,8 +26,8 @@ The [geometry test](../../research/ab/model/) is mixed. One circular isothermal 
 
 ## Submission decision
 
-**Ready for SkyDex review as a paired spectroscopic measurement and candidate association.** The [outer arc and stellar tests](../../research/ab/decision/) leave the counterimage interpretation unresolved. A lens constrained by the magnesium absorption in the larger arc predicts the later oxygen spectra about as well as two separate gas flows. The two peaks could also lie within one extended system.
+**Ready for submission as a paired spectroscopic measurement and candidate association.** The [outer arc and stellar tests](../../research/ab/decision/) leave the counterimage interpretation unresolved. A lens constrained by the magnesium absorption in the larger arc predicts the later oxygen spectra about as well as two separate gas flows. The two peaks could also lie within one extended system.
 
-![Cluster continuum, distant arc in magnesium absorption and inner gas in oxygen emission](../../research/ab/decision/arc.png)
+![Cluster continuum, distant arc in magnesium absorption and inner gas in oxygen emission](images/two-redshifts.png)
 
 [Read the draft](skydex/findings/muse-spt0411-inner.md) · [Review the checker results](../../research/ab/decision/checker.md) · No public SkyDex submission yet.

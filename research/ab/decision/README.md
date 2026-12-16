@@ -4,7 +4,7 @@
 
 **Ready for review as a paired gas redshift and candidate association. Hold the counterimage claim.** Four nights give [O II] and supporting Hβ at z ≈ 0.9219 in two regions 6.53″ apart. A lies in foreground glare. B is near a previously flagged spiral. The light left the gas about 7.61 billion years ago. The measurements do not establish the identity of the stars producing the light near B, the number of galaxies, their intrinsic shape or a new multiply imaged source plane.
 
-![Three MUSE maps at the same scale showing the cluster, outer absorption arc and inner oxygen](arc.png)
+![Three MUSE maps at the same scale showing the cluster, outer absorption arc and inner oxygen](../../../findings/spt0411-inner/images/two-redshifts.png)
 
 Each panel covers 20″. North is up. The cross marks the foreground center. The middle panel shows the absorbed light near the Mg II doublet, averaged over four nights and smoothed by 0.18″ for display. The third shows continuum-subtracted oxygen, excluding the redshifted outer arc in wavelength. These are different transitions from two redshifts. The outer arc redshift was published by [Euclid DR1](https://arxiv.org/pdf/2611.15891#page=4).
 
