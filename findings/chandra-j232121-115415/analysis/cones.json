@@ -1,0 +1,207 @@
+[
+  {
+    "table": "csc",
+    "utc": "2026-12-15T22:11:34.786798+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM csc WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM csc WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',130.2006342929,56.6307170831,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "cscstack",
+    "utc": "2026-12-15T22:11:34.788914+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM cscstack WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM cscstack WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',0.0821450341,13.9220015388,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "bmwchancat",
+    "utc": "2026-12-15T22:11:34.790040+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM bmwchancat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM bmwchancat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',48.3383416700,-77.0200500000,0.00100000))",
+    "control_rows": 2,
+    "validated": true
+  },
+  {
+    "table": "cxoxassist",
+    "utc": "2026-12-15T22:11:40.657768+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM cxoxassist WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM cxoxassist WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',300.8357102750,-85.7225423759,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "xmmxassist",
+    "utc": "2026-12-15T22:11:40.662470+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM xmmxassist WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM xmmxassist WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',304.2908592540,-88.1934201551,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "xmmssc",
+    "utc": "2026-12-15T22:11:42.289060+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM xmmssc WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM xmmssc WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',10.9472316944,41.2134169478,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "xmmslewcln",
+    "utc": "2026-12-15T22:11:46.029200+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM xmmslewcln WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM xmmslewcln WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',333.4588832439,-89.3806903856,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "swiftlsxps",
+    "utc": "2026-12-15T22:11:46.287995+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM swiftlsxps WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 8,
+    "nearest_arcsec": 141.09891074480612,
+    "closest": [
+      350.34758,
+      11.94242
+    ],
+    "control": "SELECT ra, dec FROM swiftlsxps WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',337.7342200000,-89.8514200000,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "swift2sxps",
+    "utc": "2026-12-15T22:11:46.957314+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM swift2sxps WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM swift2sxps WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',133.2957400000,-89.8285500000,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "swif1swxrt",
+    "utc": "2026-12-15T22:11:51.154038+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM swif1swxrt WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM swif1swxrt WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',115.0660290000,-88.8379703000,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "rass2rxs",
+    "utc": "2026-12-15T22:11:51.913202+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM rass2rxs WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM rass2rxs WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',183.5028700000,87.1971300000,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "wgacat",
+    "utc": "2026-12-15T22:11:52.969737+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM wgacat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM wgacat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',151.4658333302,-85.5028888888,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "bmwhricat",
+    "utc": "2026-12-15T22:11:56.508717+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM bmwhricat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM bmwhricat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',48.8732916700,-85.7561666700,0.00100000))",
+    "control_rows": 2,
+    "validated": true
+  },
+  {
+    "table": "milliquas",
+    "utc": "2026-12-15T22:11:57.265689+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM milliquas WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM milliquas WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',335.7540586000,-89.3858719000,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "qorgcat",
+    "utc": "2026-12-15T22:12:00.798226+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM qorgcat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM qorgcat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.2458333300,-89.7408333300,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "aavsovsx",
+    "utc": "2026-12-15T22:12:08.196814+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM aavsovsx WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM aavsovsx WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',321.1926700000,26.7690900000,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "veroncat",
+    "utc": "2026-12-15T22:12:09.140425+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM veroncat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM veroncat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',91.4250000000,-86.6316666700,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "lqac",
+    "utc": "2026-12-15T22:12:09.246711+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM lqac WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM lqac WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',208.2634315330,-87.8522643690,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "romabzcat",
+    "utc": "2026-12-15T22:12:13.063347+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM romabzcat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM romabzcat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',145.4817083300,-86.2505000000,0.00100000))",
+    "control_rows": 1,
+    "validated": true
+  },
+  {
+    "table": "xmmomcat",
+    "utc": "2026-12-15T22:12:13.981486+00:00",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "query": "SELECT ra, dec FROM xmmomcat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.3389728800,11.9041412800,0.10000000))",
+    "rows": 0,
+    "control": "SELECT ra, dec FROM xmmomcat WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',284.2261095852,-38.0631541274,0.00100000))",
+    "control_rows": 2,
+    "validated": true
+  }
+]

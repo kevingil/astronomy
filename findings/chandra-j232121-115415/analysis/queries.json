@@ -1,0 +1,164 @@
+[
+  {
+    "utc": "2026-12-15T19:54:29.013059",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name, ra, dec, error_ellipse_r0, b_flux_ap, hardness_ratio_hm, var_flag FROM csc WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 1.98,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:54:31.834159",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name, ra, dec, error_radius, ep_flux, ep_hr2, ep_hr3, var_flag FROM xmmssc WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 2.82,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:54:33.208580",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name, ra, dec, error_radius, count_rate_fb, hardness_ratio_1, hardness_ratio_2 FROM swift2sxps WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 1.37,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:54:35.187510",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name, ra, dec, error_radius, b1_flux, b0_detect_likelihood, extent_likelihood FROM erass1main WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 1.98,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:54:35.705710",
+    "service": "https://simbad.cfa.harvard.edu/simbad/sim-tap",
+    "adql": "SELECT main_id, ra, dec, otype, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 350.347667, 11.942281))*3600 AS sep_arcsec FROM basic WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000)) ORDER BY sep_arcsec",
+    "rows": 3,
+    "truncated": false,
+    "secs": 0.52,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:54:38.540270",
+    "service": "https://ned.ipac.caltech.edu/tap",
+    "adql": "SELECT prefname,ra,dec FROM NEDTAP.objdir WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.347667,11.942281,0.1))",
+    "rows": 523,
+    "truncated": false,
+    "secs": 2.82,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:54:39.440403",
+    "service": "https://irsa.ipac.caltech.edu/TAP",
+    "adql": "SELECT source_name,ra,dec,w1mpro,w2mpro FROM catwise_2020 WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.348329357512,11.942278366721652,0.117))",
+    "rows": 1557,
+    "truncated": false,
+    "secs": 42.0,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:00.113757",
+    "service": "https://gea.esac.esa.int/tap-server/tap",
+    "adql": "SELECT source_id, ra, dec, phot_g_mean_mag, parallax, parallax_over_error, bp_rp FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000))",
+    "rows": 130,
+    "truncated": false,
+    "secs": 21.55,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:05.929363",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name, ra, dec, period, dm FROM atnfpulsar WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 5.8,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:07.731320",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name, ra, dec, count_rate FROM rass2rxs WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 350.347667, 11.942281, 0.100000))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 1.8,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:10.966878",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name,ra,dec FROM first WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.347667,11.942281,0.1))",
+    "rows": 6,
+    "truncated": false,
+    "secs": 3.23,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:13.252226",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name,ra,dec FROM nvss WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.347667,11.942281,0.1))",
+    "rows": 3,
+    "truncated": false,
+    "secs": 2.27,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:15.413822",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name,ra,dec FROM xmmslewcln WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.347667,11.942281,0.1))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 2.15,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:16.930065",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name,ra,dec FROM xray WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.347667,11.942281,0.1))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 1.52,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:45.597138",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name,ra,dec,obsid FROM chanmaster WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.338973,11.90414,0.3))",
+    "rows": 8,
+    "truncated": false,
+    "secs": 2.03,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:47.615070",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name,ra,dec,obsid FROM xmmmaster WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.338973,11.90414,0.3))",
+    "rows": 0,
+    "truncated": false,
+    "secs": 2.01,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:55:49.704707",
+    "service": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+    "adql": "SELECT name,ra,dec,obsid FROM swiftmastr WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',350.338973,11.90414,0.3))",
+    "rows": 12,
+    "truncated": false,
+    "secs": 2.09,
+    "ok": true
+  },
+  {
+    "utc": "2026-12-15T19:57:08.412127",
+    "service": "https://cda.cfa.harvard.edu/csc2tap",
+    "adql": "SELECT name,ra,dec FROM csc2.master_source WHERE ra BETWEEN 350.332 AND 350.346 AND dec BETWEEN 11.897 AND 11.911",
+    "rows": 0,
+    "truncated": false,
+    "secs": 1.07,
+    "ok": true
+  }
+]

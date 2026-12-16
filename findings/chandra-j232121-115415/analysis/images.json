@@ -1,0 +1,68 @@
+{
+  "MegaPipe.685.204.G.MP9401a": {
+    "bytes": 15068160,
+    "group": "optical",
+    "sha256": "0e4ae0cba94f0beeeb3881a473589500b13df509beb6ac7794ba5497d4ce80e9",
+    "url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/sync?ID=cadc%3ACFHTSG%2FMegaPipe.685.204.G.MP9401.fits&CIRCLE=350.33897288+11.90414128+0.050",
+    "pixel_sha256": "7b0cab0312bc11fa846984e7a8addb5d24fbd5611520185eb4f062afd88eeeb7",
+    "wcs": {
+      "NAXIS": 2,
+      "NAXIS1": 1941,
+      "NAXIS2": 1940,
+      "CTYPE1": "RA---TAN",
+      "CRVAL1": 350.15165374,
+      "CRPIX1": 4523.0,
+      "CD1_1": -5.160234650248e-05,
+      "CD1_2": 0.0,
+      "CTYPE2": "DEC--TAN",
+      "CRVAL2": 12.0,
+      "CRPIX2": 2827.0,
+      "CD2_1": 0.0,
+      "CD2_2": 5.160234650248e-05
+    }
+  },
+  "MegaPipe.685.204.I.MP9702a": {
+    "bytes": 15068160,
+    "group": "optical",
+    "sha256": "8ac87c8009a778e82d04f7689a5203704ee7dfab264a8a1321154c615c44bf47",
+    "url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/sync?ID=cadc%3ACFHTSG%2FMegaPipe.685.204.I.MP9702.fits&CIRCLE=350.33897288+11.90414128+0.050",
+    "pixel_sha256": "9d91ac5032667bac47a8e81a6a9ec2d72afbf05c51f222b454e40e78943a5f30",
+    "wcs": {
+      "NAXIS": 2,
+      "NAXIS1": 1941,
+      "NAXIS2": 1940,
+      "CTYPE1": "RA---TAN",
+      "CRVAL1": 350.15165374,
+      "CRPIX1": 4523.0,
+      "CD1_1": -5.160234650248e-05,
+      "CD1_2": 0.0,
+      "CTYPE2": "DEC--TAN",
+      "CRVAL2": 12.0,
+      "CRPIX2": 2827.0,
+      "CD2_1": 0.0,
+      "CD2_2": 5.160234650248e-05
+    }
+  },
+  "MegaPipe.685.204.R.MP9601a": {
+    "bytes": 15068160,
+    "group": "optical",
+    "sha256": "2e65bf70d72e8c75701f60500f4950edd0aefb57034b23c1ade6f51326c4b863",
+    "url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/sync?ID=cadc%3ACFHTSG%2FMegaPipe.685.204.R.MP9601.fits&CIRCLE=350.33897288+11.90414128+0.050",
+    "pixel_sha256": "b35b95b8bb7682aec923811a7ca1e75360b44189ad8f53a89aa0a5fc655014ff",
+    "wcs": {
+      "NAXIS": 2,
+      "NAXIS1": 1941,
+      "NAXIS2": 1940,
+      "CTYPE1": "RA---TAN",
+      "CRVAL1": 350.15165374,
+      "CRPIX1": 4523.0,
+      "CD1_1": -5.160234650248e-05,
+      "CD1_2": 0.0,
+      "CTYPE2": "DEC--TAN",
+      "CRVAL2": 12.0,
+      "CRPIX2": 2827.0,
+      "CD2_1": 0.0,
+      "CD2_2": 5.160234650248e-05
+    }
+  }
+}

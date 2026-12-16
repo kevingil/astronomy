@@ -1,0 +1,42 @@
+[
+  {
+    "utc": "2026-12-15T22:25:40.906960+00:00",
+    "table": "V/164/dr5",
+    "control": "LAMOST J232128.94+120005",
+    "radius_arcsec": 15,
+    "control_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=V%2F164%2Fdr5&-c=350.3706+%2B12.0015&-c.rs=15&-out.max=100&-out.add=_r",
+    "control_offset": 0.098,
+    "target_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=V%2F164%2Fdr5&-c=350.33897288+%2B11.90414128&-c.rs=15&-out.max=100&-out.add=_r",
+    "offsets_arcsec": []
+  },
+  {
+    "utc": "2026-12-15T22:25:41.491949+00:00",
+    "table": "VII/294/catalog",
+    "control": "3C 273",
+    "radius_arcsec": 15,
+    "control_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII%2F294%2Fcatalog&-c=187.277915+%2B2.05239&-c.rs=15&-out.max=100&-out.add=_r",
+    "control_offset": 0.005,
+    "target_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII%2F294%2Fcatalog&-c=350.33897288+%2B11.90414128&-c.rs=15&-out.max=100&-out.add=_r",
+    "offsets_arcsec": []
+  },
+  {
+    "utc": "2026-12-15T22:25:42.027698+00:00",
+    "table": "IX/57/csc2master",
+    "control": "3C 273",
+    "radius_arcsec": 15,
+    "control_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=IX%2F57%2Fcsc2master&-c=187.277915+%2B2.05239&-c.rs=15&-out.max=100&-out.add=_r",
+    "control_offset": 0.173,
+    "target_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=IX%2F57%2Fcsc2master&-c=350.33897288+%2B11.90414128&-c.rs=15&-out.max=100&-out.add=_r",
+    "offsets_arcsec": []
+  },
+  {
+    "utc": "2026-12-15T22:25:42.847425+00:00",
+    "table": "B/vsx/vsx",
+    "control": "RR Lyr",
+    "radius_arcsec": 20,
+    "control_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2Fvsx%2Fvsx&-c=291.36631+%2B42.78436&-c.rs=20&-out.max=100&-out.add=_r",
+    "control_offset": 0.02,
+    "target_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2Fvsx%2Fvsx&-c=350.33897288+%2B11.90414128&-c.rs=20&-out.max=100&-out.add=_r",
+    "offsets_arcsec": []
+  }
+]
