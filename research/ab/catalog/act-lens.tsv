@@ -1,0 +1,192 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-16T20:20:11 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-16T20:20:11	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F227%2F3%2CJ%2FApJS%2F232%2F15%2CJ%2FApJS%2F243%2F17%2CJ%2FMNRAS%2F484%2F5330&-c=63.5506+-46.2075&-c.rs=20&-out.max=99&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=4
+#  4 catalogues with potential matches were examined.
+#
+#INFO	-c=063.550600-46.207500,rs=20.
+#Constraint -sort=_r
+
+#RESOURCE=yCat_22270003
+#Name: J/ApJS/227/3
+#Title: Full spectroscopic data release of the SPT-GMOS (Bayliss+, 2016)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/227/3	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/227/3	    IVOID of underlying data collection
+#INFO	creator=Bayliss M.B.	    First author or institution
+#INFO	cites=bibcode:2016ApJS..227....3B	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2016	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/227/3	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22270003	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-06-05	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_227_3_table3:
+#Name: J/ApJS/227/3/table3
+#Title: SPT-GMOS data products for candidate brightest cluster galaxy spectra
+#Column	_r	(F6.3)	Distance from center (063.5506000-46.2075000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F13.9)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F13.9)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SPT-CL	(A10)	Cluster name (JHHMM+DDMM)	[ucd=meta.id.parent]
+#Column	Gal	(A19)	Galaxy name (JHHMMSS.ss+DDMMSS.s)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Galaxy Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Galaxy Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F9.6)	[0.072/2] Measured galaxy spectroscopic redshift	[ucd=src.redshift]
+#Column	EW-O2	(F7.2)	[-792/206]? Equivalent width of [OII]3727{AA} line, in Angstroms	[ucd=spect.line.eqWidth]
+#Column	EW-Hd	(F7.2)	[-768/385]? Equivalent width of H{delta} line, in Angstroms	[ucd=spect.line.eqWidth]
+#Column	D4000	(F7.2)	[0.1/21]? Strength of 4000{AA} break	[ucd=spect.index]
+#Column	rmag	(F6.2)	[17.2/26.2]? r band AB magnitude in SDSS system (1)	[ucd=phot.mag;em.opt.R]
+#Column	imag	(F6.2)	[16.6/24]? i band AB magnitude in SDSS system (1)	[ucd=phot.mag;em.opt.I]
+#Column	AssocData	(A4)	Associated Data web page	[ucd=meta.ref.url]
+#Column	File	(A42)	Spectrum file name in subdirectory "sp"	[ucd=meta.id;meta.file]
+#Column	Sp	(A2)	Interactive spectrum plot from File	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_ApJS_227_3_table4:
+#Name: J/ApJS/227/3/table4
+#Title: Giant arc redshift constraints
+#Column	_r	(F5.2)	Distance from center (04 14 12.14-46 12 27.0)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	n_z	(A1)	Note on z (1)	[ucd=meta.note]
+#Column	SPT-CL	(A10)	SPT cluster lens identifier (JHHMM+DDMM)	[ucd=meta.id.parent]
+#Column	Arc	(A3)	Arc identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	[1/23] Hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	[41/62] Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F7.4)	[0.6/2.7]? Redshift	[ucd=src.redshift]
+#Column	e_z	(F7.4)	[0.0002/0.001]? z uncertainty	[ucd=stat.error;src.redshift]
+#Column	zlo	(F5.2)	[0.8/1.8]? Lower limit on z	[ucd=src.redshift;stat.min]
+#Column	zup	(F4.1)	[2.3/3.9]? Upper limit on z	[ucd=src.redshift;stat.max]
+#Column	Comm	(a80)	Spectral features and comments	[ucd=instr.bandwidth]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_ApJS_227_3_table1:
+#Name: J/ApJS/227/3/table1
+#Title: Gemini/GMOS-South observations of SPT-SZ galaxy clusters
+#Column	_r	(F4.1)	Distance from center (04 14 12.1-46 12 27)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F10.6)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F10.6)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SPT-CL	(A10)	Cluster name (JHHMM+DDMM)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A10)	Cluster hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	xi	(F5.2)	[5/27.5]? Significance {xi} from SPT-SZ survey	[ucd=stat.fit.goodness]
+#Column	f_xi	(A1)	[a] Flag on xi (1)	[ucd=meta.code]
+#Column	PID	(A13)	Gemini program ID	[ucd=meta.id;obs]
+#Column	Mask	(I2)	[1/59] Mask number within the Gemini program	[ucd=meta.id;instr]
+#Column	Grating	(A10)	Grating used	[ucd=instr.setup]
+#Column	Filter	(A11)	The order-sorting filter used (if any)	[ucd=instr.setup;instr.filter]
+#Column	lamC1	(I4)	Lower range of central wavelength {lambda}_C_, in {AA}	[ucd=em.wl.central;stat.min]
+#Column	lamC2	(I4)	Upper range of central wavelength {lambda}_C_, in {AA}	[ucd=em.wl.central;stat.max]
+#Column	Exp	(I4)	[1500/6600] Total integration time for which the mask was exposed	[ucd=time.epoch]
+
+#RESOURCE=yCat_22320015
+#Name: J/ApJS/232/15
+#Title: Candidate strong lens systems from DES obs. (Diehl+, 2017)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/232/15	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/232/15	    IVOID of underlying data collection
+#INFO	creator=Diehl H.T.	    First author or institution
+#INFO	cites=bibcode:2017ApJS..232...15D	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2017	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/232/15	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22320015	    Dataset identifier that can be used for citation
+#INFO	publication_date=2020-06-15	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_232_15_table3:
+#Name: J/ApJS/232/15/table3
+#Title: *Names, positions, photometry, and photometric redshifts of objects for each candidate lensing system
+#Column	_r	(F6.3)	Distance from center (063.550600-46.207500)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F12.8)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F12.8)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	DES	(A10)	System identifier (JHHMM+DDMM) (1)	[ucd=meta.id.parent]
+#Column	m_DES	(A1)	Lens (if letter) or source (if number) within the respective cutouts	[ucd=meta.code.multip]
+#Column	RAJ2000	(F10.6)	Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	gmag	(F5.2)	[16.5/27.1]? DESDM database g band magnitude	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F5.2)	[0/1]? Uncertainty in gmag	[ucd=stat.error;phot.mag;em.opt.B]
+#Column	rmag	(F5.2)	[15.6/24.4]? DESDM database r band magnitude	[ucd=phot.mag;em.opt.R]
+#Column	e_rmag	(F5.2)	[0/0.4]? Uncertainty in rmag	[ucd=stat.error;phot.mag;em.opt.R]
+#Column	imag	(F5.2)	[15.2/24.2]? DESDM database i band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F5.2)	[0/0.4]? Uncertainty in imag	[ucd=stat.error;phot.mag;em.opt.I]
+#Column	zmag	(F5.2)	[14.9/24]? DESDM database z band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_zmag	(F5.2)	[0/0.9]? Uncertainty in zmag	[ucd=stat.error;phot.mag;em.opt.I]
+#Column	Ymag	(F5.2)	[14.9/27]? DESDM database Y band magnitude (2)	[ucd=phot.mag;em.IR.J]
+#Column	e_Ymag	(F5.2)	[0/1]? Uncertainty in Ymag	[ucd=stat.error;phot.mag;em.opt.B]
+#Column	zphot	(F5.2)	[0.06/2]? Photometric redshift	[ucd=src.redshift]
+#Column	e_zphot	(F5.2)	[0.02/0.3]? Uncertainty in zphot (3)	[ucd=stat.error]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_22430017
+#Name: J/ApJS/243/17
+#Title: Strong DES lens candidates from neural networks (Jacobs+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/243/17	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/243/17	    IVOID of underlying data collection
+#INFO	creator=Jacobs C.	    First author or institution
+#INFO	cites=bibcode:2019ApJS..243...17J	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/243/17	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22430017	    Dataset identifier that can be used for citation
+#INFO	publication_date=2021-08-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_243_17_table1:
+#Name: J/ApJS/243/17/table1
+#Title: Strong lens candidates from visual inspection of the neural network-selected sources
+#Column	_r	(F5.2)	Distance from center (063.55060-46.20750)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	Cand	(A14)	Candidate identifier (DESJHHMM+DDMM)	[ucd=meta.id;meta.main]
+#Column	objID	(I9)	[61748499/508636686] Object ID, DES Y3A1 coadd object tables	[ucd=meta.id]
+#Column	RAJ2000	(F9.5)	Right Ascension, decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination, decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Grade	(F4.1)	[2/3] Grade	[ucd=meta.code.qual]
+#Column	z	(F5.2)	[0.04/1.6] Redshift (1)	[ucd=src.redshift]
+#Column	imag	(F5.1)	[15.6/21] DES Y3A1 catalog i band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	Notes	(A3)	Note(s) (2)	[ucd=meta.note]
+#Column	r_z	(A8)	Reference(s) for spectroscopic redshifts (3)	[ucd=meta.ref;pos.frame]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Table	J_ApJS_243_17_table5:
+#Name: J/ApJS/243/17/table5
+#Title: *Possible strong lens systems selected by convolutional neural network (CNN)
+#Column	_r	(F6.3)	Distance from center (04 14 12.14-46 12 27.00)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	objID	(I9)	[61622068/508867520] Object ID, DES Y3A1 coadd object tables	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Hour of Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Notes	(A1)	Sources previously flagged as potential lens (1)	[ucd=meta.note]
+
+#RESOURCE=yCat_74845330
+#Name: J/MNRAS/484/5330
+#Title: High-redshift strong lens candidates from DES (Jacobs+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/484/5330	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/484/5330	    IVOID of underlying data collection
+#INFO	creator=Jacobs C.	    First author or institution
+#INFO	cites=bibcode:2019MNRAS.484.5330J	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/484/5330	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.74845330	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-08-19	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_484_5330_table4:
+#Name: J/MNRAS/484/5330/table4
+#Title: New candidates from visual inspection of the neural network-selected sources
+#Column	_r	(F4.1)	Distance from center (063.5506-46.2075)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F10.6)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F10.6)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	DES	(A10)	System candidate designation (JHHMM+DDMM)	[ucd=meta.id;meta.main]
+#Column	ObjID	(I9)	[66052645/507569548] Object identifier from DES	[ucd=meta.id]
+#Column	RAJ2000	(F8.4)	Right ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F8.4)	[-65.1/0.7] Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Grade	(F5.2)	[1/3] Grade (3=most certainly containing a lens) (1)	[ucd=meta.code.qual]
+#Column	imag	(F5.2)	[18.69/22.57] i-band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	zphot	(F5.2)	[0.43/0.86] Photometric redshift	[ucd=src.redshift]
+#Column	e_zphot	(F5.2)	[0.28/0.48] zphot uncertainty	[ucd=stat.error]

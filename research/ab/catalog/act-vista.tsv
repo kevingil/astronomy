@@ -1,0 +1,170 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-16T20:20:08 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-16T20:20:08	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2F367%2Fvhs_dr5%2CII%2F376%2Fvikingdr5%2CII%2F328%2Fallwise%2CII%2F246%2Fout&-c=63.5506+-46.2075&-c.rs=20&-out.max=99&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=3
+#  3 catalogues with potential matches were examined.
+#
+#INFO	-c=063.550600-46.207500,rs=20.
+#Constraint -sort=_r
+
+#RESOURCE=yCat_2367
+#Name: II/367
+#Title: The VISTA Hemisphere Survey (VHS) catalog DR5 (McMahon+, 2020)
+#INFO	ivoid=ivo://cds.vizier/ii/367	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/367	    IVOID of underlying data collection
+#INFO	creator=McMahon	    First author or institution
+#INFO	cites=bibcode:2013Msngr.154...35M	    Article or Data origin sources
+#INFO	journal=Msng	    Journal name
+#INFO	original_date=2013	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/367	    Dataset landing page
+#INFO	publication_date=2024-01-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	II_367_vhs_dr5:
+#Name: II/367/vhs_dr5
+#Title: VISTA Hemisphere Survey band-merged multi-waveband catalogues (VHS) DR5 (version 3); output (on a total of 1,374,207,485 sources)
+#Column	_r	(F6.3)	Distance from center (063.550600-46.207500)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F12.8)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F12.8)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SrcID	(I12)	Unique ID of this merged detection as assigned by merge algorithm unless PrioOrSec!=0 (SOURCEID)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Celestial Right Ascension (J2000) (RA2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	[-90/1.5] Celestial Declination (J2000) (DEC2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Name	(a23)	Source name in IAU convention (VHS JHHMMSS.ss+DDMMSS.s) (SOURCENAME)	[ucd=meta.id]
+#Column	PriOrSec	(I12)	Seam code for a unique (=0) or duplicated (!=0) source (5)	[ucd=meta.code]
+#Column	Y-Jpnt	(F8.4)	[-12.1/10.3]? Point source color Y-J (using aperMag3) (YMJPNT)	[ucd=phot.color;em.IR;em.IR]
+#Column	J-Hpnt	(F8.4)	[-11.3/9.7]? Point source color J-H (using aperMag3) (JMHPNT)	[ucd=phot.color;em.IR;em.IR]
+#Column	H-Kspnt	(F8.4)	[-10.7/11.3]? Point source color H-Ks (using aperMag3) (HMKSPNT)	[ucd=phot.color;em.IR;em.IR]
+#Column	J-Kspnt	(F8.4)	[-12/21.4]? Point source color J-Ks (using aperMag3) (JMKSPNT)	[ucd=phot.color;em.IR;em.IR]
+#Column	Y-Jext	(F8.4)	[-12/10.3]? Extended source color Y-J (using aperMagNoAperCorr3) (YMJEXT)	[ucd=phot.color;em.IR;em.IR]
+#Column	J-Hext	(F8.4)	[-11.2/9.8]? Extended source color J-H (using aperMagNoAperCorr3) (JMHEXT)	[ucd=phot.color;em.IR;em.IR]
+#Column	H-Ksext	(F8.4)	[-10.6/11.2]? Extended source color H-Ks (using aperMagNoAperCorr3) (HMKSEXT)	[ucd=phot.color;em.IR;em.IR]
+#Column	J-Ksext	(F8.4)	[-11.8/22.1]? Extended source color J-Ks (using aperMagNoAperCorr3) (JMKSEXT)	[ucd=phot.color;em.IR;em.IR]
+#Column	Mclass	(I2)	[-3/1] Class flag (MERGEDCLASS) (2)	[ucd=meta.code.class]
+#Column	AY	(F7.4)	[5E-4/53] The galactic extinction correction in the Y band	[ucd=phys.absorption.gal]
+#Column	AJ	(F7.4)	[4E-4/38] The galactic extinction correction in the J band	[ucd=phys.absorption.gal]
+#Column	AH	(F7.4)	[2E-4/24] The galactic extinction correction in the H band	[ucd=phys.absorption.gal]
+#Column	AKs	(F7.4)	[1E-4/16] The galactic extinction correction in the Ks band	[ucd=phys.absorption.gal]
+#Column	Ypmag	(F7.4)	[3.6/37]? Extended source Y (Vega) mag (Petrosian) (YPETROMAG) (3)	[ucd=phot.mag;em.IR.NIR]
+#Column	Yap3	(F7.4)	[4.2/34]? Default point source Y aperture corrected Vega mag (2.0" diam) (YAPERMAG3) (3)	[ucd=phot.mag;em.IR.NIR]
+#Column	Yapc3	(F7.4)	[4.6/35]? Default extended source Y aperture Vega mag (2.0 arcsec diam) (YAPERMAGNOAPERCORR3)	[ucd=phot.mag;em.IR.NIR]
+#Column	Yavgap3	(F7.3)	[0/112]? Average confidence in 2 arcsec diam default aperture 3 Y (YAVERAGECONF)	[ucd=stat.likelihood]
+#Column	Yperrbits	(I8)	[0/12587216] Additional WFAU post-processing error bits in Y (4)	[ucd=meta.code]
+#Column	Jpmag	(F8.4)	[-24/38]? Extended source J (Vega) mag (Petrosian) (JPETROMAG) (3)	[ucd=phot.mag;em.IR.J]
+#Column	Jap3	(F8.4)	[-21.1/34.1]? Default point source J aperture corrected Vega mag (2.0" diam) (JAPERMAG3) (3)	[ucd=phot.mag;em.IR.J]
+#Column	Japc3	(F8.4)	[-20.5/35]? Default extended source J aperture Vega mag (2.0 arcsec diam) (JAPERMAGNOAPERCORR3)	[ucd=phot.mag;em.IR.J]
+#Column	Javgap3	(F7.3)	[0/112]? Average confidence in 2 arcsec diam default aperture 3 J (JAVERAGECONF)	[ucd=stat.likelihood]
+#Column	Jperrbits	(I8)	[0/12587216]? Additional WFAU post-processing error bits in J (4)	[ucd=meta.code]
+#Column	Hpmag	(F8.4)	[-24/36]? Extended source H (Vega) mag (Petrosian) (HPETROMAG) (3)	[ucd=phot.mag;em.IR.H]
+#Column	Hap3	(F8.4)	[-21.5/29]? Default point source H aperture corrected Vega mag (2.0" diam) (HAPERMAG3) (3)	[ucd=phot.mag;em.IR.H]
+#Column	Hapc3	(F8.4)	[-21/29.1]? Default extended source H aperture Vega mag (2.0 arcsec diam) (HAPERMAGNOAPERCORR3)	[ucd=phot.mag;em.IR.H]
+#Column	Havgap3	(F7.3)	[0/112]? Average confidence in 2 arcsec diam default aperture 3 H (HAVERAGECONF)	[ucd=stat.likelihood]
+#Column	Hperrbits	(I8)	[0/12587216]? Additional WFAU post-processing error bits in H (4)	[ucd=meta.code]
+#Column	Kspmag	(F8.4)	[-20.3/34]? Extended source Ks (Vega) mag (Petrosian) (KSPETROMAG) (3)	[ucd=phot.mag;em.IR.K]
+#Column	Ksap3	(F8.4)	[-33.5/31]? Default point source Ks aperture corrected Vega mag (2.0" diam) (KSAPERMAG3) (3)	[ucd=phot.mag;em.IR.K]
+#Column	Ksapc3	(F8.4)	[-33.4/32]? Default extended source Ks aperture Vega mag (2.0 arcsec diam) (KSAPERMAGNOAPERCORR3)	[ucd=phot.mag;em.IR.K]
+#Column	Ksavgap3	(F7.3)	[0/112]? Average confidence in 2 arcsec diam default aperture 3 Ks (KSAVERAGECONF)	[ucd=stat.likelihood]
+#Column	Ksperrbits	(I8)	[0/12587216]? Additional WFAU post-processing error bits in Ks (4)	[ucd=meta.code]
+
+#RESOURCE=yCat_2328
+#Name: II/328
+#Title: AllWISE Data Release (Cutri+ 2013)
+#INFO	ivoid=ivo://cds.vizier/ii/328	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/328	    IVOID of underlying data collection
+#INFO	creator=Cutri R.M.	    First author or institution
+#INFO	cites=bibcode:2014yCat.2328....0C	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2014	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/328	    Dataset landing page
+#INFO	publication_date=2024-07-15	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	II_328_allwise:
+#Name: II/328/allwise
+#Title: *the AllWISE data release (among 747,634,026 sources) (updated version, 16-Feb-2021)
+#Column	_r	(F6.3)	Distance from center (063.5506000-46.2075000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F13.9)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F13.9)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	AllWISE	(a19)	WISE All-Sky Release Catalog name, based on J2000 position, <WISEA JHHMMSS.ss+DDMMSS.s> (designation)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Im	(A2)	Image of the 4 bands from the IRSA server (IPAC)	[ucd=meta.ref.url]
+#Column	W1mag	(F6.3)	? W1 magnitude (3.35um)	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_W1mag	(F6.3)	? Mean error on W1 magnitude	[ucd=stat.error;phot.mag]
+#Column	W2mag	(F6.3)	? W2 magnitude (4.6um)	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_W2mag	(F6.3)	? Mean error on W2 magnitude	[ucd=stat.error;phot.mag]
+#Column	W3mag	(F6.3)	? W3 magnitude (11.6um)	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	e_W3mag	(F6.3)	? Mean error on W3 magnitude	[ucd=stat.error;phot.mag]
+#Column	W4mag	(F6.3)	? W4 magnitude (22.1um)	[ucd=phot.flux.density;em.IR.15-30um]
+#Column	e_W4mag	(F6.3)	? Mean error on W4 magnitude	[ucd=stat.error;phot.mag]
+#Column	Jmag	(F6.3)	? 2MASS J magnitude (1.25um)	[ucd=phot.mag;em.IR.J]
+#Column	e_Jmag	(F6.3)	? Mean error on J magnitude	[ucd=stat.error;phot.mag]
+#Column	Hmag	(F6.3)	? 2MASS H magnitude (1.65um)	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F6.3)	? Mean error on H magnitude	[ucd=stat.error;phot.mag]
+#Column	Kmag	(F6.3)	? 2MASS Ks magnitude (2.17um)	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F6.3)	? Mean error on Ks magnitude	[ucd=stat.error;phot.mag]
+#Column	ccf	(A4)	[0DHOPdhop] Contamination and confusion flag, one per band (cc_flags) (2)	[ucd=meta.code]
+#Column	ex	(I1)	[0-5] Extended source flag (ext_flg) (3)	[ucd=meta.code]
+#Column	var	(A4)	Variability flag, one per band (var_flg) (4)	[ucd=meta.code;src.var]
+#Column	pmRA	(I7)	? Apparent motion in RA (9)	[ucd=pos.pm]
+#Column	e_pmRA	(I7)	? Mean error on pmRA (9)	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(I7)	? Apparent motion in DE (9)	[ucd=pos.pm]
+#Column	e_pmDE	(I7)	? Mean error on pmDE (9)	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	qph	(A4)	[ABCUXZ] Photometric quality flag (8)	[ucd=meta.code.qual;phot]
+#Column	d2M	(F6.3)	? Distance separating the positions of the WISE source and associated 2MASS PSC source	[ucd=pos;arith.diff]
+#Column	2M	(A2)	Display the 2MASS data (Cutri et al. 2003, Cat. II/246)	[ucd=meta.ref.url]
+_r	_RAJ2000	_DEJ2000	AllWISE	RAJ2000	DEJ2000	Im	W1mag	e_W1mag	W2mag	e_W2mag	W3mag	e_W3mag	W4mag	e_W4mag	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	ccf	ex	var	pmRA	e_pmRA	pmDE	e_pmDE	qph	d2M	2M
+arcsec	deg	deg	 	deg	deg	 	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	 	 	 	mas/yr	mas/yr	mas/yr	mas/yr	 	arcsec
+------	-------------	-------------	-------------------	-----------	-----------	--	------	------	------	------	------	------	------	------	------	------	------	------	------	------	----	-	----	-------	-------	-------	-------	----	------	--
+ 3.886	063.549827456	-46.208437681	J041411.95-461230.3	063.5498275	-46.2084377	Im	12.747	 0.023	12.544	 0.022	11.919	 0.139	 8.835	 0.242	15.247	 0.092	14.566	 0.098	13.822	 0.088	dd00	5	11nn	      0	     31	    -83	     30	AABB	 0.365	2M
+13.416	063.550835490	-46.203777015	J041412.20-461213.5	063.5508355	-46.2037770	Im	15.747	 0.037	15.449	 0.070	12.820	      	 9.041	      	      	      	      	      	      	      	0000	0	1nnn	   -396	    163	    665	    164	AAUU	      	2M
+13.841	063.553967118	-46.210558116	J041412.95-461238.0	063.5539671	-46.2105581	Im	16.510	 0.072	16.108	 0.129	13.106	      	 8.950	      	      	      	      	      	      	      	dd00	2	nnnn	   -449	    381	    410	    382	ABUU	      	2M
+19.988	063.552263737	-46.212931514	J041412.54-461246.5	063.5522637	-46.2129315	Im	15.730	 0.040	15.243	 0.063	12.961	      	 9.207	 0.362	      	      	      	      	      	      	dd00	0	01nn	   -245	    214	     44	    206	AAUC	      	2M
+
+
+#RESOURCE=yCat_2246
+#Name: II/246
+#Title: 2MASS All-Sky Catalog of Point Sources (Cutri+ 2003)
+#INFO	ivoid=ivo://cds.vizier/ii/246	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/246	    IVOID of underlying data collection
+#INFO	creator=Cutri R.M.	    First author or institution
+#INFO	cites=bibcode:2003yCat.2246....0C	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2003	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/246	    Dataset landing page
+#INFO	publication_date=2025-03-11	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	II_246_out:
+#Name: II/246/out
+#Title: 2MASS Point Source Catalogue, output (on a total of 470,992,970 sources)
+#Column	_r	(F6.3)	Distance from center (063.550600-46.207500)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F12.8)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F12.8)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	RAJ2000	(F10.6)	(ra) Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	(dec) Declination (J2000) (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	2MASS	(a17)	(designation) Source designation (1)	[ucd=meta.id;meta.main]
+#Column	Jmag	(F6.3)	?(j_m) J selected default magnitude (2)	[ucd=phot.mag;em.IR.J]
+#Column	e_Jmag	(F6.3)	?(j_msigcom) J total magnitude uncertainty (4)	[ucd=stat.error;phot.mag]
+#Column	Hmag	(F6.3)	?(h_m) H selected default magnitude (2)	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F6.3)	?(h_msigcom) H total magnitude uncertainty (4)	[ucd=stat.error;phot.mag]
+#Column	Kmag	(F6.3)	?(k_m) K selected default magnitude (2)	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F6.3)	?(k_msigcom) K total magnitude uncertainty (4)	[ucd=stat.error;phot.mag]
+#Column	Qflg	(A3)	(ph_qual) JHK Photometric quality flag (5)	[ucd=meta.code.qual;phot]
+#Column	Rflg	(A3)	(rd_flg) Source of JHK default mag (6)	[ucd=meta.ref]
+#Column	Bflg	(A3)	(bl_flg) JHK components fit to source (7)	[ucd=meta.code]
+#Column	Cflg	(A3)	(cc_flg) Artifact contamination, confusion (8)	[ucd=meta.code]
+#Column	Xflg	(I1)	[0,2] (gal_contam) Extended source contamination (10)	[ucd=meta.code]
+#Column	Aflg	(I1)	[0,1] (mp_flg) Association with asteroid or comet (11)	[ucd=meta.code]
+_r	_RAJ2000	_DEJ2000	RAJ2000	DEJ2000	2MASS	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	Qflg	Rflg	Bflg	Cflg	Xflg	Aflg
+arcsec	deg	deg	deg	deg	 	mag	mag	mag	mag	mag	mag
+------	------------	------------	----------	----------	-----------------	------	------	------	------	------	------	---	---	---	---	-	-
+ 3.556	063.54994600	-46.20837800	063.549946	-46.208378	04141198-4612301 	15.247	 0.092	14.566	 0.098	13.822	 0.088	AAA	222	111	000	0	0
+ 9.740	063.54671500	-46.20780200	063.546715	-46.207802	04141121-4612280 	16.777	 0.203	15.664	 0.175	15.393	 0.205	CCC	222	111	000	0	0
+12.794	063.54983200	-46.21101400	063.549832	-46.211014	04141195-4612396 	16.346	 0.153	15.365	 0.122	14.894	 0.126	BBB	222	111	000	0	0

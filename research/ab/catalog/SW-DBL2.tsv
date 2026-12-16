@@ -1,0 +1,58 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-16T20:11:38 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-16T20:11:38	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F232%2F15&-c=62.79567+-48.3276&-c.rs=60&-out.max=99&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=062.795670-48.327600,rs=60.
+#Constraint -sort=_r
+
+#RESOURCE=yCat_22320015
+#Name: J/ApJS/232/15
+#Title: Candidate strong lens systems from DES obs. (Diehl+, 2017)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/232/15	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/232/15	    IVOID of underlying data collection
+#INFO	creator=Diehl H.T.	    First author or institution
+#INFO	cites=bibcode:2017ApJS..232...15D	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2017	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/232/15	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22320015	    Dataset identifier that can be used for citation
+#INFO	publication_date=2020-06-15	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_232_15_table3:
+#Name: J/ApJS/232/15/table3
+#Title: *Names, positions, photometry, and photometric redshifts of objects for each candidate lensing system
+#Column	_r	(F6.3)	Distance from center (062.795670-48.327600)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F12.8)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F12.8)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	DES	(A10)	System identifier (JHHMM+DDMM) (1)	[ucd=meta.id.parent]
+#Column	m_DES	(A1)	Lens (if letter) or source (if number) within the respective cutouts	[ucd=meta.code.multip]
+#Column	RAJ2000	(F10.6)	Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	gmag	(F5.2)	[16.5/27.1]? DESDM database g band magnitude	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F5.2)	[0/1]? Uncertainty in gmag	[ucd=stat.error;phot.mag;em.opt.B]
+#Column	rmag	(F5.2)	[15.6/24.4]? DESDM database r band magnitude	[ucd=phot.mag;em.opt.R]
+#Column	e_rmag	(F5.2)	[0/0.4]? Uncertainty in rmag	[ucd=stat.error;phot.mag;em.opt.R]
+#Column	imag	(F5.2)	[15.2/24.2]? DESDM database i band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F5.2)	[0/0.4]? Uncertainty in imag	[ucd=stat.error;phot.mag;em.opt.I]
+#Column	zmag	(F5.2)	[14.9/24]? DESDM database z band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_zmag	(F5.2)	[0/0.9]? Uncertainty in zmag	[ucd=stat.error;phot.mag;em.opt.I]
+#Column	Ymag	(F5.2)	[14.9/27]? DESDM database Y band magnitude (2)	[ucd=phot.mag;em.IR.J]
+#Column	e_Ymag	(F5.2)	[0/1]? Uncertainty in Ymag	[ucd=stat.error;phot.mag;em.opt.B]
+#Column	zphot	(F5.2)	[0.06/2]? Photometric redshift	[ucd=src.redshift]
+#Column	e_zphot	(F5.2)	[0.02/0.3]? Uncertainty in zphot (3)	[ucd=stat.error]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+_r	_RAJ2000	_DEJ2000	DES	m_DES	RAJ2000	DEJ2000	gmag	e_gmag	rmag	e_rmag	imag	e_imag	zmag	e_zmag	Ymag	e_Ymag	zphot	e_zphot	Simbad
+arcsec	deg	deg	 	 	deg	deg	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag
+------	------------	------------	----------	-	----------	----------	-----	-----	-----	-----	-----	-----	-----	-----	-----	-----	-----	-----	------
+ 0.265	062.79569389	-48.32767194	J0411-4819	A	062.795694	-48.327672	19.93	 0.01	18.35	 0.00	17.73	 0.00	17.36	 0.01	17.18	 0.02	 0.37	 0.03	Simbad
+ 6.761	062.79387694	-48.32905111	J0411-4819	1	062.793877	-48.329051	21.47	 0.04	20.45	 0.02	19.87	 0.02	19.53	 0.03	19.37	 0.10	 0.75	 0.12	Simbad
+ 7.568	062.79254694	-48.32727111	J0411-4819	2	062.792547	-48.327271	22.19	 0.08	21.16	 0.04	20.66	 0.05	20.32	 0.06	19.89	 0.17	 0.87	 0.08	Simbad

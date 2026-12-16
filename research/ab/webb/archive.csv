@@ -1,0 +1,2 @@
+url,sha,n
+https://almascience.eso.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+proposal_id%2Ctarget_name%2Cobs_id%2Cobs_release_date%2Cfrequency_support%2Cmember_ous_uid%2Cs_ra%2Cs_dec%2Cband_list%2Cem_min%2Cem_max%2Cs_fov%2Ct_exptime%2Cdataproduct_type%2Cdata_rights%2Caccess_url+FROM+ivoa.obscore+WHERE+science_observation%3D%27T%27+AND+1%3DINTERSECTS%28s_region%2CCIRCLE%28%27ICRS%27%2C34.33345659928342%2C-5.2182598783994605%2C0.000055556%29%29,767605898fc1f9c9338ca5895fbdfdf1e949c9e33c8a6b26b22abd197e656f98,48

@@ -1,0 +1,105 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-16T20:11:38 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-16T20:11:38	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F227%2F3&-c=62.79567+-48.3276&-c.rs=60&-out.max=99&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=062.795670-48.327600,rs=60.
+#Constraint -sort=_r
+
+#RESOURCE=yCat_22270003
+#Name: J/ApJS/227/3
+#Title: Full spectroscopic data release of the SPT-GMOS (Bayliss+, 2016)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/227/3	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/227/3	    IVOID of underlying data collection
+#INFO	creator=Bayliss M.B.	    First author or institution
+#INFO	cites=bibcode:2016ApJS..227....3B	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2016	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/227/3	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22270003	    Dataset identifier that can be used for citation
+#INFO	publication_date=2019-06-05	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_227_3_table3:
+#Name: J/ApJS/227/3/table3
+#Title: SPT-GMOS data products for candidate brightest cluster galaxy spectra
+#Column	_r	(F6.3)	Distance from center (062.7956700-48.3276000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F13.9)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F13.9)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SPT-CL	(A10)	Cluster name (JHHMM+DDMM)	[ucd=meta.id.parent]
+#Column	Gal	(A19)	Galaxy name (JHHMMSS.ss+DDMMSS.s)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Galaxy Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Galaxy Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F9.6)	[0.072/2] Measured galaxy spectroscopic redshift	[ucd=src.redshift]
+#Column	EW-O2	(F7.2)	[-792/206]? Equivalent width of [OII]3727{AA} line, in Angstroms	[ucd=spect.line.eqWidth]
+#Column	EW-Hd	(F7.2)	[-768/385]? Equivalent width of H{delta} line, in Angstroms	[ucd=spect.line.eqWidth]
+#Column	D4000	(F7.2)	[0.1/21]? Strength of 4000{AA} break	[ucd=spect.index]
+#Column	rmag	(F6.2)	[17.2/26.2]? r band AB magnitude in SDSS system (1)	[ucd=phot.mag;em.opt.R]
+#Column	imag	(F6.2)	[16.6/24]? i band AB magnitude in SDSS system (1)	[ucd=phot.mag;em.opt.I]
+#Column	AssocData	(A4)	Associated Data web page	[ucd=meta.ref.url]
+#Column	File	(A42)	Spectrum file name in subdirectory "sp"	[ucd=meta.id;meta.file]
+#Column	Sp	(A2)	Interactive spectrum plot from File	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+_r	_RAJ2000	_DEJ2000	SPT-CL	Gal	RAJ2000	DEJ2000	z	EW-O2	EW-Hd	D4000	rmag	imag	AssocData	File	Sp	Simbad
+arcsec	deg	deg	 	 	deg	deg	 	0.1nm	0.1nm	 	mag	mag
+------	-------------	-------------	----------	-------------------	-----------	-----------	---------	-------	-------	-------	------	------	----	------------------------------------------	--	------
+ 0.196	062.795742000	-48.327574000	J0411-4819	J041110.98-481939.3	062.7957420	-48.3275740	 0.419479	   1.61	  -0.55	   1.73	 18.33	 17.61	fits	12bQ59m15/spt0411-4819_12bQ59m15_19_F.fits	Sp	Simbad
+ 7.213	062.798531000	-48.326971000	J0411-4819	J041111.65-481937.1	062.7985310	-48.3269710	 0.433958	   2.09	   6.39	   1.43	 21.69	 20.60	fits	12bQ59m16/spt0411-4819_12bQ59m16_21_F.fits	Sp	Simbad
+35.880	062.807665000	-48.321623000	J0411-4819	J041113.84-481917.8	062.8076650	-48.3216230	 0.412383	  -0.79	  -1.11	   1.57	 21.30	 20.97	fits	12bQ59m15/spt0411-4819_12bQ59m15_21_F.fits	Sp	Simbad
+40.683	062.805090000	-48.318194000	J0411-4819	J041113.22-481905.5	062.8050900	-48.3181940	 0.433097	   7.07	  -2.31	   1.55	      	      	fits	12bQ59m15/spt0411-4819_12bQ59m15_22_F.fits	Sp	Simbad
+43.152	062.813280000	-48.325033000	J0411-4819	J041115.19-481930.1	062.8132800	-48.3250330	 0.422327	  -0.58	  -2.87	   1.74	 20.46	 19.55	fits	12bQ59m15/spt0411-4819_12bQ59m15_20_F.fits	Sp	Simbad
+44.786	062.813852000	-48.324663000	J0411-4819	J041115.32-481928.8	062.8138520	-48.3246630	 0.429209	   5.24	  -0.84	   1.65	      	      	fits	12bQ59m16/spt0411-4819_12bQ59m16_22_F.fits	Sp	Simbad
+59.651	062.808781000	-48.341692000	J0411-4819	J041114.11-482030.1	062.8087810	-48.3416920	 0.416699	   2.33	  -0.99	   1.52	 21.17	 20.50	fits	12bQ59m16/spt0411-4819_12bQ59m16_18_F.fits	Sp	Simbad
+
+#Table	J_ApJS_227_3_table4:
+#Name: J/ApJS/227/3/table4
+#Title: Giant arc redshift constraints
+#Column	_r	(F5.2)	Distance from center (04 11 10.96-48 19 39.4)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	n_z	(A1)	Note on z (1)	[ucd=meta.note]
+#Column	SPT-CL	(A10)	SPT cluster lens identifier (JHHMM+DDMM)	[ucd=meta.id.parent]
+#Column	Arc	(A3)	Arc identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	[1/23] Hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	[41/62] Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F7.4)	[0.6/2.7]? Redshift	[ucd=src.redshift]
+#Column	e_z	(F7.4)	[0.0002/0.001]? z uncertainty	[ucd=stat.error;src.redshift]
+#Column	zlo	(F5.2)	[0.8/1.8]? Lower limit on z	[ucd=src.redshift;stat.min]
+#Column	zup	(F4.1)	[2.3/3.9]? Upper limit on z	[ucd=src.redshift;stat.max]
+#Column	Comm	(a80)	Spectral features and comments	[ucd=instr.bandwidth]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+_r	_RAJ2000	_DEJ2000	n_z	SPT-CL	Arc	RAJ2000	DEJ2000	z	e_z	zlo	zup	Comm	Simbad
+arcsec	deg	deg	 	 	 	"h:m:s"	"d:m:s"
+-----	-----------	-----------	-	----------	---	-----------	-----------	-------	-------	-----	----	--------------------------------------------------------------------------------	------
+ 6.17	062.7941250	-48.3289722	l	J0411-4819	A.1	04 11 10.59	-48 19 44.3	       	       	 0.84	 2.3	{Delta}{lambda}=3900-6850{AA}; weak continuum only                              	Simbad
+
+#Table	J_ApJS_227_3_table1:
+#Name: J/ApJS/227/3/table1
+#Title: Gemini/GMOS-South observations of SPT-SZ galaxy clusters
+#Column	_r	(F4.1)	Distance from center (04 11 11.0-48 19 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F10.6)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F10.6)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	SPT-CL	(A10)	Cluster name (JHHMM+DDMM)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A10)	Cluster hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	xi	(F5.2)	[5/27.5]? Significance {xi} from SPT-SZ survey	[ucd=stat.fit.goodness]
+#Column	f_xi	(A1)	[a] Flag on xi (1)	[ucd=meta.code]
+#Column	PID	(A13)	Gemini program ID	[ucd=meta.id;obs]
+#Column	Mask	(I2)	[1/59] Mask number within the Gemini program	[ucd=meta.id;instr]
+#Column	Grating	(A10)	Grating used	[ucd=instr.setup]
+#Column	Filter	(A11)	The order-sorting filter used (if any)	[ucd=instr.setup;instr.filter]
+#Column	lamC1	(I4)	Lower range of central wavelength {lambda}_C_, in {AA}	[ucd=em.wl.central;stat.min]
+#Column	lamC2	(I4)	Upper range of central wavelength {lambda}_C_, in {AA}	[ucd=em.wl.central;stat.max]
+#Column	Exp	(I4)	[1500/6600] Total integration time for which the mask was exposed	[ucd=time.epoch]
+_r	_RAJ2000	_DEJ2000	SPT-CL	RAJ2000	DEJ2000	xi	f_xi	PID	Mask	Grating	Filter	lamC1	lamC2	Exp
+arcsec	deg	deg	 	"h:m:s"	"d:m:s"	 	 	 	 	 	 	0.1nm	0.1nm	s
+----	----------	----------	----------	----------	---------	-----	-	-------------	--	----------	-----------	----	----	----
+51.9	062.815417	-48.321667	J0411-4819	04 11 15.7	-48 19 18	15.26	 	GS-2012B-Q-59	15	B600_G5323	           	5600	5700	2200
+51.9	062.815417	-48.321667	J0411-4819	04 11 15.7	-48 19 18	15.26	 	GS-2012B-Q-59	16	B600_G5323	           	5600	5700	2400

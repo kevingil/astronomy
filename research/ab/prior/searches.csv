@@ -1,0 +1,4 @@
+field,service,url,sha,total,error
+AS2UDS,INSPIRE,https://inspirehep.net/api/literature?q=fulltext+%22AS2UDS0116%22+OR+fulltext+%22AS2UDS0116.0%22+OR+fulltext+%22AS2UDS+0116%22+OR+fulltext+%22UDS17159%22+OR+fulltext+%22U4-17519%22+OR+fulltext+%22021720.03-051305%22&fields=titles%2Carxiv_eprints&size=80,4d2c541e0df0ebcea80ace0d4823482432745117eba7200db6cfa18c6ddd57f4,0,
+UDS,INSPIRE,https://inspirehep.net/api/literature?q=fulltext+%22AS2UDS%22&fields=titles%2Carxiv_eprints&size=80,c688e0db88324f0605e45cb650da68fbc51effd1880a8f27cbe19848b840a6b4,31,
+NE,INSPIRE,https://inspirehep.net/api/literature?q=fulltext+%22J041115.3-481900%22+OR+fulltext+%22J0411%E2%88%924819%22+OR+fulltext+%22J0411-4819%22&fields=titles%2Carxiv_eprints&size=80,e60ae1ddf6a506d685ad31180c81c330339f64b265c0fc084b68412d8585212c,20,
