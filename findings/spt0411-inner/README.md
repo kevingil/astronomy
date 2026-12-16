@@ -2,7 +2,7 @@
 
 [← Findings](../) · [SkyDex draft](skydex/findings/muse-spt0411-inner.md) · [Reproduction files](skydex/findings/code/muse-spt0411-inner/) · [Prior work](../../research/ab/catalog/) · [Lens test](../../research/ab/model/)
 
-**Candidate counterimage at z ≈ 0.9219.** A patch of oxygen emission in the glare of the central galaxy shares a redshift with gas near a previously flagged spiral 6.53″ away. The gas emitted the light about 7.61 billion years ago in Planck18 cosmology. The bright foreground cluster and the published outer arc are at different redshifts.
+**Paired gas redshift at z ≈ 0.9219.** A patch of oxygen emission in the glare of the central galaxy shares a redshift with gas near a previously flagged spiral 6.53″ away. The gas emitted the light about 7.61 billion years ago in Planck18 cosmology. The bright foreground cluster and the published outer arc are at different redshifts.
 
 | MUSE field | Two fixed apertures |
 |---|---|
@@ -24,4 +24,10 @@ The [geometry test](../../research/ab/model/) is mixed. One circular isothermal 
 
 [Compare the gas velocities](../../research/ab/inversion/velocity.png) · [See the effect of heavier foreground galaxies](../../research/ab/inversion/strongmass.png)
 
-**Submission status** · Prepared for review. No public SkyDex submission yet.
+## Submission decision
+
+**Ready for SkyDex review as a paired spectroscopic measurement and candidate association.** The [outer arc and stellar tests](../../research/ab/decision/) leave the counterimage interpretation unresolved. A lens constrained by the magnesium absorption in the larger arc predicts the later oxygen spectra about as well as two separate gas flows. The two peaks could also lie within one extended system.
+
+![Cluster continuum, distant arc in magnesium absorption and inner gas in oxygen emission](../../research/ab/decision/arc.png)
+
+[Read the draft](skydex/findings/muse-spt0411-inner.md) · [Review the checker results](../../research/ab/decision/checker.md) · No public SkyDex submission yet.

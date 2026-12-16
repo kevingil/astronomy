@@ -1,0 +1,10 @@
+service,terms,hits,title,reference
+openalex,"""J0411-4819"" AND ""0.922""",unavailable,429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=fulltex,
+openalex,"""J0411-4819"" AND ""MUSE""",unavailable,429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=fulltex,
+openalex,"""116.28YT""",unavailable,429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=fulltex,
+openalex,"""DESJ0411-4819"" AND ""spiral""",unavailable,429 Client Error: Too Many Requests for url: https://api.openalex.org/works?filter=fulltex,
+inspire,"fulltext ""J0411-4819"" and (fulltext ""0.9219"" or fulltext ""0.9218"" or fulltext ""0.92194"")",0,,
+inspire,"fulltext ""J0411-4819"" and (fulltext ""source planes"" or fulltext ""counterimage"")",0,,
+inspire,"fulltext ""116.28YT.001""",0,,
+inspire,"fulltext ""J041110.98-481939.3""",1,SPT-GMOS: A Gemini/GMOS-South Spectroscopic Survey of Galaxy Clusters in the SPT-SZ Survey,https://inspirehep.net/literature/1487237
+inspire,"fulltext ""J0411-4819"" and fulltext ""spiral""",0,,

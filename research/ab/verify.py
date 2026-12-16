@@ -55,6 +55,8 @@ for field, expected in {
 for folder in ["alma", "webb"]:
     run(folder, "verify.py")
 run("model", "test.py")
+run("inversion", "verify.py")
+run("decision", "verify.py")
 for key, field in [("spt0411-inner", "core"), ("act0414-200", "act")]:
     package = root.parents[1] / "findings" / key / "skydex"
     page = package / "findings" / f"muse-{key}.md"
@@ -72,11 +74,12 @@ for key, field in [("spt0411-inner", "core"), ("act0414-200", "act")]:
     assert (d / "selection.csv").read_bytes() == (
         root / "muse" / f"{field}-tests.csv"
     ).read_bytes()
+    receipt = "decision" if key == "spt0411-inner" else "prior"
     for path in [*files, str(page.relative_to(package))]:
         data = (package / path).read_bytes()
         assert (
             hashlib.sha256(data).hexdigest()[:16]
-            in (root / "prior" / "checker.md").read_text()
+            in (root / receipt / "checker.md").read_text()
         ), path
     run(d, "verify.py")
 print("Signed counts, package hashes and both spectrum checks passed")
