@@ -2,13 +2,13 @@
 
 17 December 2026 UTC · [All 50 decisions](positions.csv) · [Object novelty ledger](../review/ledger.csv) · [Existing submission queue](../../findings/queue.csv)
 
-**All 12 reports covering 24 positions passed local review and are queued.** [Final checks and report links](final.md) · [Full local queue](../../findings/). Nothing was filed. The other 21 holds and five declined claims remain in research. The four positions already queued at the start were outside this screen.
+**One revised comparison is prepared.** See [the optical pair](../../findings/spt0411-pair/), [decisions on retired drafts](../assessment/) and [original technical checks](final.md). Nothing new was filed.
 
 The [official reporting skill](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) permits candidates, measurements, recoveries and well-supported negative results. Its [template](https://github.com/macrogrants/skydex/blob/main/findings/_template.md) allows an unknown object type. A known host can have a reportable measurement. An uncertain distance limits what we can claim about the object. It does not by itself invalidate a repeatable sky signal.
 
 For this review, **prepare** means that the retained evidence supports a specific observation worth writing up, subject to the named checks. **Hold** means an unresolved issue could materially change even that limited claim. **Decline** means the current claim fails a test. This does not rule out a physical source. Keep such failures in the search accounting. An isolated failed detection rarely supports a useful standalone null result.
 
-## Original recommendations
+## Original recommendations, superseded by the [current assessment](../assessment/)
 
 The table preserves the original assessment and the checks requested at that point. The two plume coordinates describe one structure. The four registered positions carry five line measurements.
 
@@ -45,6 +45,6 @@ I reran 11 existing offline checks covering ACT 192, SPT 226, the joint SPT anal
 
 ## Reuse
 
-Run `python research/skydex/check.py` from the checkout root. It checks the original 50 positions, queue assignments and evidence files. The assessment column records the initial decision. The queued_as field in the group output records the actual handoff. Use `python research/skydex/check.py --report chandra-survey` to pass a single group, with coordinates and limits, to the current upstream skill. Paths in the CSV are relative to `research/`.
+Run `python research/skydex/check.py` to reconcile the 50 positions with the live queue. Use `python research/skydex/check.py --report spt0411-euclid-pair` for the current handoff. Evidence paths are relative to `research/`. The [earlier screen](../assessment/previous-screen.csv) preserves the original decisions.
 
 Before filing, rerun the relevant catalogs, preprint and literature checks, compare source-level tables, check SkyDex and open PRs again, disclose unavailable checks, reproduce the numbers and run the official checker on the final report. The reporting skill is maintained upstream. This directory records a dated assessment and does not replace it. Publication requires authorization.

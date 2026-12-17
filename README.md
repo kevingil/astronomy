@@ -4,13 +4,11 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 ## Findings
 
-[All 15 locally queued reports](findings/) cover 28 positions. [See the 12 latest reports and validation results](research/skydex/final.md). None of the queued reports has been submitted.
+[One measurement for review](findings/) · [Decisions on all 15 previous reports](research/assessment/). No new submission has been sent.
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
-| [<img src="findings/act0414-200/skydex/findings/assets/muse-act0414-200/field.webp" width="240" alt="Oxygen emission in the ACT field">](findings/act0414-200/) | **ACT J0414 emission knot** | **Ready for submission.** Two nights support compact gas emission at z ≈ 0.71085. Its host and lensing status are open. | [Read investigation](findings/act0414-200/) |
-| [<img src="findings/spt0411-inner/skydex/findings/assets/muse-spt0411-inner/field.webp" width="240" alt="Two oxygen peaks across the central galaxy">](findings/spt0411-inner/) | **SPT J0411 inner pair** | **Ready for submission.** Two regions share a gas redshift near 0.9219. Their identity remains open. | [Read investigation](findings/spt0411-inner/) |
-| [<img src="findings/j0454-sw/skydex/findings/assets/jwst-j0454-sw/sky.png" width="240" alt="JWST continuum, oxygen map and line profiles at J0454 SW">](findings/j0454-sw/) | **J0454 SW** | **Ready for submission.** Three JWST lines support a candidate emitter at z ≈ 6.333 behind a known quasar. One visit. Host and discovery priority remain open. | [Read investigation](findings/j0454-sw/) |
+| [SPT J0411](findings/spt0411-pair/) | **Which optical peak emits the lines?** | Four MUSE blocks favor the fainter of two cataloged peaks. Gas redshift near 0.32046. | [Review package](findings/spt0411-pair/) |
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 
 ## Open research

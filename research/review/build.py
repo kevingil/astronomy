@@ -25,6 +25,7 @@ ALIASES = {
     "DESI pair 2 2": "DESI pair 2",
 }
 GROUPS = {
+    "SPT A": "SPT inner pair", "SPT B": "SPT inner pair",
     "SPT 318": "7025", "SPT 186": "7025",
     "SPT northeast 14 and 236": "plume",
     "SPT J0411 northeast southern plume": "plume",
@@ -130,12 +131,16 @@ def build():
         n = item["name"]
         key = ALIASES.get(n, n)
         report = queue.get(n)
-        # Only the original four positions lack a separate discovery assessment.
-        if report and n in {"ACT 200", "SPT A", "SPT B", "J0454 SW"}:
-            reason = report["limits"]
-            check = "Refresh prior art and SkyDex checks before filing. Retain claim limits."
-            evidence = report["report"]
-            stage = "Queued"
+        if n in {"ACT 200", "SPT A", "SPT B", "J0454 SW"}:
+            folder, check = {
+                "ACT 200": ("act0414-200", "Check earlier spectroscopy and spatial continuity with the neighboring gas."),
+                "SPT A": ("spt0411-inner", "Obtain a lens prediction independent of the A/B gas fits."),
+                "SPT B": ("spt0411-inner", "Obtain a lens prediction independent of the A/B gas fits."),
+                "J0454 SW": ("j0454-sw", "Repeat at another detector orientation with full H-alpha coverage."),
+            }[n]
+            reason = item["form"]
+            evidence = f"research/{folder}/README.md"
+            stage = "Hold"
         elif n in ("SPT 318", "SPT 186"):
             stage = "Hold"
             reason = "No secure companion transition at either 7025 Å peak. Association unknown."
@@ -148,7 +153,7 @@ def build():
         row = dict(name=n, ra=item["ra"], dec=item["dec"],
                    disposition="queued" if report else "research",
                    report_id=report["id"] if report else "", stage=stage,
-                   group=report["id"] if stage == "Queued" else GROUPS.get(n, key),
+                   group=GROUPS.get(n, key),
                    reason=reason, next_test=check, evidence=evidence,
                    case_id=key if evidence.endswith(".csv") else "")
         for field in ("novelty", "form", "basis", "redshift", "luminosity_distance_Gpc",

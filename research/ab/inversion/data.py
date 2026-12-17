@@ -11,7 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 scratch = Path(os.environ.get("J41_CACHE", ROOT / "xrayhunt_runs/ab/j41-cache"))
 scratch.mkdir(exist_ok=True, parents=True)
-base = ROOT / "findings/spt0411-inner/skydex/findings/code/muse-spt0411-inner"
+base = ROOT / "research/spt0411-inner/skydex/findings/code/muse-spt0411-inner"
 cache = Path(os.environ.get("INNER", ROOT / "xrayhunt_runs/ab/inner"))
 
 

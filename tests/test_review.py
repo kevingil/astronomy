@@ -35,9 +35,9 @@ class ReviewTests(unittest.TestCase):
         rows = screen.review()
         selected = [r for r in rows if r["decision"] == "prepare"]
         self.assertEqual(len(rows), 50)
-        self.assertEqual(len(selected), 24)
-        self.assertEqual(len({r["report"] for r in selected}), 12)
-        self.assertEqual(sum(r["stage"] == "Shelved" for r in selected), 9)
+        self.assertEqual([r["name"] for r in selected], ["SPT 242"])
+        self.assertEqual({r["report"] for r in selected}, {"spt0411-euclid-pair"})
+        self.assertEqual(sum(r["stage"] == "Shelved" for r in selected), 0)
         self.assertTrue(any(r["stage"] == "Known" for r in selected))
         self.assertEqual(sum(r["decision"] == "decline" for r in rows), 5)
         ledger = build.read(DATA / "ledger.csv")
@@ -45,15 +45,15 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual({r["queued_as"] for r in selected}, {r["report"] for r in selected})
         self.assertTrue(all(r["queued_as"] == r["report"] for r in rows))
         for invalid in [[dict(rows[0], report="other")] + rows[1:], rows[1:], rows + rows[:1], [dict(rows[0], name="ACT 200")] + rows[1:],
-                        [dict(rows[0], report="")] + rows[1:]]:
+                        [dict(r, report="") if r["decision"] == "prepare" else r for r in rows]]:
             with self.assertRaises(ValueError):
                 list(screen.reconcile(ledger, queue, invalid))
 
     def test_cohort(self):
         rows = list(build.build())
         self.assertEqual(len(rows), 54)
-        self.assertEqual(sum(r["disposition"] == "research" for r in rows), 26)
-        self.assertEqual(len(set(r["report_id"] for r in rows if r["report_id"])), 15)
+        self.assertEqual(sum(r["disposition"] == "research" for r in rows), 53)
+        self.assertEqual(len(set(r["report_id"] for r in rows if r["report_id"])), 1)
         self.assertEqual(sum(bool(r["Xray_18arcsec"]) for r in rows), 19)
         self.assertEqual(sum(r["SIMBAD"] == "match" for r in rows), 21)
         self.assertEqual(sum(r["VizieR_GaiaDR3"] == "match" for r in rows), 15)
@@ -62,9 +62,43 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(r["ESA_GaiaDR3_count"], r["VizieR_GaiaDR3_count"])
             self.assertTrue(r["reason"] and r["next_test"] and (ROOT / r["evidence"]).is_file())
 
-    def test_observation_packages(self):
+    def test_optical_pair(self):
         import hashlib
-        for item in build.read(ROOT / "findings/queue.csv"):
+        items = build.read(ROOT / "findings/queue.csv")
+        self.assertEqual(len(items), 1)
+        item = items[0]
+        self.assertEqual(item["positions"], "SPT 242")
+        report = ROOT / item["report"]
+        self.assertEqual(hashlib.sha256(report.read_bytes()).hexdigest(), item["sha256"])
+        folder = report.parent / "code" / item["id"]
+        blocks = build.read(folder / "inputs.csv")
+        self.assertEqual(len(blocks), 16)
+        self.assertEqual(len({x["block"] for x in blocks}), 4)
+        self.assertEqual(len({s for x in blocks for s in x["raw"].split()}), 8)
+        self.assertEqual([r["NUMBER"] for r in build.read(folder / "optical.csv")], ["3648", "3647"])
+        for script in ("verify.py", "controls.py"):
+            run = subprocess.run([sys.executable, "-B", str(folder / script)],
+                                 check=True, capture_output=True, text=True, timeout=45)
+            if script == "verify.py":
+                lines = [line.split() for line in run.stdout.splitlines() if line[:1].isdigit()]
+                self.assertEqual(len(lines), 20)
+                self.assertAlmostEqual(max(float(r[3]) for r in lines), 0.4741, places=4)
+                z = [float(r[4]) for r in lines if r[1] != "OII"]
+                self.assertEqual(len(z), 16)
+                self.assertAlmostEqual(sum(z) / len(z), 0.3204645, places=6)
+            else:
+                self.assertEqual(run.stdout.splitlines()[-2:], ["[[40  0]", " [ 0 40]]"])
+
+    def test_archived_packages(self):
+        import hashlib
+        archived = build.read(ROOT / "research/assessment/packages.csv")
+        self.assertEqual(len(archived), 15)
+        self.assertEqual({r["id"] for r in archived},
+                         {r["report"] for r in build.read(ROOT / "research/assessment/retired.csv")})
+        for item in archived:
+            self.assertEqual(item["status"], "retired")
+            self.assertTrue(item["report"].startswith("research/"))
+            self.assertEqual(hashlib.sha256((ROOT / item["report"]).read_bytes()).hexdigest(), item["sha256"])
             report = ROOT / item["report"]
             folder = report.parent / "code" / item["id"]
             if item["id"] in {"muse-act0414-200", "muse-spt0411-inner", "jwst-j0454-sw"}:
@@ -136,7 +170,7 @@ class ReviewTests(unittest.TestCase):
             def call(*args):
                 return json.loads(subprocess.check_output(cmd + list(args)))
 
-            self.assertEqual(call("status")["research_groups"], {"deferred": 25})
+            self.assertEqual(call("status")["research_groups"], {"deferred": 49})
             self.assertNotIn("token", call("claim", "--worker", "automatic"))
             workers = [subprocess.Popen(cmd+["claim", "--worker", worker, "--group", "DESI pair 2"],
                                         stdout=subprocess.PIPE) for worker in ["a", "b"]]
