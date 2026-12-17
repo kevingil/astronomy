@@ -1,0 +1,3 @@
+key,url,status,size,sha,error
+bricks,https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr11/south/tractor/090/,200,71562,b4235ba046439a356273267598340ce380b3fbac080d87411c127453259064e7,
+brickdef,https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr11/survey-bricks.fits.gz,200,21005133,4cb1388b661760a9ed785f6027e72bf4d677f68508d304e035522572f53e04fb,

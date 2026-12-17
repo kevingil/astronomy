@@ -1,0 +1,4 @@
+key,url,status,sha,total,error
+eclipse,https://api.datacite.org/dois?query=titles.title%3A%28Euclid+AND+ECLIPSE%29&page%5Bsize%5D=100,200,0727fe23ba86507da0bc6afbaa1cda82206bd6dd1f08ae820b6ebdf6bf4a65de,10,
+lens,https://api.datacite.org/dois?query=titles.title%3A%28Euclid+AND+%28lenses+OR+%22lens+catalogue%22+OR+%22lens+catalog%22%29%29&page%5Bsize%5D=100,200,e9aad74a61a5ca299a2553cff97d7d6f97cd701a1dde58469e63852b9c030e31,45,
+south2,https://api.datacite.org/dois?query=%22SPT-CLJ0411%22+OR+%22ACT-CLJ0411%22+OR+%22J0411.2%E2%88%924819%22+OR+%22J0411%E2%88%924819%22&page%5Bsize%5D=100,200,620efd70ac7b4f339fb6b495bbd6c3d4efbdc64979b64c69b1f4dbfca9f4671d,2,

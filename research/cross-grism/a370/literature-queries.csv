@@ -1,0 +1,8 @@
+key,url,status,sha,total,error
+dataextra0,https://api.datacite.org/dois?query=creators.name%3AIani+AND+%28%22WFSS%22+OR+%22grism%22+OR+%223538%22%29&page%5Bsize%5D=100,200,f06cd5ed650c237be07f61a15e900b68c85595caa5894ba158b363bac91ec763,6,
+dataextra1,https://api.datacite.org/dois?query=%22JWST%22+AND+%223538%22+AND+%28%22A370%22+OR+%22Abell+370%22+OR+%22Iani%22%29&page%5Bsize%5D=100,200,b9967df8b14b4284c31ef4af339fb7455fb255fdaec2c67b594c3d30cd51d979,0,
+dataextra2,https://api.datacite.org/dois?query=%22A370%22+AND+%22redshift%22+AND+%28%22lensing%22+OR+%22emission%22%29&page%5Bsize%5D=100,200,e72103127585b8a9dad304712d76f1f3d5b2cf233f3868e20bec3ca6027725f7,14,
+insextra0,https://inspirehep.net/api/literature?q=%28a+Iani+or+a+Rinaldi%29+and+fulltext+%223538%22+and+date+%3E+2023-12-01&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,ee1d29f27adc6ad667eeadf61998012e65dc278574f7ac9cc7b4ebd22f4699cd,9,
+insextra1,https://inspirehep.net/api/literature?q=%28fulltext+%22A370%22+or+fulltext+%22Abell+370%22%29+and+fulltext+%22Iani%22+and+date+%3E+2024-03-01&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,11b8d466e67ca53fe1a4035653123c9f4359a28b8816283a71d3b363a0a0105b,12,
+zenextra0,https://zenodo.org/api/records?q=%22A370%22+AND+%22JWST%22&size=10,200,894f2154cd090b7261d00b24dfbfcfe40507d901ef3819d5c27d251d36b9df16,0,
+zenextra1,https://zenodo.org/api/records?q=%22Iani%22+AND+%22grism%22&size=10,200,02265dee690263af43098912ba392d3123b778078b8346ade25f2904376cfd49,0,

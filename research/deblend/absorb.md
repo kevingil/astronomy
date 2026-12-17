@@ -1,0 +1,3 @@
+# Checking for stellar absorption near the plume
+
+Peak 89 lies close to a strong [O II] gradient. The oxygen and possible Hβ velocities at the peak disagree and the stellar continuum is faint. These spectra have already been examined. Check for a stellar cross-correlation peak with SDSS DR2 template 023, over redshifts 0.10–0.80, comparing the two early and two later blocks independently. Use 024 as a sensitivity test. Include nearby direct sources and cataloged galaxies. Require a common strongest peak within 0.0015 on both halves and consistent redshifts in both joint fits. Inspect separate features before accepting a stellar redshift. These are follow-up checks on the same data.

@@ -1,0 +1,4 @@
+key,url,sha,total,status
+aliases,https://inspirehep.net/api/literature?q=%28fulltext+%22J0411-4819%22+OR+fulltext+%22041113.88%22+OR+fulltext+%22J0411.2-4819%22+OR+fulltext+%22EUCL-Q1-CL-0%22%29+AND+%28fulltext+%22stripping%22+OR+fulltext+%22jellyfish%22+OR+fulltext+%22MUSE%22+OR+fulltext+%22plume%22%29&fields=titles%2Carxiv_eprints%2Cdois&size=150,6206b310a273f83d7c6c450f08d5269bc95d8b0adab7e47cb2f6f71cf58a602f,4,200
+cluster,https://inspirehep.net/api/literature?q=fulltext+%22J0411-4819%22+AND+fulltext+%220.431%22&fields=titles%2Carxiv_eprints%2Cdois&size=150,55352669d79fcc13e57242631df381ada249e8d4d4c80383480aad84b304abfe,0,200
+positive,https://inspirehep.net/api/literature?q=fulltext+%22J0411-4819%22&fields=titles%2Carxiv_eprints%2Cdois&size=150,bffd7a8156a93bd4ede585d9920756bb0bb1db247a23435e93c3b93d11f818a9,20,200

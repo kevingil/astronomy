@@ -1,0 +1,2 @@
+key,url,status,sha,n,error
+early,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+150+observation_id%2Cfile_name%2Cfile_path%2Ccreation_date+FROM+q1.frame_catalog+WHERE+observation_id+IN+%283606%2C3607%2C3614%2C3615%29+AND+instrument_name%3D%27VIS%27&FORMAT=csv&MAXREC=10000,200,f3dc1802ae5bb70dc5a7a6dfd2e89051d99997717731e8d4622691642085de72,24,

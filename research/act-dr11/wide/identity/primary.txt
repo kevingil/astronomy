@@ -1,0 +1,98 @@
+SIMPLE  =                    T / file does conform to FITS standard             
+BITPIX  =                    8 / number of bits per data pixel                  
+NAXIS   =                    0 / number of data axes                            
+EXTEND  =                    T / FITS dataset may contain extensions            
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+FITS_DEF= 'nir.calibratedScienceFrame'                                          
+FITS_VER= '0.3     '                                                            
+TELESCOP= 'Euclid  '                                                            
+INSTRUME= 'NISP    '                                                            
+VERSION = '1.0     '                                                            
+DATE    = '2025-01-04T07:16:26.835624'                                          
+ORIGIN  = 'OU-NIR  '           / Euclid SGS origin                              
+SOFTVERS= '4.2     '                                                            
+IMG_CAT = 'SCIENCE '                                                            
+IMG_T1  = 'SURVEY  '                                                            
+IMG_T2  = 'OTHER   '                                                            
+OBSMODE = 'DEEP    '                                                            
+OBSTYPE = 'SPECTROIMAGE'                                                        
+READMODE= 'Multiaccum'                                                          
+NR      =                   16                                                  
+NG      =                   15                                                  
+ND      =                   11                                                  
+FRTIME  =              1.45408                                                  
+EXPTIME =            549.64224                                                  
+ELAPTIME=             574.3616                                                  
+RA      =          64.07753622                                                  
+DEC     =          -46.3044508                                                  
+PA      =         211.10591328                                                  
+EQUINOX =                2000.                                                  
+RADESYS = 'ICRS    '                                                            
+DATE-OBS= '2025-01-03T03:18:54.148971Z'                                         
+UTC-OBS = '2025-01-03T03:18:54.148971Z'                                         
+MJD-OBS =     60678.1381267242                                                  
+OBS_ID  =                 5638                                                  
+DITHOBS =                    0                                                  
+PTGID   =                24656                                                  
+EXPNUM  =                    1                                                  
+TOTEXP  =                    4                                                  
+FILTER  = 'OPEN    '                                                            
+FWA_POS = 'OPEN    '                                                            
+FWA_REF = 'CLOSED  '                                                            
+FWA_ANG =                  216                                                  
+GWA_POS = 'RGS000  '                                                            
+GWA_ANG =                    0                                                  
+GWA_REF = 'RGS000  '                                                            
+GWA_TILT=                    0                                                  
+PATCH_ID=                  115                                                  
+S_OFFSET=                 1024                                                  
+LED_ID  = 'U       '                                                            
+LED_INT = 'NA      '                                                            
+LED_PWM = 'NA      '                                                            
+CU_STATE= 'F       '                                                            
+POS_X   =     -580760.05404008                                                  
+POS_Y   =     1258233.49263158                                                  
+POS_Z   =     968863.498495874                                                  
+VEL_X   =  -0.0389312201457394                                                  
+VEL_Y   =  -0.0191743664633723                                                  
+VEL_Z   =    0.030890252528751                                                  
+PIXSCALE=    0.298925548730467 / Value of Pixel Scale in arcsec derived from MDB
+CALBLKID= 'CALBLOCK-F-003'     / ObservationSequence.CalblockId                 
+CALBLKVR= '0       '           / ObservationSequence.CalblockVariant            
+BPIXCAL = 'EUC_NIR_C-BADPIXEL_MASK_20250408' / Bad pixel calibraiton file       
+SATCAL  = 'EUC_NISP_Saturation-threshold-constant-SC3_20161219' / Saturation lim
+NLCAL   = 'EUC_NIR_NLSPECTRO_COEF-IPAC_20250428T173245.052841Z.fits' / Non-linea
+PERSMASK= 'EUC_NIR_C-PERS-IMA_OPEN-5638-0_20250726T005738.584534Z.fits.gz' / mas
+THRESH  =                  30. / Applied threshold [e] for pers mask            
+NTHRESH =                   0. / Applied threshold on noise (n sigma)           
+MDARKCAL= 'EUC_NIR_C-MASTERDARK_SPECTRO_20250430' / Master dark calibration file
+SIR_ROT =                    T / SIR layout rotation                            
+FIELDID =                    0 / Field Id                                       
+CAT_ORIG= 'MEASURED_WIDE'      / DpdMerFinalCatalog Data.CatalogDescription.Cata
+SIR_RA  =     64.0778123538508 / SIR adjusted pointing right ascension (deg)    
+SIR_DEC =    -46.3039821829884 / SIR adjusted pointing declination (deg)        
+SIR_PA  =     211.107022108705 / SIR adjusted Position angle (deg)              
+SIR_TILT=                   0. / SIR extra tilt plus the nomial GWA_TILT        
+SIR_OPT = 'CALBLOCK_PV-001-Visit1_R7' / DpdSirOptModel DataSetRelease           
+SIR_CRV = 'CALBLOCK_PV-001-Visit1_R7' / DpdSirCrvModel DataSetRelease           
+SIR_IDS = 'CALBLOCK_PV-009_R5' / DpdSirIdsModel DataSetRelease                  
+END                                                                             

@@ -1,0 +1,5 @@
+# ESO 399-20 wide field
+
+Use 4166059 and 4183951 to predict. Keep 4194520, 4194591 and both distinct 4184075 data products on two later dates for tests. Continuum previews and a central 7400–7410 Å coverage check already exist in each. Use the [western field rules](../spt-west-b/protocol.md) across 93 by 93 positions on the 0.4″ grid centered at (301.740711°, −34.549098°). Use HST F814W from program 15444 for translation and possible counterpart flags. Require wide-field correlation above 0.45. Use linear interpolation of filtered channels onto 4800–9298.75 Å in air. Apply the same block sign conditions to all four validation products. Freeze predictions before validation.
+
+In addition to the 3″ origin mask, exclude 3.5″ around the nucleus, 2″ and 3″ around the two bright stars and ±32 Å around the host emission wavelengths listed in resident.py. This sacrifices overlapping lines to limit cases of host contamination. Central narrow-field data are separate. Test both signs, review line centroids and require direct evidence for form, independent line identification and a priority check before any claim.

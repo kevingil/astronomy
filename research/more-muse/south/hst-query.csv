@@ -1,0 +1,2 @@
+url,sha,total
+https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Products%22%2C+%22params%22%3A+%7B%22obsid%22%3A+%2226477850%2C26477834%2C26636617%2C26636619%22%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+5000%2C+%22page%22%3A+1%7D,f6c1f972d2a2e2f63503f6c83780725558ad9261f1dba8616ab8ad220ce06e1b,538

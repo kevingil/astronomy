@@ -1,0 +1,80 @@
+arxiv,page,line,kind,text
+2503.15310,3,55,access,2009). The EWS will cover approximately 14 000 deg2 with a They can be downloaded from Zenodo2 and HuggingFace3 .
+2503.15310,3,84,access,https://doi.org/10.5281/zenodo.15002907
+2503.15310,3,86,access,https://huggingface.co/collections/mwalmsley/
+2503.15310,8,11,access,All data is available from Zenodo6 . We also share our data in for all answers to the chosen question.
+2503.15310,8,12,access,"a machine-learning-friendly format on HuggingFace7 . This in- The morphology measurements are Zoobot predictions, not"
+2503.15310,8,49,access,our cutouts on the HuggingFace Hub along with our embeddings
+2503.15310,8,59,access,Romelli et al. (2025) The original Q1 data is available via the
+2503.15310,8,67,access,and they are named simply as question_answer. For the Dirich- cutouts at scale via ESA Datalabs (ESA Datalabs 2021) but also
+2503.15310,8,76,access,https://doi.org/10.5281/zenodo.15002907 https://eas.esac.esa.int/sas/
+2503.15310,8,78,access,"https://huggingface.co/collections/mwalmsley/ For example, with PIL, you could use"
+2503.15310,8,85,access,beta.html https://github.com/mwalmsley/bulk-euclid-cutouts
+2503.15310,9,11,access,The Zoobot embeddings are presented on Zenodo and the port from the State Research Agency (AEIMCINN) of the Spanish Ministry of
+2503.15310,9,12,access,HuggingFace Hub as a table with rows of galaxies and columns Science and Innovation under the grants “Galaxy Evolution with Artificial Intel-
+2503.15310,9,34,access,"of ESA Datalabs (datalabs.esa.int), an initiative by ESA’s Data Science and"
+2503.15310,9,67,access,"ogy catalogue; we might have chosen another image task. A ESA Datalabs. 2021, http://dx.doi.org/10.13140/RG.2.2.36173."
+2503.15310,9,80,access,phology. https://github.com/mwalmsley/zoobot
+2609.08962,2,38,access,the ESA Datalabs platform3 (Navarro et al. 2024) to create a was developed using an approach that combines deep transfer
+2609.08962,2,65,access,Tabular versions of the individual filters are available at https:// https://doi.org/10.5281/zenodo.15002907
+2609.08962,2,69,access,https://datalabs.esa.int zoobot.shared.schemas.euclid_schema Python module.
+2609.08962,6,79,access,"Written by Zhaozhou Li, https://github.com/syrte/ndtest Postman et al. 2005; Fasano et al. 2015; Vulcani et al. 2023) in"
+2609.08962,10,26,access,"−3 % over the same den- labs (datalabs.esa.int), an initiative by ESA’s Data Science and Archives"
+2609.08962,10,83,access,served in both environmental relations and supports a scenario in https://github.com/pandas-dev/pandas
+2503.15309,6,90,access,The mathematical expressions for these parameters is available at
+2503.15328,3,3,access,"rates (FPR ≲ 10−3 ) that their lens samples are not dominated Datalabs platform (ESA Datalabs 2024). In this work, we use"
+2503.15328,3,66,access,https://www.zooniverse.org/projects/aprajita/
+2503.15328,10,27,access,"ESA Datalabs. 2024, https://doi.org/10.1007/978-981-97-0041-7_1"
+2503.15328,10,64,access,"of ESA Datalabs (datalabs.esa.int), an initiative by ESA’s Data Science Lintott, C. J., Schawinski, K., Slosar, A., et al. 2008, MNRAS, 389, 1179"
+2506.03836,3,64,access,2 https://github.com/mattyowl/RSSMOSPipeline
+2506.03836,13,42,access,measurements of an extremely large sample of passive galax- DATA AVAILABILITY
+2506.03836,16,29,object,5 J0411.2–4819 62.80684134 –48.32252503 0.418 8.162±1.696
+2503.15313,8,39,access,data in the same way as in Q1. This is not available at the time of
+2408.05275,11,8,access,"Chávez Ortiz, Ó. A., Finkelstein, S. L., Davis, D., et al. 2023, ApJ, 952, 110 Moneti, A., McCracken, H. J., Hudelot, W., et al. 2023, VizieR Online Data"
+2503.15324,5,82,access,not specifically designed for lens finding (Sect. 4). Datalabs platform (ESA Datalabs 2021). We cut out each source
+2503.15324,7,71,access,https://www.zooniverse.org/projects/aprajita/space-warps-esa-euclid ML scores independently in this paper; but we refer the reader
+2503.15324,9,89,access,github.com/Jammy2211/euclid_strong_lens_modeling_pipeline
+2503.15324,9,91,access,github.com/Jammy2211/PyAutoLens github.com/Jammy2211/autolens_likelihood_function
+2503.15324,11,86,access,were rated as grade B candidates or better. This suggests a base Our data are publicly released on Zenodo9 . This includes our
+2503.15324,11,89,access,"sual search of all Q1 sources to find 837 candidates, while our or follow-up proposals. Extensive documentation is available at"
+2503.15324,11,92,access,Defined in Sect. 2.5 of Euclid Collaboration: Rojas et al. 2025 https://doi.org/10.5281/zenodo.15003116
+2503.15324,13,52,access,"Bayesian ensembling. Each of these outcomes finds more lens generated via the Zooniverse.org platform, development of which is funded by"
+2503.15324,13,71,access,"we could retrain our models using our 900 000 newly-collected search makes use of ESA Datalabs (datalabs.esa.int), an initiative by ESA’s Data"
+2503.15324,14,30,access,"ESA Datalabs. 2021, http://dx.doi.org/10.13140/RG.2.2.36173. O’Riordan, C. M., Oldham, L. J., Nersesian, A., et al. 2025, A&A, 694, A145"
+2503.15324,18,55,access,Appendix D: Data availability
+2503.15324,18,56,access,All data underlying this article is available on Zenodo at https://doi.org/10.5281/zenodo.15003116. This article builds on
+2503.15324,18,63,access,https://github.com/johannesulf/nautilus
+2503.15330,6,84,access,"https://github.com/usnistgov/OpenSeadragonFiltering lens, Plens , is assigned to each cluster. This probability is com-"
+2503.15330,9,11,object,ACT-CLJ0411.2−4819 62.80204 −48.31183 7 0 0 1.00
+2503.15330,9,43,object,"ters ACT-CLJ0411.2−4819 and RMJ040125.7−475359.1 have ibration phase were also re-inspected in the Phase 2, we show"
+2503.15330,10,6,object,ACT-CLJ0411.2 − 4819 a tangential arcs
+2503.15330,10,45,object,"lenses identified in the 63.1 deg2 covered by EDF-N, EDF-S, and the inspectors in the field of ACT-CLJ0411.2−4819, highlight-"
+2503.15330,11,61,object,"Among the secure cluster lenses detected in Q1, the cluster a.k.a. A2280, and ACT-CLJ0411.2−4819 Gioia et al. 1995;"
+2503.15330,11,62,object,"identified as ACT-CLJ0411.2−4819, shown in Fig. 8, deserves Bayliss et al. 2016). Only three of the identified gravitational"
+2503.15330,13,15,access,"Guy, L. P., Cuillandre, J.-C., Bachelet, E., et al. 2022, in Zenodo id. 5836022, Department of Physics & Astronomy, University of California"
+2611.15891,1,26,object,"sources are lensed into giant arcs by the massive galaxy clusters SPT-CLJ0411−4819 (zd = 0.424, where “d” denotes the lensing deflector) and"
+2611.15891,1,63,object,"mological distances can be inferred. In this context, the spectro- the massive galaxy clusters SPT-CLJ0411−4819 (Fig. 1) and"
+2611.15891,2,9,object,"Vincken et al. 2026). Finally, PS1J1821+7130 (Fig. 4), recently J041111.0−481940 in their catalogue), using multi-band data"
+2611.15891,2,44,object,"CLJ0411−4819, Abell 2280, and WHJ181607.9+681651 (Ta- et al. 1993), yielding a redshift estimate of z = 0.33 for the"
+2611.15891,2,48,object,"Specifically, SPT-CLJ0411−4819 and Abell 2280 are cluster- (CFHT, Gioia et al. 1995), yielding a median cluster redshift of"
+2611.15891,2,62,object,2.1. SPT-CLJ0411−4819 (aka ACT-CLJ0411.2−4819)
+2611.15891,3,41,object,"SPT-CLJ0411−4819, Abell 2280, and WHJ181607.9+681651 sampling the dispersed images in right ascension and declination"
+2611.15891,3,60,object,"servations will also be conducted in the EDS, the present analy- left panels of the respective figures. For SPT-CLJ0411−4819,"
+2611.15891,3,68,access,"https://github.com/elsa-euclid/gelsa, developed as part of"
+2611.15891,4,27,object,SPT-CLJ0411 − 4819 Emission-line map at 1819.1 nm
+2611.15891,4,51,object,"Fig. 1. Euclid data of the galaxy cluster SPT-CLJ0411−4819 at zsp d = 0.424 ± 0.006, which lenses a background source with a measured Euclid"
+2611.15891,4,68,object,SPT-CLJ0411−4819 62.79574 −48.32765 0.424 ± 0.006 (a) 1.771 ± 0.006 38 19.7
+2611.15891,5,73,object,"from the peak wavelength of the most prominent detected emis- CLJ0411−4819 system, displayed in the top panel of Fig. 1, re-"
+2611.15891,6,72,object,"corresponding to a less magnified counterimage of the back- SPT-CLJ0411−4819 and WHJ181607.9+681651 are consistent,"
+2611.15891,7,74,object,"(see the top panel of Fig. 4). Collaboration: Nightingale et al. 2026) for SPT-CLJ0411−4819,"
+2611.15891,7,78,object,"of each gravitational lens: scale lenses SPT-CLJ0411−4819 and Abell 2280, respectively."
+2611.15891,8,14,object,on two cluster-scale (SPT-CLJ0411−4819 and Abell 2280) and gator Program Grant No. 80NSSC25K7735. AA acknowledges financial support
+2611.15891,8,25,object,"ant arc in the SPT-CLJ0411−4819 system, we identified three NL is supported through a graduate studentship from the UKRI STFC and the"
+2611.15891,8,37,object,"CLJ0411−4819, Abell 2280, and WHJ181607.9+681651 are Agency (ESA) mission Euclid, available at https://www.cosmos.esa.int/"
+2611.15891,8,38,access,web/euclid/data-release-dr1. This research makes use of ESA Datalabs
+2611.15891,8,39,access,"consistent with the photometric redshifts derived from Euclid (datalabs.esa.int), an initiative by ESA’s Data Science and Archives Di-"
+2611.15891,14,10,object,SPT-CLJ0411 − 4819 r(DECam) z(DECam) YE HE
+2611.15891,14,97,object,"difficulty can be overcome by extending the spectral coverage, Specifically, for SPT-CLJ0411−4819, we used observations in"
+2611.15891,14,102,object,"for the lensed galaxies in the SPT-CLJ0411−4819, Abell 2280, scope. Finally, for WHJ181607.9+681651, we used HSC ob-"
+2611.15891,15,14,object,sponding to the DECam g band for SPT-CLJ0411−4819 and the
+2611.15891,15,51,object,"SPT-CLJ0411−4819, Abell 2280, and WHJ181607.9+681651"

@@ -1,0 +1,5 @@
+service,url,utc,status,sha,bytes,error
+C95-schema-objectid,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+1+%2A+FROM+euclid.objectid_spectrafile_association_dr1&FORMAT=csv&MAXREC=10000,2026-12-17T04:06:13.409086+00:00,200,a458767052cca0d6df25db0872b18189a083baf3eacfec0ed8cf8a1980a83975,306,
+C95-schema-observation,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+1+%2A+FROM+euclid.observation_euclid_dr1&FORMAT=csv&MAXREC=10000,2026-12-17T04:06:13.411097+00:00,200,aa406fe5fcea555453c3cab8ce8ac280fab5f8bb849c50af0653985f19856a2e,951,
+C95-schema-plane,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+1+%2A+FROM+euclid.plane_euclid_dr1&FORMAT=csv&MAXREC=10000,2026-12-17T04:06:24.336492+00:00,200,75269900fa028b49f79d48344afa2d897126cb4420923b6936114a4c9ca59650,1671,
+C95-schema-artifact,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+1+%2A+FROM+euclid.artifact_euclid_dr1&FORMAT=csv&MAXREC=10000,2026-12-17T04:06:24.339617+00:00,200,486f1b99378fc37fdbbb79bad32239621f7c55cbb01d96a75aa06425f8be3beb,429,

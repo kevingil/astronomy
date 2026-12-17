@@ -1,0 +1,3 @@
+name,ra,dec,NED_within_1arcsec,NED_nearest_arcsec,SIMBAD_count,SIMBAD_nearest_arcsec,VizieR_GaiaDR3_count,VizieR_GaiaDR3_nearest_arcsec,Xray_18arcsec,SIMBAD_nearest_id,NED_nearest_id,NED_nearest_z
+BOSS1244 SW peak 6,190.826076,35.881096,0,,1,8.64427,0,,mv_chandra_csc211_fdw=empty | mv_erass1_main_fdw=empty | mv_cat2sxps_sources_fdw=empty | mv_xsa_epic_source_cat_fdw=empty,Shk 247,,
+AT 2024qfm field peak 14,350.290023,11.990885,0,9.651,0,,0,,mv_chandra_csc211_fdw=empty | mv_erass1_main_fdw=empty | mv_cat2sxps_sources_fdw=empty | mv_xsa_epic_source_cat_fdw=empty,,WISEA J232110.19+115922.9,

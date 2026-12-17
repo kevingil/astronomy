@@ -5,6 +5,8 @@ description: Test faint sources in integral-field or slitless spectra using oxyg
 
 # Vet an emission-line source
 
+For an existing shortlist, start with [finding-review](../finding-review/SKILL.md). Claim one related group, follow its recorded next test and return evidence to the coordinator. Keep the search footprint fixed.
+
 Use this when a line could reveal a faint galaxy, a patch of gas, or multiple images of a background source. Report separately whether light repeats, the transition is identified, a specific object emitted it, the lens model works and the claim is new.
 
 ## Define the test

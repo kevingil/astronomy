@@ -1,0 +1,2 @@
+aux_calibrated_oid,calibrated_frame_id,checksum,datalabs_path,file_name,file_path,filter_name,instrument_name,observation_id,product_type_sas,stype,to_be_published
+585511,137468,6ffbf5f14ae14eb8c250d9ba143bc9f4,/data/euclid_idr1/DR1/R1/NIR/2188,EUC_NIR_W-CAL-IMAGE-BKG_Y-2188-3_20250424T095737.895724Z.fits,/data/euclid/repository_dr1/DR1/R1/NIR/2188,NIR_Y,NISP,2188,DpdNirCalibratedFrameBKG,BKG,1

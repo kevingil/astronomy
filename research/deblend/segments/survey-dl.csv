@@ -1,0 +1,5 @@
+key,url,status,sha,n,error
+dlmeta,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+table_name%2Ccolumn_name+FROM+TAP_SCHEMA.columns+WHERE+table_name+IN+%28%27delve_dr2.objects%27%2C%27delve_dr2.photoz%27%2C%27delve_dr3.coadd_objects%27%2C%27delve_dr3.decade_shear%27%2C%27des_dr2.y6_gold%27%29&FORMAT=csv&MAXREC=10000,200,18b2979ad5b9a56acc37633bc46fcebbfdbd6f3f67a04e4af1196ae1e33c0fa0,,"get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>
+  </RESOURCE>
+</VOTABLE>
+"

@@ -1,0 +1,6 @@
+path,status,sha,n,error
+file/GS2012BQ059-15.fits,200,76be66f35fb46b4311c5fa1fa715e7a317cf6011170ce0f36ee3d5d86b6a8067,23040,
+jsonsummary/GS2012BQ059-16,200,e8fe73170d99c5d60e6892501741cd742ff5c7a9f6261f32e30c218b98e3cf78,32473,
+file/GS2012BQ059-16.fits.bz2,404,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,0,404 Client Error: Not Found for url: https://archive.gemini.edu/file/GS2012BQ059-16.fits.bz2
+file/GS2012BQ029-16.fits,404,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,0,404 Client Error: Not Found for url: https://archive.gemini.edu/file/GS2012BQ029-16.fits
+jsonsummary/GS-2012B-Q-59/MASK,200,da7982927fdea68de20e81bd9189ae0006eecdac84c77b8718423e078ccd40c9,30026,

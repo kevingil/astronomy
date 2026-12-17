@@ -1,0 +1,2 @@
+object_id,spe_error_flag,spe_warning_flag,spe_context_error_flag,spe_class_error_flag,spe_star_error_flag,spe_gal_error_flag,spe_qso_error_flag,spe_context_warning_flag,spe_class_warning_flag,spe_star_warning_flag,spe_gal_warning_flag,spe_qso_warning_flag,spe_grism,spe_w_min,spe_w_max,spe_npix,spe_n_dith_max,spe_n_dith_med,spe_n_dith_red_l,spe_n_dith_red_m,spe_n_dith_red_h,spe_n_dith_blue_l,spe_n_dith_blue_m,spe_n_dith_blue_h,cntr
+-628033586483169389,0,2,0,0,0,0,0,32768,0,0,0,0,RGS,1.2489599609e+04,1.8747400391e+04,463,4,4,4,4,4,-1,-1,-1,37853554

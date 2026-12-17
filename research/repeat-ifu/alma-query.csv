@@ -1,0 +1,2 @@
+url,sha,rows
+https://almascience.eso.org/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+proposal_id%2Cobs_id%2Ctarget_name%2Cs_ra%2Cs_dec%2Cfrequency%2Cmember_ous_uid%2Ct_exptime%2Ct_min%2Ct_max%2Cobs_release_date%2Cspatial_resolution%2Cfrequency_support+FROM+ivoa.obscore+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2C36.10993%2C-47.19147%29%2Cs_region%29+AND+dataproduct_type%3D%27cube%27+AND+science_observation%3D%27T%27&FORMAT=csv,ea33611b443c50ba742a92baf5ebacae92e7b9ad85a83dafa5dae034a82664d3,20

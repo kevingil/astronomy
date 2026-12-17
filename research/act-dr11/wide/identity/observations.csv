@@ -1,0 +1,5 @@
+product_type,filter_name,instrument_name
+DpdNirCalibratedFrame,NIR_Y,NISP
+DpdVisCalibratedQuadFrame,VIS,VIS
+DpdNirCalibratedFrame,NIR_J,NISP
+DpdNirCalibratedFrame,NIR_H,NISP

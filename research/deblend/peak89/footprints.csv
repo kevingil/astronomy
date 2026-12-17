@@ -1,0 +1,30 @@
+name,url,status,sha,rows,error
+wide_survey,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_mer_catalogue_wide_survey+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.814961776116995%2C-48.313323755062875%2C0.0015%29%29&FORMAT=csv&MAXREC=10000,200,5d8015eb505c52d2fecff209c53f7a38dfc3a3979b9d5e8bdadda309779112e6,3,
+deep_survey,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_mer_catalogue_deep_survey+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.814961776116995%2C-48.313323755062875%2C0.0015%29%29&FORMAT=csv&MAXREC=10000,200,c60c1fec5003b48eccf346f19ffa2f1cdc689a822c703a8a96ba806d6985b6b1,1,
+q1,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_q1_mer_catalogue+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.814961776116995%2C-48.313323755062875%2C0.0015%29%29&FORMAT=csv&MAXREC=10000,200,2c9a65685c4b8efdd0b27bb657b6aff4a01d3e22aa0d4f84e86fc771fea4f120,3,
+schema,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+column_name%2Cunit%2Cdescription+FROM+TAP_SCHEMA.columns+WHERE+table_name%3D%27euclid_dr1_mer_catalogue_wide_survey%27+AND+column_name+in+%28%27semimajor_axis%27%2C%27ellipticity%27%2C%27kron_radius%27%2C%27position_angle%27%2C%27parent_id%27%2C%27segmentation_map_id%27%2C%27segmentation_area%27%29&FORMAT=csv&MAXREC=10000,200,75390fb5ba30dcc96e0ec3cc0207a9d1cab361c454ba7042eb21a0762cec7476,7,
+products,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+160+uri%2Ccontentlength+FROM+euclid.artifact_euclid_dr1+WHERE+uri+LIKE+%27ibe%2Fdata%2Feuclid%2Fdr1%2FMER%2F101284308%2F%25%27&FORMAT=csv&MAXREC=10000,200,c1a966f0df36c31297823d82f6b91cc2c0cf7b3a6dc4a1f742bdac55321026ee,56,
+linesdeep,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_line_features_spe_line_features_deep+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.814961776116995%2C-48.313323755062875%2C0.0015%29%29&FORMAT=csv&MAXREC=10000,200,f513f354806472980d0e6bd87a9b18f51b7510e3913b3419632f63b25a94f738,,"A-00904: &quot;EUCLID_DR1_SPECTRO_LINE_FEATURES_SPE_LINE_FEATURES_DEEP&quot;.&quot;Z&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+galdeep,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_z_spe_galaxy_candidates_deep+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.814961776116995%2C-48.313323755062875%2C0.0015%29%29&FORMAT=csv&MAXREC=10000,200,8079514e0f79c145e8a490256cfc0eb964e16aae7f5cffd8f685169a04b600c3,,"UEST: ORA-00904: &quot;EUCLID_DR1_SPECTRO_Z_SPE_GALAXY_CANDIDATES_DEEP&quot;.&quot;Z&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+lineswide_survey,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_line_features_spe_line_features_wide_survey+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.814961776116995%2C-48.313323755062875%2C0.0015%29%29&FORMAT=csv&MAXREC=10000,200,1117e1f983baeb34899805a0dfd0b1382f11bb7e854d6aabd1959a8b53a86aa7,,": &quot;EUCLID_DR1_SPECTRO_LINE_FEATURES_SPE_LINE_FEATURES_WIDE_SURVEY&quot;.&quot;Z&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+galwide_survey,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_z_spe_galaxy_candidates_wide_survey+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.814961776116995%2C-48.313323755062875%2C0.0015%29%29&FORMAT=csv&MAXREC=10000,200,de8c984c6fb462a14a94bdf5a6b85e708861dfc0a3e5aa867cc337849df8d0e0,,"RA-00904: &quot;EUCLID_DR1_SPECTRO_Z_SPE_GALAXY_CANDIDATES_WIDE_SURVEY&quot;.&quot;Z&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"

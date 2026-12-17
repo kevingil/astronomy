@@ -1,0 +1,115 @@
+column_name,description
+disk_sersic_disk_radius_err,Error of the disk radius
+peculiar_yes,"Dirichlet param. of question identifying peculiar galaxies (visually, highly disturbed or otherwise unusual, without companion) having response 'Yes'"
+smooth_or_featured_artifact_star_zoom,"Dirichlet param. of question 'Is the galaxy smooth, featured/disk, or an artifact?' having response 'Artifact, Star, or Bad Zoom'"
+bulge_size_none,"Dirichlet param. of question 'Does the galaxy have a bulge, and if so, how visually obvious?' having response 'None'"
+spiral_winding_loose,"Dirichlet param. of question 'Given the galaxy has spiral arms, how tightly wound are they?' having response 'Loose'"
+disk_sersic_sersic_radius_err,Error of the Sersic radius
+edge_on_bulge_boxy,Dirichlet param. of question 'What shape is the bulge in the edge-on disk' having response 'Boxy'
+disk_sersic_disk_axis_ratio_err,Error of the disk axis ratio
+disk_sersic_angle,Position angle of Disk+Sersic
+edge_on_bulge_rounded,Dirichlet param. of question 'What shape is the bulge in the edge-on disk' having response 'Rounded'
+basic_download_data_oid,
+bulge_size_moderate,"Dirichlet param. of question 'Does the galaxy have a bulge, and if so, how visually obvious?' having response 'Moderate'"
+disk_sersic_disk_axis_ratio,Axis ratio of the disk
+sersic_sersic_vis_axis_ratio_err,
+lopsided_no,Dirichlet param. of question 'Is the galaxy lopsided?' having response 'No'
+disk_sersic_sersic_index,Sersic index
+bulge_size_small,"Dirichlet param. of question 'Does the galaxy have a bulge, and if so, how visually obvious?' having response 'Small'"
+major_merger_stage,The most likely merger stage of the major merger
+sersic_visnir_iterations,
+concentration_err,Concentratrion error
+gini,It is a statistic parameter based on the Lorentz curve that presents the cumulative distribution function of galaxy's pixel i values
+spiral_arm_count_cant_tell,"Dirichlet param. of question 'Given the galaxy has spiral arms, how many?' having response 'Can't tell'"
+concentration,"This parameter, simply referred to as the concentration, is defined as the logarithm of the ratio between circular radii containing 80% and 20% of the total flux"
+clump_count_any_threshold,Number of clumps detected before applying confidence threshold
+flux_radius_err,
+sersic_sersic_nir_axis_ratio,
+major_merger_stage_probability,The probability of the most likely merger stage
+sersic_sersic_vis_radius_err,
+moment_20_err,Moment of light error
+sersic_ext_iterations,
+sersic_visnir_duration,
+clump_count_unusual_above_threshold,"Number of 'unusual' (e.g. color, shape) clumps detected after applying confidence threshold"
+object_id,Euclid unique source identifier
+has_spiral_arms_no,Dirichlet param. of question 'Does the galaxy have spiral arms?' having response 'No'
+t_type,"T-Type regression model, from Dominguez Sanchez+2022"
+disk_sersic_flags,Flags from the fit
+moment_20,"It is defined as a normalized second-order moment of the 20% brightest pixels of the galaxy. This parameter can trace the spatial distribution of any bright core, bar, spiral arm, and off-centre star cluster"
+spiral_arm_count_more_than_4,"Dirichlet param. of question 'Given the galaxy has spiral arms, how many?' having response 'More than 4'"
+disk_edge_on_yes,"Dirichlet param. of question 'Does the galaxy appear to be an edge-on-disk?' having response 'Yes, edge-on-disk'"
+bulge_size_large,"Dirichlet param. of question 'Does the galaxy have a bulge, and if so, how visually obvious?' having response 'Large'"
+sersic_angle,Position angle of the Sersic
+spiral_winding_medium,"Dirichlet param. of question 'Given the galaxy has spiral arms, how tightly wound are they?' having response 'Medium'"
+flux_radius,
+asymmetry,"The asymmetry quantifies the degree to which the galaxy flux is rotationally symmetric. It is obtained by subtracting from the original image, the flipped galaxy (rotated by 180deg)"
+smooth_or_featured_smooth,"Dirichlet param. of question 'Is the galaxy smooth, featured/disk, or an artifact?' having response 'Smooth'"
+disk_sersic_sersic_index_err,Error of the Sersic index
+has_spiral_arms_yes,Dirichlet param. of question 'Does the galaxy have spiral arms?' having response 'Yes'
+disk_sersic_duration,Duration of the fit
+merging_merger,Dirichlet param of question 'Is the galaxy visually disturbed or merging?' having response 'Merger'
+agn_no,"Dirichlet param. of question asking if the galaxy has a central PSF-like (very) bright spot, for negative response"
+bar_weak,"Dirichlet param. of question 'Does the galaxy have a bar, and if so, how strong?' having response 'Weak'"
+disk_sersic_iterations,Number of iterations from the fit
+peculiar_no,"Dirichlet param. of question identifying peculiar galaxies (visually, highly disturbed or otherwise unusual, without companion) having response 'No'"
+major_merger_stage_uncertainty,Uncertainty on the probability of the most likely merger stage
+sersic_sersic_vis_radius,
+disk_sersic_reduced_chi2,Chi-square value from the fit
+ring_yes,Dirichlet param. of question 'Does the galaxy have a ring' (intended to include pseudo-ring) having response 'Yes'
+smoothness_err,Smoothness error
+merging_none,Dirichlet param of question 'Is the galaxy visually disturbed or merging?' having response 'None (no)'
+data_set_release_part1,
+sersic_sersic_nir_axis_ratio_err,
+dwarf_no,"Dirichlet param. of question identifying dwarf galaxies (visually, like a 'smudge') having response 'No'"
+agn_yes,"Dirichlet param. of question asking if the galaxy has a central PSF-like (very) bright spot, for positive response"
+sersic_sersic_nir_index_err,
+clump_count_above_threshold,Number of clumps detected after applying confidence threshold
+merging_minor_disturbance,Dirichlet param of question 'Is the galaxy visually disturbed or merging?' having response 'Minor disturbance'
+spiral_arm_count_1,"Dirichlet param. of question 'Given the galaxy has spiral arms, how many?' having response '1'"
+how_rounded_cigar_shaped,"Dirichlet param. of question 'Given the galaxy is visually smooth, how round is it?' having response 'Cigar-shaped'"
+sersic_sersic_nir_index,
+asymmetry_err,Asymmetry error
+disk_sersic_sersic_radius,The Sersic radius
+how_rounded_in_between,"Dirichlet param. of question 'Given the galaxy is visually smooth, how round is it?' having response 'In-between'"
+data_set_release_part2,
+spiral_arm_count_3,"Dirichlet param. of question 'Given the galaxy has spiral arms, how many?' having response '3'"
+how_rounded_completely,"Dirichlet param. of question 'Given the galaxy is visually smooth, how round is it?' having response 'Completely'"
+major_merger,The probability of the galaxy classified as a major merger
+bar_strong,"Dirichlet param. of question 'Does the galaxy have a bar, and if so, how strong?' having response 'Strong'"
+sersic_ext_duration,
+spiral_winding_tight,"Dirichlet param. of question 'Given the galaxy has spiral arms, how tightly wound are they?' having response 'Tight'"
+bar_no,"Dirichlet param. of question 'Does the galaxy have a bar, and if so, how strong?' Having response 'No bar'"
+disk_sersic_sersic_axis_ratio_err,Error of the sersic axis ratio
+sersic_sersic_vis_index,
+clump_count_unusual_any_threshold,"Number of 'unusual' (e.g. color, shape) clumps detected before applying confidence threshold"
+smoothness,The smoothness quantifies the degree of small-scale structure of the galaxy. The image is smoothed with a box of width 0.25 rp and then subtracted from the original image
+disk_sersic_sersic_axis_ratio,Axis ratio of the Sersic
+spiral_arm_count_4,"Dirichlet param. of question 'Given the galaxy has spiral arms, how many?' having response '4'"
+sersic_ext_flags,
+sersic_sersic_nir_radius,
+smooth_or_featured_featured_or_disk,"Dirichlet param. of question 'Is the galaxy smooth, featured/disk, or an artifact?' having response 'Featured or Disk'"
+sersic_sersic_nir_radius_err,
+dwarf_yes,"Dirichlet param. of question identifying dwarf galaxies (visually, like a 'smudge') having response 'Yes'"
+etg_or_ltg,"Binary classification between early and late types, from Dominguez Sanchez+2022"
+gini_err,GINI error
+ring_no,Dirichlet param. of question 'Does the galaxy have a ring' (intended to include pseudo-ring) having response 'No'
+major_merger_uncertainty,Uncertainty on the probability of the major merger classification
+lopsided_yes,Dirichlet param. of question 'Is the galaxy lopsided?' having response 'Yes'
+sersic_visnir_flags,
+sersic_ext_reduced_chi2,
+data_set_release,
+sersic_sersic_vis_axis_ratio,
+disk_sersic_disk_radius,Disk radius of the fit
+sersic_visnir_reduced_chi2,
+merging_major_disturbance,Dirichlet param of question 'Is the galaxy visually disturbed or merging?' having response 'Major disturbance'
+bulge_size_dominant,"Dirichlet param. of question 'Does the galaxy have a bulge, and if so, how visually obvious?' having response 'Dominant'"
+sersic_angle_err,Position angle error of the Sersic
+spiral_arm_count_2,"Dirichlet param. of question 'Given the galaxy has spiral arms, how many?' having response '2'"
+sersic_sersic_vis_index_err,
+patch_id_list,
+edge_on_bulge_none,Dirichlet param. of question 'What shape is the bulge in the edge-on disk' having response 'No bulge'
+data_set_release_part3,
+catalogue_oid,
+disk_sersic_angle_err,Position angle error of tDisk+Sersic
+disk_edge_on_no,Dirichlet param. of question 'Does the galaxy appear to be an edge-on-disk?' having response 'Not edge-on-disk'
+calblock_id_list,

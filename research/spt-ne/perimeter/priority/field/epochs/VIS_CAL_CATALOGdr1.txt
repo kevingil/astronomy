@@ -1,0 +1,13 @@
+XTENSION= 'BINTABLE'           / THIS IS A BINARY TABLE (FROM THE LDACTOOLS)    
+BITPIX  =                    8 /                                                
+NAXIS   =                    2 /                                                
+NAXIS1  =                10400 / BYTES PER ROW                                  
+NAXIS2  =                    1 / NUMBER OF ROWS                                 
+PCOUNT  =                    0 / RANDOM PARAMETER COUNT                         
+GCOUNT  =                    1 / GROUP COUNT                                    
+TFIELDS =                    1 / FIELDS PER ROWS                                
+EXTNAME = 'LDAC_IMHEAD'        / TABLE NAME                                     
+TTYPE1  = 'Field Header Card'                                                   
+TFORM1  = '10400A  '                                                            
+TDIM1   = '(80, 130)'                                                           
+END

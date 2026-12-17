@@ -1,0 +1,14 @@
+search,id,arcsec,product,label
+trials,0,0.2322873173079154,hst_14252_a2_acs_wfc_f814w_jcvga2_segment-cat.ecsv,573
+trials,10,0.21642940391530374,hst_14677_05_acs_wfc_f606w_jd8105_segment-cat.ecsv,739
+trials,11,0.15418887672894271,hst_14252_a2_acs_wfc_f814w_jcvga2_segment-cat.ecsv,499
+trials,13,0.16309794473545206,hst_14677_05_acs_wfc_f606w_jd8105_segment-cat.ecsv,763
+trials,14,0.9500714769950188,jw05594-o177_t180_nircam_clear-f322w2_cat.ecsv,439
+trials,16,0.17343332688966287,hst_14677_05_acs_wfc_f606w_jd8105_point-cat.ecsv,915
+trials,17,0.10756178854770944,hst_14677_05_acs_wfc_f606w_jd8105_point-cat.ecsv,910
+trials,18,0.33034510832537334,hst_14252_a2_acs_wfc_f814w_jcvga2_point-cat.ecsv,592
+uv,2,0.08835660128069894,jw05594-o177_t180_nircam_clear-f150w2_cat.ecsv,1954
+uv,4,0.1762983176333277,hst_14252_a2_acs_wfc_f814w_jcvga2_segment-cat.ecsv,497
+uv,5,0.17343332688966287,hst_14677_05_acs_wfc_f606w_jd8105_point-cat.ecsv,915
+uv,6,0.14000679946588215,hst_14252_02_wfc3_ir_f140w_icvg02_point-cat.ecsv,194
+uv,8,2.547404680087224,hst_14252_02_wfc3_ir_f140w_icvg02_point-cat.ecsv,184

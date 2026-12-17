@@ -1,0 +1,2 @@
+key,url,status,sha,n,error
+provenance,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+basic_download_data_oid%2Cproduct_type%2Cproduct_id%2Cobservation_id_list%2Ctile_index_list+FROM+dr1.basic_download_data+WHERE+basic_download_data_oid+IN+%281065190%2C47425%2C47741%2C48259%2C51883%2C54244%2C67704%2C76258%2C76298%2C96108%2C96529%2C96674%29&FORMAT=csv&MAXREC=10000,200,effff8dc88f0c9ae3f34c795f924858d688b01e718618ead299ec931e8486e7e,12,

@@ -1,0 +1,9 @@
+key,url,status,sha,error
+datacite-aspire,https://api.datacite.org/dois?query=titles.title%3AASPIRE+AND+%28JWST+OR+quasar+OR+OIII%29&page%5Bsize%5D=100,200,217bc1c3b6cc9902c70131efd084d29a46519d82f9240bb5ca38fbb9cf9164d1,
+datacite-j0224,https://api.datacite.org/dois?query=%22J0224-4711%22+OR+%22J0224%E2%88%924711%22&page%5Bsize%5D=100,200,e698d2d8a370172f411266174357f6a304303bd3eb2d6b3eef88150b7d3133fa,
+datacite-ganifs,https://api.datacite.org/dois?query=%22GA-NIFS%22+AND+%22quasar%22&page%5Bsize%5D=100,200,eb16fe85663f1c6a70c5a2a5220ccfa8a7fbfb9f24cea104592d67f183bef5c8,
+inspire-0,https://inspirehep.net/api/literature?q=title+ASPIRE+and+%28title+galaxies+or+title+catalog+or+title+quasar+or+title+emitters%29&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,79d3782ab90bcc62ae773afaeff4af0faffc988aecc0ddc8bdbf559d8df17add,
+inspire-1,https://inspirehep.net/api/literature?q=fulltext+%22J0224%22+and+fulltext+%226.521%22&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,16bdacf82913b9cb682e0f386ebb5a17c7744578065cf3d2dd1ae97953aaf012,
+inspire-2,https://inspirehep.net/api/literature?q=fulltext+%22J0224%22+and+fulltext+%22Prieto%22+and+fulltext+%22JWST%22&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,962311c2fefbfbc371118fd4d51088b94ce6bcdd3d52f81ef1f7195a400e315f,
+zenodo-aspire,https://zenodo.org/api/records?q=title%3AASPIRE+AND+%28JWST+OR+quasar+OR+OIII%29&size=25,200,0d2af242f293659a82705a4e4a62053f97e4bb7dff34526ddbd930f28d90a69f,
+zenodo-j0224,https://zenodo.org/api/records?q=%22J0224-4711%22&size=25,200,738a7c48b4916aa59a2a496072eb404a2e0ea2f20219899e0dd81b1612abf312,

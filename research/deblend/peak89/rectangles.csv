@@ -1,0 +1,25 @@
+name,url,status,sha,rows,error
+linesdeep,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_line_features_spe_line_features_deep+WHERE+ra+BETWEEN+62.81265+AND+62.81728+AND+dec+BETWEEN+-48.31483+AND+-48.31182&FORMAT=csv&MAXREC=10000,200,d3e4fd12a5b41b5fc4a5dcbae595e755a98432b930da0f9a4833280d964a674a,,"INFO name=""QUERY_STATUS"" value=""ERROR"">UsageFault: BAD_REQUEST: ORA-00904: &quot;DEC&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+galdeep,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_z_spe_galaxy_candidates_deep+WHERE+ra+BETWEEN+62.81265+AND+62.81728+AND+dec+BETWEEN+-48.31483+AND+-48.31182&FORMAT=csv&MAXREC=10000,200,d3e4fd12a5b41b5fc4a5dcbae595e755a98432b930da0f9a4833280d964a674a,,"INFO name=""QUERY_STATUS"" value=""ERROR"">UsageFault: BAD_REQUEST: ORA-00904: &quot;DEC&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+lineswide_survey,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_line_features_spe_line_features_wide_survey+WHERE+ra+BETWEEN+62.81265+AND+62.81728+AND+dec+BETWEEN+-48.31483+AND+-48.31182&FORMAT=csv&MAXREC=10000,200,d3e4fd12a5b41b5fc4a5dcbae595e755a98432b930da0f9a4833280d964a674a,,"INFO name=""QUERY_STATUS"" value=""ERROR"">UsageFault: BAD_REQUEST: ORA-00904: &quot;DEC&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+galwide_survey,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+%2A+FROM+euclid_dr1_spectro_z_spe_galaxy_candidates_wide_survey+WHERE+ra+BETWEEN+62.81265+AND+62.81728+AND+dec+BETWEEN+-48.31483+AND+-48.31182&FORMAT=csv&MAXREC=10000,200,d3e4fd12a5b41b5fc4a5dcbae595e755a98432b930da0f9a4833280d964a674a,,"INFO name=""QUERY_STATUS"" value=""ERROR"">UsageFault: BAD_REQUEST: ORA-00904: &quot;DEC&quot;: invalid identifier
+
+</INFO>
+  </RESOURCE>
+</VOTABLE>
+"

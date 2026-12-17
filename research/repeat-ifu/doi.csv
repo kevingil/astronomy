@@ -1,0 +1,5 @@
+service,url,utc,status,sha,bytes,error
+doi,https://api.datacite.org/dois/10.17909/9z3n-8k88,2026-12-17T01:22:35.413277+00:00,200,e409d3b7ec474e8da0aff2753f46ab801319c420ea557321ad8db0a996367389,3162,
+datamast,https://doi.org/10.17909/9z3n-8k88,2026-12-17T01:22:35.414945+00:00,200,ffd21cfe774f18a59098fb5f274c6544f0e39250ebcaa689ca8a80fb3226ba71,15064,
+extra-dois,https://api.datacite.org/dois?query=J0224-4711&page%5Bsize%5D=60,2026-12-17T01:22:35.416438+00:00,200,b41949ab03b0fca5588dad3c260982407a90aae89dcf571280fa86bdf06803b1,18027,
+author-dois,https://api.datacite.org/dois?query=creators.name%3A%22Prieto-Jim%C3%A9nez%22&page%5Bsize%5D=60,2026-12-17T01:22:36.226448+00:00,200,3ed6a5b283b52332cdf8b9fbfc2e990d3a7e5abfc542b26debd9413f70b5bcde,161398,

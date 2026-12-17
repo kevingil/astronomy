@@ -1,0 +1,7 @@
+file,url,status,sha,md5,size,ext,error
+GS2012BQ059-15.fits,https://archive.gemini.edu/file/GS2012BQ059-15.fits,200,76be66f35fb46b4311c5fa1fa715e7a317cf6011170ce0f36ee3d5d86b6a8067,f210c8aedc5c67d22c728b58e7c87f17,23040,PRIMARY MDF,
+GS2012BQ059-16.fits,https://archive.gemini.edu/file/GS2012BQ059-16.fits,404,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,,,,HTTPError('404 Client Error: Not Found for url: https://archive.gemini.edu/file/GS2012BQ059-16.fits')
+S20130828S0139.fits,https://archive.gemini.edu/file/S20130828S0139.fits,200,ae0d5ab275b6d8548e4d6413303762158a6950ceb764a7c0f8ebd5771d64c4b0,3a4013e354ea2dfe4ababe1a0db83d84,29246400,PRIMARY   ,
+S20130828S0142.fits,https://archive.gemini.edu/file/S20130828S0142.fits,200,5b1c4ac9902222afaf9b260fa22c806417b3a3d1823b9a5309ae83a1d753a16f,1fb8d45114ea7f6a8aa485ceab637bcc,29246400,PRIMARY   ,
+S20131107S0102.fits,https://archive.gemini.edu/file/S20131107S0102.fits,200,67f726381f1dcee0ba4e09c7d2de15ad2f3dceb61e35655222a328f6351a370c,1abefb593a66bc803fdb7e9c4f82e17f,29246400,PRIMARY   ,
+S20131107S0107.fits,https://archive.gemini.edu/file/S20131107S0107.fits,200,a9720f6f3573111c8df124b50373c4e1dbc31e27e34f186305f638c1dbdfe221,5957c9555281384b64439a7b6fb729ac,29246400,PRIMARY   ,

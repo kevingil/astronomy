@@ -1,0 +1,5 @@
+key,url,status,sha,error
+inspire-extra0,https://inspirehep.net/api/literature?q=fulltext+%22UVISTA-Y-003%22+and+fulltext+%22JWST%22&fields=titles%2Carxiv_eprints%2Cdois&size=90,200,650f68f8c501a46b33adbf01e233d86fe307fad58a1d1534f6d56f426559510d,
+inspire-extra1,https://inspirehep.net/api/literature?q=fulltext+%226480%22+and+fulltext+%22F410M%22+and+fulltext+%22COSMOS%22&fields=titles%2Carxiv_eprints%2Cdois&size=90,200,358fb998031b7cd71f19cf14ce6e4c4421fec24a627fa5a9b28e71767ba8a8b3,
+inspire-extra2,https://inspirehep.net/api/literature?q=fulltext+%226036%22+and+fulltext+%22F410M%22+and+fulltext+%22grism%22&fields=titles%2Carxiv_eprints%2Cdois&size=90,200,fd0300d06d66a0495fcde4c84d4ef94a4083c7af27a03ff7ec35384a826cf85b,
+inspire-extra3,https://inspirehep.net/api/literature?q=fulltext+%227.075%22+and+fulltext+%22COSMOS%22+and+fulltext+%22JWST%22&fields=titles%2Carxiv_eprints%2Cdois&size=90,200,2766973d1dde3db94d272e2ac13a41c69040f0dee7525c38ee920560bf6a947e,

@@ -1,0 +1,7 @@
+key,url,status,size,sha,error
+ls-dr11.fits,https://www.legacysurvey.org/viewer/fits-cutout?ra=91.902785&dec=-44.80555&size=240&pixscale=0.2&layer=ls-dr11&bands=griz,200,924480,1ee21c49349e1a48cebcf0430dd1f8364f562c67893f9f491073c97499376320,
+ls-dr11.json,https://www.legacysurvey.org/viewer/cat.json?ralo=91.890785&rahi=91.914785&declo=-44.81455&dechi=-44.796549999999996&layer=ls-dr11,200,265920,8bbf324aea2da9144203db4b0eac4ce8ed2182338b584a01f0b7b2254a64bcaf,
+ls-dr10.fits,https://www.legacysurvey.org/viewer/fits-cutout?ra=91.902785&dec=-44.80555&size=240&pixscale=0.2&layer=ls-dr10&bands=griz,200,924480,251e90b09045df03e01a7b558166b79433a74f97bd4db6f3fc86778afff6e563,
+ls-dr10.json,https://www.legacysurvey.org/viewer/cat.json?ralo=91.890785&rahi=91.914785&declo=-44.81455&dechi=-44.796549999999996&layer=ls-dr10,200,265931,dc5ec6b7988ebc0b833492dc01b7cbb77f296f568fd1ae7ad7578edf12f4f82d,
+hst.csv,https://hst.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+%2A+FROM+hst.observation+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2C91.902785%2C-44.80555%29%2Cs_region%29,400,587,,400 Client Error: Bad Request for url: https://hst.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+%2A+FROM
+jwst.csv,https://jwst.esac.esa.int/server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+100+%2A+FROM+jwst.observation+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2C91.902785%2C-44.80555%29%2Cs_region%29,200,9130,32d8148fe0736bb97c0bdbd9159aa3d00ba0c7ce535e8296b78e6742a0bdf1ca,

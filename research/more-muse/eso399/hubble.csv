@@ -1,0 +1,4 @@
+name,url,hdr,start,size,sha,error
+hst_15444_d6_acs_wfc_f814w_jdrwd6_drc.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/hst_15444_d6_acs_wfc_f814w_jdrwd6_drc.fits,dc8ed6155258782e4970b782b2e19d2a44c51ca382e00c54d894cc2b069df5f1,54006876,16321760,9328563eaaaa732ee8ff52edd5a9ddccc699513f3c70d7c2aafbe8c2173f6c5c,
+hst_15444_d6_acs_wfc_f814w_jdrwd6_point-cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/hst_15444_d6_acs_wfc_f814w_jdrwd6_point-cat.ecsv,,0,1558254,68cceac6b6f9e93a4210a092e8aab2732f649fda50c50c235a855e0815f0a50b,
+hst_15444_d6_acs_wfc_f814w_jdrwd6_segment-cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/hst_15444_d6_acs_wfc_f814w_jdrwd6_segment-cat.ecsv,,0,1498943,d6e00b0d64b3ed668ac7ff9fddb632d33a129ea3fd9e018e319418bc32483082,

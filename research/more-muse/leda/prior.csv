@@ -1,0 +1,8 @@
+service,url,status,sha,error
+arxiv,https://export.arxiv.org/api/query?search_query=all%3A%22FCC+224%22+OR+all%3A%22FCC224%22+OR+all%3A%22LEDA+74840%22&max_results=60,200,8af5fd0e3d3dff34e56ce1828a946a3579c6623994d9ece40dd215af35124b48,
+inspire0,https://inspirehep.net/api/literature?q=%28fulltext+%22FCC+224%22+OR+fulltext+%22FCC224%22%29+AND+fulltext+%22MUSE%22&fields=titles%2Carxiv_eprints&size=100,200,ed9e30bcfc8ce4ca20ff2e7ad8f3eda798cacabd80d19de9d2663cb5abff757a,
+inspire1,https://inspirehep.net/api/literature?q=fulltext+%22114.27CM%22&fields=titles%2Carxiv_eprints&size=100,200,9f0ab38f2b78f32ede22e7b4c286d17942770cc6d982c1477d7d3595f15a04af,
+inspire2,https://inspirehep.net/api/literature?q=%28fulltext+%22FCC+224%22+OR+fulltext+%22FCC224%22%29+AND+%28fulltext+%220.810%22+OR+fulltext+%220.813%22%29&fields=titles%2Carxiv_eprints&size=100,200,cc6f5e0f9b057658d73b30547cdb0787cbe5930543eefef1eaad2e17d4f000eb,
+NED,https://ned.ipac.caltech.edu/cgi-bin/objsearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000.0&lon=54.888037d&lat=-31.792548d&radius=0.4&of=xml_main,200,23cc90cf303783f8f2f08837d8786c8ab1fc0eaeb59654378ac7eea2f40abc33,
+SIM,https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+main_id%2Cra%2Cdec%2Cotype%2Crvz_redshift%2Crvz_bibcode+FROM+basic+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C54.888037%2C-31.792548%2C0.0065%29%29&FORMAT=csv,200,f30f80540ff1668400c03b28c833e9ce7e307f1aa851508ffe1897b28b3df773,
+openalex,https://api.openalex.org/works?search=%28%22FCC+224%22+OR+%22FCC224%22%29+AND+%22MUSE%22&per_page=50&select=title%2Cdoi%2Cid,200,5c93fbb970963461bf09aab96c0d9a8f212e52457e1891d45e79930437d07dc2,

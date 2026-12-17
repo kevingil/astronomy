@@ -1,4 +1,6 @@
-# X-ray leads to revisit
+# X-ray follow-up
+
+[Targeted results for the four X-ray positions](../review/ten/) supersede the initial tasks below.
 
 [← Research](../) · [Positions and decisions](../cases.csv) · [Chandra archive](https://cda.harvard.edu/chaser/)
 

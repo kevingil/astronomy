@@ -1,0 +1,9 @@
+key,url,status,sha,n,error
+gmos,https://inspirehep.net/api/literature?q=fulltext+%22GS-2017B-Q-48%22&fields=titles%2Carxiv_eprints&size=100,200,e9ef651595621f66569788c058972e928f1b017b9f635d5a711858c6b6cd893a,0,
+field,https://inspirehep.net/api/literature?q=fulltext+%220411-4819%22+AND+%28fulltext+%22Gemini%22+OR+fulltext+%22GMOS%22%29&fields=titles%2Carxiv_eprints&size=100,200,0f3f7de4d1b604895ca5bb6d218055abec331c8e338f06e8ec71f2b1813cd758,0,
+coord,https://inspirehep.net/api/literature?q=fulltext+%2204%3A11%3A12.76%22+OR+fulltext+%22041112.76%22+OR+fulltext+%2262.803176%22&fields=titles%2Carxiv_eprints&size=100,200,3de5b82cab078cc14c210d1f1b3705a1cf756d9fa81500c9d240d7e4943275f0,0,
+legacy,https://inspirehep.net/api/literature?q=fulltext+%22041112.80-481900%22+OR+fulltext+%220626m482-10246%22+OR+fulltext+%22171821_236%22&fields=titles%2Carxiv_eprints&size=100,200,255e1af5852fdaba14d687b2d1a20da766662a0b5a85ef417913b18d770119c8,0,
+openalex,https://api.openalex.org/works?search=%22SPT-CL+J0411-4819%22&select=id%2Ctitle%2Cdoi&per_page=70,429,f092fa5da19ee602f0ec3a4ab67a961d9be67507fd8361dea27e43acac8fcbf4,,429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=%22SPT-CL+J0411-4819%22&select=id%2Ctitle%2Cdoi&per_page=70
+arxiv,https://export.arxiv.org/api/query?search_query=all%3A%22J0411-4819%22&max_results=60,200,07a6cecdc9124f770754f4b061187b65cbdba08d1a594f5892a50eabb238d36e,1,
+lens,https://arxiv.org/pdf/2603.18376,200,b3daecb5fe319b02ef3b8358ee1a5bb25f75b6b74e83fe2c16d65e5805c24774,2,
+telbib,https://telbib.eso.org/?programid=116.28YT,200,8ad79785a263932c2e3221801e9e13cf0cc7add699ff6aaf1c7a92142b7e83de,4,

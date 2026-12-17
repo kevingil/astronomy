@@ -1,0 +1,4 @@
+doi,url,sha,name,size,checksum,download
+10.5281/zenodo.23681178,https://zenodo.org/api/records/23681178,e6da98c2149478138f3e231211d8f8c8ea9ae699d0158622899f3f51deaf4532,golden_lens_catalogue.csv,87373,md5:a5244cdf3376c8c4d0b8908a47f4b310,https://zenodo.org/api/records/23681178/files/golden_lens_catalogue.csv/content
+10.5281/zenodo.23681178,https://zenodo.org/api/records/23681178,e6da98c2149478138f3e231211d8f8c8ea9ae699d0158622899f3f51deaf4532,sis_sb1_inference.hdf5,7206144,md5:6de75a17609297684437e195769ed6e6,https://zenodo.org/api/records/23681178/files/sis_sb1_inference.hdf5/content
+10.5281/zenodo.23681178,https://zenodo.org/api/records/23681178,e6da98c2149478138f3e231211d8f8c8ea9ae699d0158622899f3f51deaf4532,golden_lens_models.tar.gz,7217339,md5:29a5114816c178991838b9eec693ce5d,https://zenodo.org/api/records/23681178/files/golden_lens_models.tar.gz/content

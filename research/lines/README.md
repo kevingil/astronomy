@@ -1,6 +1,6 @@
 # Four repeat signals with ambiguous distances
 
-[← Research](../) · [Decision history](../REGISTER.md#reopen) · [ESO archive](https://archive.eso.org/scienceportal/home)
+[← Research](../) · [Targeted follow-up](../review/ten/) · [Decision history](../REGISTER.md#shelved) · [ESO archive](https://archive.eso.org/scienceportal/home)
 
 A repeated wavelength establishes neither its atomic identification nor the distance. Coordinates below are ICRS degrees. Keep all viable transitions until an independent line, a resolved profile or a continuum break discriminates among them.
 

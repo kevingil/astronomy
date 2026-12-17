@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 HEASARC_TAP = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap"
 VIZIER_TAP = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap"
 # CDS Strasbourg is degraded since 2026-12-07 (security incident); use the CfA mirror.
-# Fallback: https://simbad.idia.ac.za/simbad/sim-tap
+SIMBAD_FALLBACK = "https://simbad.idia.ac.za/simbad/sim-tap"
 SIMBAD_TAP = "https://simbad.cfa.harvard.edu/simbad/sim-tap"
 GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap"
 

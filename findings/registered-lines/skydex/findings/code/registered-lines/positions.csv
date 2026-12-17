@@ -1,0 +1,5 @@
+name,ra,dec,NED_within_1arcsec,NED_nearest_arcsec,SIMBAD_count,SIMBAD_nearest_arcsec,VizieR_GaiaDR3_count,VizieR_GaiaDR3_nearest_arcsec,Xray_18arcsec,SIMBAD_nearest_id,NED_nearest_id,NED_nearest_z
+E0489,150.087085,2.30592,0,2.844,39,2.52596,0,,,[NHM2017] 32486,COSMOS 1997631,0.6
+J0148 7382.5 Å,27.170135,6.01673,0,10.425,0,,1,8.014,,,[KLM2026] J0148 14480,6.042
+H in SN Nancy field,209.599807,-3.045109,0,8.649,0,,1,8.858,,,SN 2026ngr,0.95
+J0100 southwest 7421 Å,15.02924347,28.05763985,0,4.82,0,,1,9.469,,,[KLM2026] J0100 15847,6.425

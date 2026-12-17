@@ -1,0 +1,3 @@
+name,url,start,n,sha
+jw02078003001_02101_00006_nrcalong_bsub.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw02078003001_02101_00006_nrcalong_bsub.fits,100653888,172032,e4bda01b458320ae8eb2fb53975f1db990175ca7784a7201546f4baccfb3b74d
+jw02078003001_02101_00006_nrcalong_cal.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw02078003001_02101_00006_nrcalong_cal.fits,55452288,172032,3f37d5d20808400edd20a71394e990397b4172f351a9cc7ec2c1c1bad2d1ed6d

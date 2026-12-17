@@ -1,0 +1,12 @@
+target,ra,dec,source
+GS347 peak 0,53.08013709,-27.86721649,../gs347/tests.csv
+GS347 peak 1,53.07787477,-27.86388315,../gs347/tests.csv
+GS347 peak 2,53.07611517,-27.86543868,../gs347/tests.csv
+FCC 224 peak 0,54.88555316,-31.79499242,../more-muse/leda/tests.csv
+FCC 224 peak 1,54.8856839,-31.79465909,../more-muse/leda/tests.csv
+FCC 224 peak 2,54.88725264,-31.79321466,../more-muse/leda/tests.csv
+FCC 224 peak 4,54.88633756,-31.79332577,../more-muse/leda/tests.csv
+FCC 224 peak 6,54.8899979,-31.79388132,../more-muse/leda/tests.csv
+UDS16442 field center,34.336700000006104,-5.221070000003199,../ab/alma/alma.csv
+UDS28473 field center,34.42238200001769,-5.181044500002704,../ab/alma/alma.csv
+P184+01 field center,184.3389333333333,1.528463888888889,../repeat-ifu/observations.csv

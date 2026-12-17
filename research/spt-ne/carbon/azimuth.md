@@ -1,0 +1,3 @@
+# Direction check
+
+The 2″ position and angle have already been inspected. Compare it with the full ring in 5° steps and compare medians over radii 1.6″, 2.0″ and 2.4″. Zero is north and 90° is west. Use the same signed continuum-subtracted amplitudes and local sky annulus as in the tail measurement. Use the control-position scatter of the median of each set of blocks from that measurement for normalization. Combine the three line groups with equal weights after normalization. Compare the resulting ranks, without treating the 72 orientations or the three apertures as independent. Show results with and without C IV. Test whether the VIS image and the spectral profiles pick out the same part of the ring.

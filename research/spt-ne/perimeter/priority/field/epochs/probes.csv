@@ -1,0 +1,15 @@
+k,url,status,n,sha,snippet,err
+VIS_STA_CATALOGdr1_r1,https://eas.esac.esa.int/sas-dd/data?TAPCLIENT=ASTROQUERY&RELEASE=dr1_r1&FILE_NAME=EUC_VIS_SWL-CAT-000-000000-0000000__20250608T031818.980599Z.fits&RETRIEVAL_TYPE=FILE,401,1700,1d0eee69eee0db14de98e2a4b619778d07c21f8089633d14b3445f8dd70aacc5,"<html>
+<head>
+<meta http-equiv=""Content-Type"" content=""text/html; charset=UTF-8"" />
+<style type=""tex",
+VIS_STA_CATALOGdr1,https://eas.esac.esa.int/sas-dd/data?TAPCLIENT=ASTROQUERY&RELEASE=dr1&FILE_NAME=EUC_VIS_SWL-CAT-000-000000-0000000__20250608T031818.980599Z.fits&RETRIEVAL_TYPE=FILE,206,57600,bd9b8c6304fa88563daa911bdd0d189aeb1ebc6d12fcfa92304dcb8ec73b62e0,SIMPLE  =                    T / This is a FITS file                            BITPIX  =           ,
+VIS_STA_CATALOGirsa,https://irsacloud.ipac.caltech.edu/ibe/data/euclid/dr1/VIS_STA_CATALOG/3189/EUC_VIS_SWL-CAT-000-000000-0000000__20250608T031818.980599Z.fits,404,360,804f78032d456c67795ef8b8ef39cd333030de8153f5e8d6ce61f9659a25191d,"<?xml version=""1.0"" encoding=""UTF-8""?>
+<Error><Code>NoSuchKey</Code><Message>The specified key does ",
+VIS_CAL_CATALOGdr1_r1,https://eas.esac.esa.int/sas-dd/data?TAPCLIENT=ASTROQUERY&RELEASE=dr1_r1&FILE_NAME=EUC_VIS_SWL-CAT-003607-00-1-0000000__20250609T034529.374330Z.fits&RETRIEVAL_TYPE=FILE,401,1701,c38346af0a426c1a01dedd3e945461d0766b545d6044ddc030b50cec52ef927a,"<html>
+<head>
+<meta http-equiv=""Content-Type"" content=""text/html; charset=UTF-8"" />
+<style type=""tex",
+VIS_CAL_CATALOGdr1,https://eas.esac.esa.int/sas-dd/data?TAPCLIENT=ASTROQUERY&RELEASE=dr1&FILE_NAME=EUC_VIS_SWL-CAT-003607-00-1-0000000__20250609T034529.374330Z.fits&RETRIEVAL_TYPE=FILE,206,57600,70c91a0a46db3bcf7f2abe595e03877727ee56bdfeb26439d99e2d96e0e373e5,SIMPLE  =                    T / This is a FITS file                            BITPIX  =           ,
+VIS_CAL_CATALOGirsa,https://irsacloud.ipac.caltech.edu/ibe/data/euclid/dr1/VIS_CAL_CATALOG/3607/EUC_VIS_SWL-CAT-003607-00-1-0000000__20250609T034529.374330Z.fits,404,361,04c2adc32c31ef096ef0b44cb5c1e93ac8ba3e3d69fadf4ac64d2ae4336ce5a6,"<?xml version=""1.0"" encoding=""UTF-8""?>
+<Error><Code>NoSuchKey</Code><Message>The specified key does ",

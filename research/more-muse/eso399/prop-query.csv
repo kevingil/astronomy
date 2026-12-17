@@ -1,0 +1,2 @@
+key,url,status,sha
+props,https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+100+prog_id%2Cprog_title%2Cobject%2Cins_mode%2Cdp_id+FROM+dbo.raw+WHERE+object+IN+%28%27ESO+399-20%27%2C%27BID-1063%27%29+AND+instrument%3D%27MUSE%27&FORMAT=csv&MAXREC=10000,200,988d207d361d71ab22cf992321340efa5f8fefac25bf2a1a53bc6326f2dd10ad

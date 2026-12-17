@@ -1,0 +1,3 @@
+service,url,utc,status,sha,bytes,error
+marshall,https://zenodo.org/api/records/18804909/files/AGN_MMarshall.pdf/content,2026-12-17T01:22:12.004612+00:00,200,5e92ad6d5bbab6e729c923b00ec5389c7f77a7589daf9864230bbb212754a101,7671540,
+prieto,https://api.openalex.org/works?filter=author.id%3AA5124887746&per_page=50&select=title%2Cdoi%2Cid,2026-12-17T01:22:20.078132+00:00,200,5fa90b810c4354f9852a329e7b85ddc958eeb8bb246876f6f78163ac84989441,3744,

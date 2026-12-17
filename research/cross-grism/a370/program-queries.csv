@@ -1,0 +1,9 @@
+key,url,status,sha,total,error
+ins0,https://inspirehep.net/api/literature?q=title+MAGNIF+and+%28title+JWST+or+title+galaxies+or+title+grism%29&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,bbd547d8c1c55f9a40cd24643672d894286f150db57e734c69491bb9db35a411,0,
+ins1,https://inspirehep.net/api/literature?q=fulltext+%223538%22+and+fulltext+%22Abell+370%22+and+fulltext+%22grism%22+and+date+%3E+2024-01-01&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,bfbf9e822f877cea06d35076adda6574099a478bfe85d70fbbdc34902fefea26,3,
+ins2,https://inspirehep.net/api/literature?q=fulltext+%22A370%22+and+fulltext+%22F300M%22+and+fulltext+%22grism%22+and+date+%3E+2024-01-01&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,c18c56945e1364855ea19a9ce7985202097f521c728627290b4be9290ba6b175,4,
+data0,https://api.datacite.org/dois?query=%22MAGNIF%22+AND+%28%22NIRCam%22+OR+%22grism%22%29&page%5Bsize%5D=100,200,4b9dac4aa4ab3373afa8eab6d3dd25341cee5d546181a07831d7550411b8e52d,4,
+zen0,https://zenodo.org/api/records?q=%22MAGNIF%22+AND+%28%22NIRCam%22+OR+%22grism%22%29&size=30,400,8105c5098c3b8051ed4e35cc510a7c4af8dcca8edb46986c9a37ba5469c6985c,,400 Client Error: Bad Request for url: https://zenodo.org/api/records?q=%22MAGNIF%22+AND+%28%22NIRCam%22+OR+%22grism%22%29&si
+data1,https://api.datacite.org/dois?query=%22Abell+370%22+AND+%28%22grism%22+OR+%22WFSS%22%29&page%5Bsize%5D=100,200,a6f4f5411fd2b674cb18e3b516e2bbed9139b054ab2398fa16948fb1a0befeb6,2,
+zen1,https://zenodo.org/api/records?q=%22Abell+370%22+AND+%28%22grism%22+OR+%22WFSS%22%29&size=30,400,8105c5098c3b8051ed4e35cc510a7c4af8dcca8edb46986c9a37ba5469c6985c,,400 Client Error: Bad Request for url: https://zenodo.org/api/records?q=%22Abell+370%22+AND+%28%22grism%22+OR+%22WFSS%22%29&s
+stsci3538,https://www.stsci.edu/jwst-program-info/download/jwst/pdf/3538/,200,3d4760437b53c00fd3054ea1662061dcb4f6bc90b44d6135b0eabb4114f68f80,,

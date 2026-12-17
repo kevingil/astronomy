@@ -1,0 +1,6 @@
+query,url,status,sha,result
+cone,https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Cone%22%2C+%22params%22%3A+%7B%22ra%22%3A+62.8170103%2C+%22dec%22%3A+-48.3168455%2C+%22radius%22%3A+0.0025%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+1500%2C+%22page%22%3A+1%7D,200,ddbe3dd4f590a35cb2e4c75beea52495f14f8af09276b4a467b3beac7114c38e,COMPLETE 23 
+GS2012BQ059*,https://archive.gemini.edu/jsonfilelist/GS2012BQ059*/,200,7639c2162de7bab3085e1658bf73c326c4d7fd758ca6dd6fa1633edd6eb6b02f,"500 [{'name': '00aug02_001.fits', 'filename': '00aug02_001.fits.bz2', 'pat []"
+GS2012BQ059-16*,https://archive.gemini.edu/jsonfilelist/GS2012BQ059-16*/,200,7639c2162de7bab3085e1658bf73c326c4d7fd758ca6dd6fa1633edd6eb6b02f,"500 [{'name': '00aug02_001.fits', 'filename': '00aug02_001.fits.bz2', 'pat []"
+mask,https://archive.gemini.edu/jsonfilelist/GS-2012B-Q-59/mask/,200,676bfcc0778b8c38ff23c2079b5b798185727fffffd185fc4a68277a74f216ed,"408 [{'name': 'GS2012BQ059-01.fits', 'filename': 'GS2012BQ059-01.fits.bz2' []"
+masks,https://archive.gemini.edu/jsonfilelist/GS-2012B-Q-59/masks/,200,676bfcc0778b8c38ff23c2079b5b798185727fffffd185fc4a68277a74f216ed,"408 [{'name': 'GS2012BQ059-01.fits', 'filename': 'GS2012BQ059-01.fits.bz2' []"

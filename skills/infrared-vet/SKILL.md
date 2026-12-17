@@ -5,6 +5,8 @@ description: Test a proposed infrared counterpart at a fixed sky coordinate with
 
 # Check an infrared counterpart
 
+For an existing shortlist, start with [finding-review](../finding-review/SKILL.md). Claim one related group, follow its recorded next test and return evidence to the coordinator. Keep the search footprint fixed.
+
 Start with a position, coordinate frame, epoch, confidence region and a claim to test. Accept a catalog entry or coordinates from any discovery method. Ask which signal could plausibly be blended or missing. Keep the result useful when no source is detected.
 
 1. **Write the test before inspecting new pixels.** Freeze the primary position, surveys, bands, significance criteria, quality masks, sky estimator and control sampling. Log any previous search or offset. Register additional trial positions as secondary. Keep a record of the actual order of decisions.

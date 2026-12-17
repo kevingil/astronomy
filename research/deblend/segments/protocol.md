@@ -1,0 +1,9 @@
+# Spectra inside single Euclid segments
+
+This search reuses MUSE visits with prior exposure to both groups. It tests a different set of image positions. Use the same signed line templates, thresholds and replication requirements as the previous joint search in ../testlines.py. Use all three families, both signs, and include the primary peaks for comparison. Scan the northeast and adjoining southwest field separately.
+
+In deep VIS, subtract the 5 pixel smoothing from the 0.8 pixel smoothing. Select maxima in a 5 by 5 neighborhood exceeding 4.5 field scatter units. In each nonempty deep segment reflect this map about the brightest selected peak. Add positive residual peaks above 7 original field scatters where direct contrast is at least 3. Use the ±46 pixel box for the reflection search and exclude candidates within 3.5 pixels of a previous selection. Primary and secondary refer to peaks within the same segmentation label. A long, branched cluster segment can contain many previously cataloged galaxies.
+
+Evaluate positions inside ±36.5″ with at least 1.86″ nominal clearance on each 6600 Å coverage mask. This uses only finite pixels for coverage. Extract with the prior spatial fit, channel normalization and masks. Include neighboring light within the earlier 2.4″ fit cutoff. Flag secondary peaks at least 0.4″ from the brightest peak in a segment. Check positive repeats there against Legacy DR11, the previous search and line maps, including alignments too close to the catalog for the prior 0.65″ triage. Count negative repeats. Repeated detections at different positions can share flux. Evaluate the earlier 242 signal as a recovery check.
+
+Run selection, then early spectra, then freeze code and predictions before late spectra. No new observation dates or independent discovery priority follow from reanalysis.

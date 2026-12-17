@@ -1,0 +1,5 @@
+key,url,status,sha,n,error
+sim,https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+main_id%2Cra%2Cdec%2Cotype%2Crvz_redshift+FROM+basic+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C62.8146%2C-48.31251%2C0.004%29%29,200,c2c9d997a05a9e726ac9638e07359e874891f2c533848f99b35330f49313beb2,1,
+ned,https://ned.ipac.caltech.edu/cgi-bin/objsearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000.0&lon=62.8146d&lat=-48.31251d&radius=0.23&of=xml_main,503,5764fed31b533e202f88d735a531f70a4ee3f66bb856afa4277872a758e6b578,,503 Server Error: Service Unavailable for url: https://ned.ipac.caltech.edu/cgi-bin/objsearch?search_type=Near+Position+Search&i
+viz-host,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-c=62.8138315+-48.3104909&-c.rs=2.5&-out.add=_r%2C_RAJ%2C_DEJ&-out.max=30,,,,Response ended prematurely
+viz-tip,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-c=62.81524+-48.31398&-c.rs=3&-out.add=_r%2C_RAJ%2C_DEJ&-out.max=30,,,,Response ended prematurely

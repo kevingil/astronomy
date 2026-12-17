@@ -1,0 +1,6 @@
+name,query,url,bytes
+J0224m4711-25,https://almascience.eso.org/datalink/sync?ID=uid%3A%2F%2FA001%2FX2df7%2FX549.source.J0224m4711.spw.25,https://almascience.eso.org/dataPortal/member.uid___A001_X2df7_X549.J0224m4711_sci.spw25.cube.I.pbcor.fits,984985920
+J0224m4711-27,https://almascience.eso.org/datalink/sync?ID=uid%3A%2F%2FA001%2FX2df7%2FX549.source.J0224m4711.spw.27,https://almascience.eso.org/dataPortal/member.uid___A001_X2df7_X549.J0224m4711_sci.spw27.cube.I.pbcor.fits,984985920
+J0224-4711-27,https://almascience.eso.org/datalink/sync?ID=uid%3A%2F%2FA001%2FX136d%2FX58.source.J0224-4711.spw.27,https://almascience.eso.org/dataPortal/member.uid___A001_X136d_X58.J0224-4711_sci.spw27.cube.I.pbcor.fits,337285440
+J0224-4711-25,https://almascience.eso.org/datalink/sync?ID=uid%3A%2F%2FA001%2FX1590%2FX15b8.source.J0224-4711.spw.25,https://almascience.eso.org/dataPortal/member.uid___A001_X1590_X15b8.J0224-4711_sci.spw25.cube.I.pbcor.fits,7985980800
+J0224-4711-27,https://almascience.eso.org/datalink/sync?ID=uid%3A%2F%2FA001%2FX1590%2FX15b8.source.J0224-4711.spw.27,https://almascience.eso.org/dataPortal/member.uid___A001_X1590_X15b8.J0224-4711_sci.spw27.cube.I.pbcor.fits,7985980800
