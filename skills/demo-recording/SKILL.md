@@ -11,7 +11,7 @@ Read the finding and its measurement table first. Use [finding-review](../findin
 
 1. Identify the full movie and any excerpts. Record their durations, the requested changes and the shots to preserve. For revisions, inspect the existing frames at the cuts. Reuse approved footage when possible.
 2. Write the question a first-time viewer would ask. Sketch the sequence from the initial impression through the new observation and measurement to the proposed explanation. Read only the headlines. They should tell that story.
-3. For a square social video, start with a 1–2 second hold on the opening question, then zoom for about 3 seconds. Keep the question readable through the zoom. Adjust the hold separately from the zoom speed. Let the next heading take over as the camera settles.
+3. For a square social video, start with a two-second hold on the opening question, then zoom for about 3 seconds. Keep the question readable through the zoom. Adjust the hold separately from the zoom speed. Let the next heading take over as the camera settles.
 
 ## Write for a phone screen
 
@@ -19,19 +19,19 @@ Read the finding and its measurement table first. Use [finding-review](../findin
 - At 1080 × 1080, start with 60–64 px headlines and 32–35 px regular captions. Keep captions to one or two short lines. Leave space around the image, pointers and plot. Check at 360 px before increasing the type size.
 - Name the telescope and instrument in plain language when the data source changes. Show the original image first, then fade in the registered overlay. Say what its color represents. Keep each source's color consistent through the chart and illustration.
 - Label measurements by signal. For example, a gas redshift near a faint spot does not establish that spot's stellar redshift. Preserve the reported precision. Distinguish measured redshifts from estimated travel times. A difference in arrival or emission times alone is not a physical separation.
-- For a possible alignment, dissolve from the evidence into the aligned view. Move the camera around fixed 3D positions. Use small background galaxies for parallax. Mark the model as illustrative and show which features are hypothetical in the accompanying text. Avoid lensing arcs without evidence for lensing.
+- For a possible alignment, dissolve from the evidence into the aligned view. Move the camera around fixed 3D positions. Use small background galaxies for parallax. Let the motion show the change of angle. Save the conclusion for the final view and qualify a proposed interpretation there. Mark the model as illustrative and show which features are hypothetical in the accompanying text. Avoid lensing arcs without evidence for lensing.
 
 ## Review and deliver
 
 Use FFmpeg and FFprobe to check the encoded files. Inspect the opening, middle of each transition, settled chart, first model frame and ending at phone size. Check for overlapping titles, truncated labels, markers over text, and sudden jumps. Compare approved sections using decoded frames when claiming an exact match.
 
-The [SPT J0411 example](../../findings/spt0411-pair/) uses a 1.5-second hold, a catalog zoom, a close-up, the MUSE gas overlay, the two redshifts and a direct transition to the aligned view. From the repo root, check the full cut, GIF and excerpt together with
+The [SPT J0411 example](../../findings/spt0411-pair/) uses a two-second hold, a catalog zoom, a close-up, the MUSE gas overlay, the two redshifts and a direct transition to the aligned view. From the repo root, check the full cut, GIF and excerpt together with
 
 ```sh
 project=findings/spt0411-pair
 python skills/demo-recording/scripts/check.py "$project/video/horologium.mp4" \
   --gif "$project/images/horologium.gif" --ending "$project/video/line-of-sight.mp4" \
-  --frames 0 1.5 4 6 12 19 24 27 31.5 32 37 43 --sheet /tmp/finding-review.png
+  --frames 0 2 3 6 13 21 28 34 36 41 44 49 --sheet /tmp/finding-review.png
 ```
 
 Update the duration, credits and links in the finding. Preserve a short edit list with times, source files and model choices for later revisions. Deliver the full MP4 first and label any excerpt with its duration. Report the checks you actually ran.

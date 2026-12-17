@@ -2,7 +2,7 @@
 
 In this patch of sky, the light from a brighter galaxy may have set out **nearly 900 million years earlier** than the glow beside it. From Earth the two appear so close that one Euclid catalog groups their light into a single entry.
 
-**[Watch the full 44-second video](video/horologium.mp4)** · [Download the GIF](images/horologium.gif) · [Share the image](images/horologium.png)
+**[Watch the full 50-second video](video/horologium.mp4)** · [Download the GIF](images/horologium.gif) · [Share the image](images/horologium.png)
 
 ![A zoom from Horologium reveals two peaks in one gold catalog outline. Comparing their light suggests a nearer faint galaxy and a more distant bright one.](images/horologium.gif)
 
@@ -33,10 +33,10 @@ The Euclid Q1 catalog positions are 0.777″ apart. The earlier stellar extracti
 
 ## Video credits
 
-The opening holds for 1.5 seconds before zooming in. The catalog outline appears at 0:05, the close-up at 0:11, the MUSE overlay at 0:17 and the redshift comparison at 0:24. The camera view starts at 0:32.
+The zoom begins after a two-second pause. The catalog outline appears at 0:05, the close-up at 0:12, the MUSE overlay at 0:19 and the redshift comparison at 0:27. The 3D view starts at 0:36.
 
 The sky view uses DSS2 Red (STScI via CDS) with enhanced stars and constellation lines from [D3-Celestial](https://github.com/ofrohn/d3-celestial). Close-ups use ESA Euclid VIS [imaging](../../research/spt-ne/imaging.csv) and the [DR1 segmentation map](../../research/spt-ne/perimeter/priority/field/seg-16553.fits). Blue highlights oxygen emission averaged over four ESO VLT/MUSE blocks from programme 116.28YT.001. Layer changes compare wavelengths. The bars illustrate estimated travel times.
 
-The [final 12 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxies lined up, then the camera swings to the side. The galaxies stay fixed in the model. Gold marks the brighter, likely more distant galaxy and blue marks the fainter, likely nearer one. The shapes, sizes, colors, spacing and surrounding galaxies are illustrative.
+The [final 14 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxies lined up, then the camera swings to the side. The galaxies stay fixed in the model. Gold marks the brighter, likely more distant galaxy and blue marks the fainter, likely nearer one. The shapes, sizes, colors, spacing and surrounding galaxies are illustrative.
 
 The videos, still and GIF belong to this investigation only. The separate SkyDex package is prepared for review and has not been submitted.
