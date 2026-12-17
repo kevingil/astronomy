@@ -1,0 +1,7 @@
+source,url,status,sha,bytes,count,error
+eso-zlists,https://archive.eso.org/tap_cat/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+500+table_name%2Cdescription+FROM+TAP_SCHEMA.tables+WHERE+LOWER%28description%29+LIKE+%27%25redshift%25%27+OR+LOWER%28description%29+LIKE+%27%25muse%25%27&FORMAT=csv&MAXREC=10000,400,d16ee5032ba9e47dbf74c49ab4c64fa7277c53de08efbde9c1a7a8698334e69d,564,,400 Client Error: Bad Request for url: https://archive.eso.org/tap_cat/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+500+table_name%2Cdescription+FROM+TAP_SCHEMA.t
+noir-zlists,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+500+table_name%2Cdescription+FROM+TAP_SCHEMA.tables+WHERE+LOWER%28description%29+LIKE+%27%25redshift%25%27+OR+lower%28table_name%29+LIKE+%27%25specz%25%27&FORMAT=csv&MAXREC=10000,200,18b2979ad5b9a56acc37633bc46fcebbfdbd6f3f67a04e4af1196ae1e33c0fa0,617,,"ot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+irsa-zlists,https://irsa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+500+table_name%2Cdescription+FROM+TAP_SCHEMA.tables+WHERE+LOWER%28description%29+LIKE+%27%25redshift%25%27&FORMAT=csv&MAXREC=10000,200,e73ef554d31bb21675a3dd2b06cd33b376db45d06e344c8ae74c4fb0b44c1e65,1444,15,

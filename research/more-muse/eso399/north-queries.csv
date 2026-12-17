@@ -1,0 +1,10 @@
+key,url,status,size,sha,error
+vizus,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-c=301.7411780996785+-34.54807022222222&-c.rs=1.1&-out.max=40&-out.add=_r%2C_RAJ%2C_DEJ,200,1270365,c546609835f0ac07b678438190281267e930f3b3bfcfc2a2638790977ae15482,
+vizfr,https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-c=301.7411780996785+-34.54807022222222&-c.rs=1.1&-out.max=40&-out.add=_r%2C_RAJ%2C_DEJ,404,4245,10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1,
+ned,https://ned.ipac.caltech.edu/cgi-bin/objsearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000.0&lon=301.7411780996785d&lat=-34.54807022222222d&radius=0.02&of=xml_main,200,4625,772aff8016de2ae7b99e3a07fbd74f2036d47e4398dd571d64dc894237926352,
+idents,https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+id+FROM+ident+JOIN+basic+ON+oidref%3Doid+WHERE+main_id%3D%27MCG-06-44-017%27&FORMAT=csv&MAXREC=3000,503,788,0c7624dc604f79f6125603d9a804c168507f0a01db24c4e91f3eec9cf3e44c04,
+refs,https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+DISTINCT+bibcode%2Ctitle+FROM+ref+JOIN+has_ref+ON+oidref%3Dref.oid+JOIN+basic+ON+basic.oid%3Doidbibref+WHERE+main_id%3D%27MCG-06-44-017%27&FORMAT=csv&MAXREC=3000,503,788,add013c8cd85a42b6e71036194ea41d5f987173476f99f159b9da87f2222b4ea,
+oa0,https://api.openalex.org/works?search=%22ESO+399-20%22+MUSE&select=title%2Cdoi%2Cpublication_year&per_page=50,429,833,bd6a4f01363998c3af46b30ee3b4df12af510d05e545be46702d84557a4f5efc,
+oa1,https://api.openalex.org/works?search=%22ESO+399-20%22+HII&select=title%2Cdoi%2Cpublication_year&per_page=50,429,833,5a57ee89189599057bf6229c961ea25299277bffc3a97b036bfe96b8b74f5056,
+oa2,https://api.openalex.org/works?search=%22ESO+399-20%22+ionized+gas&select=title%2Cdoi%2Cpublication_year&per_page=50,429,833,5a57ee89189599057bf6229c961ea25299277bffc3a97b036bfe96b8b74f5056,
+oa3,https://api.openalex.org/works?search=%22MCG-06-44-017%22+MUSE&select=title%2Cdoi%2Cpublication_year&per_page=50,429,833,5a57ee89189599057bf6229c961ea25299277bffc3a97b036bfe96b8b74f5056,

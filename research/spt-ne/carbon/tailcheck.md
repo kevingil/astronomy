@@ -1,0 +1,3 @@
+# Northwestern feature
+
+The optical image and first line profile both suggest light at a projected 2″ to the northwest. The following exploratory test uses those same data. At that offset apply the five-line fit and controls from [the central position](controls.md), including early and late groups. Inspect whether individual members of the doublet peak at the predicted wavelengths. Compare a continuous ridge in the Euclid image with the distribution of flux along the same diagonal. Sample fixed transverse profiles in 0.2″ steps from 0.4″ to 2.6″. Take the brightest pixel within 0.30″ of the axis and record its excess over the median in flanking strips at 0.45–0.75″ on either side. Shared images and overlapping apertures mean the counts are descriptive only.

@@ -1,0 +1,5 @@
+service,url,utc,status,sha,bytes,error
+zen0-retry,https://zenodo.org/api/records?q=%22J0224-4711%22&size=25,2026-12-17T01:20:58.096233+00:00,200,738a7c48b4916aa59a2a496072eb404a2e0ea2f20219899e0dd81b1612abf312,442,
+zen1-retry,https://zenodo.org/api/records?q=%22ASPIRE%22+AND+%22OIII%22&size=25,2026-12-17T01:20:58.097876+00:00,200,971cb1b5b233c3ec6cacacdc6ae84c3fc408fecb89178b1e40099e21dca21bd6,6827,
+zen2-retry,https://zenodo.org/api/records?q=%22J0224%22+AND+%22quasar%22&size=25,2026-12-17T01:20:58.099098+00:00,200,e5312f5ca7adaf08ddfb889bd46486e048767aeec57a5f0de0af4308d019affe,454,
+west-viz-repeat,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-c=36.109934+-47.191476&-c.rs=2.2&-out.max=80&-out.add=_r%2C_RAJ%2C_DEJ,2026-12-17T01:20:59.203259+00:00,,,,"HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=55)"

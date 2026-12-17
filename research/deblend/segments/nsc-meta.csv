@@ -1,0 +1,16 @@
+key,url,status,sha,n,error
+nsc_dr2.meas,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+nsc_dr2.meas+LIMIT+1&ofmt=csv&async=False,200,05fa1897c59b5a3a748b6244b2287adb06e7184ca7fa5de4c96649f1478a1c21,1,
+nsc_dr2.object,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+nsc_dr2.object+LIMIT+1&ofmt=csv&async=False,200,ca7972c9321999ebb6392851c579e2ed4ffc72a6fdd5eb7f98ba30b4e309d39a,1,
+nsc_dr2.exposure,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+nsc_dr2.exposure+LIMIT+1&ofmt=csv&async=False,200,0ee49b6f358c5caceabfce4f5876e38bab7be7df39aafbc38341bf06e3fff763,1,
+nsc_dr2.source,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+nsc_dr2.source+LIMIT+1&ofmt=csv&async=False,400,43108b1da02b43cc1e61f88f733024a245e0a74ca3bacd440d08a89583e6eaa8,,"Error: relation ""nsc_dr2.source"" does not exist
+LINE 1: copy (SELECT * FROM nsc_dr2.source LIMIT 1) to stdout with c...
+                            ^
+"
+nsc_dr3.object,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+nsc_dr3.object+LIMIT+1&ofmt=csv&async=False,400,b0a9facc319d15d3f24bd63c15af2cff848dad72472ee56729dbfa5b98d93b0e,,"Error: relation ""nsc_dr3.object"" does not exist
+LINE 1: copy (SELECT * FROM nsc_dr3.object LIMIT 1) to stdout with c...
+                            ^
+"
+nsc_dr3.meas,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+nsc_dr3.meas+LIMIT+1&ofmt=csv&async=False,400,5c0aa3de01a2b841a9c348f122ec4290cd786515944c6af17847f2a832e008a9,,"Error: relation ""nsc_dr3.meas"" does not exist
+LINE 1: copy (SELECT * FROM nsc_dr3.meas LIMIT 1) to stdout with csv...
+                            ^
+"

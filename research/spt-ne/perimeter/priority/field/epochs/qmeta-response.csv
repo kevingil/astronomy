@@ -1,0 +1,2 @@
+key,url,status,sha,n,error
+qmeta,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+150+column_name+FROM+TAP_SCHEMA.columns+WHERE+table_name%3D%27q1.frame_catalog%27&FORMAT=csv&MAXREC=10000,200,4d1d67f2833608e0728ac66998a134ed88df60b2e50b2d7f181abb27487a6421,42,

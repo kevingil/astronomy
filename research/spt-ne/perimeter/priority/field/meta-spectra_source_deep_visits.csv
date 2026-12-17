@@ -1,0 +1,13 @@
+column_name,description
+file_name,
+dith_num,
+hdu_index,
+dec_obj,
+ra_obj,
+combined_spectra_fk,
+datalabs_path,
+file_path,
+spectra_source_oid,
+source_id,Unique EXT object identifier [None]
+to_be_published,
+combined_spectra_product_fk,

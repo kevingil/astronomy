@@ -1,0 +1,7 @@
+name,url,sha,total,subset
+jw07336-o001_t001_nircam_clear-f200w_cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw07336-o001_t001_nircam_clear-f200w_cat.ecsv,4302ff047ee789b80af1b29ca928f449847977ea79ba401562f182328e60f77b,5312,5312
+jw07336-o001_t001_nircam_clear-f150w_cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw07336-o001_t001_nircam_clear-f150w_cat.ecsv,2ddde5c27a3f0c5523111143bcba89da12293ff9bb212bf369af061d014941c5,2512,2512
+jw07336-o001_t001_nircam_clear-f250m_cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw07336-o001_t001_nircam_clear-f250m_cat.ecsv,72df40e740287d0eb639f5e1dd0c1b3fcbbb2d444851a86fc59abd049d829dcb,942,942
+jw07336-o002_t001_nircam_clear-f150w_cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw07336-o002_t001_nircam_clear-f150w_cat.ecsv,162f7a3ab6e214c8619e64c63bcb0d2ead176e745332dafbd37a2a8ade62b8b7,2504,2504
+jw07336-o002_t001_nircam_clear-f250m_cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw07336-o002_t001_nircam_clear-f250m_cat.ecsv,8f0fab3873b7ec3c09f1328e6141ab24af6ad0c547fc41288fcec1c9040fe859,1088,1088
+jw07336-o002_t001_nircam_clear-f200w_cat.ecsv,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw07336-o002_t001_nircam_clear-f200w_cat.ecsv,714bc6c4906d6e7cb787c7bc580531706490f1099d9d9fe67714e9896e8ad26f,6214,6214

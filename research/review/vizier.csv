@@ -1,0 +1,111 @@
+name,ra,dec,service,host,utc,status,sha256,rows,error
+ACT 200,63.547706,-46.20719,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:28+00:00,match,01a261520642ae93c176fbe590d47e59e4998b78575e117042ac3cd9edd9100a,"[[3.345,""4837301788653297152""],[6.734,""4837301788654834816""],[7.52,""4837301788653295488""]]",
+ACT 192,63.5537346,-46.2073575,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:28+00:00,match,2dca1f9c07bee2d937185a7e2f3c6fbc54311ce5d3dc279abc6e5ad2fd087049,"[[7.024,""4837301788653293696""],[9.663,""4837301788653295488""]]",
+ACT 4,63.549936,-46.208847,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:28+00:00,match,985e65e758145600c6183e81cce5b1e07faf09343eca8784e04e62ccdd4f5fb0,"[[1.642,""4837301788654834816""],[1.692,""4837301788653295488""],[4.414,""4837301788653293696""],[7.738,""4837301788654834944""],[9.072,""4837301788653297152""]]",
+SPT A,62.796127,-48.327938,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:28+00:00,unavailable,a361b1f6eef76e4b2eaa8a5a6e9fc04ca01bf51c1d56e28b19ebcf42087673fb,,missing table or units
+SPT B,62.794372,-48.326549,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:39+00:00,unavailable,abfae691f4769202ba48ecd80e3d8c171f129a0a45da87597e854e7bbe120899,,missing table or units
+SPT 226,62.814358,-48.317349,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:49+00:00,match,a321e549277e2eac06b8bbaa494bb82f37c833fe77f3d23a6aab51e22c6c33b7,"[[2.805,""4830809236916090112""],[9.944,""4830809236916086144""]]",
+SPT 379,62.8170103,-48.3168455,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:51+00:00,match,2d44be4b9e2730b4b753054f55d07789c4661f7c8657e8756ae29fa4024af8fe,"[[4.488,""4830809236916090112""]]",
+SPT 318,62.82184252,-48.31197868,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T15:59:58+00:00,unavailable,3c11b4ef90168332ea31a94f33fe46735fc58e4e2419df7516cb82a57d4737d7,,missing table or units
+SPT 186,62.81711692,-48.31114021,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:06+00:00,unavailable,913864f603ec6da48703e2c13fa260d6bd3f4be6c81249526fbbedf3743f6189,,missing table or units
+SPT 242,62.803176,-48.316786,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:07+00:00,unavailable,019b25c969fa5a9a93a45ecbc621cc6c5dda09777261c1ee2b6e044f13f35305,,missing table or units
+SPT 84,62.804145,-48.317131,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:14+00:00,unavailable,d7dff4ce6c715bb9b9395417c09ebaf7658b326234cab3cff99d7298e0aeec71,,missing table or units
+SPT 89,62.814962,-48.313324,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:17+00:00,unavailable,4efd6508638d98205f084830eadccb080c6b7fcfcfb8715187172cc02ef01439,,missing table or units
+SPT 95,62.819737,-48.315922,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:25+00:00,unavailable,49ab6af4a0a68b111146e36b81d8d57e839e676c350858140f196374717d3289,,missing table or units
+J0454 SW,73.507235,-44.809093,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:30+00:00,unavailable,4c8aaf14d8c24aea011f9a59c76eb2608e9b35c2fe07a998e0ca936f5e902026,,missing table or units
+E0489,150.087085,2.30592,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:43+00:00,unavailable,9d5713d78a4b0d435ccb095e2f3986024081a80020a2e623d66fc8fd3f39664a,,missing table or units
+E0525 B,150.135339,2.284396,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:00:45+00:00,unavailable,03a18f5dfe3cae9bd0497b43671bd53e141d133e009494c9f1ceac8ee09e42a0,,missing table or units
+COSMOS 676074 outskirts,150.127744,2.292665,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:00+00:00,unavailable,7308d4eb3fdf273fdb8a74a606447d0b8004718bf26216667e48050bce2bae02,,missing table or units
+REBELS north,150.136494,1.731686,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:04+00:00,unavailable,6ec51b8c36e85ccd22cd2f70df14009154f848126a35dbc97b5c5b9a6a44aa49,,missing table or units
+J0148 peak 8,27.170682,6.019328,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:09+00:00,match,d20513e068d4abe3f5756469e317a407d71c25dcc05fc11477f451bc93caee39,"[[8.114,""2567418680889006976""]]",
+F02-003,9.487617,-6.920391,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:16+00:00,unavailable,eb543a9e59c2e8d58aeb426442b1bdd6fea85dd22b06367df8f6c895c8710982,,missing table or units
+BOSS1244 SW peak 6,190.826076,35.881096,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:20+00:00,unavailable,14b724c319366e11138ef302133b998acd5bc1693eb9525cdbb0f0848a241fdf,,missing table or units
+AT 2024qfm field peak 14,350.290023,11.990885,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:30+00:00,unavailable,dd4e8038e087016e15790b64e9cfa814f11380123fd51fc26661e7312fe67903,,missing table or units
+J0148 7382.5 Å,27.170135,6.01673,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:45+00:00,match,eb7cb0f7b9bae7471d21c35d9c7240fa81c7106b81e58bc2179751b85ce2d774,"[[8.014,""2567418680889006976""]]",
+H in SN Nancy field,209.599807,-3.045109,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:45+00:00,match,2bd1195e653ccb389ff252f9eccf81982697c166fbaca24a2bdd0b6deab9127f,"[[8.858,""3657519623001192576""]]",
+J2236 ID 2,339.184264,0.547918,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:47+00:00,unavailable,10e674412eafeea73b7b3329194c2638cb5808d2e9ec5492b9d5e547070c2963,,missing table or units
+SN Nancy x37y128,209.602645,-3.040887,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:01:55+00:00,unavailable,2bc0aa3c903699b2f0c8f9d81ea12e1f1806e0b90e904a060e13491f9e8e1f0b,,missing table or units
+MACS J0138 peak 70,24.521735,-21.961137,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:02+00:00,unavailable,f746073889c3f231210e0aeea664ab5fd227fd74666578eb720f734311edb42f,,missing table or units
+J1319 southeast,199.797234,9.847367,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:05+00:00,unavailable,51fbf327c8f74566fa853172c2a6d7ed420bbf68ee051483e9dc207f69a5fef0,,missing table or units
+DESI pair 2 1,176.745966,4.361975,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:14+00:00,match,fefdd0314da4348fc3259ebc8adb8f30bf4e9df3e57ac39da5c77cded1b304fb,"[[0.003,""3896138797557527936""]]",
+DESI pair 2 2,176.746292,4.357354,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:22+00:00,match,17eddb0b9f426c5cab593a6479fa8c3f894ab0b3b528e8b9b9f98ce8c3010185,"[[0.002,""3896138797557526400""],[8.322,""3896138797557842304""]]",
+F13-011,181.5790018,52.6830278,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:24+00:00,unavailable,eba4dd78b09090858144a0e3b1476da2f731a45104863badbf80ae23b3bac148,,missing table or units
+F15-031,355.3031536,0.320394,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:27+00:00,match,f2a723010db1c83baa687e9d1c387063eddd3283bec80c5ff88f40c8d9c444a0,"[[9.853,""2642886650757721088""]]",
+F13-027,181.5380544,52.6724381,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:36+00:00,unavailable,b07d1ab0feb0b6f4f06438aa1897e82a2823d30e4f324f4a57d3bf9be2e4e65d,,missing table or units
+F13-016,181.6951067,52.6698441,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:00+00:00,unavailable,e25ab7aa341322006c68ffcdcf0455c0bf8518631ff21f7c92e5ff9c65d5adff,,missing table or units
+F15-035,355.2656399,0.3042762,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:01+00:00,unavailable,4da5dd0c602acf7e43643bc8ba6a1e2f3fb1ea28a0e3dcff93591471fabe4fa3,,missing table or units
+F12-014,187.2771062,47.5861781,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:05+00:00,unavailable,014f88d034a6da354de1c9b4d44e219a8a1a5148ad9bff6e615ae5c8cbb633ea,,missing table or units
+F13-032,181.6125079,52.7059846,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:15+00:00,unavailable,7287eb7c12cf8c2ac72aef81ee3ff5f47958c48fff326820c08286162fbea6ab,,missing table or units
+F13-026,181.6779447,52.6628697,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:22+00:00,unavailable,3ab9847ecbad78f13e730b4f7de8799916c6edecdabf2a82ad0d7c4dc1d8ed02,,missing table or units
+F14-030,169.9773905,18.2874789,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:43+00:00,unavailable,1486bd4c8fa4b3914b298aa9cb51ae97ac207b7317b079a36ced4c1b5baa5b55,,missing table or units
+F09-004,205.9861513,41.916626,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:45+00:00,unavailable,32187df225d04a4bca87e6ff162b118773e8c3e46d5a5242d7566b2d080488c8,,missing table or units
+F14-009,170.0536587,18.3788198,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:01+00:00,unavailable,15fa888c8f6c19ef470407a675eb43ca3298ca329fb20f6de009aa7abbc4d2f7,,missing table or units
+F15-032,355.2773374,0.3482411,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:01+00:00,unavailable,79788a628593fc5f4c3072d71cd028506eb0e6277ef7fb858d3a069f23f4554c,,missing table or units
+F00-012,15.1034676,28.0693899,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:01+00:00,unavailable,ea5d6e1ca364ffe7e6471b26995466d8cfbfc79e799dba86a5e7b0b915860dff,,missing table or units
+F06-023,158.6248913,59.9862053,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:09+00:00,unavailable,0c3f3dcd4947e2876c7b5b9b7bae511afede9d7647a6813e111a7fb33d3a08a0,,missing table or units
+F10-022,173.3858054,48.2629638,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:10+00:00,unavailable,c46fef08a912fc359d240bb7d3c29a233e9649270e8e1efa7d2fbb2f7fb6b8a3,,missing table or units
+F07-024,162.909267,58.3139481,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:20+00:00,match,6e2476ad265d17cab17b883c59023ad8862b69700454f76c105984e74e6f0201,"[[9.562,""854480754242443904""]]",
+SPT northeast 14 and 236,62.814444,-48.311696,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:20+00:00,unavailable,2f8fafa60cb3f364da0df187af2c959cc0b80c6a02226e06b2e17c625cd15521,,missing table or units
+ACT J0414 trials 228–230,63.542834,-46.209827,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:22+00:00,match,115d6c15cadd4b3009a1b600d73bf4715037f6af66988f503d42e1307263ee8b,"[[6.457,""4837301788654863872""]]",
+SPT northeast 116,62.814926,-48.308968,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:25+00:00,unavailable,8381f4819879619a359921991685bf2337bb0a68f7d808be59f490cc415251c7,,missing table or units
+J0224 west,36.10992,-47.19147,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:27+00:00,unavailable,bba20bd6fce29fe18471a4135623193f0d7ec5923ab4b36d9f5ff5176d6cc9bf,,missing table or units
+J0100 southwest 7421 Å,15.02924347,28.05763985,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:31+00:00,match,60e721c81b3b8718b68a49a831e9d58fd62bdb9ab5e1da9a46119606ce92039e,"[[9.469,""307894042103802368""]]",
+Carousel Lens optical 2,90.9899,-35.97093,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:35+00:00,unavailable,18ac1614ed58d230013ace1d0fd58aaa0ffcea262dd9e5dd050ee73dc7613fc9,,missing table or units
+ESO 399-20 northern knot,301.74118,-34.54807,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:36+00:00,match,adc8c17053b506efc4352c4430357743bf8e2876d4cdffe51ed2fc5db7cb6a19,"[[1.693,""6698697287111931392""],[6.131,""6698697287111931008""],[7.78,""6698697287110311296""]]",
+SPT J0411 northeast southern plume,62.813832,-48.310491,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:37+00:00,unavailable,0420849b3acba61675066ff293d1073b1018d08af36a83a48f6dd9433b5e2439,,missing table or units
+SPT A,62.796127,-48.327938,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:18+00:00,unavailable,701bbfdfa28892030119f2c4de1f00cf95ed0e06e46912407af46916c567eb24,,missing table or units
+SPT B,62.794372,-48.326549,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:18+00:00,unavailable,41425f16816aaf273344579d4b3fe8d7235cd21bf2c3badd0dcf499baf18b9bb,,missing table or units
+SPT 318,62.82184252,-48.31197868,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:18+00:00,unavailable,b4e0bd94446c36f4e0f4800fcbad095e261404c05b293d134561d9ac278142e1,,missing table or units
+SPT 186,62.81711692,-48.31114021,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:49+00:00,unavailable,160eed933a505361a8f3d71a0dfe5b57933beaf7a79ca605bd6be8d8eaae2d4b,,missing table or units
+SPT 242,62.803176,-48.316786,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:50+00:00,unavailable,6c940329f99d8653ea2d45f3bb39e18dd4ea725763da7ef8df81fc3dac0928e6,,missing table or units
+SPT 84,62.804145,-48.317131,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:02:52+00:00,unavailable,e98f9f55772395e0ca0847188ef007d2948863eb1be2edb144f4ffb45bfb9974,,missing table or units
+SPT 89,62.814962,-48.313324,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:05+00:00,unavailable,8eb41542205fcc34f3c8c33877530bd34bd39205164befebc53ebdc6350750eb,,missing table or units
+SPT 95,62.819737,-48.315922,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:05+00:00,unavailable,990522c2686d57c2f63fed6dafd9bdd58160c4e320a3cfba87f42732a0027262,,missing table or units
+J0454 SW,73.507235,-44.809093,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:05+00:00,unavailable,6f687ae148dbb0aa0077fdd69cffd49063d0d8965e8c9e8baf325140c06bd1cf,,missing table or units
+E0489,150.087085,2.30592,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:43+00:00,unavailable,e2f959282e0d1027579ee40395b8cec947036f35b5d2ffd3f96a2747de902a5a,,missing table or units
+E0525 B,150.135339,2.284396,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:44+00:00,unavailable,5e57e9b430fc68381509361f34b7ee4aeb80d3612856b23103d870d24c2263a2,,missing table or units
+COSMOS 676074 outskirts,150.127744,2.292665,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:03:47+00:00,unavailable,ed8de6bfcb3a15e86899465ea24458d52be89d2486fa32be5703576c2e9a287a,,missing table or units
+REBELS north,150.136494,1.731686,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:01+00:00,unavailable,f78328366c13787b12475a74432509537d801158eeb640240ef7b805e5fb28c0,,missing table or units
+F02-003,9.487617,-6.920391,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:09+00:00,unavailable,272e8a46060f385011f5b88a713a7963251d9d804c93b44ad9d567c128c65586,,missing table or units
+BOSS1244 SW peak 6,190.826076,35.881096,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:13+00:00,unavailable,61f649207ae3b74f697403773f0bd3341d5dfb8fbb2445fe738341f042dace9f,,missing table or units
+AT 2024qfm field peak 14,350.290023,11.990885,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:21+00:00,unavailable,7202c3b4ed9d42794d47387fbd6f1e22d3e440720ba4adf496b3ad053043801f,,missing table or units
+J2236 ID 2,339.184264,0.547918,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:23+00:00,unavailable,2ce184b6199411dfd388e4172f88063de2585c0b478f1297ee1d36a59c0334e9,,missing table or units
+SPT A,62.796127,-48.327938,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:39+00:00,empty,16180fb4460de848a1e7a0a863f8847f15fff999443a0b2704e3ac8cfdf5f092,[],
+SPT B,62.794372,-48.326549,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:39+00:00,empty,000bd963b653feeede760c240e2038a28548c39165db46342ad0b3fe7b782ba3,[],
+SPT 318,62.82184252,-48.31197868,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:39+00:00,empty,86987ad688a472076d887fe42afde29c168344902f0375107247cb5aa9bc5e2c,[],
+SPT 186,62.81711692,-48.31114021,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:39+00:00,empty,c5116aa895fe3071e0f383e148d7018db3bd802d904f0e1527408387e71bd534,[],
+SPT 242,62.803176,-48.316786,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:48+00:00,empty,925f71151a5aedf42d093fc0a779dd1616b0f1bbe75863133e40aa35ae3c0020,[],
+SPT 84,62.804145,-48.317131,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:48+00:00,empty,167156a3db4f91e0659861e157883aeb37e0bc18aaf2d53aa3848fc184632920,[],
+SPT 89,62.814962,-48.313324,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:49+00:00,empty,9364d9c43444d8d4b19342192e2122d779c66ee49be782d3d0148151b47cfbca,[],
+SPT 95,62.819737,-48.315922,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:49+00:00,empty,b030e58943b79dd5777f7537797cb0f26fbdb57462e2f0001f81301721fd5bb8,[],
+J0454 SW,73.507235,-44.809093,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:56+00:00,empty,326407f2c74b3f1422888d123f149843613a6559c366a1e6e189f9d08bf0d25d,[],
+E0489,150.087085,2.30592,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:56+00:00,empty,bc41d682dd48c31fa9f40ec5f6a4201e6389f555bb9332246100427a5b6b5845,[],
+E0525 B,150.135339,2.284396,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:57+00:00,empty,a48befcebdb0d32a68e0206c03025e12b769f803afdb7986cbd6bd597024c615,[],
+COSMOS 676074 outskirts,150.127744,2.292665,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:04:59+00:00,empty,a605823ef0f26febcbe886df0b0699f6575205b5ff8b120225f271979585fd6c,[],
+REBELS north,150.136494,1.731686,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:05+00:00,empty,b7e6a8038a2089fa91e09d7d12cf7438076b9ea880d36697a24f2a6b35cabac0,[],
+F02-003,9.487617,-6.920391,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:05+00:00,empty,a148b5335a7ec8292db5b2083216fddf7acb530cc2ee902846ed8a1518d03c57,[],
+BOSS1244 SW peak 6,190.826076,35.881096,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:05+00:00,empty,93e4d63b474333fa66830c545befe6e8c2545e70a5d49b3d8bb19092f01b957f,[],
+AT 2024qfm field peak 14,350.290023,11.990885,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:08+00:00,empty,e2c93fab58fc906b73d7fc185edcf31ff98d24c36bfda52a1344fbd1d07b6bf5,[],
+J2236 ID 2,339.184264,0.547918,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:16+00:00,empty,c1f33c0b8906b6ebe8f9a7f09dc164ecece2483fe325e502f128d8e3e53ea91e,[],
+SN Nancy x37y128,209.602645,-3.040887,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:18+00:00,empty,706855e809e54d8510b2e361fbbfe2c19cd6ef00bc596755852d536a4b501ac5,[],
+MACS J0138 peak 70,24.521735,-21.961137,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:20+00:00,empty,f7ab2cd44db1236a40979684408b4f5c2522e501e09d083f68356abae47374d8,[],
+J1319 southeast,199.797234,9.847367,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:20+00:00,empty,c823f62af733efdff8d61764257c3f75b5b16e2437a7fb75107bd34ddff75794,[],
+F13-011,181.5790018,52.6830278,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:22+00:00,empty,129bb90aa50f590c83e594b9f41d0baa790e91940478f72be32815dab2bd71f6,[],
+F13-027,181.5380544,52.6724381,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:25+00:00,empty,627a086bc4b44e3a2f35b3d0ca172358ee2892955d8d27422d682cf9a9c285de,[],
+F13-016,181.6951067,52.6698441,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:26+00:00,empty,cc094d490ff6ba8a45794ac6e4637e84038fa34baa224ab48c4fde382839014d,[],
+F15-035,355.2656399,0.3042762,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:26+00:00,empty,437893100445e570a7a333b9f89c0e0f96f42250e8a7f31a8c5cf2fbd05dfa66,[],
+F12-014,187.2771062,47.5861781,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:27+00:00,empty,a92bdd192d002babc806ce4dea5bb7dc8f0150e330c228b5551cc76f3d8ea4c3,[],
+F13-032,181.6125079,52.7059846,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:30+00:00,empty,d9e89a2d4469d455ee67cc46e85fa3ec6b0b382851e4962fc2ec7be176e27ec5,[],
+F13-026,181.6779447,52.6628697,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:31+00:00,empty,211a71791e69ddb67517f679d85547575030eedacb91abb0baacecaabb0cfaf3,[],
+F14-030,169.9773905,18.2874789,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:34+00:00,empty,237605c1003818f04d514865fa03bc834b16e6683bb32c68940bf32e913a4b41,[],
+F09-004,205.9861513,41.916626,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:34+00:00,empty,8d72fa939c6fa5550999c79747e4c0d6a7b0643430d5325d8038358c49382d74,[],
+F14-009,170.0536587,18.3788198,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:39+00:00,empty,24d6408a032ecceb3ca5e556ca8d9b22a8e94fe1fb5dc788c8720eefd46230e3,[],
+F15-032,355.2773374,0.3482411,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:40+00:00,empty,2b69cc69e4cdc804d33d340a4007a813e2bee8adfda01ae0b469c310f8c85ba3,[],
+F00-012,15.1034676,28.0693899,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:40+00:00,empty,dffc47d0576216a9de4fe877dbef4cd7199179e71237c619d90ace8b42cb47d4,[],
+F06-023,158.6248913,59.9862053,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:41+00:00,empty,ec4c94a37818106692a3312c15546ac122b457f19671f91eb971f0fe2f42f497,[],
+F10-022,173.3858054,48.2629638,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:45+00:00,empty,ce97b2c3c85bf2a340e4d58cd76b07e14b5f45e452dc34b5807648f46c124271,[],
+SPT northeast 14 and 236,62.814444,-48.311696,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:45+00:00,empty,1f9ebf3e8644c9c2b0cbcd35ec6c878b43a8c36353dc8a34c1dd8ccf6f5f9025,[],
+SPT northeast 116,62.814926,-48.308968,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:46+00:00,empty,bceac2ebdd47cd4e44587be679a1c2986304abc366f259d4481e58bdcbd71f9c,[],
+J0224 west,36.10992,-47.19147,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:47+00:00,empty,2e753e0b9b5ded5500592572bd3a28e056bd4fe2383dc79951290e7086fabedd,[],
+Carousel Lens optical 2,90.9899,-35.97093,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:59+00:00,empty,933cf19d81429ab6f78652c534a5e04977f2c755cceeae28b580579bb8585650,[],
+SPT J0411 northeast southern plume,62.813832,-48.310491,VizieR-GaiaDR3,vizier.cfa.harvard.edu,2026-12-17T16:05:59+00:00,empty,d97106634fa28d2c750ed959dee7df3f1b51e2adce3551826fc36cca5f35e803,[],

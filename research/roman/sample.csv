@@ -1,0 +1,2 @@
+product,released,status,url,http,response,sha,size
+r0106202001001001001_0001_wfi07_f062,2026-10-12 02:53:48.000,PUBLIC,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0106202001001001001_0001_wfi07_f062_cal.asdf,206,b'#ASDF 1.0.0\n#ASDF_STANDARD 1.6.0\n%YAML 1.1',ea1441d5623d08d1534210b3cd2c6bffa3ac73a637500292d7c94fd5b36376a2,bytes 0-4095/216456582

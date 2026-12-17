@@ -1,0 +1,76 @@
+id,sha256,check,status,detail
+muse-act0414-200,35d3e5890238fc419ff8e78ca6d1cd09ab1a09cc8b1b35f2935893ff657788f9,Internal skydex dedup,MATCH_FOUND,"sky proximity 15.0"" to `findings/act-wide.md` (`act-wide`, `Optical line candidates`)"
+muse-act0414-200,35d3e5890238fc419ff8e78ca6d1cd09ab1a09cc8b1b35f2935893ff657788f9,Viewer schema,CLEAR,`viewer: figure` validated for `skydex.org/muse-act0414-200`
+muse-act0414-200,35d3e5890238fc419ff8e78ca6d1cd09ab1a09cc8b1b35f2935893ff657788f9,Code & calculations,CLEAR,24 file(s) attached (544 KB total)
+muse-act0414-200,35d3e5890238fc419ff8e78ca6d1cd09ab1a09cc8b1b35f2935893ff657788f9,Readability (advisory),ADVISORY,body is 955 words (target ~250-500 words; move exhaustive tables/logs to findings/code/<id>/)
+muse-act0414-200,35d3e5890238fc419ff8e78ca6d1cd09ab1a09cc8b1b35f2935893ff657788f9,External catalogues,SKIPPED,offline mode
+muse-spt0411-inner,a12afc137813789702dff52b17a89d83655061d47ca8fc603cc8157f7f92f351,Internal skydex dedup,MATCH_FOUND,"sky proximity 57.9"" to `findings/spt-gas.md` (`spt-gas`, `Nebular spectroscopy`)"
+muse-spt0411-inner,a12afc137813789702dff52b17a89d83655061d47ca8fc603cc8157f7f92f351,Viewer schema,CLEAR,`viewer: figure` validated for `skydex.org/muse-spt0411-inner`
+muse-spt0411-inner,a12afc137813789702dff52b17a89d83655061d47ca8fc603cc8157f7f92f351,Code & calculations,CLEAR,25 file(s) attached (714 KB total)
+muse-spt0411-inner,a12afc137813789702dff52b17a89d83655061d47ca8fc603cc8157f7f92f351,Readability (advisory),OK,418 words
+muse-spt0411-inner,a12afc137813789702dff52b17a89d83655061d47ca8fc603cc8157f7f92f351,External catalogues,SKIPPED,offline mode
+jwst-j0454-sw,2948ef4988bfcca378c73695b732392c20d0b293c6dccae3be9a8d52bc0e51bf,Internal skydex dedup,CLEAR,0 matches across 1439 existing finding(s)
+jwst-j0454-sw,2948ef4988bfcca378c73695b732392c20d0b293c6dccae3be9a8d52bc0e51bf,Viewer schema,CLEAR,`viewer: figure` validated for `skydex.org/jwst-j0454-sw`
+jwst-j0454-sw,2948ef4988bfcca378c73695b732392c20d0b293c6dccae3be9a8d52bc0e51bf,Code & calculations,CLEAR,35 file(s) attached (337 KB total)
+jwst-j0454-sw,2948ef4988bfcca378c73695b732392c20d0b293c6dccae3be9a8d52bc0e51bf,Readability (advisory),ADVISORY,body is 1063 words (target ~250-500 words; move exhaustive tables/logs to findings/code/<id>/)
+jwst-j0454-sw,2948ef4988bfcca378c73695b732392c20d0b293c6dccae3be9a8d52bc0e51bf,External catalogues,SKIPPED,offline mode
+act-wide,f21ee86411dbf6d01c6ae7257d7e978af23bc70bb6c1200b48a2fd1c8dcc246b,Internal skydex dedup,MATCH_FOUND,"sky proximity 15.0"" to `findings/muse-act0414-200.md` (`muse-act0414-200`, `Compact emission-line source`)"
+act-wide,f21ee86411dbf6d01c6ae7257d7e978af23bc70bb6c1200b48a2fd1c8dcc246b,Viewer schema,CLEAR,"`viewer: data-plot` (2 series, 4 real points)"
+act-wide,f21ee86411dbf6d01c6ae7257d7e978af23bc70bb6c1200b48a2fd1c8dcc246b,Code & calculations,CLEAR,9 file(s) attached (37 KB total)
+act-wide,f21ee86411dbf6d01c6ae7257d7e978af23bc70bb6c1200b48a2fd1c8dcc246b,Readability (advisory),OK,364 words
+act-wide,f21ee86411dbf6d01c6ae7257d7e978af23bc70bb6c1200b48a2fd1c8dcc246b,External catalogues,SKIPPED,offline mode
+spt-gas,129ce1bc5d107e6f46909a7e9851b2d7da8be30cdc79bb982afdbe8b8174562f,Internal skydex dedup,MATCH_FOUND,"sky proximity 57.9"" to `findings/muse-spt0411-inner.md` (`muse-spt0411-inner`, `Spatially resolved gas redshift and candidate association`); sky proximity 13.9"" to `findings/spt-arc.md` (`spt-arc`, `Candidate ultraviolet line redshift`); sky proximity 6.6"" to `findings/spt-lines.md` (`spt-lines`, `Unidentified emission lines`); sky proximity 24.7"" to `findings/spt-plume.md` (`spt-plume`, `Resolved ionized gas`)"
+spt-gas,129ce1bc5d107e6f46909a7e9851b2d7da8be30cdc79bb982afdbe8b8174562f,Viewer schema,CLEAR,"`viewer: data-plot` (2 series, 8 real points)"
+spt-gas,129ce1bc5d107e6f46909a7e9851b2d7da8be30cdc79bb982afdbe8b8174562f,Code & calculations,CLEAR,10 file(s) attached (68 KB total)
+spt-gas,129ce1bc5d107e6f46909a7e9851b2d7da8be30cdc79bb982afdbe8b8174562f,Readability (advisory),OK,355 words
+spt-gas,129ce1bc5d107e6f46909a7e9851b2d7da8be30cdc79bb982afdbe8b8174562f,External catalogues,SKIPPED,offline mode
+spt-lines,ae6c4c438a229e8d9d0ef44ab17e0f869d2617e169ded2cae9db70b568f43e0d,Internal skydex dedup,MATCH_FOUND,"sky proximity 7.3"" to `findings/spt-arc.md` (`spt-arc`, `Candidate ultraviolet line redshift`); sky proximity 6.6"" to `findings/spt-gas.md` (`spt-gas`, `Nebular spectroscopy`); sky proximity 24.1"" to `findings/spt-plume.md` (`spt-plume`, `Resolved ionized gas`)"
+spt-lines,ae6c4c438a229e8d9d0ef44ab17e0f869d2617e169ded2cae9db70b568f43e0d,Viewer schema,CLEAR,"`viewer: data-plot` (1 series, 4 real points)"
+spt-lines,ae6c4c438a229e8d9d0ef44ab17e0f869d2617e169ded2cae9db70b568f43e0d,Code & calculations,CLEAR,11 file(s) attached (42 KB total)
+spt-lines,ae6c4c438a229e8d9d0ef44ab17e0f869d2617e169ded2cae9db70b568f43e0d,Readability (advisory),OK,316 words
+spt-lines,ae6c4c438a229e8d9d0ef44ab17e0f869d2617e169ded2cae9db70b568f43e0d,External catalogues,SKIPPED,offline mode
+spt-arc,4d72bec4e01d3e9fed11d45c2ae4ae10a077d9723698a75d7c6e469b0e00f27b,Internal skydex dedup,MATCH_FOUND,"sky proximity 13.9"" to `findings/spt-gas.md` (`spt-gas`, `Nebular spectroscopy`); sky proximity 7.3"" to `findings/spt-lines.md` (`spt-lines`, `Unidentified emission lines`); sky proximity 24.1"" to `findings/spt-plume.md` (`spt-plume`, `Resolved ionized gas`)"
+spt-arc,4d72bec4e01d3e9fed11d45c2ae4ae10a077d9723698a75d7c6e469b0e00f27b,Viewer schema,CLEAR,"`viewer: data-plot` (2 series, 8 real points)"
+spt-arc,4d72bec4e01d3e9fed11d45c2ae4ae10a077d9723698a75d7c6e469b0e00f27b,Code & calculations,CLEAR,9 file(s) attached (51 KB total)
+spt-arc,4d72bec4e01d3e9fed11d45c2ae4ae10a077d9723698a75d7c6e469b0e00f27b,Readability (advisory),OK,293 words
+spt-arc,4d72bec4e01d3e9fed11d45c2ae4ae10a077d9723698a75d7c6e469b0e00f27b,External catalogues,SKIPPED,offline mode
+spt-plume,d72f0ae5804473b58d2cd36129932cb1c136a80522941de311906a3afe5d89c8,Internal skydex dedup,MATCH_FOUND,"sky proximity 24.1"" to `findings/spt-arc.md` (`spt-arc`, `Candidate ultraviolet line redshift`); sky proximity 24.7"" to `findings/spt-gas.md` (`spt-gas`, `Nebular spectroscopy`); sky proximity 24.1"" to `findings/spt-lines.md` (`spt-lines`, `Unidentified emission lines`)"
+spt-plume,d72f0ae5804473b58d2cd36129932cb1c136a80522941de311906a3afe5d89c8,Viewer schema,CLEAR,"`viewer: data-plot` (2 series, 10 real points)"
+spt-plume,d72f0ae5804473b58d2cd36129932cb1c136a80522941de311906a3afe5d89c8,Code & calculations,CLEAR,8 file(s) attached (53 KB total)
+spt-plume,d72f0ae5804473b58d2cd36129932cb1c136a80522941de311906a3afe5d89c8,Readability (advisory),OK,334 words
+spt-plume,d72f0ae5804473b58d2cd36129932cb1c136a80522941de311906a3afe5d89c8,External catalogues,SKIPPED,offline mode
+j0148-offset,5dcc21628055eef8ac8612c17956966d04b277493d3975b7e21783ce30d3dcf0,Internal skydex dedup,CLEAR,0 matches across 1439 existing finding(s)
+j0148-offset,5dcc21628055eef8ac8612c17956966d04b277493d3975b7e21783ce30d3dcf0,Viewer schema,CLEAR,"`viewer: data-plot` (2 series, 6 real points)"
+j0148-offset,5dcc21628055eef8ac8612c17956966d04b277493d3975b7e21783ce30d3dcf0,Code & calculations,CLEAR,8 file(s) attached (14 KB total)
+j0148-offset,5dcc21628055eef8ac8612c17956966d04b277493d3975b7e21783ce30d3dcf0,Readability (advisory),OK,288 words
+j0148-offset,5dcc21628055eef8ac8612c17956966d04b277493d3975b7e21783ce30d3dcf0,External catalogues,SKIPPED,offline mode
+j0224-gas,bd5236769a61cb0f334b1a3b7ece44a719a5ab4225de28c2e7fb160687ce86df,Internal skydex dedup,CLEAR,0 matches across 1439 existing finding(s)
+j0224-gas,bd5236769a61cb0f334b1a3b7ece44a719a5ab4225de28c2e7fb160687ce86df,Viewer schema,CLEAR,"`viewer: data-plot` (1 series, 2 real points)"
+j0224-gas,bd5236769a61cb0f334b1a3b7ece44a719a5ab4225de28c2e7fb160687ce86df,Code & calculations,CLEAR,7 file(s) attached (4 KB total)
+j0224-gas,bd5236769a61cb0f334b1a3b7ece44a719a5ab4225de28c2e7fb160687ce86df,Readability (advisory),OK,305 words
+j0224-gas,bd5236769a61cb0f334b1a3b7ece44a719a5ab4225de28c2e7fb160687ce86df,External catalogues,SKIPPED,offline mode
+carousel-gas,0b6b3ee884d99e5a91a452b755815da105945309b36971c85d9b11bb64a79f30,Internal skydex dedup,CLEAR,0 matches across 1439 existing finding(s)
+carousel-gas,0b6b3ee884d99e5a91a452b755815da105945309b36971c85d9b11bb64a79f30,Viewer schema,CLEAR,"`viewer: data-plot` (3 series, 12 real points)"
+carousel-gas,0b6b3ee884d99e5a91a452b755815da105945309b36971c85d9b11bb64a79f30,Code & calculations,CLEAR,7 file(s) attached (28 KB total)
+carousel-gas,0b6b3ee884d99e5a91a452b755815da105945309b36971c85d9b11bb64a79f30,Readability (advisory),OK,301 words
+carousel-gas,0b6b3ee884d99e5a91a452b755815da105945309b36971c85d9b11bb64a79f30,External catalogues,SKIPPED,offline mode
+eso399-gas,ce23e25e796a0065d2633c64754eb94a8ce25c090f9f2c8d7c7d26aa5e1d6250,Internal skydex dedup,CLEAR,0 matches across 1439 existing finding(s)
+eso399-gas,ce23e25e796a0065d2633c64754eb94a8ce25c090f9f2c8d7c7d26aa5e1d6250,Viewer schema,CLEAR,"`viewer: data-plot` (2 series, 10 real points)"
+eso399-gas,ce23e25e796a0065d2633c64754eb94a8ce25c090f9f2c8d7c7d26aa5e1d6250,Code & calculations,CLEAR,8 file(s) attached (18 KB total)
+eso399-gas,ce23e25e796a0065d2633c64754eb94a8ce25c090f9f2c8d7c7d26aa5e1d6250,Readability (advisory),OK,306 words
+eso399-gas,ce23e25e796a0065d2633c64754eb94a8ce25c090f9f2c8d7c7d26aa5e1d6250,External catalogues,SKIPPED,offline mode
+registered-lines,f5101a6f9c3c1fe1651b505a248fe963d55dc3202647136c16e47ad2ad858ee3,Internal skydex dedup,MATCH_FOUND,"sky proximity 43.94' to `findings/archival-precovery-positions-dec-2026.md` (`archival-precovery-positions-dec-2026`, `precovery`); sky proximity 16.47' to `findings/ckb1301.md` (`ckb1301`, `trans-neptunian object candidate`); sky proximity 21.21' to `findings/euclid-dr1-cosmos-18-tnos.md` (`euclid-dr1-cosmos-18-tnos`, `trans-neptunian-object-candidates`); sky proximity 47.43' to `findings/euclid-vis-58931-l2-mover.md` (`euclid-vis-58931-l2-mover`, `solar-system-moving-object`); sky proximity 8.58' to `findings/jwst-cosmos-web-47-moving-object.md` (`jwst-cosmos-web-47-moving-object`, `moving-object-tracklet`); sky proximity 23.79' to `findings/jwst-cosmos-web-75-moving-object.md` (`jwst-cosmos-web-75-moving-object`, `moving-object-tracklet`); sky proximity 24.96' to `findings/roman-1049-j1002006p021644.md` (`roman-1049-j1002006p021644`, `Solar System moving-object candidate`); sky proximity 33.81' to `findings/roman-1049-wfi17-moving-source.md` (`roman-1049-wfi17-moving-source`, `moving-object-tracklet`); sky proximity 10.90' to `findings/roman-743841-jump-trail.md` (`roman-743841-jump-trail`, `asteroid-detector-calibration`); sky proximity 8.99' to `findings/roman-cosmos-distant-object-ct1.md` (`roman-cosmos-distant-object-ct1`, `distant-solar-system-object-candidate`)"
+registered-lines,f5101a6f9c3c1fe1651b505a248fe963d55dc3202647136c16e47ad2ad858ee3,Viewer schema,CLEAR,"`viewer: data-plot` (1 series, 3 real points)"
+registered-lines,f5101a6f9c3c1fe1651b505a248fe963d55dc3202647136c16e47ad2ad858ee3,Code & calculations,CLEAR,12 file(s) attached (62 KB total)
+registered-lines,f5101a6f9c3c1fe1651b505a248fe963d55dc3202647136c16e47ad2ad858ee3,Readability (advisory),OK,443 words
+registered-lines,f5101a6f9c3c1fe1651b505a248fe963d55dc3202647136c16e47ad2ad858ee3,External catalogues,SKIPPED,offline mode
+chandra-pilot,4fb4db1aa8bae2d1a32f7e19c22adf68668339a63cdc5f86141f30d204e07c1a,Internal skydex dedup,CLEAR,0 matches across 1439 existing finding(s)
+chandra-pilot,4fb4db1aa8bae2d1a32f7e19c22adf68668339a63cdc5f86141f30d204e07c1a,Viewer schema,CLEAR,"`viewer: data-plot` (2 series, 12 real points)"
+chandra-pilot,4fb4db1aa8bae2d1a32f7e19c22adf68668339a63cdc5f86141f30d204e07c1a,Code & calculations,CLEAR,10 file(s) attached (12 KB total)
+chandra-pilot,4fb4db1aa8bae2d1a32f7e19c22adf68668339a63cdc5f86141f30d204e07c1a,Readability (advisory),OK,348 words
+chandra-pilot,4fb4db1aa8bae2d1a32f7e19c22adf68668339a63cdc5f86141f30d204e07c1a,External catalogues,SKIPPED,offline mode
+chandra-survey,ce0e149ad808278ba4efc02611eb72ebcfaa4e10f67b592ac69c0309cd1f6018,Internal skydex dedup,CLEAR,0 matches across 1439 existing finding(s)
+chandra-survey,ce0e149ad808278ba4efc02611eb72ebcfaa4e10f67b592ac69c0309cd1f6018,Viewer schema,CLEAR,"`viewer: data-plot` (1 series, 10 real points)"
+chandra-survey,ce0e149ad808278ba4efc02611eb72ebcfaa4e10f67b592ac69c0309cd1f6018,Code & calculations,CLEAR,13 file(s) attached (15 KB total)
+chandra-survey,ce0e149ad808278ba4efc02611eb72ebcfaa4e10f67b592ac69c0309cd1f6018,Readability (advisory),OK,385 words
+chandra-survey,ce0e149ad808278ba4efc02611eb72ebcfaa4e10f67b592ac69c0309cd1f6018,External catalogues,SKIPPED,offline mode

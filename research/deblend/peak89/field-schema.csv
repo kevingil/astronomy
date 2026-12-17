@@ -1,0 +1,8 @@
+column_name,unit,description
+segmentation_map_id,,Source ID in the associated segmentation map
+parent_id,,ID of the parent sources of a deblended object
+segmentation_area,pix,Isophotal area of the source above the analysis threshold (SExtractor ISOAREA_IMAGE)
+semimajor_axis,pix,Semi-major axis of the source (from Asterism)
+position_angle,deg,Position angle (CCW/x) of the source (SExtractor THETA_IMAGE) range: -90 up to +90 decimal degrees
+ellipticity,,"A parametrization of how stretched an object is in the detection band, computed from the minor and major axes of the object itself (directly from SExt..."
+kron_radius,pix,Major semi-axis (in pixels) of the elliptical aperture used for total (Kron) aperture photometry on the detection image

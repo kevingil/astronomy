@@ -1,0 +1,6 @@
+search,url,sha,total
+name,https://inspirehep.net/api/literature?q=fulltext+%22DESJ0603%22+OR+fulltext+%22DES+J0603%22+OR+fulltext+%22J0603%E2%88%923558%22+OR+fulltext+%22060357%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,5de042db2098a27022128bf6755788a8167a8c0fb1b8606a30b2b246d3c8834e,8
+team,https://inspirehep.net/api/literature?q=a+Barone+AND+%28title+lens%2A+OR+title+arc%2A+OR+title+cluster%2A%29&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,7fd917e37104641b3152b355bfc46dd06c21846743644c550526d0b284e71e1d,27
+group,https://inspirehep.net/api/literature?q=fulltext+%2216773%22+AND+%28title+lens%2A+OR+title+lenses+OR+title+galaxies%29&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,818e4e151bd92beaef4307b054daa553a57f58c77d973c3c58ce8a2c11225ca4,19
+alias,https://inspirehep.net/api/literature?q=fulltext+%22J0603.9%22+OR+fulltext+%220603-35%22+OR+fulltext+%220603%24-%2435%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,7936f92d045721f42cda436fc3ceb6b56e15dc8071883ccafc50faa8b85dec7d,2
+erass,https://inspirehep.net/api/literature?q=a+Tubin+AND+%28title+quasar%2A+OR+title+lens%2A%29&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,9b8ccd829c01e9d6bd9405d637b348eca34f4fbd2844efd427f4e4fef8fa10af,2

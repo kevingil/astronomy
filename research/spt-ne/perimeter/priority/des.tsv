@@ -1,0 +1,59 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-17T06:23:07 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-17T06:23:07	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-c=62.803176+-48.316786&-c.rs=4&-out.max=80&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r&-source=II%2F371%2Fdes_dr2	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=062.803176-48.316786,rs=4.	
+#Constraint -source=II/371/des_dr2
+
+#RESOURCE=yCat_2371
+#Name: II/371
+#Title: The Dark Energy Survey (DES): Data Release 2 (Abbott+, 2021)
+#INFO	ivoid=ivo://cds.vizier/ii/371	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/371	    IVOID of underlying data collection
+#INFO	creator=Abbott T.M.C.	    First author or institution
+#INFO	cites=bibcode:2021ApJS..255...20A	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/371	    Dataset landing page
+#INFO	publication_date=2024-09-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H:	ICRS
+#Table	II_371_des_dr2:
+#Name: II/371/des_dr2
+#Title: *the Dark Energy Survey (DES) DR2 main catalog (1000 among 691,483,608 sources)
+#Column	_r	(F5.3)	Distance from center (062.803176-48.316786)[ICRS]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F12.8)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F12.8)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	DES	(a23)	Identifier based on IAU format (DES JHHMMSS.ss+DDMMSS.s); column added by CDS	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F10.6)	Right ascension (ICRS) (ALPHAWIN_J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F10.6)	Declination (ICRS) (DELTAWIN_J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	CoadID	(I10)	Unique identifier for the co-added objects (COADD_OBJECT_ID)	[ucd=meta.id]
+#Column	Aimg	(F8.3)	[0.49/1903] Major axis size based on an isophotal model (A_IMAGE)	[ucd=phys.size]
+#Column	Bimg	(F7.3)	[0.12/358] Minor axis size based on an isophotal model (B_IMAGE)	[ucd=phys.size]
+#Column	PA	(F7.3)	[-90/90] Position angle of source in J2000 coordinates from non-windowed measurement (THETA_J2000)	[ucd=pos.posAng]
+#Column	ClCoad	(I2)	? Classification from Sextractor quantities (EXTENDED_CLASS_COADD) (1)	[ucd=src.class.starGalaxy]
+#Column	ClWavg	(I2)	? Classification from Weighted average PSF magnitudes (EXTENDED_CLASS_WAVG) (1)	[ucd=src.class.starGalaxy]
+#Column	gFlag	(I3)	[0/153] Cautionary flag for g-band (<4=well behaved objects) (FLAGS_G)	[ucd=meta.code]
+#Column	rFlag	(I3)	[0/153] Cautionary flag for r-band (<4=well behaved objects) (FLAGS_R)	[ucd=meta.code]
+#Column	iFlag	(I3)	[0/153] Cautionary flag for i-band (<4=well behaved objects) (FLAGS_I)	[ucd=meta.code]
+#Column	zFlag	(I3)	[0/157] Cautionary flag for z-band (<4=well behaved objects) (FLAGS_Z)	[ucd=meta.code]
+#Column	yFlag	(I3)	[0/153] Cautionary flag for Y-band (<4=well behaved objects) (FLAGS_Y)	[ucd=meta.code]
+#Column	gmag	(F7.4)	[7.29/]? g-band (AB) magnitude estimation (MAG_AUTO_G) (2)	[ucd=phot.mag;em.opt.B]
+#Column	rmag	(F7.4)	[7/]? r-band (AB) magnitude estimation (MAG_AUTO_R) (2)	[ucd=phot.mag;em.opt.R]
+#Column	imag	(F7.4)	[7.8/]? i-band (AB) magnitude estimation (MAG_AUTO_I) (2)	[ucd=phot.mag;em.opt.I]
+#Column	zmag	(F7.4)	[6.6/]? z-band (AB) magnitude estimation (MAG_AUTO_Z) (2)	[ucd=phot.mag;em.opt.I]
+#Column	Ymag	(F7.4)	[4.9/]? Y-band (AB) magnitude estimation (MAG_AUTO_Y) (2)	[ucd=phot.mag;em.IR.J]
+#Column	e_gmag	(F8.4)	[/100]? gmag uncertainty (MAGERR_AUTO_G) (2)	[ucd=stat.error;phot.mag]
+#Column	e_rmag	(F7.4)	[/100]? rmag uncertainty (MAGERR_AUTO_R) (2)	[ucd=stat.error;phot.mag]
+#Column	e_imag	(F7.4)	[/100]? imag uncertainty (MAGERR_AUTO_I) (2)	[ucd=stat.error;phot.mag]
+#Column	e_zmag	(F7.4)	[/100]? zmag uncertainty (MAGERR_AUTO_Z) (2)	[ucd=stat.error;phot.mag]
+#Column	e_Ymag	(F7.4)	[/100]? Ymag uncertainty (MAGERR_AUTO_Y) (2)	[ucd=stat.error;phot.mag;em.IR]

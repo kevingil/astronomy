@@ -1,0 +1,6 @@
+key,url,status,sha,total,error
+spt,https://api.datacite.org/dois?query=%22J0411-4819%22+OR+%22J0411.2-4819%22+OR+%22SPT0411%22&page%5Bsize%5D=60,200,846bf48f2b41e36e7961e0d6b8b7f0837a5be3573a562fe4960cbb76b149787a,1,
+muse,https://api.datacite.org/dois?query=%22116.28YT%22&page%5Bsize%5D=60,200,4f72716bb579c0182db10695311610a3bd08dbb11485e31d09f28fcd2b96c913,0,
+pairs,https://api.datacite.org/dois?query=titles.title%3A%28Euclid+AND+%28merger+OR+pairs+OR+blended+OR+anomaly%29%29&page%5Bsize%5D=60,200,120cf9be062419cb3d42e5f4235d3139b16df96f29a64bcf42cec5eb47fff029,12,
+south,https://api.datacite.org/dois?query=titles.title%3A%28%22Euclid+Deep+Field+South%22+OR+%22EDF-S%22%29&page%5Bsize%5D=60,200,060421c6ca3443381cc6109345b8bf0efc7a919b8579ed43e2c4bf69c3c55e9e,6,
+known,https://api.datacite.org/dois?query=%22Euclid+Quick+Data+Release%22+AND+%22Strong+Lensing+Discovery+Engine%22&page%5Bsize%5D=60,200,e4019b52497dab0e520fa25d8345a8a52d0fb8c0ce87efeefa859c53aa628b2d,26,

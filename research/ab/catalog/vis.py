@@ -6,7 +6,7 @@ from astropy.wcs import WCS
 import numpy as np
 
 
-def cut(pair):
+def cut(pair, sl=200, destination=cache):
     k, u = pair
 
     def fetch_range(start, end):
@@ -31,7 +31,6 @@ def cut(pair):
     width = h["NAXIS1"]
     hsize = 5760
     off = width * 4
-    sl = 200
     y0 = y - sl
     x0 = x - sl
     print(k, x, y, h["BITPIX"], flush=True)
@@ -46,7 +45,7 @@ def cut(pair):
     for col in ("CHECKSUM", "DATASUM"):
         if col in h:
             del h[col]
-    out = cache / (k + ".fits")
+    out = destination / (k + ".fits")
     fits.writeto(out, m, header=h, overwrite=True)
     return dict(
         band=k,

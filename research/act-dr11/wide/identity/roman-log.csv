@@ -1,0 +1,7 @@
+key,url,status,sha,err
+nasa,https://science.nasa.gov/mission/roman-space-telescope/,200,57645e1aab4ff436c841c6dc91eda533726442be0d52bb3855a71a4fb7b12344,
+blog,https://www.nasa.gov/blogs/roman-space-telescope/,404,c53e37ae6212e9f2e4d98725f83e0614d483e72f9457cc9046798c17af16bbc9,404 Client Error: Not Found for url: https://www.nasa.gov/blogs/roman-space-telescope/
+stsci,https://roman.stsci.edu/,,,"HTTPSConnectionPool(host='roman.stsci.edu', port=443): Max retries exceeded with url: / (Caused by P"
+mast,https://archive.stsci.edu/missions-and-data/roman,200,d44ee9f6323e391e8b138e47f28a53abcb6e96c094e8689176423cdb2e642d6e,
+sample,https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Filtered%22%2C+%22params%22%3A+%7B%22columns%22%3A+%22%2A%22%2C+%22filters%22%3A+%5B%7B%22paramName%22%3A+%22obs_collection%22%2C+%22values%22%3A+%5B%22ROMAN%22%5D%7D%5D%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+8%2C+%22page%22%3A+1%7D,200,893a2f24197361ad1b9f5eceddaa2d6d438cee964713abd5f709d4efef489e06,
+program,https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Filtered%22%2C+%22params%22%3A+%7B%22columns%22%3A+%22%2A%22%2C+%22filters%22%3A+%5B%7B%22paramName%22%3A+%22obs_collection%22%2C+%22values%22%3A+%5B%22ROMAN%22%5D%7D%2C+%7B%22paramName%22%3A+%22proposal_id%22%2C+%22values%22%3A+%5B%221062%22%2C+%2201062%22%5D%7D%5D%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+8%2C+%22page%22%3A+1%7D,200,4c77d320178b6600bbd74fc2448b833e249268052b373f8a3f1a145620f33832,

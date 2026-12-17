@@ -1,0 +1,2 @@
+url,sha
+https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+2200+right_ascension+as+ra%2Cdeclination+as+dec%2Cflux_h_templfit+as+flux+FROM+dr1.mer_catalogue_deep_survey+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cright_ascension%2Cdeclination%29%2CCIRCLE%28%27ICRS%27%2C63.5537346%2C-46.2073575%2C0.2%29%29+AND+flux_h_templfit%3E30,71473f57cae9e843d713959bcc7f22bea89e0a2900c0be17f6418e653f62e22e

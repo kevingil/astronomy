@@ -5,6 +5,8 @@ description: Vet archival X-ray candidates, especially faint repeated Chandra de
 
 # Vet one X-ray candidate
 
+For an existing shortlist, start with [finding-review](../finding-review/SKILL.md). Claim one related group, follow its recorded next test and return evidence to the coordinator. Keep the search footprint fixed.
+
 Start with coordinates, frame, epoch, positional uncertainty and its confidence level. Accept an event search, a catalog row, or a row of `candidates.json` with a parent Fermi source. Identify the proposed claim first. A source can be real while its novelty, variability, counterpart and physical class all remain unresolved.
 
 ## Select the checks

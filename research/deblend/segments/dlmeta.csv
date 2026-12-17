@@ -1,0 +1,16 @@
+key,url,status,sha,n,error
+delve_dr3.coadd_objects,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+column_name+FROM+TAP_SCHEMA.columns+WHERE+table_name%3D%27delve_dr3.coadd_objects%27&FORMAT=csv&MAXREC=10000,,,,"HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=49)"
+delve_dr3.decade_shear,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+column_name+FROM+TAP_SCHEMA.columns+WHERE+table_name%3D%27delve_dr3.decade_shear%27&FORMAT=csv&MAXREC=10000,200,1deb883dcd48853165b5ff5c767e2122ebc20af2fa200d9c15c6a5a4ee0b4282,,"type=""results"">
+    <INFO name=""QUERY_STATUS"" value=""ERROR"">SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+des_dr2.y6_gold,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+column_name+FROM+TAP_SCHEMA.columns+WHERE+table_name%3D%27des_dr2.y6_gold%27&FORMAT=csv&MAXREC=10000,,,,"HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=49)"
+delve_dr2.objects,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+column_name+FROM+TAP_SCHEMA.columns+WHERE+table_name%3D%27delve_dr2.objects%27&FORMAT=csv&MAXREC=10000,200,18b2979ad5b9a56acc37633bc46fcebbfdbd6f3f67a04e4af1196ae1e33c0fa0,,"get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+delve_dr2.photoz,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+column_name+FROM+TAP_SCHEMA.columns+WHERE+table_name%3D%27delve_dr2.photoz%27&FORMAT=csv&MAXREC=10000,200,18b2979ad5b9a56acc37633bc46fcebbfdbd6f3f67a04e4af1196ae1e33c0fa0,,"get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>
+  </RESOURCE>
+</VOTABLE>
+"

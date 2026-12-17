@@ -1,0 +1,5 @@
+# HUDF F277W search protocol
+
+Use program 7336. Search for a common [O III] 5008 position and wavelength in independent GRISMR and GRISMC visits 07336001001 and 07336002001. Preserve visits 07336001002 and 07336002004 for validation. Use detector coordinates and source-free seeds. Work in the subset with at least two dithers of each visit covering each of 5008, 4960 and Hβ. Work from 2.56 to 3.10 µm. Use identical discovery tests for both signs.
+
+Use median filtered contrast per visit. Require a discovery peak of at least 4 in each orientation with 4960 at least 1 in both and 2 in one. Rank by the sum of the four contrasts. Keep local maxima and suppress duplicates within 0.25 arcseconds and 0.005 µm. Freeze positions and wavelengths before measuring the reserved data. Require 5008 at least 3 and 4960 at least 1 in each reserved orientation with 4960 at least 2 in one. Flag Hβ above 2 in both reserved directions. Scores are selection features only. Inspect line identity, wavelength calibration, direct images, catalogs, repeatability and the global false alarm background before a discovery claim.

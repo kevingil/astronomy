@@ -1,0 +1,2 @@
+object_id,ra,dec,parent_id,segmentation_map_id,deblended_flag,blended_prob,extended_prob,det_quality_flag,semimajor_axis,ellipticity,position_angle,kron_radius,sep
+-628033537483169384,62.80335375,-48.31693845,-1,102021016080757,0,nan,nan,0,6.0990343094e+00,3.1028342247e-01,-3.7626106262e+01,4.2693241119e+01,0.6939266673932839

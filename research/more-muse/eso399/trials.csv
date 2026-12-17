@@ -1,0 +1,2 @@
+id,sign,i,j,ra,dec,radius,z,score,sep,survey,neighbor,OII,Hb,weak,OIII,Ha,NII
+0,1,33,82,301.73585443,-34.55054235,15.31,0.2166,14.67,0.339,hst_15444_d6_acs_wfc_f814w_jdrwd6_point-cat.ecsv,2224,0.0,2.42,0.0,-0.89,6.53,5.71

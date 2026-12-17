@@ -1,0 +1,2 @@
+key,url,status,sha,n,error
+delve_dr3.coadd_objects,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+delve_dr3.coadd_objects+LIMIT+1&ofmt=csv&async=False,401,655181074714c68ca10d9b9cfc987800b9b918bd60225a44b23f8768b58b5d8c,,Error: The provided security token is invalid.

@@ -1,0 +1,11 @@
+key,url,status,sha,n,error
+coadd_objects,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+200+%2A+FROM+delve_dr3.coadd_objects+WHERE+ra+BETWEEN+62.800+AND+62.818+AND+dec+BETWEEN+-48.319+AND+-48.311&FORMAT=csv&MAXREC=10000,,,,"HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=49)"
+decade_shear,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+200+%2A+FROM+delve_dr3.decade_shear+WHERE+ra+BETWEEN+62.800+AND+62.818+AND+dec+BETWEEN+-48.319+AND+-48.311&FORMAT=csv&MAXREC=10000,200,18b2979ad5b9a56acc37633bc46fcebbfdbd6f3f67a04e4af1196ae1e33c0fa0,,"get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+y6_gold,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+200+%2A+FROM+des_dr2.y6_gold+WHERE+ra+BETWEEN+62.800+AND+62.818+AND+dec+BETWEEN+-48.319+AND+-48.311&FORMAT=csv&MAXREC=10000,200,18b2979ad5b9a56acc37633bc46fcebbfdbd6f3f67a04e4af1196ae1e33c0fa0,,"get a connection, pool error Timeout waiting for idle object SQLNestedException: Cannot get a connection, pool error Timeout waiting for idle object NoSuchElementException: Timeout waiting for idle object</INFO>
+  </RESOURCE>
+</VOTABLE>
+"
+objects,https://datalab.noirlab.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+200+%2A+FROM+delve_dr2.objects+WHERE+ra+BETWEEN+62.800+AND+62.818+AND+dec+BETWEEN+-48.319+AND+-48.311&FORMAT=csv&MAXREC=10000,,,,"HTTPSConnectionPool(host='datalab.noirlab.edu', port=443): Read timed out. (read timeout=49)"

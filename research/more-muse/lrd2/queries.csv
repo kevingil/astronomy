@@ -1,0 +1,7 @@
+key,url,status,sha,total,error
+ins0,https://inspirehep.net/api/literature?q=fulltext+%22114.27M6%22&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,6402c8c789c425a0379eff66d2ca36ebac47fc1c4d5df9af571204b937f5147d,1,
+ins1,https://inspirehep.net/api/literature?q=fulltext+%22Abell+2744%22+and+fulltext+%22MUSE%22+and+%28fulltext+%22new+redshifts%22+or+fulltext+%22emission+line%22%29+and+date+%3E+2024-01-01&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,f3fee9095c13da67477735bda0002464347ebf38cb3fb1bf80306ee3c8ff85af,22,
+ins2,https://inspirehep.net/api/literature?q=fulltext+%22A2744%22+and+fulltext+%22MUSE%22+and+fulltext+%22little+red+dots%22+and+date+%3E+2024-01-01&fields=titles%2Carxiv_eprints%2Cdois&size=100,200,62e16215b363f9eae6d01910ceeeadc065f88e2557ea941534d1bf65a746ca48,12,
+data0,https://api.datacite.org/dois?query=%22114.27M6%22&page%5Bsize%5D=100,200,6ebbd13cf147956b99d777ce145779b58bf0a9408030e1fadaca212d88311bb5,0,
+data1,https://api.datacite.org/dois?query=%22Abell+2744%22+AND+%22MUSE%22+AND+%28%22catalog%22+OR+%22catalogue%22%29&page%5Bsize%5D=100,200,1c77650447da50f6d1eed7e87436bc977d0929e9b7f09db3ebae6f55e7fb0c20,5,
+simbad,https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+main_id%2Cra%2Cdec%2Cotype%2Crvz_redshift%2Crvz_bibcode+FROM+basic+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C3.584871%2C-30.344866%2C0.006%29%29,200,136e477d18f5b3963b8c2a866760b6ae79e2c9dbe04d901337c15d24ffb40af2,14,

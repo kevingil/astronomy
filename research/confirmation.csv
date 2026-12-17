@@ -1,0 +1,55 @@
+name,ra,dec,novelty,form,basis,redshift,luminosity_distance_Gpc,lookback_Gyr,NED_within_1arcsec,NED_nearest_arcsec,SIMBAD_within_1arcsec,SIMBAD_nearest_arcsec
+ACT 200,63.547706,-46.20719,Priority open,Compact gas knot. Separate host and lensing unclear.,gas,0.71085,4.4677,6.551,0,3.314,0,6.816
+ACT 192,63.5537346,-46.2073575,Priority open,Apparent optical elongation 0.43 x 0.27 arcsec. Y and J support a counterpart.,HYPOTHESIS ONLY,1.14654,8.0382,8.4852,0,5.742,0,10.106
+ACT 4,63.549936,-46.208847,Association open,Repeat emission peak. No reliable optical core.,HYPOTHESIS ONLY,0.71085,4.4677,6.551,0,1.489,0,1.726
+SPT A,62.796127,-48.327938,Prior lens field,Resolved gas region. Shared source with B unproven.,gas,0.921886,6.1442,7.605,0,1.312,0,1.602
+SPT B,62.794372,-48.326549,Spiral previously flagged,Gas region by a known spiral. Identity with A unproven.,gas,0.921936,6.1446,7.6052,0,5.075,0,4.937
+SPT 226,62.814358,-48.317349,Nearby UV entry,Unresolved gas. No distinct optical host.,gas,0.40974,2.3046,4.4972,1,0.986,0,11.993
+SPT 379,62.8170103,-48.3168455,Priority open,Compact 7059 A emission. Also internal trial 225. No persistent optical host.,HYPOTHESIS ONLY,0.40994,2.3059,4.4988,0,4.076,0,6.984
+SPT 318,62.82184252,-48.31197868,Flagged Q1 detection nearby,Compact 7025 A emission. No secure stellar counterpart.,unknown,,,,0,9.631,0,14.386
+SPT 186,62.81711692,-48.31114021,Priority open,Compact 7025 A emission. Association with 318 unproven.,unknown,,,,0,8.033,0,14.024
+SPT 242,62.803176,-48.316786,Prior Euclid detection,Resolved light peak and gas. Brighter projected neighbor at a higher redshift.,prior image,0.32047,1.7294,3.7199,0,6.822,0,6.833
+SPT 84,62.804145,-48.317131,Prior Euclid detection,Resolved visible light with oxygen and Balmer emission.,prior image,0.41259,2.3235,4.5205,0,4.433,0,4.446
+SPT 89,62.814962,-48.313324,Prior Euclid detection,Broader than local compact references. Absorption identity uncertain.,prior image,,,,0,7.858,0,9.285
+SPT 95,62.819737,-48.315922,Region previously highlighted,Arc region. Intrinsic component geometry uncertain.,known arc region,2.6627,22.5377,11.3441,0,2.145,0,2.211
+J0454 SW,73.507235,-44.809093,Priority open,Compact line emission seen in one visit. No resolved independent host.,gas candidate,6.33306,62.7895,12.9202,0,2.187,0,1.721
+E0489,150.087085,2.30592,Priority open,Single emission line. Roman counterpart unconfirmed.,unknown,,,,0,2.844,0,2.526
+E0525 B,150.135339,2.284396,Priority open,Repeated feature. Roman continuum inconsistent across dates.,unknown,,,,0,1.879,0,2.737
+COSMOS 676074 outskirts,150.127744,2.292665,Known galaxy,Continuous galaxy light. No second core.,gas,0.27893,1.474,3.3255,0,1.619,0,1.707
+REBELS north,150.136494,1.731686,Component identity open,Two close peaks. Separate extent uncertain.,HYPOTHESIS ONLY,7.0744,71.3569,13.0368,0,4.714,0,3.072
+J0148 peak 8,27.170682,6.019328,Association open,Northeast gas and light peak. Could share the host of JWST 5988.,reported redshift,0.49958,2.9167,5.1932,0,10.425,unavailable,
+F02-003,9.487617,-6.920391,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,unavailable,
+BOSS1244 SW peak 6,190.826076,35.881096,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,0,8.644
+AT 2024qfm field peak 14,350.290023,11.990885,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,9.647,unavailable,
+J0148 7382.5 Å,27.170135,6.01673,Priority unconfirmed,One line admits several distances. Weak slitless Hα failed the threshold. This is a different position from peak 8.,unknown,,,,0,,unavailable,
+H in SN Nancy field,209.599807,-3.045109,Priority unconfirmed,Only two of six image splits favor two components. No demonstrated common redshift or lens geometry.,unknown,,,,0,8.904,unavailable,
+J2236 ID 2,339.184264,0.547918,Priority unconfirmed,One line and no clear JWST counterpart. Local controls cannot demonstrate repetition.,unknown,,,,0,6.858,unavailable,
+SN Nancy x37y128,209.602645,-3.040887,Priority unconfirmed,No second transition or secure infrared match. A Pan-STARRS entry is 0.84″ away.,unknown,,,,0,4.238,unavailable,
+MACS J0138 peak 70,24.521735,-21.961137,Priority unconfirmed,Atmospheric oxygen affects this wavelength. Cluster proximity gives no proof of lensing.,unknown,,,,0,,unavailable,
+J1319 southeast,199.797234,9.847367,Known companion complicates attribution,Gas offset. No distinct host established.,reported redshift,6.128,60.4386,12.8825,0,1.29,unavailable,
+DESI pair 2 1,176.745966,4.361975,Both already cataloged,Reported pair redshift only. Catalog estimates differ. Physical binding unconfirmed.,reported redshift,1.20751,8.5685,8.6902,1,0.236,unavailable,
+DESI pair 2 2,176.746292,4.357354,Both already cataloged,Reported pair redshift only. Catalog estimates differ. Physical binding unconfirmed.,reported redshift,1.20751,8.5685,8.6902,1,0.605,unavailable,
+F13-011,181.5790018,52.6830278,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,0,
+F15-031,355.3031536,0.320394,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,7.322,unavailable,
+F13-027,181.5380544,52.6724381,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,4.028,unavailable,
+F13-016,181.6951067,52.6698441,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,unavailable,
+F15-035,355.2656399,0.3042762,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,7.384,unavailable,
+F12-014,187.2771062,47.5861781,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,5.615,0,
+F13-032,181.6125079,52.7059846,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,unavailable,
+F13-026,181.6779447,52.6628697,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,0,
+F14-030,169.9773905,18.2874789,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,5.0,0,
+F09-004,205.9861513,41.916626,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,9.991,unavailable,
+F14-009,170.0536587,18.3788198,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,unavailable,
+F15-032,355.2773374,0.3482411,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,6.708,unavailable,
+F00-012,15.1034676,28.0693899,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,unavailable,
+F06-023,158.6248913,59.9862053,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,,unavailable,
+F10-022,173.3858054,48.2629638,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,9.576,unavailable,
+F07-024,162.909267,58.3139481,Priority unconfirmed,X-ray candidate. Counterpart and intrinsic type unconfirmed.,unknown,,,,0,9.97,unavailable,
+SPT northeast 14 and 236,62.814444,-48.311696,Association open,Extended gas near other emitters. See southern plume.,reported redshift,0.431,2.4466,4.6692,0,4.402,unavailable,
+ACT J0414 trials 228–230,63.542834,-46.209827,Known object nearby,Line peaks. Possible oxygen pair.,HYPOTHESIS ONLY,1.486,11.0646,9.4835,0,9.012,unavailable,
+SPT northeast 116,62.814926,-48.308968,Association open,Gas peak without distinct stellar center.,reported redshift,0.4252,2.4077,4.6228,0,6.146,unavailable,
+J0224 west,36.10992,-47.19147,Priority open,Gas peak distinct from quasar nucleus. Separate galaxy unproven.,reported redshift,6.5211,64.9527,12.9525,0,1.567,unavailable,
+J0100 southwest 7421 Å,15.02924347,28.05763985,Priority unconfirmed,No other MUSE or grism line verifies the identification. Two nearby continuum peaks complicate host assignment.,unknown,,,,0,,0,
+Carousel Lens optical 2,90.9899,-35.97093,Priority open,Compact optical knot. Stellar extent unresolved.,reported redshift,0.49562,2.8891,5.1642,0,3.364,0,
+ESO 399-20 northern knot,301.74118,-34.54807,Known host,Consistent with host rotation.,reported redshift,0.02584,0.1167,0.3665,0,1.715,unavailable,
+SPT J0411 northeast southern plume,62.813832,-48.310491,Known galaxy nearby,Extended gas with a velocity gradient. Same investigation as 14 and 236.,reported redshift,0.431,2.4466,4.6692,1,0.197,unavailable,

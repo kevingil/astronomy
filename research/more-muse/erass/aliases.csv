@@ -1,0 +1,6 @@
+search,url,sha,total
+short,https://inspirehep.net/api/literature?q=fulltext+%220501-0733%22+OR+fulltext+%220501%E2%88%920733%22+OR+fulltext+%220501%24-%240733%22+OR+fulltext+%22050129%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,c33a44bc6e324da0bc5e556c56e05cd6c64d9200ed4a548cea4ce175d7813956,10
+coord,https://inspirehep.net/api/literature?q=fulltext+%2205%3A01%3A29.5%22+OR+fulltext+%2205%3A01%3A29.4%22+OR+fulltext+%2275.37257%22+OR+fulltext+%220501.4-0733%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,9902cc4f3222b921891057ab4b08ff263d38c111502e903dba551ab3e5bb9dc5,1
+cites,https://inspirehep.net/api/literature?q=refersto+recid+2649403&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,4ae1e4aa45854ef728ea41012997a7e12c0ea8dbb7609400057e2c8c2c9567bd,3
+hst,https://inspirehep.net/api/literature?q=fulltext+%2217444%22+AND+%28title+lens%2A+OR+title+quasar%2A%29&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,cc94212a43ab985925c1ad40cef189db8d4720d818aff7d2958b4c5dadba4626,0
+des,https://inspirehep.net/api/literature?q=fulltext+%22J0603.9-3558%22+OR+fulltext+%220603%E2%88%923558%22+OR+fulltext+%220603%24-%243558%22+OR+fulltext+%22114.27K4%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,443d8df5045c44e26fdea10c0984d6683ad3774feae538a3da19c6590b530b02,0

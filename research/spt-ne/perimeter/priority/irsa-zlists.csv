@@ -1,0 +1,16 @@
+table_name,description
+cosmos_zphot_mag25,COSMOS Photometric Redshift Catalog Fall 2008 (<a href='/data/COSMOS/tables/zcosmos/cosmos_zphot_mag25.README' target='doc'>README</a> - mag 25 limited)
+irascatalog,IRAS 1.2-Jy Redshift Survey
+musyc_photz,MUSYC Photometric Redshift Catalog
+euclid_dr1_spectro_z_spe_classification_wide_survey,Euclid DR1 SPE Redshift Catalog - Classification - Wide Survey
+euclid_dr1_spectro_z_spe_classification_deep,Euclid DR1 SPE Redshift Catalog - Classification - Deep
+euclid_dr1_spectro_z_spe_galaxy_candidates_wide_survey,"Euclid DR1 SPE Redshift Catalog - Galaxy Candidates, Wide Survey"
+euclid_dr1_spectro_z_spe_galaxy_candidates_deep,"Euclid DR1 SPE Redshift Catalog - Galaxy Candidates, Deep Survey"
+euclid_dr1_spectro_z_spe_quality_wide_survey,Euclid DR1 SPE Redshift Catalog - Quality - Wide Survey
+euclid_dr1_spectro_z_spe_quality_deep,Euclid DR1 SPE Redshift Catalog - Quality - Deep
+euclid_q1_spectro_zcatalog_spe_quality,Euclid Q1 SPE Redshift Catalog - Quality
+euclid_q1_spectro_zcatalog_spe_classification,Euclid Q1 SPE Redshift Catalog - Classification
+euclid_q1_spectro_zcatalog_spe_galaxy_candidates,Euclid Q1 SPE Redshift Catalog - Galaxy Candidates
+euclid_q1_spectro_zcatalog_spe_star_candidates,Euclid Q1 SPE Redshift Catalog - Star Candidates
+euclid_q1_spectro_zcatalog_spe_qso_candidates,Euclid Q1 SPE Redshift Catalog - QSO Candidates
+planckphz,Planck List of High Redshift Source Candidates

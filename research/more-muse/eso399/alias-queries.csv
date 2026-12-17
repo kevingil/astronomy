@@ -1,0 +1,3 @@
+search,url,sha,total
+alias,https://inspirehep.net/api/literature?q=fulltext+%22MCG-06-44-017%22+OR+fulltext+%22MCG+-06-44-017%22+OR+fulltext+%22MCG-6-44-17%22+OR+fulltext+%222007.0-3433%22+OR+fulltext+%22ESO+399-G+020%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,81bb0b62c1abb118029a3941afce353a2794b280cb29061949733c74982f121b,0
+swift,https://inspirehep.net/api/literature?q=fulltext+%222006.9-3435%22+OR+fulltext+%222006.9-3433%22+OR+fulltext+%22BID-1063%22+OR+fulltext+%22ESO+399-G+20%22+OR+fulltext+%22ESO+399-G020%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,4c6f6028e59b4865541492fc23c4a9c45c9353670fc224891860b240ace3c02b,0

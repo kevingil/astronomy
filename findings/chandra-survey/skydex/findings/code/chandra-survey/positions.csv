@@ -1,0 +1,4 @@
+name,ra,dec,NED_within_1arcsec,NED_nearest_arcsec,SIMBAD_count,SIMBAD_nearest_arcsec,VizieR_GaiaDR3_count,VizieR_GaiaDR3_nearest_arcsec,Xray_18arcsec,SIMBAD_nearest_id,NED_nearest_id,NED_nearest_z
+F02-003,9.487617,-6.920391,0,,0,,0,,mv_chandra_csc211_fdw=empty | mv_erass1_main_fdw=empty | mv_cat2sxps_sources_fdw=empty | mv_xsa_epic_source_cat_fdw=empty,,,
+F15-031,355.3031536,0.320394,0,7.335,0,,1,9.853,mv_chandra_csc211_fdw=empty | mv_erass1_main_fdw=empty | mv_cat2sxps_sources_fdw=empty | mv_xsa_epic_source_cat_fdw=empty,,WISEA J234112.28+001915.4,
+F13-027,181.5380544,52.6724381,0,4.034,0,,0,,mv_chandra_csc211_fdw=empty | mv_erass1_main_fdw=empty | mv_cat2sxps_sources_fdw=empty | mv_xsa_epic_source_cat_fdw=empty,,SDSS J120609.54+524022.2,

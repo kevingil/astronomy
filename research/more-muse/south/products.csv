@@ -1,0 +1,333 @@
+productFilename,description,size,dataURI
+icvg04qmq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qmq_flt_hlet.fits
+icvg04qmq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qmq_flt_hlet.fits
+icvg04qmq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qmq_ima.fits
+icvg04qmq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qmq_ima.fits
+icvg04qmq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qmq_spt.fits
+icvg04qmq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qmq_spt.fits
+icvg04qmq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qmq_trl.fits
+icvg04qmq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qmq_trl.fits
+icvg04qmq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qmq_flt.fits
+icvg04qmq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qmq_flt.fits
+icvg04qmq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qmq_raw.fits
+icvg04qmq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qmq_raw.fits
+icvg04qnq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qnq_flt_hlet.fits
+icvg04qnq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qnq_flt_hlet.fits
+icvg04qnq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qnq_ima.fits
+icvg04qnq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qnq_ima.fits
+icvg04qnq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qnq_spt.fits
+icvg04qnq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qnq_spt.fits
+icvg04qnq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qnq_trl.fits
+icvg04qnq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qnq_trl.fits
+icvg04qnq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qnq_flt.fits
+icvg04qnq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qnq_flt.fits
+icvg04qnq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qnq_raw.fits
+icvg04qnq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qnq_raw.fits
+icvg04qpq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qpq_flt_hlet.fits
+icvg04qpq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qpq_flt_hlet.fits
+icvg04qpq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qpq_ima.fits
+icvg04qpq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qpq_ima.fits
+icvg04qpq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qpq_spt.fits
+icvg04qpq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qpq_spt.fits
+icvg04qpq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qpq_trl.fits
+icvg04qpq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qpq_trl.fits
+icvg04qpq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qpq_flt.fits
+icvg04qpq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qpq_flt.fits
+icvg04qpq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qpq_raw.fits
+icvg04qpq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qpq_raw.fits
+icvg04qrq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qrq_flt_hlet.fits
+icvg04qrq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qrq_flt_hlet.fits
+icvg04qrq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qrq_ima.fits
+icvg04qrq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qrq_ima.fits
+icvg04qrq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qrq_spt.fits
+icvg04qrq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qrq_spt.fits
+icvg04qrq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qrq_trl.fits
+icvg04qrq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qrq_trl.fits
+icvg04qrq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qrq_flt.fits
+icvg04qrq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qrq_flt.fits
+icvg04qrq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qrq_raw.fits
+icvg04qrq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qrq_raw.fits
+icvg04qtq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qtq_flt_hlet.fits
+icvg04qtq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qtq_flt_hlet.fits
+icvg04qtq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qtq_ima.fits
+icvg04qtq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qtq_ima.fits
+icvg04qtq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qtq_spt.fits
+icvg04qtq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qtq_spt.fits
+icvg04qtq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qtq_trl.fits
+icvg04qtq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qtq_trl.fits
+icvg04qtq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qtq_flt.fits
+icvg04qtq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qtq_flt.fits
+icvg04qtq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qtq_raw.fits
+icvg04qtq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qtq_raw.fits
+icvg04qvq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qvq_flt_hlet.fits
+icvg04qvq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qvq_flt_hlet.fits
+icvg04qvq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qvq_ima.fits
+icvg04qvq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qvq_ima.fits
+icvg04qvq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qvq_spt.fits
+icvg04qvq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qvq_spt.fits
+icvg04qvq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qvq_trl.fits
+icvg04qvq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qvq_trl.fits
+icvg04qvq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qvq_flt.fits
+icvg04qvq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qvq_flt.fits
+icvg04qvq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qvq_raw.fits
+icvg04qvq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qvq_raw.fits
+icvg04qxq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qxq_flt_hlet.fits
+icvg04qxq_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04qxq_flt_hlet.fits
+icvg04qxq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qxq_ima.fits
+icvg04qxq_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04qxq_ima.fits
+icvg04qxq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qxq_spt.fits
+icvg04qxq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04qxq_spt.fits
+icvg04qxq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qxq_trl.fits
+icvg04qxq_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04qxq_trl.fits
+icvg04qxq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qxq_flt.fits
+icvg04qxq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04qxq_flt.fits
+icvg04qxq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qxq_raw.fits
+icvg04qxq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04qxq_raw.fits
+icvg04r0q_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04r0q_flt_hlet.fits
+icvg04r0q_flt_hlet.fits,DADS FLT_HLET,8640,mast:HST/product/icvg04r0q_flt_hlet.fits
+icvg04r0q_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04r0q_ima.fits
+icvg04r0q_ima.fits,DADS IMA file - Intermediate Mult-Accum WFC3/NICMOS,147231360,mast:HST/product/icvg04r0q_ima.fits
+icvg04r0q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04r0q_spt.fits
+icvg04r0q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,1077120,mast:HST/product/icvg04r0q_spt.fits
+icvg04r0q_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04r0q_trl.fits
+icvg04r0q_trl.fits,Pipeline processing logs,28800,mast:HST/product/icvg04r0q_trl.fits
+icvg04r0q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04r0q_flt.fits
+icvg04r0q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,16606080,mast:HST/product/icvg04r0q_flt.fits
+icvg04r0q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04r0q_raw.fits
+icvg04r0q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,29776320,mast:HST/product/icvg04r0q_raw.fits
+jcvga4r2q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r2q_flt_hlet.fits
+jcvga4r2q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r2q_flt_hlet.fits
+jcvga4r2q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r2q_spt.fits
+jcvga4r2q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r2q_spt.fits
+jcvga4r2q_trl.fits,Pipeline processing logs,92160,mast:HST/product/jcvga4r2q_trl.fits
+jcvga4r2q_trl.fits,Pipeline processing logs,92160,mast:HST/product/jcvga4r2q_trl.fits
+jcvga4r2q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r2q_flc.fits
+jcvga4r2q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r2q_flc.fits
+jcvga4r2q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r2q_flt.fits
+jcvga4r2q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r2q_flt.fits
+jcvga4r2q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r2q_raw.fits
+jcvga4r2q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r2q_raw.fits
+jcvga4r3q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r3q_flt_hlet.fits
+jcvga4r3q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r3q_flt_hlet.fits
+jcvga4r3q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r3q_spt.fits
+jcvga4r3q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r3q_spt.fits
+jcvga4r3q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r3q_trl.fits
+jcvga4r3q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r3q_trl.fits
+jcvga4r3q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r3q_flc.fits
+jcvga4r3q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r3q_flc.fits
+jcvga4r3q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r3q_flt.fits
+jcvga4r3q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r3q_flt.fits
+jcvga4r3q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r3q_raw.fits
+jcvga4r3q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r3q_raw.fits
+jcvga4r5q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r5q_flt_hlet.fits
+jcvga4r5q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r5q_flt_hlet.fits
+jcvga4r5q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r5q_spt.fits
+jcvga4r5q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r5q_spt.fits
+jcvga4r5q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r5q_trl.fits
+jcvga4r5q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r5q_trl.fits
+jcvga4r5q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r5q_flc.fits
+jcvga4r5q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r5q_flc.fits
+jcvga4r5q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r5q_flt.fits
+jcvga4r5q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r5q_flt.fits
+jcvga4r5q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r5q_raw.fits
+jcvga4r5q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r5q_raw.fits
+jcvga4r7q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r7q_flt_hlet.fits
+jcvga4r7q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r7q_flt_hlet.fits
+jcvga4r7q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r7q_spt.fits
+jcvga4r7q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r7q_spt.fits
+jcvga4r7q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r7q_trl.fits
+jcvga4r7q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r7q_trl.fits
+jcvga4r7q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r7q_flc.fits
+jcvga4r7q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r7q_flc.fits
+jcvga4r7q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r7q_flt.fits
+jcvga4r7q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r7q_flt.fits
+jcvga4r7q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r7q_raw.fits
+jcvga4r7q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r7q_raw.fits
+jcvga4r9q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r9q_flt_hlet.fits
+jcvga4r9q_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4r9q_flt_hlet.fits
+jcvga4r9q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r9q_spt.fits
+jcvga4r9q_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4r9q_spt.fits
+jcvga4r9q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r9q_trl.fits
+jcvga4r9q_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4r9q_trl.fits
+jcvga4r9q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r9q_flc.fits
+jcvga4r9q_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4r9q_flc.fits
+jcvga4r9q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r9q_flt.fits
+jcvga4r9q_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4r9q_flt.fits
+jcvga4r9q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r9q_raw.fits
+jcvga4r9q_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4r9q_raw.fits
+jcvga4rbq_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4rbq_flt_hlet.fits
+jcvga4rbq_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4rbq_flt_hlet.fits
+jcvga4rbq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4rbq_spt.fits
+jcvga4rbq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4rbq_spt.fits
+jcvga4rbq_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4rbq_trl.fits
+jcvga4rbq_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4rbq_trl.fits
+jcvga4rbq_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4rbq_flc.fits
+jcvga4rbq_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4rbq_flc.fits
+jcvga4rbq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4rbq_flt.fits
+jcvga4rbq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4rbq_flt.fits
+jcvga4rbq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4rbq_raw.fits
+jcvga4rbq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4rbq_raw.fits
+jcvga4rdq_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4rdq_flt_hlet.fits
+jcvga4rdq_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4rdq_flt_hlet.fits
+jcvga4rdq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4rdq_spt.fits
+jcvga4rdq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4rdq_spt.fits
+jcvga4rdq_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4rdq_trl.fits
+jcvga4rdq_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4rdq_trl.fits
+jcvga4rdq_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4rdq_flc.fits
+jcvga4rdq_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4rdq_flc.fits
+jcvga4rdq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4rdq_flt.fits
+jcvga4rdq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4rdq_flt.fits
+jcvga4rdq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4rdq_raw.fits
+jcvga4rdq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4rdq_raw.fits
+jcvga4rfq_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4rfq_flt_hlet.fits
+jcvga4rfq_flt_hlet.fits,DADS FLT_HLET,112320,mast:HST/product/jcvga4rfq_flt_hlet.fits
+jcvga4rfq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4rfq_spt.fits
+jcvga4rfq_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,57600,mast:HST/product/jcvga4rfq_spt.fits
+jcvga4rfq_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4rfq_trl.fits
+jcvga4rfq_trl.fits,Pipeline processing logs,89280,mast:HST/product/jcvga4rfq_trl.fits
+jcvga4rfq_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4rfq_flc.fits
+jcvga4rfq_flc.fits,DADS FLC file - CTE-corrected calibrated exposure ACS/WFC3,168451200,mast:HST/product/jcvga4rfq_flc.fits
+jcvga4rfq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4rfq_flt.fits
+jcvga4rfq_flt.fits,DADS FLT file - Calibrated exposure ACS/WFC3/STIS/COS,168442560,mast:HST/product/jcvga4rfq_flt.fits
+jcvga4rfq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4rfq_raw.fits
+jcvga4rfq_raw.fits,DADS RAW file - Raw exposure COS/NICMOS/STIS/WFC3/ACS,34344000,mast:HST/product/jcvga4rfq_raw.fits
+icvg04010_asn.fits,DADS ASN file - Association ACS/WFC3/STIS,11520,mast:HST/product/icvg04010_asn.fits
+icvg04010_asn.fits,DADS ASN file - Association ACS/WFC3/STIS,11520,mast:HST/product/icvg04010_asn.fits
+icvg04010_jif.fits,DADS JIF file,216000,mast:HST/product/icvg04010_jif.fits
+icvg04010_jif.fits,DADS JIF file,216000,mast:HST/product/icvg04010_jif.fits
+icvg04010_jit.fits,DADS JIT file,164160,mast:HST/product/icvg04010_jit.fits
+icvg04010_jit.fits,DADS JIT file,164160,mast:HST/product/icvg04010_jit.fits
+icvg04010_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,8415360,mast:HST/product/icvg04010_spt.fits
+icvg04010_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,8415360,mast:HST/product/icvg04010_spt.fits
+icvg04010_trl.fits,Pipeline processing logs,400320,mast:HST/product/icvg04010_trl.fits
+icvg04010_trl.fits,Pipeline processing logs,400320,mast:HST/product/icvg04010_trl.fits
+icvg04010_drz.fits,DADS DRZ file - Calibrated combined image ACS/WFC3/WFPC2/STIS,13466880,mast:HST/product/icvg04010_drz.fits
+icvg04010_drz.fits,DADS DRZ file - Calibrated combined image ACS/WFC3/WFPC2/STIS,13466880,mast:HST/product/icvg04010_drz.fits
+jcvga4010_asn.fits,DADS ASN file - Association ACS/WFC3/STIS,11520,mast:HST/product/jcvga4010_asn.fits
+jcvga4010_asn.fits,DADS ASN file - Association ACS/WFC3/STIS,11520,mast:HST/product/jcvga4010_asn.fits
+jcvga4010_jif.fits,DADS JIF file,216000,mast:HST/product/jcvga4010_jif.fits
+jcvga4010_jif.fits,DADS JIF file,216000,mast:HST/product/jcvga4010_jif.fits
+jcvga4010_jit.fits,DADS JIT file,267840,mast:HST/product/jcvga4010_jit.fits
+jcvga4010_jit.fits,DADS JIT file,267840,mast:HST/product/jcvga4010_jit.fits
+jcvga4010_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,259200,mast:HST/product/jcvga4010_spt.fits
+jcvga4010_spt.fits,DADS SPT file - Engineering telemetry ACS/WFC3/NICMOS/COS/STIS,259200,mast:HST/product/jcvga4010_spt.fits
+jcvga4010_trl.fits,Pipeline processing logs,1336320,mast:HST/product/jcvga4010_trl.fits
+jcvga4010_trl.fits,Pipeline processing logs,1336320,mast:HST/product/jcvga4010_trl.fits
+jcvga4010_drc.fits,DADS DRC file - CTE-corrected calibrated combined image ACS/WFC3,218410560,mast:HST/product/jcvga4010_drc.fits
+jcvga4010_drc.fits,DADS DRC file - CTE-corrected calibrated combined image ACS/WFC3,218410560,mast:HST/product/jcvga4010_drc.fits
+jcvga4010_drz.fits,DADS DRZ file - Calibrated combined image ACS/WFC3/WFPC2/STIS,218407680,mast:HST/product/jcvga4010_drz.fits
+jcvga4010_drz.fits,DADS DRZ file - Calibrated combined image ACS/WFC3/WFPC2/STIS,218407680,mast:HST/product/jcvga4010_drz.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r5_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r5_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r5_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r5_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r5_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r5_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r5_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r5_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r5_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r5_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r5_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r5_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rb_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rb_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rb_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rb_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rb_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rb_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rb_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rb_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rb_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rb_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rb_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rb_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r3_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r3_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r3_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r3_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r3_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r3_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r3_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r3_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r3_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r3_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r3_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r3_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r7_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r7_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r7_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r7_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r7_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r7_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r7_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r7_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r7_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r7_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r7_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r7_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rd_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rd_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rd_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rd_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rd_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rd_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rd_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rd_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rd_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rd_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rd_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rd_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r2_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r2_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r2_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r2_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r2_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r2_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r2_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r2_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r2_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r2_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r2_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r2_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rf_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rf_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rf_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rf_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rf_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rf_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rf_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rf_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rf_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rf_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4rf_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4rf_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r9_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r9_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r9_hlet.fits,HAP headerlet file,112320,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r9_hlet.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r9_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r9_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r9_drc.fits,HAP fits science image,301458240,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r9_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r9_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r9_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4r9_flc.fits,HAP flat-field product,168569280,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4r9_flc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4_drc.fits,HAP fits science image,301515840,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4_drc.fits
+hst_14252_a4_acs_wfc_f814w_jcvga4_point-cat.ecsv,HAP source catalog,684906,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4_point-cat.ecsv
+hst_14252_a4_acs_wfc_f814w_jcvga4_segment-cat.ecsv,HAP source catalog,667176,mast:HST/product/hst_14252_a4_acs_wfc_f814w_jcvga4_segment-cat.ecsv
+hst_14252_a4_acs_wfc_total_jcvga4_drc.fits,HAP fits science image,301515840,mast:HST/product/hst_14252_a4_acs_wfc_total_jcvga4_drc.fits
+hst_14252_a4_acs_wfc_total_jcvga4_point-cat.ecsv,HAP source catalog,177746,mast:HST/product/hst_14252_a4_acs_wfc_total_jcvga4_point-cat.ecsv
+hst_14252_a4_acs_wfc_total_jcvga4_segment-cat.ecsv,HAP source catalog,130517,mast:HST/product/hst_14252_a4_acs_wfc_total_jcvga4_segment-cat.ecsv
+hst_14252_04_wfc3_ir_f140w_icvg04qv_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qv_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qv_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qv_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qv_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qv_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qv_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qv_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qv_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qv_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qv_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qv_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04r0_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04r0_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04r0_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04r0_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04r0_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04r0_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04r0_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04r0_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04r0_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04r0_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04r0_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04r0_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qn_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qn_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qn_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qn_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qn_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qn_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qn_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qn_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qn_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qn_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qn_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qn_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qx_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qx_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qx_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qx_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qx_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qx_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qx_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qx_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qx_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qx_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qx_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qx_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qm_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qm_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qm_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qm_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qm_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qm_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qm_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qm_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qm_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qm_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qm_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qm_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qp_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qp_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qp_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qp_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qp_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qp_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qp_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qp_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qp_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qp_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qp_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qp_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qr_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qr_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qr_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qr_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qr_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qr_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qr_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qr_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qr_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qr_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qr_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qr_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qt_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qt_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qt_hlet.fits,HAP headerlet file,8640,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qt_hlet.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qt_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qt_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qt_drz.fits,HAP fits science image,25767360,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qt_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qt_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qt_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04qt_flt.fits,HAP flat-field product,16620480,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04qt_flt.fits
+hst_14252_04_wfc3_ir_f140w_icvg04_drz.fits,HAP fits science image,25793280,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04_drz.fits
+hst_14252_04_wfc3_ir_f140w_icvg04_point-cat.ecsv,HAP source catalog,193984,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04_point-cat.ecsv
+hst_14252_04_wfc3_ir_f140w_icvg04_segment-cat.ecsv,HAP source catalog,386604,mast:HST/product/hst_14252_04_wfc3_ir_f140w_icvg04_segment-cat.ecsv
+hst_14252_04_wfc3_ir_total_icvg04_drz.fits,HAP fits science image,25793280,mast:HST/product/hst_14252_04_wfc3_ir_total_icvg04_drz.fits
+hst_14252_04_wfc3_ir_total_icvg04_point-cat.ecsv,HAP source catalog,72102,mast:HST/product/hst_14252_04_wfc3_ir_total_icvg04_point-cat.ecsv
+hst_14252_04_wfc3_ir_total_icvg04_segment-cat.ecsv,HAP source catalog,74436,mast:HST/product/hst_14252_04_wfc3_ir_total_icvg04_segment-cat.ecsv
+hst_skycell-p0306x13y16_wfc3_ir_f140w_all_drz.fits,HAP fits science image,294868800,mast:HST/product/hst_skycell-p0306x13y16_wfc3_ir_f140w_all_drz.fits
+hst_skycell-p0306x13y16_wfc3_ir_f140w_all_drz.fits,HAP fits science image,294868800,mast:HST/product/hst_skycell-p0306x13y16_wfc3_ir_f140w_all_drz.fits
+hst_skycell-p0306x13y16_wfc3_ir_f140w_coarse-all_drz.fits,HAP fits science image,32915520,mast:HST/product/hst_skycell-p0306x13y16_wfc3_ir_f140w_coarse-all_drz.fits
+hst_skycell-p0306x13y16_wfc3_ir_f140w_coarse-all_drz.fits,HAP fits science image,32915520,mast:HST/product/hst_skycell-p0306x13y16_wfc3_ir_f140w_coarse-all_drz.fits
+hst_skycell-p0306x13y16_acs_wfc_f814w_all_drc.fits,HAP fits science image,294903360,mast:HST/product/hst_skycell-p0306x13y16_acs_wfc_f814w_all_drc.fits
+hst_skycell-p0306x13y16_acs_wfc_f814w_all_drc.fits,HAP fits science image,294903360,mast:HST/product/hst_skycell-p0306x13y16_acs_wfc_f814w_all_drc.fits

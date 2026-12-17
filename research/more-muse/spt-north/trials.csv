@@ -1,0 +1,2 @@
+id,sign,i,j,ra,dec,radius,z,score,sep,survey,neighbor,OII,Hb,weak,OIII,Ha,NII
+0,1,45,18,65.32804171,-48.7512766,7.89,0.3466,24.97,0.103,hst_14252_04_wfc3_ir_total_icvg04_segment-cat.ecsv,490,11.84,6.97,4.7,13.74,2.01,0.66

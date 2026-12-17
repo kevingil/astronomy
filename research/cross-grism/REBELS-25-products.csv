@@ -1,0 +1,100 @@
+obsid,productFilename,description,size,dataURI
+355433562,jw06036001001_11101_00002_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_11101_00002_nrcalong_bsub.fits
+355433562,jw06036001001_11101_00002_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,25145280,mast:JWST/product/jw06036001001_11101_00002_nrcalong_cal.fits
+355433562,jw06036001001_11101_00002_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10097280,mast:JWST/product/jw06036001001_11101_00002_nrcalong_x1d.fits
+355433562,jw06036001001_14101_00003_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_14101_00003_nrcalong_bsub.fits
+355433562,jw06036001001_14101_00003_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24831360,mast:JWST/product/jw06036001001_14101_00003_nrcalong_cal.fits
+355433562,jw06036001001_14101_00003_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9999360,mast:JWST/product/jw06036001001_14101_00003_nrcalong_x1d.fits
+355433562,jw06036001001_11101_00004_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_11101_00004_nrcalong_bsub.fits
+355433562,jw06036001001_11101_00004_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24963840,mast:JWST/product/jw06036001001_11101_00004_nrcalong_cal.fits
+355433562,jw06036001001_11101_00004_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10114560,mast:JWST/product/jw06036001001_11101_00004_nrcalong_x1d.fits
+355433562,jw06036001001_14101_00001_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_14101_00001_nrcalong_bsub.fits
+355433562,jw06036001001_14101_00001_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,25104960,mast:JWST/product/jw06036001001_14101_00001_nrcalong_cal.fits
+355433562,jw06036001001_14101_00001_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10111680,mast:JWST/product/jw06036001001_14101_00001_nrcalong_x1d.fits
+355433562,jw06036001001_14101_00002_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_14101_00002_nrcalong_bsub.fits
+355433562,jw06036001001_14101_00002_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,25145280,mast:JWST/product/jw06036001001_14101_00002_nrcalong_cal.fits
+355433562,jw06036001001_14101_00002_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10097280,mast:JWST/product/jw06036001001_14101_00002_nrcalong_x1d.fits
+355433562,jw06036001001_14101_00004_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_14101_00004_nrcalong_bsub.fits
+355433562,jw06036001001_14101_00004_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24963840,mast:JWST/product/jw06036001001_14101_00004_nrcalong_cal.fits
+355433562,jw06036001001_14101_00004_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10114560,mast:JWST/product/jw06036001001_14101_00004_nrcalong_x1d.fits
+355433562,jw06036001001_11101_00003_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_11101_00003_nrcalong_bsub.fits
+355433562,jw06036001001_11101_00003_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24831360,mast:JWST/product/jw06036001001_11101_00003_nrcalong_cal.fits
+355433562,jw06036001001_11101_00003_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9999360,mast:JWST/product/jw06036001001_11101_00003_nrcalong_x1d.fits
+355433562,jw06036001001_11101_00001_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_11101_00001_nrcalong_bsub.fits
+355433562,jw06036001001_11101_00001_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,25125120,mast:JWST/product/jw06036001001_11101_00001_nrcalong_cal.fits
+355433562,jw06036001001_11101_00001_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10111680,mast:JWST/product/jw06036001001_11101_00001_nrcalong_x1d.fits
+355433562,jw06036-o001_t001_nircam_f410m-grismc_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,88744320,mast:JWST/product/jw06036-o001_t001_nircam_f410m-grismc_x1d.fits
+355433563,jw06036001001_03101_00003_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_03101_00003_nrcalong_bsub.fits
+355433563,jw06036001001_03101_00003_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23189760,mast:JWST/product/jw06036001001_03101_00003_nrcalong_cal.fits
+355433563,jw06036001001_03101_00003_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10310400,mast:JWST/product/jw06036001001_03101_00003_nrcalong_x1d.fits
+355433563,jw06036001001_06101_00002_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_06101_00002_nrcalong_bsub.fits
+355433563,jw06036001001_06101_00002_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23592960,mast:JWST/product/jw06036001001_06101_00002_nrcalong_cal.fits
+355433563,jw06036001001_06101_00002_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10324800,mast:JWST/product/jw06036001001_06101_00002_nrcalong_x1d.fits
+355433563,jw06036001001_06101_00001_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_06101_00001_nrcalong_bsub.fits
+355433563,jw06036001001_06101_00001_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23512320,mast:JWST/product/jw06036001001_06101_00001_nrcalong_cal.fits
+355433563,jw06036001001_06101_00001_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10324800,mast:JWST/product/jw06036001001_06101_00001_nrcalong_x1d.fits
+355433563,jw06036001001_03101_00002_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_03101_00002_nrcalong_bsub.fits
+355433563,jw06036001001_03101_00002_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23592960,mast:JWST/product/jw06036001001_03101_00002_nrcalong_cal.fits
+355433563,jw06036001001_03101_00002_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10324800,mast:JWST/product/jw06036001001_03101_00002_nrcalong_x1d.fits
+355433563,jw06036001001_06101_00004_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_06101_00004_nrcalong_bsub.fits
+355433563,jw06036001001_06101_00004_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23310720,mast:JWST/product/jw06036001001_06101_00004_nrcalong_cal.fits
+355433563,jw06036001001_06101_00004_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10310400,mast:JWST/product/jw06036001001_06101_00004_nrcalong_x1d.fits
+355433563,jw06036001001_03101_00001_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_03101_00001_nrcalong_bsub.fits
+355433563,jw06036001001_03101_00001_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23512320,mast:JWST/product/jw06036001001_03101_00001_nrcalong_cal.fits
+355433563,jw06036001001_03101_00001_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10324800,mast:JWST/product/jw06036001001_03101_00001_nrcalong_x1d.fits
+355433563,jw06036001001_03101_00004_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_03101_00004_nrcalong_bsub.fits
+355433563,jw06036001001_03101_00004_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23310720,mast:JWST/product/jw06036001001_03101_00004_nrcalong_cal.fits
+355433563,jw06036001001_03101_00004_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10310400,mast:JWST/product/jw06036001001_03101_00004_nrcalong_x1d.fits
+355433563,jw06036001001_06101_00003_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06036001001_06101_00003_nrcalong_bsub.fits
+355433563,jw06036001001_06101_00003_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23189760,mast:JWST/product/jw06036001001_06101_00003_nrcalong_cal.fits
+355433563,jw06036001001_06101_00003_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,10310400,mast:JWST/product/jw06036001001_06101_00003_nrcalong_x1d.fits
+355433563,jw06036-o001_t001_nircam_f410m-grismr_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,83352960,mast:JWST/product/jw06036-o001_t001_nircam_f410m-grismr_x1d.fits
+355433622,jw06480019001_02101_00003_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00003_nrcalong_bsub.fits
+355433622,jw06480019001_02101_00003_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,22622400,mast:JWST/product/jw06480019001_02101_00003_nrcalong_cal.fits
+355433622,jw06480019001_02101_00003_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_02101_00003_nrcalong_x1d.fits
+355433622,jw06480019001_02101_00002_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00002_nrcalong_bsub.fits
+355433622,jw06480019001_02101_00002_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23166720,mast:JWST/product/jw06480019001_02101_00002_nrcalong_cal.fits
+355433622,jw06480019001_02101_00002_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_02101_00002_nrcalong_x1d.fits
+355433622,jw06480019001_04101_00003_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00003_nrcalong_bsub.fits
+355433622,jw06480019001_04101_00003_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,22622400,mast:JWST/product/jw06480019001_04101_00003_nrcalong_cal.fits
+355433622,jw06480019001_04101_00003_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_04101_00003_nrcalong_x1d.fits
+355433622,jw06480019001_04101_00001_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00001_nrcblong_bsub.fits
+355433622,jw06480019001_04101_00001_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24638400,mast:JWST/product/jw06480019001_04101_00001_nrcblong_cal.fits
+355433622,jw06480019001_04101_00001_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11243520,mast:JWST/product/jw06480019001_04101_00001_nrcblong_x1d.fits
+355433622,jw06480019001_04101_00002_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00002_nrcalong_bsub.fits
+355433622,jw06480019001_04101_00002_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23166720,mast:JWST/product/jw06480019001_04101_00002_nrcalong_cal.fits
+355433622,jw06480019001_04101_00002_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_04101_00002_nrcalong_x1d.fits
+355433622,jw06480019001_02101_00001_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00001_nrcalong_bsub.fits
+355433622,jw06480019001_02101_00001_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23126400,mast:JWST/product/jw06480019001_02101_00001_nrcalong_cal.fits
+355433622,jw06480019001_02101_00001_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_02101_00001_nrcalong_x1d.fits
+355433622,jw06480019001_02101_00004_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00004_nrcalong_bsub.fits
+355433622,jw06480019001_02101_00004_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,22602240,mast:JWST/product/jw06480019001_02101_00004_nrcalong_cal.fits
+355433622,jw06480019001_02101_00004_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_02101_00004_nrcalong_x1d.fits
+355433622,jw06480019001_04101_00004_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00004_nrcblong_bsub.fits
+355433622,jw06480019001_04101_00004_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24315840,mast:JWST/product/jw06480019001_04101_00004_nrcblong_cal.fits
+355433622,jw06480019001_04101_00004_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11229120,mast:JWST/product/jw06480019001_04101_00004_nrcblong_x1d.fits
+355433622,jw06480019001_02101_00003_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00003_nrcblong_bsub.fits
+355433622,jw06480019001_02101_00003_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24497280,mast:JWST/product/jw06480019001_02101_00003_nrcblong_cal.fits
+355433622,jw06480019001_02101_00003_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11243520,mast:JWST/product/jw06480019001_02101_00003_nrcblong_x1d.fits
+355433622,jw06480019001_02101_00004_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00004_nrcblong_bsub.fits
+355433622,jw06480019001_02101_00004_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24315840,mast:JWST/product/jw06480019001_02101_00004_nrcblong_cal.fits
+355433622,jw06480019001_02101_00004_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11229120,mast:JWST/product/jw06480019001_02101_00004_nrcblong_x1d.fits
+355433622,jw06480019001_04101_00003_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00003_nrcblong_bsub.fits
+355433622,jw06480019001_04101_00003_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24497280,mast:JWST/product/jw06480019001_04101_00003_nrcblong_cal.fits
+355433622,jw06480019001_04101_00003_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11243520,mast:JWST/product/jw06480019001_04101_00003_nrcblong_x1d.fits
+355433622,jw06480019001_04101_00004_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00004_nrcalong_bsub.fits
+355433622,jw06480019001_04101_00004_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,22602240,mast:JWST/product/jw06480019001_04101_00004_nrcalong_cal.fits
+355433622,jw06480019001_04101_00004_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_04101_00004_nrcalong_x1d.fits
+355433622,jw06480019001_04101_00002_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00002_nrcblong_bsub.fits
+355433622,jw06480019001_04101_00002_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24537600,mast:JWST/product/jw06480019001_04101_00002_nrcblong_cal.fits
+355433622,jw06480019001_04101_00002_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11229120,mast:JWST/product/jw06480019001_04101_00002_nrcblong_x1d.fits
+355433622,jw06480019001_02101_00001_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00001_nrcblong_bsub.fits
+355433622,jw06480019001_02101_00001_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24638400,mast:JWST/product/jw06480019001_02101_00001_nrcblong_cal.fits
+355433622,jw06480019001_02101_00001_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11243520,mast:JWST/product/jw06480019001_02101_00001_nrcblong_x1d.fits
+355433622,jw06480019001_02101_00002_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_02101_00002_nrcblong_bsub.fits
+355433622,jw06480019001_02101_00002_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,24537600,mast:JWST/product/jw06480019001_02101_00002_nrcblong_cal.fits
+355433622,jw06480019001_02101_00002_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,11229120,mast:JWST/product/jw06480019001_02101_00002_nrcblong_x1d.fits
+355433622,jw06480019001_04101_00001_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100823040,mast:JWST/product/jw06480019001_04101_00001_nrcalong_bsub.fits
+355433622,jw06480019001_04101_00001_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,23126400,mast:JWST/product/jw06480019001_04101_00001_nrcalong_cal.fits
+355433622,jw06480019001_04101_00001_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,9688320,mast:JWST/product/jw06480019001_04101_00001_nrcalong_x1d.fits
+355433622,jw06480-o019_t019_nircam_f410m-grismr_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,191453760,mast:JWST/product/jw06480-o019_t019_nircam_f410m-grismr_x1d.fits

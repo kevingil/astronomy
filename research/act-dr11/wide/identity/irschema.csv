@@ -1,0 +1,8 @@
+key,url,status,sha,n,error
+sir_science_frame,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+%2A+FROM+dr1.sir_science_frame,200,ab3fa1fd01535e452706a8c3179700642310146c21238e419b76f59738f29596,1,
+sir_frame_detectors,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+%2A+FROM+dr1.sir_frame_detectors,200,e24f75937b826ad8f5764e0ba29ed4bdc50b4d8f1d77b3ab1e3ffd6d1e7161e0,1,
+raw_frame,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+%2A+FROM+dr1.raw_frame,200,eb844ccf87ea2967174e7cdf95e2b2a1d25d6d49e9750f5dec60d485eece450e,1,
+combined_spectra_product,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+%2A+FROM+dr1.combined_spectra_product,200,92c0f22c98741b3a156468384e75f312744baca31124af00794c665da8fa481b,1,
+aux_calibrated,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+%2A+FROM+dr1.aux_calibrated,200,b31aadafffb69204fc20942059bab0dee997fc3d28ed30a1e63c88a39f56d485,1,
+types,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+DISTINCT+product_type+FROM+dr1.basic_download_data+WHERE+product_type+LIKE+%27%25Sir%25%27,200,d7e12a3562b38c5856f7e71c3996a8d39a5060565bb120de8a43ae5e6bd9ec80,0,
+observations,https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+DISTINCT+product_type%2Cfilter_name%2Cinstrument_name+FROM+dr1.calibrated_frame+WHERE+observation_id+IN+%28%273622%27%2C%273623%27%2C%273624%27%29,200,d95d8d0ffde37b878e19a595f6ec4d0205c82ecbd1299bc0487278f6f9197d2a,4,

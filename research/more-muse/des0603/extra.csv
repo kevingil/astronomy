@@ -1,0 +1,24 @@
+obs_id,obs_collection,target_name,proposal_id,dataproduct_type,access_url,t_min,t_max,t_exptime,s_ra,s_dec
+3226115,MUSE,Lens16repl,109.238W.004,cube,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2022-09-20T10:41:13.121,59831.32169933,59831.358248,2510.96,90.98573,-35.9682
+3506424,MUSE,Lens1DifferentNight2,111.24UJ.008,cube,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2023-10-06T08:41:55.927,60217.32304155,60217.35926728,2531.721,90.985722,-35.968265
+4054805,MUSE,DESJ0603-3558,114.27K4.001,cube,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2024-12-28T03:40:08.724,60652.24657692,60652.27964436,2320.214,90.987377,-35.96968
+4054808,MUSE,DESJ0603-3558,114.27K4.001,cube,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2024-12-28T03:40:08.732,60652.2880154,60652.32107246,2325.775,90.987419,-35.969537
+3954277,MUSE,DESJ0603-3558,114.27K4.001,cube,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2025-01-08T18:23:46.366,60676.15450419,60676.18757051,2320.962,90.987419,-35.969591
+4054811,MUSE,DESJ0603-3558,114.27K4.001,cube,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2025-01-08T18:23:46.374,60676.18894419,60676.22200525,2336.854,90.987374,-35.969415
+"3954277, 4054805, 4054808, 4054811",MUSE-DEEP,DESJ0603-3558,114.27K4.001,cube,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2025-08-01T13:28:40.054,60652.24657692,60676.22200525,7715.774,90.98652,-35.968593
+1652341,VHS,Str25,179.A-2010(N),image,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-10-22T15:31:40.545,57767.25065761,57767.25224912,120.0,90.728468,-35.833163
+1652341,VHS,Str25,179.A-2010(N),image,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-10-22T15:31:40.555,57767.25450506,57767.25609614,120.0,90.841529,-35.833244
+1652341,VHS,Str25,179.A-2010(N),image,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-10-22T15:31:40.573,57767.24343574,57767.24434471,60.0,90.728363,-35.833057
+1652341,VHS,Str25,179.A-2010(N),image,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-10-22T15:31:40.577,57767.24343574,57767.25017399,120.0,90.841013,-35.742201
+1652341,VHS,Str25,179.A-2010(N),image,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-10-22T15:31:40.581,57767.24582254,57767.24670825,60.0,90.841521,-35.833227
+1652341,VHS,Str25,179.A-2010(N),image,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-10-22T15:31:40.593,57767.25065761,57767.26167613,240.0,90.841006,-35.742159
+1652341,VHS,Str25,179.A-2010(N),measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-11-05T14:19:36.589,57767.24343574,57767.24434471,60.0,90.728363,-35.833057
+1652341,VHS,Str25,179.A-2010(N),measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-11-05T14:19:36.607,57767.24343574,57767.25017399,120.0,90.841013,-35.742201
+1652341,VHS,Str25,179.A-2010(N),measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-11-05T14:19:36.609,57767.24582254,57767.24670825,60.0,90.841521,-35.833227
+1652341,VHS,Str25,179.A-2010(N),measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-11-05T14:19:36.623,57767.25065761,57767.25224912,120.0,90.728468,-35.833163
+1652341,VHS,Str25,179.A-2010(N),measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-11-05T14:19:36.624,57767.25065761,57767.26167613,240.0,90.841006,-35.742159
+1652341,VHS,Str25,179.A-2010(N),measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2019-11-05T14:19:36.626,57767.25450506,57767.25609614,120.0,90.841529,-35.833244
+UNKNOWN,VHS,472446413793,179.A-2010(N),measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2020-01-27T13:19:22.775,57767.2434357,57767.2616761,,90.846385,-35.737274
+UNKNOWN,ELT-GSC,GScat - ESO,,measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2026-06-24T13:15:38.370,,,,90.930229,-35.861097
+UNKNOWN,ELT-GSC,GScat - ESO,,measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2026-06-24T13:15:38.383,,,,90.955843,-36.148879
+UNKNOWN,VEXAS,VEXAS-AllWISE08_A4,"179.A-2010(A), 179.A-2010(B), 179.A-2010(C), 179.A-2010(D), 179.A-2010(E), 179.A-2010(F), 179.A-2010(G), 179.A-2010(H), 179.A-2010(I), 179.A-2010(J), 179.A-2010(K), 179.A-2010(L), 179.A-2010(M), 179.A-2010(N), 179.A-2010(O)",measurements,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2020-02-10T10:15:28.586,55139.0195312,57844.1210938,,86.229972,-34.377464

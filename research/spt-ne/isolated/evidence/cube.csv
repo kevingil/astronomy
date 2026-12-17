@@ -1,0 +1,6 @@
+obs_id,dp_id,access_url,obs_collection,calib_level,obs_publisher_did
+4468235,ADP.2025-10-29T11:22:26.983,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2025-10-29T11:22:26.983,MUSE,2,ivo://eso.org/ID?ADP.2025-10-29T11:22:26.983
+4468238,ADP.2025-11-06T15:08:04.636,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2025-11-06T15:08:04.636,MUSE,2,ivo://eso.org/ID?ADP.2025-11-06T15:08:04.636
+4468241,ADP.2025-11-06T15:31:14.607,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2025-11-06T15:31:14.607,MUSE,2,ivo://eso.org/ID?ADP.2025-11-06T15:31:14.607
+4468244,ADP.2025-11-06T15:31:14.613,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2025-11-06T15:31:14.613,MUSE,2,ivo://eso.org/ID?ADP.2025-11-06T15:31:14.613
+"4468235, 4468238, 4468241, 4468244",ADP.2026-06-19T11:35:15.514,https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2026-06-19T11:35:15.514,MUSE-DEEP,3,ivo://eso.org/ID?ADP.2026-06-19T11:35:15.514

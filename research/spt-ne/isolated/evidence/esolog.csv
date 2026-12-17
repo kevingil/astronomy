@@ -1,0 +1,2 @@
+k,url,status,sha,n,err
+cube,https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+TOP+30+obs_id%2Cdp_id%2Caccess_url%2Cobs_collection%2Ccalib_level%2Cobs_publisher_did+FROM+ivoa.ObsCore+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2C62.8170103%2C-48.3168455%29%2Cs_region%29+AND+dataproduct_type%3D%27cube%27&FORMAT=csv&MAXREC=10000,200,af0850fd30a46fa9436a0f2b34e372c1cce3164a499e2fade2f02ff3bd6c9753,5,

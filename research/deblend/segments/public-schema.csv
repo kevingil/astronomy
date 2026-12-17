@@ -1,0 +1,6 @@
+key,url,status,sha,n,error
+delve_dr3.coadd_objects,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+delve_dr3.coadd_objects+LIMIT+1&ofmt=csv&async=False,200,0ff338bbea8e813a467523ea7d564ff83f2513b1c803fb92a5622f4713f6665f,1,
+delve_dr3.decade_shear,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+delve_dr3.decade_shear+LIMIT+1&ofmt=csv&async=False,200,316d3e022d592c7059f95026a70a3280592960c407c4574f743a6146c17cc3f6,1,
+des_dr2.y6_gold,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+des_dr2.y6_gold+LIMIT+1&ofmt=csv&async=False,200,4d8e97dc9e849966fa7c2f544b6cd70122b4a344d7739451459662252e2440c1,1,
+delve_dr2.objects,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+delve_dr2.objects+LIMIT+1&ofmt=csv&async=False,200,c497b50add4a0a7103a8777586cfa14cb897b7d4604285cee73d9b9cc7d1328a,1,
+delve_dr2.photoz,https://datalab.noirlab.edu/query/query?sql=SELECT+%2A+FROM+delve_dr2.photoz+LIMIT+1&ofmt=csv&async=False,200,836508293e17ef7b760252053c7fa105c6c0b51a0289a10dde11ff6a5cce75e2,1,

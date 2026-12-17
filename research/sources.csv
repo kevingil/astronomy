@@ -44,3 +44,38 @@ xr,Do the ten Chandra leads have direct redshifts?
 xtest,"F02-003 · SkyDex decision, 16 December 2026"
 ztest,Spectroscopic priority • Three cataloged galaxies
 ab,Tracks A and B · 16 December 2026
+sptne,SPT J0411 outer field with independent MUSE replication and Euclid morphology
+actdr11,ACT J0414 Legacy DR11 cross-check and MUSE line predictions
+sptcore,SPT central outer field confirmation tests
+gs347,GS347 blind multi-line trials against seven Webb catalogs
+oxygen,SPT full-field oxygen doublets and native fitting
+ifu,Webb repeat visits and ALMA carbon tests near J0224
+udsifu,UDS MUSE follow-up with PRIMER and a resolved velocity gradient
+fcc224,MUSE background-galaxy search through FCC 224 with HST registration
+south0421,SPT0421 south MUSE tests and maps against Hubble and Webb
+north0421,SPT0421 north MUSE search and registration sensitivity test
+blue,Rest-frame blue oxygen and hydrogen search in two SPT J0411 pointings
+jqsw,J0100 southwest MUSE line with Hubble imaging and Webb grism tests
+wfss,Perpendicular Webb grism search and detector controls in SMACS J0723
+rebpair,Two emission peaks south of REBELS-25 in programs 6036 and 6480
+hudf7336,Webb F277W four-visit search in the Hubble Ultra Deep Field
+a370wfss,Abell 370 NIRCam line search with independent Hα filters and Gaia astrometry
+lrd2muse,Abell 2744 LRD-2 outer field with 28 MUSE exposures and ALT DR1
+sptuv,Ultraviolet pattern controls and optical neon maps in the two SPT J0411 pointings
+lrd1muse,Abell 2744 LRD-1 edge follow-up with 24 MUSE exposures and Webb catalog comparisons
+sptcarbon,Carbon doublets in both SPT J0411 pointings and the northwestern optical feature at trial 95
+sptwest,SPT-CLJ2040-fieldW seven MUSE products with DR11 registration and Hubble and Webb catalogs
+sptwestb,Western member of the SPT-CLJ2040 fieldW pair with 12 MUSE exposures
+erassmuse,Narrow-field MUSE and Hubble spectroscopy and imaging analysis around the known eRASS1 quasar pair
+carousel,Carousel Lens MUSE line maps in six observing blocks and HST exposures from program 16773
+eso399,ESO 399-20 and BID-1063 MUSE wide and narrow observations with Hubble ACS 15444
+sptstellar,SPT northeast stellar absorption exploration on 98 optical residuals and 12 controls
+perimeter,SPT J0411 western foreground pair in Euclid and four ESO MUSE blocks
+jointmuse,SPT J0411 joint spatial fits and plume maps in eight MUSE blocks with Euclid DR1 imaging
+segments,SPT deep Euclid segments and MUSE velocity tests with southern catalog comparisons
+framecheck,Euclid Q1 VIS detections and DR1 stack catalogs with independent optical shape tests
+single379,SPT northeast single-feature scan and native line maps for trials 379 and 225
+gas226,SPT northeast 226 gas velocity models and Euclid optical counterpart test
+actwide,ACT J0414 wide MUSE line search and deep VIS visit profiles
+act192,ACT 192 full MUSE spectrum and Euclid visible and infrared follow-up
+ten,Targeted recheck of the ten remaining follow-ups in review/ten/

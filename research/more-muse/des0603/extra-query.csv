@@ -1,0 +1,2 @@
+key,url,status,size,sha,error
+eso,https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+500+obs_id%2Cobs_collection%2Ctarget_name%2Cproposal_id%2Cdataproduct_type%2Caccess_url%2Ct_min%2Ct_max%2Ct_exptime%2Cs_ra%2Cs_dec+FROM+ivoa.ObsCore+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2C90.9899%2C-35.97093%29%2Cs_region%29,200,4606,6ecafa89190862533591cb0500569bdaf94457c8f1b2cb8f7e6937a598b27c8f,

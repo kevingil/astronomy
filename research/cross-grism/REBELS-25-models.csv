@@ -1,0 +1,4 @@
+name,url,start,n,sha,ref,grism,module,band
+jw06036001001_11101_00001_nrcalong_bsub.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw06036001001_11101_00001_nrcalong_bsub.fits,100651008,172032,65c085206dc2c56fb5ecf8893e485baa10bc80eecec4fef10543f3370c8dcb9c,crds://jwst_nircam_specwcs_0233.asdf,GRISMC,A,F410M
+jw06480019001_04101_00001_nrcalong_bsub.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw06480019001_04101_00001_nrcalong_bsub.fits,100651008,172032,484eeb5fb5397b0224d4ccf38ac95174455f482358c848bed4e22201c4bc45c7,crds://jwst_nircam_specwcs_0230.asdf,GRISMR,A,F410M
+jw06480019001_02101_00002_nrcblong_bsub.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw06480019001_02101_00002_nrcblong_bsub.fits,100651008,172032,4291a2867d9df983e8e2f26c0d50ce9a612929d4f6cc437e2b127851624a7bc2,crds://jwst_nircam_specwcs_0216.asdf,GRISMR,B,F410M

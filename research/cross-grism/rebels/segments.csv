@@ -1,0 +1,3 @@
+name,url,start,n,sha,0_x,0_y,0_label,0_same25,3_x,3_y,3_label,3_same25,header_sha
+jw06036-o001_t001_nircam_clear-f410m_segm.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw06036-o001_t001_nircam_clear-f410m_segm.fits,15183576,98280,3679a6a83def86f6e90ad84acb25b451a4195e056e9e62cc3bc1ba1ed1c423b4,712,1547,422,25,719,1546,422,25,aaa46e736da45d09cec0eb2ba556e8a59fa384dc3174a26c5d7c6a2404a20007
+jw06480-o019_t019_nircam_clear-f444w_segm.fits,https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw06480-o019_t019_nircam_clear-f444w_segm.fits,32344160,209840,71800fbf809fc558f1334a0969ccdc347234326bfa59db78f8325d1f8c6dceb4,690,1545,663,25,697,1544,663,18,501d62123f0a9d1a53de653c98a5f201de47ebeb96db656624eb4c2893bdd47d

@@ -1,0 +1,3 @@
+# Line spectrum at the shifted oxygen center
+
+Fix the position to the circular all-block [O III] 5007 center with 1.2″ fit radius. Use a spatial Gaussian (dispersion 0.35″) plus a local plane within 1.4″. For each line fit the two redshifts simultaneously with a 1.30 Å dispersion and linear spectral baseline. Use equal components for [O II]. Assess sensitivity to aperture choice with the spatial dispersion set to 0.30″ and 0.40″. Compare [O III] 5007 and 4959 for internal consistency. Measure the foreground Hα velocity region separately. Projected emission from multiple systems limits continuum interpretations. This is an exploratory check.

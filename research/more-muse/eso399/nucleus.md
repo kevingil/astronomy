@@ -1,0 +1,3 @@
+# Central field pilot
+
+Take the first three narrow-field dates (0, 2, 3). Look for spatially separate line emission, including arcs or shells. Use the Hubble translation from 7100–7160 Å and spectra around Hβ, [O III], [O I], Hα, [N II] and [S II] at z = 0.0251503. Compare the central line maps, velocity channels and PSF-sensitive structure with Hubble. Do not interpret compact structures within 0.4″ of the AGN. Check any predictions on 4, 5 only after saving their positions, line, velocity and geometry. The surrounding host is known. A clump in it is insufficient evidence for a novel independent object.

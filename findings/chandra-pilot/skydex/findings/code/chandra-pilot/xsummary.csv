@@ -1,0 +1,7 @@
+name,part,on,off,expected,after_edge,hard,east,north,max_other,other_E,other_N
+BOSS1244 SW peak 6,early,34,10,0.34,34,17,-0.172,0.849,4,11,-5
+BOSS1244 SW peak 6,late,41,7,0.24,41,30,-0.489,0.677,2,0,-14
+BOSS1244 SW peak 6,all,75,17,0.57,75,47,-0.345,0.755,4,11,-5
+AT 2024qfm field peak 14,early,20,17,0.57,20,14,-0.12,-0.017,5,11,6
+AT 2024qfm field peak 14,late,13,21,0.71,12,10,-0.622,-0.52,4,-1,-11
+AT 2024qfm field peak 14,all,33,38,1.28,32,24,-0.318,-0.215,6,11,8

@@ -1,0 +1,2 @@
+search,url,sha,total
+eso,https://inspirehep.net/api/literature?q=fulltext+%22ESO+399-20%22+OR+fulltext+%22ESO399-20%22+OR+fulltext+%22ESO+399-G020%22+OR+fulltext+%22ESO+399-G20%22+OR+fulltext+%22114.27MY%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,a13f31c13f32efec77bea796a650e0ea4f0a4e86bea16f282aa626730948ec59,12

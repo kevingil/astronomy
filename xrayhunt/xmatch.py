@@ -6,7 +6,7 @@ from __future__ import annotations
 from astropy.table import Table
 
 from . import tap
-from .registry import SIMBAD_TAP, get
+from .registry import SIMBAD_FALLBACK, SIMBAD_TAP, get
 
 
 def _safe(fn, *a, **k):
@@ -23,7 +23,13 @@ def simbad(ra, dec, radius_arcsec):
         "FROM basic WHERE 1=CONTAINS(POINT('ICRS', ra, dec), "
         f"CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {radius_arcsec / 3600:.6f})) ORDER BY sep_arcsec"
     )
-    return _safe(tap.run, SIMBAD_TAP, q)
+    rows, status = _safe(tap.run, SIMBAD_TAP, q)
+    if status == "ok":
+        return rows, status
+    other, fallback = _safe(tap.run, SIMBAD_FALLBACK, q)
+    if fallback == "ok":
+        return other, fallback
+    return other, f"{status} (CfA), {fallback} (IDIA)"
 
 
 def gaia(ra, dec, radius_arcsec):

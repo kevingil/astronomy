@@ -1,0 +1,88 @@
+productFilename,description,size,dataURI
+jw02078003001_02101_00006_nrcalong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00006_nrcalong_uncal.fits
+jw02078003001_02101_00006_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100825920,mast:JWST/product/jw02078003001_02101_00006_nrcalong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00002_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00002_asn.json
+jw02078003001_02101_00006_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,55624320,mast:JWST/product/jw02078003001_02101_00006_nrcalong_cal.fits
+jw02078003001_02101_00006_nrcalong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00006_nrcalong_rate.fits
+jw02078003001_02101_00006_nrcalong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00006_nrcalong_rateints.fits
+jw02078003001_02101_00006_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,28900800,mast:JWST/product/jw02078003001_02101_00006_nrcalong_x1d.fits
+jw02078003001_02101_00006_nrcblong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00006_nrcblong_uncal.fits
+jw02078003001_02101_00006_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100828800,mast:JWST/product/jw02078003001_02101_00006_nrcblong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00001_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00001_asn.json
+jw02078003001_02101_00006_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,46575360,mast:JWST/product/jw02078003001_02101_00006_nrcblong_cal.fits
+jw02078003001_02101_00006_nrcblong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00006_nrcblong_rate.fits
+jw02078003001_02101_00006_nrcblong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00006_nrcblong_rateints.fits
+jw02078003001_02101_00006_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,16104960,mast:JWST/product/jw02078003001_02101_00006_nrcblong_x1d.fits
+jw02078003001_02101_00002_nrcblong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00002_nrcblong_uncal.fits
+jw02078003001_02101_00002_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100828800,mast:JWST/product/jw02078003001_02101_00002_nrcblong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00009_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00009_asn.json
+jw02078003001_02101_00002_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,42480000,mast:JWST/product/jw02078003001_02101_00002_nrcblong_cal.fits
+jw02078003001_02101_00002_nrcblong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00002_nrcblong_rate.fits
+jw02078003001_02101_00002_nrcblong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00002_nrcblong_rateints.fits
+jw02078003001_02101_00002_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,15612480,mast:JWST/product/jw02078003001_02101_00002_nrcblong_x1d.fits
+jw02078003001_02101_00001_nrcblong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00001_nrcblong_uncal.fits
+jw02078003001_02101_00001_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100828800,mast:JWST/product/jw02078003001_02101_00001_nrcblong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00011_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00011_asn.json
+jw02078003001_02101_00001_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,43692480,mast:JWST/product/jw02078003001_02101_00001_nrcblong_cal.fits
+jw02078003001_02101_00001_nrcblong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00001_nrcblong_rate.fits
+jw02078003001_02101_00001_nrcblong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00001_nrcblong_rateints.fits
+jw02078003001_02101_00001_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,15600960,mast:JWST/product/jw02078003001_02101_00001_nrcblong_x1d.fits
+jw02078003001_02101_00002_nrcalong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00002_nrcalong_uncal.fits
+jw02078003001_02101_00002_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100825920,mast:JWST/product/jw02078003001_02101_00002_nrcalong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00010_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00010_asn.json
+jw02078003001_02101_00002_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,49838400,mast:JWST/product/jw02078003001_02101_00002_nrcalong_cal.fits
+jw02078003001_02101_00002_nrcalong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00002_nrcalong_rate.fits
+jw02078003001_02101_00002_nrcalong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00002_nrcalong_rateints.fits
+jw02078003001_02101_00002_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,28172160,mast:JWST/product/jw02078003001_02101_00002_nrcalong_x1d.fits
+jw02078003001_02101_00001_nrcalong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00001_nrcalong_uncal.fits
+jw02078003001_02101_00001_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100825920,mast:JWST/product/jw02078003001_02101_00001_nrcalong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00012_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00012_asn.json
+jw02078003001_02101_00001_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,48648960,mast:JWST/product/jw02078003001_02101_00001_nrcalong_cal.fits
+jw02078003001_02101_00001_nrcalong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00001_nrcalong_rate.fits
+jw02078003001_02101_00001_nrcalong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00001_nrcalong_rateints.fits
+jw02078003001_02101_00001_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,27892800,mast:JWST/product/jw02078003001_02101_00001_nrcalong_x1d.fits
+jw02078003001_02101_00004_nrcblong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00004_nrcblong_uncal.fits
+jw02078003001_02101_00004_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100828800,mast:JWST/product/jw02078003001_02101_00004_nrcblong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00005_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00005_asn.json
+jw02078003001_02101_00004_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,45204480,mast:JWST/product/jw02078003001_02101_00004_nrcblong_cal.fits
+jw02078003001_02101_00004_nrcblong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00004_nrcblong_rate.fits
+jw02078003001_02101_00004_nrcblong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00004_nrcblong_rateints.fits
+jw02078003001_02101_00004_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,16104960,mast:JWST/product/jw02078003001_02101_00004_nrcblong_x1d.fits
+jw02078003001_02101_00005_nrcblong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00005_nrcblong_uncal.fits
+jw02078003001_02101_00005_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100825920,mast:JWST/product/jw02078003001_02101_00005_nrcblong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00003_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00003_asn.json
+jw02078003001_02101_00005_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,46552320,mast:JWST/product/jw02078003001_02101_00005_nrcblong_cal.fits
+jw02078003001_02101_00005_nrcblong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00005_nrcblong_rate.fits
+jw02078003001_02101_00005_nrcblong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00005_nrcblong_rateints.fits
+jw02078003001_02101_00005_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,16104960,mast:JWST/product/jw02078003001_02101_00005_nrcblong_x1d.fits
+jw02078003001_02101_00005_nrcalong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00005_nrcalong_uncal.fits
+jw02078003001_02101_00005_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100825920,mast:JWST/product/jw02078003001_02101_00005_nrcalong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00004_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00004_asn.json
+jw02078003001_02101_00005_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,55261440,mast:JWST/product/jw02078003001_02101_00005_nrcalong_cal.fits
+jw02078003001_02101_00005_nrcalong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00005_nrcalong_rate.fits
+jw02078003001_02101_00005_nrcalong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00005_nrcalong_rateints.fits
+jw02078003001_02101_00005_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,28900800,mast:JWST/product/jw02078003001_02101_00005_nrcalong_x1d.fits
+jw02078003001_02101_00003_nrcalong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00003_nrcalong_uncal.fits
+jw02078003001_02101_00003_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100825920,mast:JWST/product/jw02078003001_02101_00003_nrcalong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00008_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00008_asn.json
+jw02078003001_02101_00003_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,49596480,mast:JWST/product/jw02078003001_02101_00003_nrcalong_cal.fits
+jw02078003001_02101_00003_nrcalong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00003_nrcalong_rate.fits
+jw02078003001_02101_00003_nrcalong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00003_nrcalong_rateints.fits
+jw02078003001_02101_00003_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,28900800,mast:JWST/product/jw02078003001_02101_00003_nrcalong_x1d.fits
+jw02078003001_02101_00003_nrcblong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00003_nrcblong_uncal.fits
+jw02078003001_02101_00003_nrcblong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100828800,mast:JWST/product/jw02078003001_02101_00003_nrcblong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00007_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00007_asn.json
+jw02078003001_02101_00003_nrcblong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,44357760,mast:JWST/product/jw02078003001_02101_00003_nrcblong_cal.fits
+jw02078003001_02101_00003_nrcblong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00003_nrcblong_rate.fits
+jw02078003001_02101_00003_nrcblong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00003_nrcblong_rateints.fits
+jw02078003001_02101_00003_nrcblong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,16104960,mast:JWST/product/jw02078003001_02101_00003_nrcblong_x1d.fits
+jw02078003001_02101_00004_nrcalong_uncal.fits,exposure (L1b): Uncalibrated 4D exposure data,83940480,mast:JWST/product/jw02078003001_02101_00004_nrcalong_uncal.fits
+jw02078003001_02101_00004_nrcalong_bsub.fits,exposure (L2b): 2D background-subtracted averaged over integrations,100825920,mast:JWST/product/jw02078003001_02101_00004_nrcalong_bsub.fits
+jw02078-o003_20260927t170809_spec2_00006_asn.json,source/target (L3) : association generator,2069,mast:JWST/product/jw02078-o003_20260927t170809_spec2_00006_asn.json
+jw02078003001_02101_00004_nrcalong_cal.fits,exposure (L2b): 2D calibrated exposure average over integrations,51027840,mast:JWST/product/jw02078003001_02101_00004_nrcalong_cal.fits
+jw02078003001_02101_00004_nrcalong_rate.fits,exposure (L2a): 2D count rate averaged over integrations,83969280,mast:JWST/product/jw02078003001_02101_00004_nrcalong_rate.fits
+jw02078003001_02101_00004_nrcalong_rateints.fits,exposure (L2a): 3D countrate per integration,83975040,mast:JWST/product/jw02078003001_02101_00004_nrcalong_rateints.fits
+jw02078003001_02101_00004_nrcalong_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,28900800,mast:JWST/product/jw02078003001_02101_00004_nrcalong_x1d.fits
+jw02078-o003_20260927t170809_spec3_00001_asn.json,source/target (L3) : association generator,4752,mast:JWST/product/jw02078-o003_20260927t170809_spec3_00001_asn.json
+jw02078-o003_t004_nircam_f356w-grismr_c1d.fits,target   (L3) : 1D combined spectrum,15272640,mast:JWST/product/jw02078-o003_t004_nircam_f356w-grismr_c1d.fits
+jw02078-o003_t004_nircam_f356w-grismr_x1d.fits,exposure/target (L2b/L3): 1D extracted spectrum,230500800,mast:JWST/product/jw02078-o003_t004_nircam_f356w-grismr_x1d.fits

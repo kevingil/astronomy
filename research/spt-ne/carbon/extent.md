@@ -1,0 +1,3 @@
+# Is there line emission along the optical feature?
+
+From the VIS residual choose the direction toward increasing west and north at equal rates. Measure a matched-filter amplitude at the fitted gas position and in steps of 0.4″ out to 2.4″ on both sides along that direction and perpendicular to it. Use the same 0.62″ aperture and 1.0–1.55″ annulus with a local linear continuum. Use the original 2.6627 template for each doublet and O III] 1666, and the same block registration offsets determined in the 6825 Å tile. Test whether apparent extension survives fitting a compact template in each block. Use nearby continuum source images to estimate a seeing profile. The outcome is a description of the image plane and does not establish lensing.

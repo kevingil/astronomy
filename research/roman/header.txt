@@ -1,0 +1,1182 @@
+#ASDF 1.0.0
+#ASDF_STANDARD 1.6.0
+%YAML 1.1
+%TAG ! tag:stsci.edu:asdf/
+--- !core/asdf-1.1.0
+asdf_library: !core/software-1.0.0 {author: The ASDF Developers, homepage: 'http://github.com/asdf-format/asdf',
+  name: asdf, version: 6.0.0}
+history:
+  extensions:
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/core/extensions/core-1.6.0
+    manifest_software: !core/software-1.0.0 {name: asdf_standard, version: 1.5.0}
+    software: !core/software-1.0.0 {name: asdf, version: 6.0.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/astronomy/extensions/astronomy-1.2.0
+    manifest_software: !core/software-1.0.0 {name: asdf_standard, version: 1.5.0}
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.11.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/transform/extensions/transform-1.7.0
+    manifest_software: !core/software-1.0.0 {name: asdf_transform_schemas, version: 0.6.0}
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.11.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/astronomy/coordinates/extensions/coordinates-1.0.0
+    manifest_software: !core/software-1.0.0 {name: asdf_coordinates_schemas, version: 0.5.1}
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.11.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://astropy.org/astropy/extensions/units-1.3.0
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.11.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/astronomy/gwcs/extensions/gwcs-1.4.0
+    manifest_software: !core/software-1.0.0 {name: asdf_wcs_schemas, version: 0.5.0}
+    software: !core/software-1.0.0 {name: gwcs, version: 1.0.3}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://stsci.edu/datamodels/roman/extensions/datamodels-2.2.0
+    manifest_software: !core/software-1.0.0 {name: rad, version: 1.2.1}
+    software: !core/software-1.0.0 {name: roman_datamodels, version: 1.2.0}
+roman: !<asdf://stsci.edu/datamodels/roman/tags/wfi_image-2.2.0>
+  meta:
+    cal_logs: ['2026-12-05T12:04:48.420Z :: stpipe.step :: INFO :: PARS-REFPIXSTEP
+        parameters found: /tmp/crds_cache/references/roman/wfi/roman_wfi_pars-refpixstep_0001.asdf',
+      '2026-12-05T12:04:48.450Z :: stpipe.step :: INFO :: PARS-EXPOSUREPIPELINE parameters
+        found: /tmp/crds_cache/references/roman/wfi/roman_wfi_pars-exposurepipeline_0002.asdf',
+      '2026-12-05T12:04:48.473Z :: stpipe.step :: INFO :: ExposurePipeline instance
+        created.', '2026-12-05T12:04:48.476Z :: stpipe.step :: INFO :: DQInitStep
+        instance created.', '2026-12-05T12:04:48.477Z :: stpipe.step :: INFO :: SaturationStep
+        instance created.', '2026-12-05T12:04:48.478Z :: stpipe.step :: INFO :: RefPixStep
+        instance created.', '2026-12-05T12:04:48.479Z :: stpipe.step :: INFO :: DarkDecayStep
+        instance created.', '2026-12-05T12:04:48.480Z :: stpipe.step :: INFO :: WFI18TransientStep
+        instance created.', '2026-12-05T12:04:48.481Z :: stpipe.step :: INFO :: LinearityStep
+        instance created.', '2026-12-05T12:04:48.482Z :: stpipe.step :: INFO :: DarkCurrentStep
+        instance created.', '2026-12-05T12:04:48.483Z :: stpipe.step :: INFO :: RampFitStep
+        instance created.', '2026-12-05T12:04:48.484Z :: stpipe.step :: INFO :: AssignWcsStep
+        instance created.', '2026-12-05T12:04:48.485Z :: stpipe.step :: INFO :: FlatFieldStep
+        instance created.', '2026-12-05T12:04:48.486Z :: stpipe.step :: INFO :: PhotomStep
+        instance created.', '2026-12-05T12:04:48.488Z :: stpipe.step :: INFO :: SourceCatalogStep
+        instance created.', '2026-12-05T12:04:48.489Z :: stpipe.step :: INFO :: TweakRegStep
+        instance created.', '2026-12-05T12:04:48.695Z :: stpipe.step :: INFO :: Step
+        ExposurePipeline running with args (''/app/data/inputs/r0104902002001001002_0001_wfi03_f062_uncal.asdf'',).',
+      "2026-12-05T12:04:48.722Z :: stpipe.step :: INFO :: Step ExposurePipeline parameters
+        are:\n  pre_hooks: []\n  post_hooks: []\n  output_file: None\n  output_dir:
+        /app/data/outputs\n  output_ext: .asdf\n  output_use_model: False\n  output_use_index:
+        True\n  save_results: True\n  skip: False\n  suffix: cal\n  search_output_file:
+        True\n  input_dir: ''\n  update_version: False\n  on_disk: False\n  steps:\n
+        \   dq_init:\n      pre_hooks: []\n      post_hooks: []\n      output_file:
+        None\n      output_dir: None\n      output_ext: .asdf\n      output_use_model:
+        False\n      output_use_index: True\n      save_results: False\n      skip:
+        False\n      suffix: None\n      search_output_file: True\n      input_dir:
+        ''\n      update_version: False\n      expand_gw_flagging: 0\n    saturation:\n
+        \     pre_hooks: []\n      post_hooks: []\n      output_file: None\n      output_dir:
+        None\n      output_ext: .asdf\n      output_use_model: False\n      output_use_index:
+        True\n      save_results: False\n      skip: False\n      suffix: None\n      search_output_file:
+        True\n      input_dir: ''\n      update_version: False\n      n_pix_grow_sat:
+        1\n      backup: 0\n    refpix:\n      pre_hooks: []\n      post_hooks: []\n
+        \     output_file: None\n      output_dir: None\n      output_ext: .asdf\n
+        \     output_use_model: False\n      output_use_index: True\n      save_results:
+        False\n      skip: False\n      suffix: None\n      search_output_file: True\n
+        \     input_dir: ''\n      update_version: False\n      remove_offset: True\n
+        \     remove_trends: True\n      cosine_interpolate: True\n      fft_interpolate:
+        True\n      weight_mode: default\n      sigma_thresh: 3.5\n      sigma_width:
+        1.0\n      smooth_sigma: 12.0\n    dark_decay:\n      pre_hooks: []\n      post_hooks:
+        []\n      output_file: None\n      output_dir: None\n      output_ext: .asdf\n
+        \     output_use_model: False\n      output_use_index: True\n      save_results:
+        False\n      skip: False\n      suffix: None\n      search_output_file: True\n
+        \     input_dir: ''\n      update_version: False\n    wfi18_transient:\n      pre_hooks:
+        []\n      post_hooks: []\n      output_file: None\n      output_dir: None\n
+        \     output_ext: .asdf\n      output_use_model: False\n      output_use_index:
+        True\n      save_results: False\n      skip: False\n      suffix: None\n      search_output_file:
+        True\n      input_dir: ''\n      update_version: False\n      mask_rows: False\n
+        \   linearity:\n      pre_hooks: []\n      post_hooks: []\n      output_file:
+        None\n      output_dir: None\n      output_ext: .asdf\n      output_use_model:
+        False\n      output_use_index: True\n      save_results: False\n      skip:
+        False\n      suffix: None\n      search_output_file: True\n      input_dir:
+        ''\n      update_version: False\n    dark_current:\n      pre_hooks: []\n
+        \     post_hooks: []\n      output_file: None\n      output_dir: None\n      output_ext:
+        .asdf\n      output_use_model: False\n      output_use_index: True\n      save_results:
+        False\n      skip: False\n      suffix: None\n      search_output_file: True\n
+        \     input_dir: ''\n      update_version: False\n    rampfit:\n      pre_hooks:
+        []\n      post_hooks: []\n      output_file: None\n      output_dir: None\n
+        \     output_ext: .asdf\n      output_use_model: False\n      output_use_index:
+        True\n      save_results: False\n      skip: False\n      suffix: rampfit\n
+        \     search_output_file: True\n      input_dir: ''\n      update_version:
+        False\n      algorithm: likely\n      rejection_threshold: 4.5\n      use_ramp_jump_detection:
+        True\n      threshold_intercept: None\n      threshold_constant: None\n      include_var_rnoise:
+        False\n      record_jumps: True\n      maximum_cores: '1'\n      expand_large_events:
+        False\n      min_sat_area: 1.0\n      min_jump_area: 6.0\n      expand_factor:
+        1.9\n      sat_required_snowball: True\n      min_sat_radius_extend: 0.5\n
+        \     sat_expand: 2\n      edge_size: 0\n    assign_wcs:\n      pre_hooks:
+        []\n      post_hooks: []\n      output_file: None\n      output_dir: None\n
+        \     output_ext: .asdf\n      output_use_model: False\n      output_use_index:
+        True\n      save_results: False\n      skip: False\n      suffix: None\n      search_output_file:
+        True\n      input_dir: ''\n      update_version: False\n    flatfield:\n      pre_hooks:
+        []\n      post_hooks: []\n      output_file: None\n      output_dir: None\n
+        \     output_ext: .asdf\n      output_use_model: False\n      output_use_index:
+        True\n      save_results: False\n      skip: False\n      suffix: None\n      search_output_file:
+        True\n      input_dir: ''\n      update_version: False\n      include_var_flat:
+        False\n    photom:\n      pre_hooks: []\n      post_hooks: []\n      output_file:
+        None\n      output_dir: None\n      output_ext: .asdf\n      output_use_model:
+        False\n      output_use_index: True\n      save_results: False\n      skip:
+        False\n      suffix: None\n      search_output_file: True\n      input_dir:
+        ''\n      update_version: False\n    source_catalog:\n      pre_hooks: []\n
+        \     post_hooks: []\n      output_file: None\n      output_dir: None\n      output_ext:
+        .asdf\n      output_use_model: False\n      output_use_index: True\n      save_results:
+        True\n      skip: False\n      suffix: cat\n      search_output_file: True\n
+        \     input_dir: ''\n      update_version: False\n      bkg_boxsize: 55.0\n
+        \     kernel_fwhm: 0.2\n      template_fwhm:\n      - 0.6\n      snr_threshold:
+        5.0\n      npixels: 9\n      deblend: True\n      max_sources: 0\n      fit_psf:
+        True\n      match_jitter: False\n      forced_segmentation: ''\n      compute_skyvals:
+        True\n    tweakreg:\n      pre_hooks: []\n      post_hooks: []\n      output_file:
+        None\n      output_dir: None\n      output_ext: .asdf\n      output_use_model:
+        True\n      output_use_index: True\n      save_results: False\n      skip:
+        False\n      suffix: None\n      search_output_file: True\n      input_dir:
+        ''\n      update_version: False\n      catalog_format: ascii.ecsv\n      catalog_path:
+        ''\n      enforce_user_order: False\n      expand_refcat: False\n      minobj:
+        10\n      searchrad: 2.0\n      use2dhist: True\n      separation: 1.0\n      tolerance:
+        0.7\n      fitgeometry: general\n      nclip: 10\n      sigma: 3.0\n      sigma_stat:
+        mad\n      abs_refcat: GAIADR3_S3\n      save_abs_catalog: False\n      abs_minobj:
+        10\n      abs_searchrad: 6.0\n      abs_use2dhist: True\n      abs_separation:
+        1.0\n      abs_tolerance: 0.7\n      abs_fitgeometry: general\n      abs_nclip:
+        10\n      abs_sigma: 3.0\n      update_source_catalog_coordinates: False\n
+        \     vo_timeout: 1200.0", '2026-12-05T12:04:48.734Z :: stpipe.pipeline ::
+        INFO :: Prefetching reference files for dataset: ''r0104902002001001002_0001_wfi03_f062_uncal.asdf''
+        reftypes = [''dark'', ''darkdecaysignal'', ''distortion'', ''flat'', ''gain'',
+        ''integralnonlinearity'', ''inverselinearity'', ''linearity'', ''mask'', ''photom'',
+        ''readnoise'', ''refpix'', ''saturation'']', '2026-12-05T12:04:48.739Z ::
+        CRDS :: INFO ::  Syncing 12 files', '2026-12-05T12:04:48.747Z :: CRDS :: INFO
+        ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_dark_0646.asdf  134.8
+        M bytes  (1 / 12 files) (0 / 2.3 G bytes)', '2026-12-05T12:04:52.142Z :: CRDS
+        :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_distortion_0131.asdf   11.5
+        K bytes  (2 / 12 files) (134.8 M / 2.3 G bytes)', '2026-12-05T12:04:54.286Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_flat_0685.asdf  134.5
+        M bytes  (3 / 12 files) (134.8 M / 2.3 G bytes)', '2026-12-05T12:04:57.676Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_gain_0064.asdf   67.5
+        M bytes  (4 / 12 files) (269.3 M / 2.3 G bytes)', '2026-12-05T12:05:00.604Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0017.asdf   16.9
+        M bytes  (5 / 12 files) (336.8 M / 2.3 G bytes)', '2026-12-05T12:05:03.004Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0082.asdf  738.6
+        M bytes  (6 / 12 files) (353.8 M / 2.3 G bytes)', '2026-12-05T12:05:11.686Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_linearity_0083.asdf  671.6
+        M bytes  (7 / 12 files) (1.1 G / 2.3 G bytes)', '2026-12-05T12:05:19.502Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_mask_0108.asdf  702.5
+        K bytes  (8 / 12 files) (1.8 G / 2.3 G bytes)', '2026-12-05T12:05:21.718Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_photom_0103.asdf  117.5
+        K bytes  (9 / 12 files) (1.8 G / 2.3 G bytes)', '2026-12-05T12:05:23.896Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_readnoise_0072.asdf   67.4
+        M bytes  (10 / 12 files) (1.8 G / 2.3 G bytes)', '2026-12-05T12:05:26.711Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_refpix_0021.asdf  440.4
+        M bytes  (11 / 12 files) (1.8 G / 2.3 G bytes)', '2026-12-05T12:05:32.601Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_saturation_0060.asdf   64.0
+        M bytes  (12 / 12 files) (2.3 G / 2.3 G bytes)', '2026-12-05T12:05:35.427Z
+        :: stpipe.pipeline :: INFO :: Prefetch for DARK reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_dark_0646.asdf''.',
+      '2026-12-05T12:05:35.428Z :: stpipe.pipeline :: INFO :: Prefetch for DARKDECAYSIGNAL
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf''.',
+      '2026-12-05T12:05:35.428Z :: stpipe.pipeline :: INFO :: Prefetch for DISTORTION
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_distortion_0131.asdf''.',
+      '2026-12-05T12:05:35.428Z :: stpipe.pipeline :: INFO :: Prefetch for FLAT reference
+        file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_flat_0685.asdf''.',
+      '2026-12-05T12:05:35.429Z :: stpipe.pipeline :: INFO :: Prefetch for GAIN reference
+        file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_gain_0064.asdf''.',
+      '2026-12-05T12:05:35.429Z :: stpipe.pipeline :: INFO :: Prefetch for INTEGRALNONLINEARITY
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0017.asdf''.',
+      '2026-12-05T12:05:35.429Z :: stpipe.pipeline :: INFO :: Prefetch for INVERSELINEARITY
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0082.asdf''.',
+      '2026-12-05T12:05:35.429Z :: stpipe.pipeline :: INFO :: Prefetch for LINEARITY
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_linearity_0083.asdf''.',
+      '2026-12-05T12:05:35.430Z :: stpipe.pipeline :: INFO :: Prefetch for MASK reference
+        file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_mask_0108.asdf''.',
+      '2026-12-05T12:05:35.430Z :: stpipe.pipeline :: INFO :: Prefetch for PHOTOM
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_photom_0103.asdf''.',
+      '2026-12-05T12:05:35.430Z :: stpipe.pipeline :: INFO :: Prefetch for READNOISE
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_readnoise_0072.asdf''.',
+      '2026-12-05T12:05:35.430Z :: stpipe.pipeline :: INFO :: Prefetch for REFPIX
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_refpix_0021.asdf''.',
+      '2026-12-05T12:05:35.430Z :: stpipe.pipeline :: INFO :: Prefetch for SATURATION
+        reference file is ''/tmp/crds_cache/references/roman/wfi/roman_wfi_saturation_0060.asdf''.',
+      '2026-12-05T12:05:35.431Z :: romancal.pipeline.exposure_pipeline :: INFO ::
+        Starting Roman exposure calibration pipeline ...', "2026-12-05T12:05:35.432Z
+        :: py.warnings :: WARNING :: /root/miniconda3/envs/main/lib/python3.12/site-packages/romancal/pipeline/exposure_pipeline.py:96:
+        UserWarning: on_disk is only supported for associations, ignoring on_disk\n
+        \ lib, input_type = open_dataset(\n", '2026-12-05T12:05:35.636Z :: stpipe.step
+        :: INFO :: Step dq_init running with args (<roman_datamodels.datamodels._datamodels.ScienceRawModel
+        object at 0x7fcf81f376f0>,).', '2026-12-05T12:05:36.359Z :: romancal.dq_init.dq_initialization
+        :: INFO :: Flagging columns 205 through 220 and rows 2490 through 2505 as
+        affected by guide window read', '2026-12-05T12:05:36.360Z :: romancal.dq_init.dq_initialization
+        :: INFO :: Data encoding offset already removed from L1 data; not removing.',
+      '2026-12-05T12:05:36.450Z :: stpipe.step :: INFO :: Step dq_init done', '2026-12-05T12:05:36.603Z
+        :: stpipe.step :: INFO :: Step saturation running with args (<roman_datamodels.datamodels._datamodels.RampModel
+        object at 0x7fcf8237f650>,).', '2026-12-05T12:05:36.607Z :: romancal.saturation.saturation_step
+        :: INFO :: Using SATURATION reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_saturation_0060.asdf',
+      '2026-12-05T12:05:38.927Z :: stcal.saturation.saturation :: INFO :: Detected
+        10577 saturated pixels', '2026-12-05T12:05:39.007Z :: stcal.saturation.saturation
+        :: INFO :: Detected 495 A/D floor pixels', '2026-12-05T12:05:39.074Z :: stpipe.step
+        :: INFO :: Step saturation done', '2026-12-05T12:05:39.341Z :: stpipe.step
+        :: INFO :: Step refpix running with args (<roman_datamodels.datamodels._datamodels.RampModel
+        object at 0x7fcf8237f650>,).', '2026-12-05T12:05:39.341Z :: romancal.refpix.refpix_step
+        :: DEBUG :: Opening the science data: <roman_datamodels.datamodels._datamodels.RampModel
+        object at 0x7fcf8237f650>', '2026-12-05T12:05:39.344Z :: romancal.refpix.refpix_step
+        :: DEBUG :: Opening the reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_refpix_0021.asdf',
+      '2026-12-05T12:05:39.362Z :: romancal.refpix.refpix_step :: DEBUG :: Running
+        the reference pixel correction', '2026-12-05T12:05:40.082Z :: romancal.refpix.refpix
+        :: DEBUG :: Computed the general offset of the data, to be re-applied later.',
+      '2026-12-05T12:05:40.082Z :: romancal.refpix.refpix :: DEBUG :: Correcting the
+        data one resultant at a time (remove_trends=True, cosine_interpolate=True,
+        fft_interpolate=True).', '2026-12-05T12:05:46.509Z :: romancal.refpix.refpix
+        :: DEBUG :: Updated the datamodel with the corrected data.', '2026-12-05T12:05:46.522Z
+        :: stpipe.step :: INFO :: Step refpix done', '2026-12-05T12:05:46.670Z ::
+        stpipe.step :: INFO :: Step dark_decay running with args (<roman_datamodels.datamodels._datamodels.RampModel
+        object at 0x7fcf8237f650>,).', '2026-12-05T12:05:46.673Z :: romancal.dark_decay.dark_decay_step
+        :: INFO :: Using DARKDECAYSIGNAL reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf',
+      "2026-12-05T12:05:46.678Z :: py.warnings :: WARNING :: /worker-deps/asdf/_asdf.py:303:
+        AsdfPackageVersionWarning: File 'file:///tmp/crds_cache/references/roman/wfi/roman_wfi_darkdecaysignal_0001.asdf'was
+        created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0'
+        (from package roman_datamodels==0.27.0), which is not currently installed\n
+        \ warnings.warn(msg, AsdfPackageVersionWarning)\n", '2026-12-05T12:05:52.758Z
+        :: stpipe.step :: INFO :: Step dark_decay done', '2026-12-05T12:05:52.932Z
+        :: stpipe.step :: INFO :: Step wfi18_transient running with args (<roman_datamodels.datamodels._datamodels.RampModel
+        object at 0x7fcf8237f650>,).', '2026-12-05T12:05:52.934Z :: stpipe.step ::
+        INFO :: Step wfi18_transient done', '2026-12-05T12:05:53.089Z :: stpipe.step
+        :: INFO :: Step linearity running with args (<roman_datamodels.datamodels._datamodels.RampModel
+        object at 0x7fcf8237f650>,).', '2026-12-05T12:05:53.097Z :: romancal.linearity.linearity_step
+        :: INFO :: Using LINEARITY reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_linearity_0083.asdf',
+      '2026-12-05T12:05:53.098Z :: romancal.linearity.linearity_step :: INFO :: Using
+        INVERSELINEARITY reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_inverselinearity_0082.asdf',
+      '2026-12-05T12:05:53.098Z :: romancal.linearity.linearity_step :: INFO :: Using
+        INTEGRALNONLINEARITY reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0017.asdf',
+      "2026-12-05T12:05:53.106Z :: py.warnings :: WARNING :: /worker-deps/asdf/_asdf.py:303:
+        AsdfPackageVersionWarning: File 'file:///tmp/crds_cache/references/roman/wfi/roman_wfi_integralnonlinearity_0017.asdf'was
+        created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0'
+        (from package roman_datamodels==0.27.0), which is not currently installed\n
+        \ warnings.warn(msg, AsdfPackageVersionWarning)\n", '2026-12-05T12:06:43.034Z
+        :: romancal.linearity.linearity_step :: WARNING :: Flagged 3454 spurious values
+        outside remotely plausible range.', '2026-12-05T12:06:43.054Z :: stpipe.step
+        :: INFO :: Step linearity done', '2026-12-05T12:06:43.331Z :: stpipe.step
+        :: INFO :: Step rampfit running with args (<roman_datamodels.datamodels._datamodels.RampModel
+        object at 0x7fcf8237f650>,).', '2026-12-05T12:06:43.337Z :: romancal.ramp_fitting.ramp_fit_step
+        :: INFO :: Using READNOISE reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_readnoise_0072.asdf',
+      '2026-12-05T12:06:43.341Z :: romancal.ramp_fitting.ramp_fit_step :: INFO ::
+        Using GAIN reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_gain_0064.asdf',
+      '2026-12-05T12:06:43.428Z :: romancal.ramp_fitting.ramp_fit_step :: INFO ::
+        Number of resultants: 6 ', '2026-12-05T12:07:24.483Z :: romancal.ramp_fitting.ramp_fit_step
+        :: INFO :: Number of resultants: 6 ', '2026-12-05T12:07:26.464Z :: stpipe.step
+        :: INFO :: Step rampfit done', '2026-12-05T12:07:26.712Z :: stpipe.step ::
+        INFO :: Step dark_current running with args (<roman_datamodels.datamodels._datamodels.ImageModel
+        object at 0x7fcf820bc810>,).', '2026-12-05T12:07:26.717Z :: romancal.dark_current.dark_current_step
+        :: INFO :: Using DARK reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_dark_0646.asdf',
+      '2026-12-05T12:07:28.068Z :: stpipe.step :: INFO :: Step dark_current done',
+      '2026-12-05T12:07:28.243Z :: stpipe.step :: INFO :: Step assign_wcs running
+        with args (<roman_datamodels.datamodels._datamodels.ImageModel object at 0x7fcf820bc810>,).',
+      '2026-12-05T12:07:28.243Z :: romancal.assign_wcs.assign_wcs_step :: INFO ::
+        reftype, distortion', '2026-12-05T12:07:28.248Z :: romancal.assign_wcs.assign_wcs_step
+        :: INFO :: Using reference files: {''distortion'': ''/tmp/crds_cache/references/roman/wfi/roman_wfi_distortion_0131.asdf''}
+        for assign_wcs', '2026-12-05T12:07:28.293Z :: stcal.alignment.util :: INFO
+        :: Update S_REGION to POLYGON ICRS  150.138496060 2.225193295 150.226337725
+        2.302767615 150.144766826 2.395827859 150.057625853 2.317510270', '2026-12-05T12:07:28.293Z
+        :: romancal.assign_wcs.assign_wcs :: INFO :: S_REGION VALUES: POLYGON ICRS  150.138496060
+        2.225193295 150.226337725 2.302767615 150.144766826 2.395827859 150.057625853
+        2.317510270', '2026-12-05T12:07:28.293Z :: romancal.assign_wcs.assign_wcs
+        :: INFO :: Update S_REGION to POLYGON ICRS  150.138496060 2.225193295 150.226337725
+        2.302767615 150.144766826 2.395827859 150.057625853 2.317510270', '2026-12-05T12:07:29.361Z
+        :: stpipe.step :: INFO :: Step assign_wcs done', '2026-12-05T12:07:29.515Z
+        :: stpipe.step :: INFO :: Step photom running with args (<roman_datamodels.datamodels._datamodels.ImageModel
+        object at 0x7fcf820bc810>,).', '2026-12-05T12:07:29.527Z :: romancal.photom.photom
+        :: DEBUG :: pixel_area = 2.631085724725396e-13', '2026-12-05T12:07:29.527Z
+        :: romancal.photom.photom :: INFO :: photmjsr value: 0.4957411289215088',
+      '2026-12-05T12:07:29.527Z :: romancal.photom.photom :: INFO :: uncertainty value:
+        0.027398986741900444', '2026-12-05T12:07:30.616Z :: stpipe.step :: INFO ::
+        Step photom done', '2026-12-05T12:07:30.801Z :: stpipe.step :: INFO :: Step
+        flatfield running with args (<roman_datamodels.datamodels._datamodels.ImageModel
+        object at 0x7fcf820bc810>,).', '2026-12-05T12:07:32.946Z :: stpipe.step ::
+        INFO :: Step flatfield done', '2026-12-05T12:07:33.120Z :: stpipe.step ::
+        INFO :: Step source_catalog running with args (<roman_datamodels.datamodels._datamodels.ImageModel
+        object at 0x7fcf820bc810>,).', '2026-12-05T12:07:33.718Z :: romancal.source_catalog.source_catalog_step
+        :: INFO :: Pixel scale 0.1058 arcsec/px; PSF kernel FWHM 0.2 arcsec = 1.89
+        px; background box 55.0 arcsec = 520 px', '2026-12-05T12:07:33.723Z :: CRDS
+        :: INFO ::  Syncing 1 files', '2026-12-05T12:07:33.724Z :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_epsf_0299.asdf   67.3
+        M bytes  (1 / 1 files) (0 / 67.3 M bytes)', '2026-12-05T12:07:36.753Z :: romancal.source_catalog._calibrate
+        :: INFO :: Using ePSF reference file: /tmp/crds_cache/references/roman/wfi/roman_wfi_epsf_0299.asdf',
+      '2026-12-05T12:07:36.759Z :: romancal.source_catalog._calibrate :: INFO :: Skipping
+        jitter matching; using reference PSF as is.', '2026-12-05T12:07:36.760Z ::
+        romancal.source_catalog._calibrate :: INFO :: Calculating and subtracting
+        background', '2026-12-05T12:07:37.529Z :: romancal.source_catalog._background
+        :: INFO :: Sigma clipping removes 0.6% of the median background box; using
+        exclude_percentile=10.6.', '2026-12-05T12:07:40.847Z :: romancal.source_catalog.source_catalog_step
+        :: INFO :: Detecting sources', '2026-12-05T12:07:43.237Z :: romancal.source_catalog._background
+        :: INFO :: Sigma clipping removes 0.0% of the median background box; using
+        exclude_percentile=10.0.', '2026-12-05T12:07:48.066Z :: romancal.source_catalog._template_detection
+        :: INFO :: Template FWHM=1.9 px: kernel 9 px, background box 8 px', '2026-12-05T12:07:48.793Z
+        :: romancal.source_catalog._background :: INFO :: Sigma clipping removes 0.4%
+        of the median background box; using exclude_percentile=10.4.', '2026-12-05T12:07:53.116Z
+        :: romancal.source_catalog._template_detection :: INFO :: Template FWHM=5.7
+        px: kernel 23 px, background box 23 px', '2026-12-05T12:07:54.857Z :: romancal.source_catalog._background
+        :: INFO :: Sigma clipping removes 0.7% of the median background box; using
+        exclude_percentile=10.7.', '2026-12-05T12:07:59.059Z :: romancal.source_catalog._background
+        :: INFO :: Sigma clipping removes 1.4% of the median background box; using
+        exclude_percentile=11.4.', '2026-12-05T12:08:03.103Z :: romancal.source_catalog._detection
+        :: INFO :: Detected 2421 sources', '2026-12-05T12:08:03.103Z :: romancal.source_catalog._template_detection
+        :: INFO :: 2421 sources after deblending', '2026-12-05T12:08:03.573Z :: romancal.source_catalog._template_detection
+        :: INFO :: Detected 2312 sources (109 dropped with fewer than 9 usable positive
+        pixels, 2 trimmed to their peak component)', '2026-12-05T12:08:03.605Z ::
+        romancal.source_catalog.source_catalog_step :: INFO :: Creating ee_fractions
+        model', '2026-12-05T12:08:03.610Z :: CRDS :: INFO ::  Syncing 1 files', '2026-12-05T12:08:03.610Z
+        :: CRDS :: INFO ::  Fetching  /tmp/crds_cache/references/roman/wfi/roman_wfi_apcorr_0024.asdf   46.9
+        K bytes  (1 / 1 files) (0 / 46.9 K bytes)', "2026-12-05T12:08:05.928Z :: py.warnings
+        :: WARNING :: /worker-deps/asdf/_asdf.py:303: AsdfPackageVersionWarning: File
+        'file:///tmp/crds_cache/references/roman/wfi/roman_wfi_apcorr_0024.asdf'was
+        created with extension URI 'asdf://stsci.edu/datamodels/roman/extensions/static-1.1.0'
+        (from package roman_datamodels==0.30.0), which is not currently installed\n
+        \ warnings.warn(msg, AsdfPackageVersionWarning)\n", '2026-12-05T12:08:06.059Z
+        :: romancal.source_catalog.source_catalog_step :: INFO :: Creating source
+        catalog', '2026-12-05T12:08:06.676Z :: romancal.source_catalog._source_catalog
+        :: INFO :: Calculating segment properties', '2026-12-05T12:08:07.508Z :: romancal.source_catalog._source_catalog
+        :: INFO :: Calculating aperture photometry', '2026-12-05T12:08:08.117Z ::
+        romancal.source_catalog._source_catalog :: INFO :: Calculating DAOFind properties',
+      '2026-12-05T12:08:08.633Z :: romancal.source_catalog._source_catalog :: INFO
+        :: Calculating nearest neighbor properties', '2026-12-05T12:08:08.638Z ::
+        romancal.source_catalog._source_catalog :: INFO :: Calculating PSF photometry',
+      '2026-12-05T12:08:39.988Z :: romancal.source_catalog._source_catalog :: WARNING
+        :: meta.wcsinfo missing skycell_name/pixel_scale_ref; flagged_spatial_id will
+        be zero.', '2026-12-05T12:08:40.476Z :: romancal.source_catalog._source_catalog
+        :: WARNING :: No catalog schema definition for det_template, det_significance,
+        kron_nomask_flux, kron_nomask_flux_err, image_flags2, psf_cfit; these columns
+        are written without a description and should be added to the schema.', '2026-12-05T12:09:01.699Z
+        :: stpipe.step :: INFO :: Saved model in /app/data/outputs/r0104902002001001002_0001_wfi03_f062_cat.parquet',
+      '2026-12-05T12:09:02.032Z :: stpipe.step :: INFO :: Saved model in /app/data/outputs/r0104902002001001002_0001_wfi03_f062_segm.asdf',
+      '2026-12-05T12:09:02.032Z :: stpipe.step :: INFO :: Step source_catalog done',
+      '2026-12-05T12:09:02.210Z :: stpipe.step :: INFO :: Step tweakreg running with
+        args (<romancal.datamodels.library.ModelLibrary object at 0x7fcf82190050>,).',
+      '2026-12-05T12:09:02.210Z :: romancal.tweakreg.tweakreg_step :: INFO :: Number
+        of image groups to be aligned: 1.', '2026-12-05T12:09:02.210Z :: romancal.tweakreg.tweakreg_step
+        :: INFO :: Image groups:', '2026-12-05T12:09:02.210Z :: romancal.tweakreg.tweakreg_step
+        :: INFO ::   0104902002001001002031010001', '2026-12-05T12:09:02.211Z :: romancal.tweakreg.tweakreg_step
+        :: INFO :: All source catalogs will be saved to: /app', '2026-12-05T12:09:02.211Z
+        :: romancal.tweakreg.tweakreg_step :: INFO :: Using in-memory tweakreg catalog
+        from meta.source_catalog.tweakreg_catalog for r0104902002001001002_0001_wfi03_f062_uncal.asdf.',
+      '2026-12-05T12:09:02.224Z :: romancal.tweakreg.tweakreg_step :: INFO :: Using
+        2303 sources from r0104902002001001002_0001_wfi03_f062_uncal.asdf.', '2026-12-05T12:09:02.768Z
+        :: tweakwcs.imalign :: INFO ::  ', '2026-12-05T12:09:02.768Z :: tweakwcs.imalign
+        :: INFO :: ***** tweakwcs.imalign.align_wcs() started on 2026-12-05 12:09:02.768526',
+      '2026-12-05T12:09:02.769Z :: tweakwcs.imalign :: INFO ::       Version 0.9.3',
+      '2026-12-05T12:09:02.769Z :: tweakwcs.imalign :: INFO ::  ', '2026-12-05T12:09:02.952Z
+        :: tweakwcs.imalign :: INFO :: Aligning image catalog ''GROUP ID: 987654''
+        to the reference catalog.', '2026-12-05T12:09:03.059Z :: tweakwcs.matchutils
+        :: INFO :: Matching sources from ''r0104902002001001002_0001_wfi03_f062_uncal''
+        catalog with sources from the reference ''GAIADR3_S3'' catalog.', '2026-12-05T12:09:03.059Z
+        :: tweakwcs.matchutils :: INFO :: Computing initial guess for X and Y shifts...',
+      '2026-12-05T12:09:03.063Z :: tweakwcs.matchutils :: INFO :: Found initial X
+        and Y shifts of 0.220671, 0.136905 (arcsec) with significance of 36.3822 and
+        48 matches.', '2026-12-05T12:09:03.064Z :: tweakwcs.wcsimage :: INFO :: Found
+        48 matches for ''GROUP ID: 987654''...', '2026-12-05T12:09:03.065Z :: tweakwcs.linearfit
+        :: INFO :: Performing ''general'' fit', '2026-12-05T12:09:03.068Z :: tweakwcs.wcsimage
+        :: INFO :: Computed ''general'' fit for ''GROUP ID: 987654'':', '2026-12-05T12:09:03.068Z
+        :: tweakwcs.wcsimage :: INFO :: XSH: -0.168086  YSH: -0.12366    PROPER ROT:
+        0.00110952', '2026-12-05T12:09:03.068Z :: tweakwcs.wcsimage :: INFO :: <ROT>:
+        0.00110952  SKEW: 0.00165387    ROT_X: 0.000282589  ROT_Y: 0.00193646', '2026-12-05T12:09:03.068Z
+        :: tweakwcs.wcsimage :: INFO :: <SCALE>: 1.00006  SCALE_X: 1.00006  SCALE_Y:
+        1.00006', '2026-12-05T12:09:03.068Z :: tweakwcs.wcsimage :: INFO :: ', '2026-12-05T12:09:03.068Z
+        :: tweakwcs.wcsimage :: INFO :: FIT RMSE: 0.0119069   FIT MAE: 0.0101528',
+      '2026-12-05T12:09:03.068Z :: tweakwcs.wcsimage :: INFO :: Final solution based
+        on 48 objects.', '2026-12-05T12:09:03.144Z :: tweakwcs.imalign :: INFO ::  ',
+      '2026-12-05T12:09:03.145Z :: tweakwcs.imalign :: INFO :: ***** tweakwcs.imalign.align_wcs()
+        ended on 2026-12-05 12:09:03.144812', '2026-12-05T12:09:03.145Z :: tweakwcs.imalign
+        :: INFO :: ***** tweakwcs.imalign.align_wcs() TOTAL RUN TIME: 0:00:00.376286',
+      '2026-12-05T12:09:03.145Z :: tweakwcs.imalign :: INFO ::  ', '2026-12-05T12:09:03.155Z
+        :: stcal.alignment.util :: INFO :: Update S_REGION to POLYGON ICRS  150.138446299
+        2.225153952 150.226295550 2.302732420 150.144723186 2.395798557 150.057574642
+        2.317476771', '2026-12-05T12:09:03.156Z :: romancal.assign_wcs.assign_wcs
+        :: INFO :: S_REGION VALUES: POLYGON ICRS  150.138446299 2.225153952 150.226295550
+        2.302732420 150.144723186 2.395798557 150.057574642 2.317476771', '2026-12-05T12:09:03.156Z
+        :: romancal.assign_wcs.assign_wcs :: INFO :: Update S_REGION to POLYGON ICRS  150.138446299
+        2.225153952 150.226295550 2.302732420 150.144723186 2.395798557 150.057574642
+        2.317476771', '2026-12-05T12:09:04.054Z :: stpipe.step :: INFO :: Step tweakreg
+        done', '2026-12-05T12:09:04.099Z :: romancal.pipeline.exposure_pipeline ::
+        INFO :: Roman exposure calibration pipeline ending...', '2026-12-05T12:09:05.337Z
+        :: stpipe.step :: INFO :: Saved model in /app/data/outputs/r0104902002001001002_0001_wfi03_f062_wcs.asdf']
+    cal_step: {assign_wcs: COMPLETE, dark: COMPLETE, dark_decay: COMPLETE, dq_init: COMPLETE,
+      flat_field: COMPLETE, flux: INCOMPLETE, linearity: COMPLETE, outlier_detection: INCOMPLETE,
+      photom: COMPLETE, ramp_fit: COMPLETE, refpix: COMPLETE, saturation: COMPLETE,
+      skymatch: INCOMPLETE, source_catalog: COMPLETE, tweakreg: COMPLETE, wfi18_transient: N/A}
+    calibration_software_name: ''
+    calibration_software_version: 1.2.0
+    coordinates: {reference_frame: ICRS}
+    ephemeris: {ephemeris_reference_frame: ICRS/BCRS, spatial_x: 97731022.64703675,
+      spatial_y: 102698335.69423802, spatial_z: 44580762.99016221, time: 61356.04305555556,
+      type: DEFINITIVE, velocity_x: -23.302969354420675, velocity_y: 18.02885267911244,
+      velocity_z: 7.902883378024023}
+    exposure:
+      data_problem: '?'
+      effective_exposure_time: 60.08694
+      end_time: !time/time-1.4.0 2026-11-12T01:03:24.674
+      engineering_quality: OK
+      exposure_time: 60.08694
+      frame_time: 3.16247
+      hga_move: false
+      ma_table_id: SCI1048
+      ma_table_name: IM_60_6_S_V2
+      ma_table_number: 1048
+      nresultants: 6
+      read_pattern:
+      - [1]
+      - [2, 3]
+      - [4, 5, 6, 7, 8]
+      - [14, 15, 16, 17, 18]
+      - [19]
+      start_time: !time/time-1.4.0 2026-11-12T01:02:21.424
+      truncated: false
+      type: WFI_IMAGE
+    file_date: !time/time-1.4.0 {base_format: datetime, value: '2026-12-05T12:09:05.338'}
+    filename: r0104902002001001002_0001_wfi03_f062_cal.asdf
+    guide_star: {epoch: '?', guide_mode: WIM, guide_star_id: N6SS000062, guide_window_id: 01049020020010010021,
+      jitter_major: 15.69685143615228, jitter_minor: 8.865979682069206, jitter_position_angle: 46.82135792946818,
+      jitter_quality: GUIDESTAR, window_xstart: 205, window_xstop: 220, window_ystart: 2490,
+      window_ystop: 2505}
+    instrument: {data_encoding_offset: 4000, detector: WFI03, l1_data_encoding_offset_removed: true,
+      l1_reference_read_added: true, name: WFI, optical_element: F062}
+    model_type: ImageModel
+    observation: {execution_plan: 2, exposure: 1, observation: 1, observation_id: 0104902002001001002031010001,
+      pass: 2, program: 1049, segment: 1, visit: 2, visit_file_activity: '01', visit_file_group: 3,
+      visit_file_sequence: 1, visit_id: 0104902002001001002, wfi_parallel: false}
+    origin: STSCI/SOC
+    photometry: {conversion_megajanskys: 0.4957411289215088, conversion_megajanskys_uncertainty: 0.027398986741900444,
+      pixel_area: 2.631085724725396e-13}
+    pointing:
+      bam_quaternion: [-0.18541749359303772, 0.6841636922799866, -0.17893482160935997,
+        0.6822922576514541]
+      dec_v1: 2.773375538054753
+      pa_aperture: 48.45877545205417
+      pa_v3: 108.61766238778745
+      pointing_engineering_source: CALCULATED
+      quaternion: [-0.1911083483158626, -0.7892501906401279, 0.5594315019697977, 0.16612685027443305]
+      ra_v1: 150.78440109705264
+      target_aperture: WFI_CEN
+      target_dec: 2.4192867024362066
+      target_ra: 150.3673227862747
+    prd_version: PRDOPSRSOC-017-003
+    product_type: l2
+    program: {category: COM, investigator_name: 'Jencson, Jacob', science_category: None,
+      subcategory: WFI, title: RAPID CAR-198 Implementation}
+    rcs: {active: false, bank: None, counts: 0, electronics: None, led: None}
+    ref_file:
+      apcorr: crds://roman_wfi_apcorr_0024.asdf
+      area: INCOMPLETE
+      bam: roman_wfi_bam_0012.asdf
+      crds: {context: roman_0104.pmap, version: 14.0.6}
+      dark: crds://roman_wfi_dark_0646.asdf
+      darkdecaysignal: crds://roman_wfi_darkdecaysignal_0001.asdf
+      distortion: crds://roman_wfi_distortion_0131.asdf
+      epsf: crds://roman_wfi_epsf_0299.asdf
+      flat: crds://roman_wfi_flat_0685.asdf
+      gain: crds://roman_wfi_gain_0064.asdf
+      integralnonlinearity: crds://roman_wfi_integralnonlinearity_0017.asdf
+      inverse_linearity: INCOMPLETE
+      inverselinearity: crds://roman_wfi_inverselinearity_0082.asdf
+      linearity: crds://roman_wfi_linearity_0083.asdf
+      mask: crds://roman_wfi_mask_0108.asdf
+      photom: crds://roman_wfi_photom_0103.asdf
+      readnoise: crds://roman_wfi_readnoise_0072.asdf
+      refpix: crds://roman_wfi_refpix_0021.asdf
+      saturation: crds://roman_wfi_saturation_0060.asdf
+    sdf_software_version: 2026.4.2
+    source_catalog: {tweakreg_catalog_name: /app/data/outputs/r0104902002001001002_0001_wfi03_f062_cat.parquet}
+    statistics: {good_pixel_fraction: 0.9929639300362667, image_median: 0.5455396175384521,
+      image_rms: 0.11122780293226242, zodiacal_light: -1.0}
+    telescope: ROMAN
+    velocity_aberration: {dec_reference: 2.3113225011603387, ra_reference: 150.14064664288006,
+      scale_factor: 1.000098341021944}
+    visit:
+      dither:
+        executed_pattern: []
+        primary_name: BOXGAP4_1
+        subpixel_name: NONE
+      internal_target: false
+      nexposures: 4
+      start_time: !time/time-1.4.0 2026-11-12T01:01:26.428
+      type: PRIME_TARGETED_FIXED
+      wfi_acm_z_defocus_size: 0
+    wcs: !<tag:stsci.edu:gwcs/wcs-1.4.0>
+      name: FIT-LVL2-GAIADR3_S3
+      pixel_shape: null
+      steps:
+      - !<tag:stsci.edu:gwcs/step-1.3.0>
+        frame: !<tag:stsci.edu:gwcs/frame2d-1.2.0>
+          axes_names: [x, y]
+          axes_order: [0, 1]
+          axis_physical_types: ['custom:x', 'custom:y']
+          name: detector
+          unit: [!unit/unit-1.0.0 pixel, !unit/unit-1.0.0 pixel]
+        transform: !transform/compose-1.4.0
+          bounding_box: !transform/property/bounding_box-1.2.0
+            ignore: []
+            intervals:
+              x: [-0.5, 4087.5]
+              y: [-0.5, 4087.5]
+            order: F
+          forward:
+          - !transform/compose-1.4.0
+            forward:
+            - !transform/compose-1.4.0
+              forward:
+              - !transform/concatenate-1.4.0
+                forward:
+                - &id001 !transform/shift-1.4.0
+                  inputs: [x]
+                  offset: 1.0
+                  outputs: [y]
+                - *id001
+                inputs: [x0, x1]
+                outputs: [y0, y1]
+              - !transform/concatenate-1.4.0
+                forward:
+                - !transform/shift-1.4.0
+                  inputs: [x]
+                  offset: -2044.5
+                  outputs: [y]
+                - !transform/shift-1.4.0
+                  inputs: [x]
+                  offset: -2044.5
+                  outputs: [y]
+                inputs: [x0, x1]
+                outputs: [y0, y1]
+              inputs: [x0, x1]
+              outputs: [y0, y1]
+            - !transform/compose-1.4.0
+              forward:
+              - !transform/compose-1.4.0
+                forward:
+                - !transform/remap_axes-1.5.0
+                  inputs: [x0, x1]
+                  mapping: [0, 1, 0, 1]
+                  outputs: [x0, x1, x2, x3]
+                - !transform/concatenate-1.4.0
+                  forward:
+                  - !transform/polynomial-1.3.0
+                    coefficients: !core/ndarray-1.1.0
+                      data:
+                      - [0.0, 0.000488077533, -4.80017572e-09, 4.26698029e-12, -4.40066545e-16,
+                        -7.29836405e-19]
+                      - [0.108512846, 2.199262e-07, -3.45012085e-12, -2.33831475e-16,
+                        4.16084151e-20, 0.0]
+                      - [-2.77116032e-08, -2.46554403e-12, -1.72094004e-16, 1.47990229e-19,
+                        0.0, 0.0]
+                      - [-4.98146258e-12, 4.64328691e-17, 7.61600707e-22, 0.0, 0.0,
+                        0.0]
+                      - [-1.62097301e-16, 1.80473029e-19, 0.0, 0.0, 0.0, 0.0]
+                      - [2.30182582e-20, 0.0, 0.0, 0.0, 0.0, 0.0]
+                      datatype: float64
+                      shape: [6, 6]
+                    domain:
+                    - [-1, 1]
+                    - [-1, 1]
+                    inputs: [x, y]
+                    outputs: [z]
+                    window:
+                    - [-1, 1]
+                    - [-1, 1]
+                  - !transform/polynomial-1.3.0
+                    coefficients: !core/ndarray-1.1.0
+                      data:
+                      - [0.0, 0.103157128, 3.06681701e-07, -2.61263624e-13, -2.28452146e-17,
+                        -1.04476028e-19]
+                      - [0.000469777009, -4.86047013e-09, -1.01098311e-12, 2.27102293e-16,
+                        -2.93155426e-19, 0.0]
+                      - [1.08022646e-07, -3.97709427e-12, -5.51163895e-16, 1.03382374e-20,
+                        0.0, 0.0]
+                      - [7.65006968e-13, -9.01684515e-16, 4.98730395e-19, 0.0, 0.0,
+                        0.0]
+                      - [6.38424525e-16, -2.68660622e-19, 0.0, 0.0, 0.0, 0.0]
+                      - [-2.689194e-19, 0.0, 0.0, 0.0, 0.0, 0.0]
+                      datatype: float64
+                      shape: [6, 6]
+                    domain:
+                    - [-1, 1]
+                    - [-1, 1]
+                    inputs: [x, y]
+                    outputs: [z]
+                    window:
+                    - [-1, 1]
+                    - [-1, 1]
+                  inputs: [x0, y0, x1, y1]
+                  outputs: [z0, z1]
+                inputs: [x0, x1]
+                inverse: !transform/compose-1.4.0
+                  forward:
+                  - !transform/remap_axes-1.5.0
+                    inputs: [x0, x1]
+                    mapping: [0, 1, 0, 1]
+                    outputs: [x0, x1, x2, x3]
+                  - !transform/concatenate-1.4.0
+                    forward:
+                    - !transform/polynomial-1.3.0
+                      coefficients: !core/ndarray-1.1.0
+                        data:
+                        - [0.0, -0.0436072559, 6.35695113e-06, -3.61417719e-08, 3.3781083e-11,
+                          5.64743529e-13]
+                        - [9.21568919, -0.000181348172, 3.6532463e-08, 1.43682662e-11,
+                          -4.38935022e-14, 0.0]
+                        - [2.28624785e-05, 1.61478474e-08, 1.254884e-11, -1.06530273e-13,
+                          0.0, 0.0]
+                        - [3.77040678e-08, -8.09113201e-12, 6.45079394e-15, 0.0, 0.0,
+                          0.0]
+                        - [1.16620226e-11, -1.18124338e-13, 0.0, 0.0, 0.0, 0.0]
+                        - [-1.44099183e-14, 0.0, 0.0, 0.0, 0.0, 0.0]
+                        datatype: float64
+                        shape: [6, 6]
+                      domain:
+                      - [-1, 1]
+                      - [-1, 1]
+                      inputs: [x, y]
+                      outputs: [z]
+                      window:
+                      - [-1, 1]
+                      - [-1, 1]
+                    - !transform/polynomial-1.3.0
+                      coefficients: !core/ndarray-1.1.0
+                        data:
+                        - [0.0, 9.6941478, -0.000279424178, 1.89236629e-08, -4.61909827e-13,
+                          7.50751616e-14]
+                        - [-0.0419708748, 8.28786564e-06, 7.09753093e-09, -2.03361381e-11,
+                          2.33105213e-13, 0.0]
+                        - [-8.90437419e-05, 4.03707123e-08, 3.51232609e-11, -1.31414319e-14,
+                          0.0, 0.0]
+                        - [-6.5399287e-09, 6.80912806e-11, -3.69095572e-13, 0.0, 0.0,
+                          0.0]
+                        - [-4.6545556e-11, 1.88384414e-13, 0.0, 0.0, 0.0, 0.0]
+                        - [1.70023508e-13, 0.0, 0.0, 0.0, 0.0, 0.0]
+                        datatype: float64
+                        shape: [6, 6]
+                      domain:
+                      - [-1, 1]
+                      - [-1, 1]
+                      inputs: [x, y]
+                      outputs: [z]
+                      window:
+                      - [-1, 1]
+                      - [-1, 1]
+                    inputs: [x0, y0, x1, y1]
+                    outputs: [z0, z1]
+                  inputs: [x0, x1]
+                  outputs: [z0, z1]
+                outputs: [z0, z1]
+              - !transform/compose-1.4.0
+                forward:
+                - !transform/remap_axes-1.5.0
+                  inputs: [x0, x1]
+                  mapping: [0, 1, 0, 1]
+                  outputs: [x0, x1, x2, x3]
+                - !transform/concatenate-1.4.0
+                  forward:
+                  - !transform/polynomial-1.3.0
+                    coefficients: !core/ndarray-1.1.0
+                      data:
+                      - [0.0, -0.8663921259951499]
+                      - [-0.49936427987352516, 0.0]
+                      datatype: float64
+                      shape: [2, 2]
+                    domain:
+                    - [-1, 1]
+                    - [-1, 1]
+                    inputs: [x, y]
+                    outputs: [z]
+                    window:
+                    - [-1, 1]
+                    - [-1, 1]
+                  - !transform/polynomial-1.3.0
+                    coefficients: !core/ndarray-1.1.0
+                      data:
+                      - [0.0, 0.49936427987352516]
+                      - [-0.8663921259951499, 0.0]
+                      datatype: float64
+                      shape: [2, 2]
+                    domain:
+                    - [-1, 1]
+                    - [-1, 1]
+                    inputs: [x, y]
+                    outputs: [z]
+                    window:
+                    - [-1, 1]
+                    - [-1, 1]
+                  inputs: [x0, y0, x1, y1]
+                  outputs: [z0, z1]
+                inputs: [x0, x1]
+                inverse: !transform/compose-1.4.0
+                  forward:
+                  - !transform/remap_axes-1.5.0
+                    inputs: [x0, x1]
+                    mapping: [0, 1, 0, 1]
+                    outputs: [x0, x1, x2, x3]
+                  - !transform/concatenate-1.4.0
+                    forward:
+                    - !transform/polynomial-1.3.0
+                      coefficients: !core/ndarray-1.1.0
+                        data:
+                        - [0.0, -0.8663921259951499]
+                        - [-0.49936427987352516, 0.0]
+                        datatype: float64
+                        shape: [2, 2]
+                      domain:
+                      - [-1, 1]
+                      - [-1, 1]
+                      inputs: [x, y]
+                      outputs: [z]
+                      window:
+                      - [-1, 1]
+                      - [-1, 1]
+                    - !transform/polynomial-1.3.0
+                      coefficients: !core/ndarray-1.1.0
+                        data:
+                        - [0.0, 0.49936427987352516]
+                        - [-0.8663921259951499, 0.0]
+                        datatype: float64
+                        shape: [2, 2]
+                      domain:
+                      - [-1, 1]
+                      - [-1, 1]
+                      inputs: [x, y]
+                      outputs: [z]
+                      window:
+                      - [-1, 1]
+                      - [-1, 1]
+                    inputs: [x0, y0, x1, y1]
+                    outputs: [z0, z1]
+                  inputs: [x0, x1]
+                  outputs: [z0, z1]
+                outputs: [z0, z1]
+              inputs: [x0, x1]
+              outputs: [z0, z1]
+            inputs: [x0, x1]
+            outputs: [z0, z1]
+          - !transform/concatenate-1.4.0
+            forward:
+            - !transform/shift-1.4.0
+              inputs: [x]
+              offset: 2318.378
+              outputs: [y]
+            - !transform/shift-1.4.0
+              inputs: [x]
+              offset: -1659.325
+              outputs: [y]
+            inputs: [x0, x1]
+            outputs: [y0, y1]
+          inputs: [x, y]
+          outputs: [v2, v3]
+      - !<tag:stsci.edu:gwcs/step-1.3.0>
+        frame: !<tag:stsci.edu:gwcs/frame2d-1.2.0>
+          axes_names: [v2, v3]
+          axes_order: [0, 1]
+          axis_physical_types: ['custom:v2', 'custom:v3']
+          name: v2v3
+          unit: [!unit/unit-1.0.0 arcsec, !unit/unit-1.0.0 arcsec]
+        transform: !transform/compose-1.4.0
+          forward:
+          - !transform/concatenate-1.4.0
+            forward:
+            - !transform/scale-1.4.0
+              factor: 1.000098341021944
+              inputs: [x]
+              name: dva_scale_v2
+              outputs: [y]
+            - !transform/scale-1.4.0
+              factor: 1.000098341021944
+              inputs: [x]
+              name: dva_scale_v3
+              outputs: [y]
+            inputs: [x0, x1]
+            outputs: [y0, y1]
+          - !transform/concatenate-1.4.0
+            forward:
+            - !transform/shift-1.4.0
+              inputs: [x]
+              name: dva_v2_shift
+              offset: -0.22799166177236732
+              outputs: [y]
+            - !transform/shift-1.4.0
+              inputs: [x]
+              name: dva_v3_shift
+              offset: 0.16317971623714225
+              outputs: [y]
+            inputs: [x0, x1]
+            outputs: [y0, y1]
+          inputs: [v2, v3]
+          name: DVA_Correction
+          outputs: [v2, v3]
+      - !<tag:stsci.edu:gwcs/step-1.3.0>
+        frame: !<tag:stsci.edu:gwcs/frame2d-1.2.0>
+          axes_names: [v2, v3]
+          axes_order: [0, 1]
+          axis_physical_types: ['custom:v2', 'custom:v3']
+          name: v2v3vacorr
+          unit: [!unit/unit-1.0.0 arcsec, !unit/unit-1.0.0 arcsec]
+        transform: !transform/compose-1.4.0
+          forward:
+          - !transform/compose-1.4.0
+            forward:
+            - !transform/compose-1.4.0
+              forward:
+              - !transform/compose-1.4.0
+                forward:
+                - !transform/compose-1.4.0
+                  forward:
+                  - !transform/compose-1.4.0
+                    forward:
+                    - !transform/compose-1.4.0
+                      forward:
+                      - !transform/compose-1.4.0
+                        forward:
+                        - &id004 !transform/concatenate-1.4.0
+                          forward:
+                          - &id002 !transform/scale-1.4.0
+                            factor: 0.0002777777777777778
+                            inputs: [x]
+                            name: arcsec_to_deg_1D
+                            outputs: [y]
+                          - *id002
+                          inputs: [x0, x1]
+                          name: arcsec_to_deg_2D
+                          outputs: [y0, y1]
+                        - &id005 !<tag:stsci.edu:gwcs/spherical_cartesian-1.3.0>
+                          inputs: [lon, lat]
+                          name: s2c
+                          outputs: [x, y, z]
+                          transform_type: spherical_to_cartesian
+                          wrap_lon_at: 180
+                        inputs: [x0, x1]
+                        outputs: [x, y, z]
+                      - &id006 !transform/rotate_sequence_3d-1.2.0
+                        angles: [0.643993888888889, 0.46092361111111113, 108.59171750446482]
+                        axes_order: zyx
+                        inputs: [x, y, z]
+                        name: det_to_optic_axis
+                        outputs: [x, y, z]
+                        rotation_type: cartesian
+                      inputs: [x0, x1]
+                      outputs: [x, y, z]
+                    - &id007 !transform/compose-1.4.0
+                      forward:
+                      - !transform/divide-1.4.0
+                        forward:
+                        - !transform/remap_axes-1.5.0
+                          inputs: [x0, x1, x2]
+                          mapping: [0, 1, 2]
+                          name: xyz
+                          outputs: [x0, x1, x2]
+                        - !transform/remap_axes-1.5.0
+                          inputs: [x0, x1, x2]
+                          mapping: [0, 0, 0]
+                          n_inputs: 3
+                          name: xxx
+                          outputs: [x0, x1, x2]
+                        inputs: [x0, x1, x2]
+                        outputs: [x0, x1, x2]
+                      - !transform/remap_axes-1.5.0
+                        inputs: [x0, x1, x2]
+                        mapping: [1, 2]
+                        name: xtyt
+                        outputs: [x0, x1]
+                      inputs: [x0, x1, x2]
+                      name: Cartesian 3D to TAN
+                      outputs: [x0, x1]
+                    inputs: [x0, x1]
+                    outputs: [x0, x1]
+                  - !transform/affine-1.5.0
+                    inputs: [x, y]
+                    matrix: !core/ndarray-1.1.0
+                      data:
+                      - [1.000056533661793, 3.3799606702360984e-05]
+                      - [-4.932381338142368e-06, 1.0000590248775998]
+                      datatype: float64
+                      shape: [2, 2]
+                    name: tp_affine
+                    outputs: [x, y]
+                    translation: !core/ndarray-1.1.0
+                      data: [-8.149046345842284e-07, -5.995201812206955e-07]
+                      datatype: float64
+                      shape: [2]
+                  inputs: [x0, x1]
+                  outputs: [x, y]
+                - &id008 !transform/compose-1.4.0
+                  forward:
+                  - !transform/remap_axes-1.5.0
+                    inputs: [x0, x1]
+                    mapping: [0, 0, 1]
+                    name: xtyt2xyz
+                    outputs: [x0, x1, x2]
+                  - !transform/concatenate-1.4.0
+                    forward:
+                    - !transform/constant-1.6.0
+                      dimensions: 1
+                      inputs: [x]
+                      name: one
+                      outputs: [y]
+                      value: 1.0
+                    - !transform/identity-1.4.0
+                      inputs: [x0, x1]
+                      n_dims: 2
+                      name: I(2D)
+                      outputs: [x0, x1]
+                    inputs: [x, x0, x1]
+                    outputs: [y, x0, x1]
+                  inputs: [x0, x1]
+                  name: TAN to cartesian 3D
+                  outputs: [y, x0, x1]
+                inputs: [x0, x1]
+                outputs: [y, x0, x1]
+              - &id009 !transform/rotate_sequence_3d-1.2.0
+                angles: [-108.59171750446482, -0.46092361111111113, -0.643993888888889]
+                axes_order: xyz
+                inputs: [x, y, z]
+                name: optic_axis_to_det
+                outputs: [x, y, z]
+                rotation_type: cartesian
+              inputs: [x0, x1]
+              outputs: [x, y, z]
+            - &id010 !<tag:stsci.edu:gwcs/spherical_cartesian-1.3.0>
+              inputs: [x, y, z]
+              name: c2s
+              outputs: [lon, lat]
+              transform_type: cartesian_to_spherical
+              wrap_lon_at: 180
+            inputs: [x0, x1]
+            outputs: [lon, lat]
+          - &id011 !transform/concatenate-1.4.0
+            forward:
+            - &id003 !transform/scale-1.4.0
+              factor: 3600.0
+              inputs: [x]
+              name: deg_to_arcsec_1D
+              outputs: [y]
+            - *id003
+            inputs: [x0, x1]
+            name: deg_to_arcsec_2D
+            outputs: [y0, y1]
+          inputs: [x0, x1]
+          inverse: !transform/compose-1.4.0
+            forward:
+            - !transform/compose-1.4.0
+              forward:
+              - !transform/compose-1.4.0
+                forward:
+                - !transform/compose-1.4.0
+                  forward:
+                  - !transform/compose-1.4.0
+                    forward:
+                    - !transform/compose-1.4.0
+                      forward:
+                      - !transform/compose-1.4.0
+                        forward:
+                        - !transform/compose-1.4.0
+                          forward:
+                          - *id004
+                          - *id005
+                          inputs: [x0, x1]
+                          outputs: [x, y, z]
+                        - *id006
+                        inputs: [x0, x1]
+                        outputs: [x, y, z]
+                      - *id007
+                      inputs: [x0, x1]
+                      outputs: [x0, x1]
+                    - !transform/affine-1.5.0
+                      inputs: [x, y]
+                      matrix: !core/ndarray-1.1.0
+                        data:
+                        - [0.9999434693673973, -3.379570120208553e-05]
+                        - [4.931811407940386e-06, 0.9999409784394473]
+                        datatype: float64
+                        shape: [2, 2]
+                      name: tp_affine_inv
+                      outputs: [x, y]
+                      translation: !core/ndarray-1.1.0
+                        data: [8.148383063048153e-07, 5.994888155599902e-07]
+                        datatype: float64
+                        shape: [2]
+                    inputs: [x0, x1]
+                    outputs: [x, y]
+                  - *id008
+                  inputs: [x0, x1]
+                  outputs: [y, x0, x1]
+                - *id009
+                inputs: [x0, x1]
+                outputs: [x, y, z]
+              - *id010
+              inputs: [x0, x1]
+              outputs: [lon, lat]
+            - *id011
+            inputs: [x0, x1]
+            name: Inverse Roman V2-V3 tangent-plane linear correction. v1
+            outputs: [y0, y1]
+          name: Roman V2-V3 tangent-plane linear correction. v1
+          outputs: [y0, y1]
+      - !<tag:stsci.edu:gwcs/step-1.3.0>
+        frame: !<tag:stsci.edu:gwcs/frame2d-1.2.0>
+          axes_names: [v2, v3]
+          axes_order: [0, 1]
+          axis_physical_types: ['custom:v2', 'custom:v3']
+          name: v2v3corr
+          unit: [!unit/unit-1.0.0 arcsec, !unit/unit-1.0.0 arcsec]
+        transform: !transform/compose-1.4.0
+          forward:
+          - !transform/compose-1.4.0
+            forward:
+            - !transform/compose-1.4.0
+              forward:
+              - !transform/concatenate-1.4.0
+                forward:
+                - !transform/scale-1.4.0
+                  factor: 0.0002777777777777778
+                  inputs: [x]
+                  outputs: [y]
+                - !transform/scale-1.4.0
+                  factor: 0.0002777777777777778
+                  inputs: [x]
+                  outputs: [y]
+                inputs: [x0, x1]
+                outputs: [y0, y1]
+              - !<tag:stsci.edu:gwcs/spherical_cartesian-1.3.0>
+                inputs: [lon, lat]
+                outputs: [x, y, z]
+                transform_type: spherical_to_cartesian
+                wrap_lon_at: 180
+              inputs: [x0, x1]
+              outputs: [x, y, z]
+            - !transform/rotate_sequence_3d-1.2.0
+              angles: [0.643993888888889, 0.46092361111111113, 108.59171750446482,
+                2.3100382343832355, -150.1414182048348]
+              axes_order: zyxyz
+              inputs: [x, y, z]
+              outputs: [x, y, z]
+              rotation_type: cartesian
+            inputs: [x0, x1]
+            outputs: [x, y, z]
+          - !<tag:stsci.edu:gwcs/spherical_cartesian-1.3.0>
+            inputs: [x, y, z]
+            outputs: [lon, lat]
+            transform_type: cartesian_to_spherical
+            wrap_lon_at: 360
+          inputs: [v2, v3]
+          name: v23tosky
+          outputs: [ra, dec]
+      - !<tag:stsci.edu:gwcs/step-1.3.0>
+        frame: !<tag:stsci.edu:gwcs/celestial_frame-1.2.0>
+          axes_names: [lon, lat]
+          axes_order: [0, 1]
+          axis_physical_types: [pos.eq.ra, pos.eq.dec]
+          name: world
+          reference_frame: !<tag:astropy.org:astropy/coordinates/frames/icrs-1.1.0>
+            frame_attributes: {}
+          unit: [!unit/unit-1.0.0 deg, !unit/unit-1.0.0 deg]
+        transform: null
+    wcs_fit_results:
+      <rot>: 0.0011095245854491152
+      <scale>: 1.000057779352272
+      center: [2.537188231910601, 29.316226285368714]
+      fitgeom: general
+      mae: 0.010152788310349726
+      matrix:
+      - [1.0000565336617921, 3.379960669987027e-05]
+      - [-4.93238133857778e-06, 1.0000590248776007]
+      n_detector: 1
+      nmatches: 48
+      proper: true
+      proper_rot: 0.0011095245854491152
+      rmse: 0.011906898651709574
+      rot: [0.00028258865787569214, 0.001936460513022538]
+      scale: [1.0000565336739557, 1.0000590254487736]
+      shift: [-0.1680861465504245, -0.12365991403250591]
+      skew: 0.0016538718551468434
+      status: SUCCESS
+    wcsinfo: {aperture_name: WFI03_FULL, dec_ref: 2.3100382343832355, ra_ref: 150.1414182048348,
+      roll_ref: 108.59171750446482, s_region: POLYGON ICRS  150.138446299 2.225153952
+        150.226295550 2.302732420 150.144723186 2.395798557 150.057574642 2.317476771,
+      v2_ref: 2318.378, v3_ref: -1659.325, v3yangle: -60.31313717389362, vparity: -1}
+  data: !core/ndarray-1.1.0
+    source: 9
+    datatype: float32
+    byteorder: little
+    shape: [4088, 4088]
+  dq: !core/ndarray-1.1.0
+    source: 10
+    datatype: uint32
+    byteorder: little
+    shape: [4088, 4088]
+  dq2: !core/ndarray-1.1.0
+    source: 11
+    datatype: uint32
+    byteorder: little
+    shape: [4088, 4088]
+  err: !core/ndarray-1.1.0
+    source: 12
+    datatype: float16
+    byteorder: little
+    shape: [4088, 4088]
+  var_poisson: !core/ndarray-1.1.0
+    source: 13
+    datatype: float16
+    byteorder: little
+    shape: [4088, 4088]
+  chisq: !core/ndarray-1.1.0
+    source: 14
+    datatype: float16
+    byteorder: little
+    shape: [4088, 4088]
+  dumo: !core/ndarray-1.1.0
+    source: 15
+    datatype: float16
+    byteorder: little
+    shape: [4088, 4088]
+  amp33: !core/ndarray-1.1.0
+    source: 0
+    datatype: uint16
+    byteorder: little
+    shape: [5, 4096, 128]
+  border_ref_pix_left: !core/ndarray-1.1.0
+    source: 1
+    datatype: float32
+    byteorder: little
+    shape: [5, 4096, 4]
+  border_ref_pix_right: !core/ndarray-1.1.0
+    source: 2
+    datatype: float32
+    byteorder: little
+    shape: [5, 4096, 4]
+  border_ref_pix_top: !core/ndarray-1.1.0
+    source: 3
+    datatype: float32
+    byteorder: little
+    shape: [5, 4, 4096]
+  border_ref_pix_bottom: !core/ndarray-1.1.0
+    source: 4
+    datatype: float32
+    byteorder: little
+    shape: [5, 4, 4096]
+  dq_border_ref_pix_left: !core/ndarray-1.1.0
+    source: 5
+    datatype: uint32
+    byteorder: little
+    shape: [4096, 4]
+  dq_border_ref_pix_right: !core/ndarray-1.1.0
+    source: 6
+    datatype: uint32
+    byteorder: little
+    shape: [4096, 4]
+  dq_border_ref_pix_top: !core/ndarray-1.1.0
+    source: 7
+    datatype: uint32
+    byteorder: little
+    shape: [4, 4096]
+  dq_border_ref_pix_bottom: !core/ndarray-1.1.0
+    source: 8
+    datatype: uint32
+    byteorder: little
+    shape: [4, 4096]
+  jump_indices: !core/ndarray-1.1.0
+    source: 16
+    datatype: int16
+    byteorder: little
+    shape: [43790, 3]
+...

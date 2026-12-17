@@ -1,0 +1,23 @@
+"""Confirm the LRD-2 footprint and seven separate MUSE products."""
+from pathlib import Path
+import sys,json,hashlib
+sys.path.insert(0,'..')
+from survey import *
+from inventory import requests,make,np,WCS,io,fits
+gs.a,gs.b=3.584871,-30.344866
+dest=cache.parent/'lrd2'
+dest.mkdir(exist_ok=True)
+def select():
+    data=[r for r in read('../images.csv') if r['target']=='LRD-2']
+    shared=[max([t for t in data if t['filters']==band and t['instrument_name']=='NIRCAM/IMAGE'],key=lambda t:float(t['t_exptime'])) for band in ['F070W','F090W','F150W','F200W']]
+    save('images.csv',shared)
+def spectra():
+    jobs=sorted([t for t in read('../eso.csv') if t['target_name']=='LRD-2' and t['obs_id'].isdigit()],key=lambda t:t['t_min'])
+    with ThreadPoolExecutor(3) as pool:out=list(pool.map(probe,jobs))
+    ids=[f for t in out for f in t['raw'].split()]
+    old={f for t in read('../south/muse.csv') for f in t['raw'].split()}
+    assert len(set(ids))==len(ids) and not old.intersection(ids)
+    save('muse.csv',out)
+if __name__=='__main__':
+    select()
+    spectra()

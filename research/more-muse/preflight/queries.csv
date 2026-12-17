@@ -1,0 +1,3 @@
+search,url,sha,total
+erass,https://inspirehep.net/api/literature?q=fulltext+%22J050129.5-073309%22+OR+fulltext+%22050129.5%22+OR+fulltext+%22114.27CU%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,819734196a2dda7a5bfdfdd79d735e546a4d55008cf303e0a165d34b1df5f91c,2
+des,https://inspirehep.net/api/literature?q=fulltext+%22J0603-3558%22+OR+fulltext+%220603-3558%22&fields=titles%2Carxiv_eprints%2Cabstracts%2Cdois&size=60,eefef4b2b8cc0aa7e1eefad25c5ccd63e2453fcf512c2f6a3c82aa3db6909773,0

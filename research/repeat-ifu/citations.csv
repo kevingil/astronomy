@@ -1,0 +1,13 @@
+service,url,utc,status,sha,bytes,error
+author0,https://export.arxiv.org/api/query?search_query=au%3A%22Prieto_Jimenez%22&max_results=90,2026-12-17T01:21:20.802358+00:00,200,95366de9f79259f68a9371d6b0812c83e50824f1f87b2078a8da3bbf34ca2796,14343,
+author1,https://export.arxiv.org/api/query?search_query=au%3A%22Prieto-Jim%C3%A9nez%22&max_results=90,2026-12-17T01:21:20.803127+00:00,200,c6d56344674825b3460cf3c603c612e4abc398dbeca85ddf008d45c9ab938ae4,48517,
+author2,https://export.arxiv.org/api/query?search_query=all%3A%22J0224-4711%22+OR+all%3A%22J0224%E2%88%924711%22+OR+all%3A%22J0224%E2%80%934711%22&max_results=90,2026-12-17T01:21:20.804886+00:00,200,959be9a649be63be255c2aeaedf9eef754575f7f91b542bde791ba2b8d5720ee,3645,
+author3,https://export.arxiv.org/api/query?search_query=au%3A%22Prieto%22+AND+all%3A%22quasars%22+AND+all%3A%22NIRSpec%22&max_results=90,2026-12-17T01:21:21.184645+00:00,200,7d9f8675b34f65f6fb10285902169a9b95dd4922ed80f62a1034ba821d725fe4,782,
+authoroa0,https://api.openalex.org/authors?search=Carlota+Prieto-Jim%C3%A9nez&per_page=10,2026-12-17T01:21:21.253774+00:00,200,e91daf4d62bc597099a4b4a06be1360fa0d0f8fd86f9c42775bd7ca95bdcc92d,14748,
+authoroa1,https://api.openalex.org/authors?search=Carlota+Prieto&per_page=10,2026-12-17T01:21:21.259938+00:00,200,2c3329f7a94dec4dfdd82f4656c8fc92402d5e94f5bcca490212c8f5b665c116,28099,
+authorzen0,https://zenodo.org/api/records?q=%22GA-NIFS%22+AND+%22quasars%22&size=25,2026-12-17T01:21:21.510249+00:00,200,e5775a80a562ac0a86b7d5dcd25b1d455040f9a0ae334ae2912740499fc8e407,6096,
+authorzen1,https://zenodo.org/api/records?q=%22J0224-4711%22&size=25,2026-12-17T01:21:21.638868+00:00,200,738a7c48b4916aa59a2a496072eb404a2e0ea2f20219899e0dd81b1612abf312,442,
+authorzen2,https://zenodo.org/api/records?q=%22Prieto-Jim%C3%A9nez%22+AND+%22quasar%22&size=25,2026-12-17T01:21:21.646955+00:00,200,4c8046ec2fb7655f219c8daa562d451aaf4be116a2e5663811a54663e2a4cf76,468,
+authorcross,https://api.crossref.org/works?query.author=Carlota+Prieto-Jim%C3%A9nez&query.title=quasar+NIRSpec&rows=25&select=title%2CDOI%2Cauthor,2026-12-17T01:21:21.997843+00:00,200,bda725a5d8b29d708bb535015b9efbbd5059ee217817026da4f82b675a5f8aca,25164,
+authorinsp,https://inspirehep.net/api/literature?q=a+Prieto-Jimenez%2C+C.&fields=titles%2Carxiv_eprints&size=100,2026-12-17T01:21:22.218672+00:00,200,f57e71fda8f530d3e942df846e7e596aa2e7f3fbdfba6af9a6191809b3186b95,1925,
+vizwest,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-c=36.109934+-47.191476&-c.rs=3&-source=II%2F371&-out.add=_r%2C_RAJ%2C_DEJ,2026-12-17T01:21:22.227174+00:00,,,,"HTTPSConnectionPool(host='vizier.cfa.harvard.edu', port=443): Read timed out. (read timeout=55)"

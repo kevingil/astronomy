@@ -1,0 +1,3 @@
+# Exploratory A370 search for weak 4960
+
+Reuse the same R seeds, positive and negative signs, bands and wavelength intervals. Keep median 5008 at least 3.5 in both axes. Select Hα at least 2.5 in both axes and 4 in one. Allow weaker 4960 if its summed signed contrast over R and C exceeds 2 and the sum of the 4960 and Hβ contrasts over all four measurements exceeds 4. Require nonnegative mean Hβ. Retain the best summed 5008 and Hα score in the original 0.25″ and 0.005 µm neighborhood. Report all survivors and the less restrictive two-line list, including foreground matches. The same data have already been inspected. This is an exploratory selection only.

@@ -1,0 +1,4 @@
+name,program_id,object,instrument,ra,dec,observation_type,focal_plane_mask
+GS2011AC003-13.fits,GS-2011A-C-3,SPT-CLJ0411-4819,GMOS-S,,,MASK,
+GS2011AC003-14.fits,GS-2011A-C-3,SPT-CLJ0411-4819,GMOS-S,,,MASK,
+GS2012BQ059-15.fits,GS-2012B-Q-59,SPT-CLJ0411-4819,GMOS-S,,,MASK,

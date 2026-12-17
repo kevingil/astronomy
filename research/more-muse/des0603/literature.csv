@@ -1,0 +1,59 @@
+search,id,arxiv,title
+name,850639,1003.5876,Spectral Energy Distributions of Be and Other Massive Stars
+name,2819773,2408.10320,The Carousel Lens: A Well-modeled Strong Lens with Multiple Sources Spectroscopically Confirmed by VLT/MUSE
+name,1939643,2110.02418,The Dark Energy Survey Bright Arcs Survey: Candidate Strongly Lensed Galaxy Systems from the Dark Energy Survey 5000 Square Degree Footprint
+name,1727750,1811.03786,Finding high-redshift strong lenses in DES using convolutional neural networks
+name,3098216,2503.08041,The AGEL Survey Data Release 2: A Gravitational Lens Sample for Galaxy Evolution and Cosmology
+name,1603990,,The DES Bright Arcs Survey: Hundreds of Candidate Strongly Lensed Galaxy Systems from the Dark Energy Survey Science Verification and Year 1 Observations
+name,1118821,1206.4571,A Fully-Identified Sample of AEGIS20 Microjansky Radio Sources
+name,547285,astro-ph/0008431,Radio identification of decametric sources. I. catalogue
+team,2054569,2203.05170,LensingETC: A Tool to Optimize Multifilter Imaging Campaigns of Galaxy-scale Strong Lensing Systems
+team,1659086,,A new class of compact high sensitive tiltmeter based on the UNISA folded pendulum mechanical architecture
+team,2819773,2408.10320,The Carousel Lens: A Well-modeled Strong Lens with Multiple Sources Spectroscopically Confirmed by VLT/MUSE
+team,2790069,2405.15427,AGEL: Is the Conflict Real? Investigating Galaxy Evolution Models Using Strong Lensing at 0.3 < z < 0.9
+team,2651879,2304.08393,Search for Gravitational-lensing Signatures in the Full Third Observing Run of the LIGO–Virgo Network
+team,3109938,2601.14422,The Carousel Lens I: A Spectroscopic Survey of the Carousel Lens Field
+team,1303898,1406.7690,A neural network clustering algorithm for the ATLAS silicon pixel detector
+team,1474656,1607.02216,Search for continuous gravitational waves from neutron stars in globular cluster NGC 6544
+team,460030,,The archiving system of the Virgo antenna for gravitational wave detection
+team,2906913,2504.00656,Cosmography with the Double-source-plane Strong Gravitational Lens AGEL150745+052256
+team,2971184,2509.15012,Constraining Cosmology with Double-source-plane Strong Gravitational Lenses from the AGEL Survey
+team,405935,,Quark clustering effects in neutrino - nucleon deep inelastic scattering
+team,547588,astro-ph/0009251,Optical follow-up of the reflex survey: a new perspective in cluster studies
+team,516094,,Data archiving and distribution of the VIRGO antenna for gravitational wave detection
+team,3220086,2610.37971,The Carousel Lens III: Joint lens convergence and source kinematic modeling
+team,3094005,2512.16347,GWTC-4.0: Searches for Gravitational-wave Lensing Signatures
+team,1863186,2105.06384,Search for Lensing Signatures in the Gravitational-Wave Observations from the First Half of LIGO–Virgo’s Third Observing Run
+team,1426830,1603.02934,Topological cell clustering in the ATLAS calorimeters and its performance in LHC Run 1
+team,1323768,,A new architecture for the implementation of force-feedback tunable mechanical monolithic horizontal sensor
+team,433082,,The online and data archiving system of VIRGO
+team,3098216,2503.08041,The AGEL Survey Data Release 2: A Gravitational Lens Sample for Galaxy Evolution and Cosmology
+team,2713959,2310.16497,Improving topological cluster reconstruction using calorimeter cell timing in ATLAS
+team,3121412,2602.16077,The Carousel Lens II: Cosmological Constraints with GIGA-Lens
+team,1344196,1502.03795,Correcting the $z~$8 Galaxy Luminosity Function for Gravitational Lensing Magnification Bias
+team,1308480,1407.7316,"Measurement of Galaxy Clustering at $z \sim$ 7.2 and the Evolution of Galaxy Bias from 3.8 $< z <$ 8 in the XDF, GOODS-S AND GOODS-N"
+team,1225226,1303.6109,A spectroscopically confirmed $z =$ 1.327 galaxy-scale deflector magnifying a $z ∼$ 8 Lyman-break galaxy in the Brightest of Reionizing Galaxies survey
+team,1403148,1511.01983,The clustering and halo occupation distribution of Lyman-break galaxies at $z\sim4$
+group,2971184,2509.15012,Constraining Cosmology with Double-source-plane Strong Gravitational Lenses from the AGEL Survey
+group,3098216,2503.08041,The AGEL Survey Data Release 2: A Gravitational Lens Sample for Galaxy Evolution and Cosmology
+group,2905852,2503.22657,dolphin: A Fully Automated Forward-modeling Pipeline Powered by Artificial Intelligence for Galaxy-scale Strong Lenses
+group,2819773,2408.10320,The Carousel Lens: A Well-modeled Strong Lens with Multiple Sources Spectroscopically Confirmed by VLT/MUSE
+group,2906913,2504.00656,Cosmography with the Double-source-plane Strong Gravitational Lens AGEL150745+052256
+group,1501640,1612.01042,Very thin disc galaxies in the SDSS catalogue of edge-on galaxies
+group,2054569,2203.05170,LensingETC: A Tool to Optimize Multifilter Imaging Campaigns of Galaxy-scale Strong Lensing Systems
+group,2790069,2405.15427,AGEL: Is the Conflict Real? Investigating Galaxy Evolution Models Using Strong Lensing at 0.3 < z < 0.9
+group,3218822,2610.33370,Constraining the Inner Dark Matter Profiles of Strong-Lensing Galaxy Clusters
+group,3109938,2601.14422,The Carousel Lens I: A Spectroscopic Survey of the Carousel Lens Field
+group,499071,astro-ph/9904410,An h_ alpha catalogue of galaxies in hickson compact groups. I. the sample
+group,2907316,2504.01302,GPU-Accelerated Gravitational Lensing and Dynamical (GLaD) modeling for cosmology and galaxies
+group,3121412,2602.16077,The Carousel Lens II: Cosmological Constraints with GIGA-Lens
+group,2929515,2506.04201,Analyzing line-of-sight selection biases in galaxy-scale strong lensing with external convergence and shear
+group,2939497,2506.21665,TDCOSMO - XXIV. First spatially resolved kinematics of the lens galaxy obtained using JWST-NIRSpec to improve time-delay cosmography
+group,3089092,2512.03178,TDCOSMO. XXIII. Measurement of the Hubble constant from the doubly lensed quasar HE1104-1805
+group,2839892,2410.10123,Lens Modeling of STRIDES Strongly Lensed Quasars Using Neural Posterior Estimation
+group,2928926,2506.03023,TDCOSMO 2025: Cosmological constraints from strong lensing time delays
+group,2904454,2503.19973,Multi-messenger gravitational lensing
+alias,2142725,2208.12917,The Classification of Blazar Candidates of Uncertain Types
+alias,1257501,1310.1527,Normal and Outlying Populations of the Milky Way Stellar Halo at [Fe/H] $\leftarrow$ 2
+erass,2649403,2304.02499,Discovery of the lensed quasar eRASS1 J050129.5−073309 with SRG/eROSITA and Gaia
+erass,3129712,2603.15075,C iv wind properties of the SDSS-V X-ray selected quasars: strong optical-to-UV emission is key regardless of X-ray strength

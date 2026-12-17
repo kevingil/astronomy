@@ -4,6 +4,8 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 ## Findings
 
+[All 15 locally queued reports](findings/) cover 28 positions. [See the 12 latest reports and validation results](research/skydex/final.md). None of the queued reports has been submitted.
+
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
 | [<img src="findings/act0414-200/skydex/findings/assets/muse-act0414-200/field.webp" width="240" alt="Oxygen emission in the ACT field">](findings/act0414-200/) | **ACT J0414 emission knot** | **Ready for submission.** Two nights support compact gas emission at z ≈ 0.71085. Its host and lensing status are open. | [Read investigation](findings/act0414-200/) |
@@ -12,6 +14,8 @@ Observations, measurements and reproducible searches for astronomical sources. T
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 
 ## Open research
+
+[Submission queue](findings/queue.csv) · [Current assessment ledger and catalog checks](research/review/)
 
 - [ALMA and MUSE searches](research/ab/) include signed trials, prior identifications and the lens geometry test.
 - [Research handoffs](research/) include J0148 peak 8, F02-003 and previously cataloged galaxies with potential redshift measurements.
@@ -24,6 +28,8 @@ Start work in `research/`. When a claim is ready to share, put the report and re
 
 | Skill | When to use it | What it does |
 | --- | --- | --- |
+| [finding-review](skills/finding-review/SKILL.md) | Is this object new? | Coordinates checks of identity, priority, distance and form. Unresolved cases can be shelved. |
+| [SkyDex report-astro-discovery](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) | Can we report this observation? | Use the upstream skill. See the separate [50-position review](research/skydex/) for candidate measurements and remaining checks. |
 | [xray-swarm](skills/xray-swarm/SKILL.md) | Starting an X-ray search across many fields | Divides the search into fields, sets selection criteria, and reserves observations for independent checks. Records which candidates passed or failed and why. |
 | [xray-vet](skills/xray-vet/SKILL.md) | Evaluating one X-ray candidate | Checks catalogs and prior reports, tests for detector artifacts, and assesses the evidence for variability, pulsations, and possible counterparts. |
 | [emission-line-vet](skills/emission-line-vet/SKILL.md) | Checking faint galaxies and possible lensed images | Isolates oxygen and hydrogen lines, tests nearby contaminants and checks whether a lens model explains repeated images. |

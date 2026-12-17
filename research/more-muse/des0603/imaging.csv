@@ -1,0 +1,2 @@
+key,url,status,size,sha,error
+ls-dr11.fits,https://www.legacysurvey.org/viewer/fits-cutout?ra=90.987398&dec=-35.969564&size=330&pixscale=0.2&layer=ls-dr11&bands=griz,200,1745280,be9022df3c14323c1e7e036383080c35141982fc4795201e56562b383a9b5310,

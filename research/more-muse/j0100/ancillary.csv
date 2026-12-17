@@ -1,0 +1,7 @@
+service,url,status,sha,error
+inspire-j0,https://inspirehep.net/api/literature?q=title+EIGER+and+%28title+galaxies+or+title+galaxy%29&fields=titles%2Carxiv_eprints%2Cdois&size=110,200,2609b78a6004fee025524ec858cbcf56b558fb9a7079d6f935b02724bc543dbe,
+inspire-j1,https://inspirehep.net/api/literature?q=fulltext+%22J0100%2B2802%22+and+%28title+Lyman+or+title+emitters%29&fields=titles%2Carxiv_eprints%2Cdois&size=110,200,99c89372c93cb305c89fc884522748f8d5205cfe790421f2613a4d67047a0d3c,
+inspire-j2,https://inspirehep.net/api/literature?q=fulltext+%22J0100%2B2802%22+and+%28fulltext+%225.104%22+or+fulltext+%225.105%22+or+fulltext+%225.106%22%29&fields=titles%2Carxiv_eprints%2Cdois&size=110,200,e8a0ffb78599dae690a36bcfdc9bfda6686a737ddb3ad5919088dba9d6e23a6a,
+inspire-j3,https://inspirehep.net/api/literature?q=fulltext+%22J0100%2B2802%22+and+fulltext+%22grism%22+and+fulltext+%22catalog%22&fields=titles%2Carxiv_eprints%2Cdois&size=110,200,d60e214f70b7d1ffccf43adae7f951ed8593380d5fb982e08518610ceb98c97e,
+vizier,https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-c=15.029243469718054+%2B28.057639847024674&-c.rs=2&-out.max=100&-out.add=_r,404,10b6025426e910d150fa54bee993054e3198ce86a769bc77f7b692d68ce002a1,HTTPError('404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-c=15.029243469718054+%2B2
+zenodo,https://zenodo.org/api/records?q=title%3AEIGER+AND+%28title%3Agalaxies+OR+title%3AJWST%29&size=12,200,18a5cd0a367b87ca4c75bdc28cb39818c5549ded53558ce4755562f7a36e0389,
