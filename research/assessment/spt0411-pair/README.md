@@ -1,5 +1,7 @@
 # Were both redshifts previously assigned to this pair?
 
+[Independent redshift check](independent/) · Euclid infrared spectra and optical slit coverage
+
 17 December 2026 · [Candidate report](../../../findings/spt0411-pair/) · [Request log](requests.csv) · [Earlier catalog work](../../spt-ne/perimeter/priority/)
 
 **No source located in this review identifies both components at these redshifts. Priority remains unestablished.** The optical detections predate our analysis. Our proposed contribution is a candidate association between a measured gas spectrum and a particular peak, considered alongside the neighboring stellar spectrum. No evidence here suggests that an observer made an erroneous measurement.
