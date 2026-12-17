@@ -2,7 +2,7 @@
 
 In this patch of sky, the light from a brighter galaxy may have set out **nearly 900 million years earlier** than the glow beside it. From Earth the two appear so close that one Euclid catalog groups their light into a single entry.
 
-[Watch the 73-second video](video/horologium.mp4) · [Watch the 20-second 3D reveal](video/line-of-sight.mp4) · [Share the image](images/horologium.png) · [Download the GIF](images/horologium.gif)
+**[Watch the full 73-second video](video/horologium.mp4)** · [Download the GIF](images/horologium.gif) · [Share the image](images/horologium.png)
 
 ![A zoom from Horologium reveals two peaks in one gold catalog outline. Comparing their light suggests a nearer faint galaxy and a more distant bright one.](images/horologium.gif)
 
@@ -35,6 +35,6 @@ The Euclid Q1 catalog positions are 0.777″ apart. The earlier stellar extracti
 
 The sky view uses DSS2 Red (STScI via CDS) with enhanced stars and constellation lines from [D3-Celestial](https://github.com/ofrohn/d3-celestial). Close-ups use ESA Euclid VIS [imaging](../../research/spt-ne/imaging.csv) and the [DR1 segmentation map](../../research/spt-ne/perimeter/priority/field/seg-16553.fits). Blue highlights oxygen emission averaged over four ESO VLT/MUSE blocks from programme 116.28YT.001. Layer changes compare wavelengths. The bars illustrate estimated travel times.
 
-The final shot starts at the two Euclid positions. As the view turns, gold follows the brighter, likely more distant galaxy and blue follows the fainter, likely nearer galaxy. The pulses show how light that left at different times can reach Earth together. The 3D model illustrates the proposed alignment. The shapes, colors, sizes and spacing are artistic choices. The globe uses [Earth](https://github.com/mrdoob/three.js/blob/dev/examples/textures/planets/earth_atmos_2048.jpg) and [cloud](https://github.com/mrdoob/three.js/blob/dev/examples/textures/planets/earth_clouds_1024.png) textures from the three.js examples.
+The [final 20 seconds](video/line-of-sight.mp4) show how the proposed alignment could look from another angle. The 3D model starts at the measured Euclid positions. The camera moves through the angle where the galaxies overlap completely, then swings to the side. The galaxies stay fixed in the model. Gold marks the brighter, likely more distant galaxy and blue marks the fainter, likely nearer one. The shapes, sizes, colors, spacing and surrounding galaxies are illustrative.
 
 The videos, still and GIF belong to this investigation only. The separate SkyDex package is prepared for review and has not been submitted.
