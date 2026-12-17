@@ -1,2 +1,2 @@
 id,positions,status,report,sha256,claim,limits
-spt0411-euclid-pair,SPT 242,queued,findings/spt0411-pair/skydex/findings/spt0411-euclid-pair.md,a515232a6a5608cd543fc2986270c5bb600019e66f9331d367cc340db9ecfcc0,Gas at z ≈ 0.32046 favors Euclid Q1 frame source 3648 over 3647,Both peaks known. Host association conditional. No priority claim.
+spt0411-euclid-pair,SPT 242,queued,findings/spt0411-pair/skydex/findings/spt0411-euclid-pair.md,089bd22cabb49e359deb9c794ba1f7f163b6df48c1b93027932e8da12af4e5ee,Candidate superposition in one Euclid MER segment. Gas at z ≈ 0.32046 favors 3648 and stellar absorption gives z ≈ 0.4240 for 3647.,Both peaks known. Faint stellar fit depends on template. No priority claim.

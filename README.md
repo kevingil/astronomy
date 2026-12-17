@@ -8,7 +8,7 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
-| [<img src="findings/spt0411-pair/images/horologium.png" width="240" alt="Euclid's two spots beside the oxygen map">](findings/spt0411-pair/) | **SPT J0411 · Which spot matches the glow?** | Euclid sees two spots of light. MUSE sees one broad patch of glowing gas. The glow lines up best with the fainter spot. | [Watch the animation](findings/spt0411-pair/) |
+| [<img src="findings/spt0411-pair/images/horologium.png" width="240" alt="One catalog outline and two peaks of light">](findings/spt0411-pair/) | **SPT J0411 · One galaxy or two?** | Two galaxies may overlap in one Euclid catalog entry. Their light may have left nearly 900 million years apart. | [Watch the animation](findings/spt0411-pair/) |
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 
 ## Open research

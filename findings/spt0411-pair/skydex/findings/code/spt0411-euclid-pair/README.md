@@ -6,11 +6,12 @@ Use Python 3.12. From this folder run the following commands, using the same env
 python -m pip install -r requirements.txt
 python verify.py
 python controls.py
+python stellar.py
 python figure.py
 python archive.py /tmp/spt0411-cache
 ```
 
-The first two scripts use compact derived tables. The third regenerates the images. The optional last step needs about 3.2 GiB of space for 16 public ESO cutouts. It verifies the DATA hashes, exposure lists, wavelength axes and registration offsets, then recomputes both measurement tables. Use `--block 0` for a single block. Run with assertions enabled. Input changes stop the replay. A current archive outage cannot be interpreted as evidence about the source.
+The first two scripts and stellar.py use compact derived tables. The third regenerates the images. The optional last step needs about 3.2 GiB of space for 16 public ESO cutouts. It verifies the DATA hashes, exposure lists, wavelength axes and registration offsets, then recomputes both measurement tables. Use `--block 0` for a single block. Run with assertions enabled. Input changes stop the replay. A current archive outage cannot be interpreted as evidence about the source.
 
 ## Inputs and definitions
 
@@ -21,3 +22,16 @@ The first two scripts use compact derived tables. The third regenerates the imag
 * For attribution, fit each map separately with a plane and one nonnegative Gaussian at either catalog position. Vary sigma from 0.20″ to 1.00″ in 0.02″ steps. Record the ratio of unweighted squared residual sums at catalog centers, then compare the worst result for 3648 against the best for 3647 across the original positions and 16 shifts at 0.12″ radius. These ratios compare two models of equal complexity. They are not probabilities or limits on light from the other position.
 * `controls.csv` follows the same row order. Use four times the difference in mean sideband images with either sign as a background for artificial Moffat sources. The injected peak equals the corresponding measured map maximum. The assumed FWHM is 0.8″ and beta is 2.5. Compare the nominal fits. The two signs share pixels and only one amplitude per map was tested. This checks for location bias at the observed strength, not completeness.
 * The display averages the four continuum-subtracted [O III] 5007 maps after bilinear interpolation onto a common grid, then applies a nonnegative inverse hyperbolic sine stretch. Fits use the signed native samples.
+
+## Checking the proposed superposition
+
+Run `python3 stellar.py` as well. It checks that 13/13 Euclid MER map pairs share a label, scans the stellar spectra and calculates both lookback times with Astropy Planck18. The map count includes reused imaging. It measures consistency across products. Both coordinates are from optical.csv. The two numbers in this file are local to the specified Q1 detector. The stellar extraction predates that cross-match. It used nearby Euclid VIS image peaks 236 (bright, near 3647) and 242 (faint, near 3648), plus four neighbors, with coordinates in centers.csv. These do not define the 0.777 arcsec catalog separation.
+
+* block0.csv through block3.csv hold eight derived spectra each. Rows are air wavelengths 4800 + 1.25 n Å, n = 0 through 3599. Each column pair gives brighter then fainter. The first three pairs are simultaneous fits of six circular Gaussians and a quadratic background on a 2.55 arcsec radius field. Widths are 0.32, 0.42 and 0.50 arcsec with 1.25 times those values for 236. The last pair uses 0.32 arcsec radius apertures with 1–2.25 arcsec annulus subtraction. Flux amplitudes have arbitrary normalization. Nonfinite samples are masked. Missing values do not represent nondetections.
+* stellar.py masks the selected gas features and contaminated wavelength regions, subtracts a smoothed continuum, scales by scatter across blocks and clips outliers. It compares the first two blocks, last two and full stack with SDSS spDR2-023/024 over z = 0.1 to 0.8 in steps of 0.0002. The grid spacing is not an uncertainty. templates.csv contains their first FITS rows, with log10 vacuum wavelength = 3.544068 + 0.0001 n. The routine approximates air wavelengths by dividing by 1.00028. The normalized correlations rank fits within each scan. No significance is inferred.
+* At 236 both templates peak at 0.4240 in all settings. At 242, template 024 gives 0.3206–0.3208 in all nine joint fits. Template 023 prefers 0.4248–0.4250 in eight of nine, and both aperture templates prefer the higher redshift. The plotted stellar results use only the two half stacks. Positions, templates, widths and masks were exploratory. All spectra share the same MUSE products as the gas analysis. The starlight alone does not give a secure redshift for 242.
+* segments.csv contains zero-based pixel positions, source labels, cutout URLs and original file and pixel digests. The same segment at both positions records the catalog treatment, not the physical extent of a galaxy. The input coordinates are given, not re-detected. prior.csv records selected public queries, hashes and limitations on 2026-12-17. VizieR VII/292 is a photometric catalog. Exact text queries miss known references and incomplete indices cannot establish priority.
+
+### Optional source checks
+
+Run `python3 replay.py --maps --templates` to compare original Euclid segment pixels and WCS positions and the SDSS template spectra. Cutout headers may be regenerated. The segmented pixel arrays must match. To regenerate one block of stellar amplitudes, run `python3 replay.py --block 0` (repeat for 1–3). This downloads one small-field cutout per block from compact.csv (about 45 MiB), checks the exposure list and DATA hash, and repeats the extraction in the original wavelength bands. The initial extraction used the 80 larger files in products.csv. The four small cutouts reproduce their derived spectra to the precision of the tables. The registration corrections in inputs.csv and the six positions in centers.csv are fixed inputs. No original observational products are bundled.
