@@ -2,7 +2,7 @@
 
 In this patch of sky, the light from a brighter galaxy may have set out **nearly 900 million years earlier** than the glow beside it. From Earth the two appear so close that one Euclid catalog groups their light into a single entry.
 
-**[Watch the full 73-second video](video/horologium.mp4)** · [Download the GIF](images/horologium.gif) · [Share the image](images/horologium.png)
+**[Watch the full 50-second video](video/horologium.mp4)** · [Download the GIF](images/horologium.gif) · [Share the image](images/horologium.png)
 
 ![A zoom from Horologium reveals two peaks in one gold catalog outline. Comparing their light suggests a nearer faint galaxy and a more distant bright one.](images/horologium.gif)
 
