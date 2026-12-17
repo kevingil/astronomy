@@ -27,6 +27,7 @@ Start work in `research/`. When a claim is ready to share, put the report and re
 | Skill | When to use it | What it does |
 | --- | --- | --- |
 | [finding-review](skills/finding-review/SKILL.md) | Is this object new? | Coordinates checks of identity, priority, distance and form. Unresolved cases can be shelved. |
+| [demo-recording](skills/demo-recording/SKILL.md) | Making or revising a public video of a finding | Plans the story, credits instruments, explains measurements and checks the finished cut at phone size. |
 | [SkyDex report-astro-discovery](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) | Can we report this observation? | Use the upstream skill. See the separate [50-position review](research/skydex/) for candidate measurements and remaining checks. |
 | [xray-swarm](skills/xray-swarm/SKILL.md) | Starting an X-ray search across many fields | Divides the search into fields, sets selection criteria, and reserves observations for independent checks. Records which candidates passed or failed and why. |
 | [xray-vet](skills/xray-vet/SKILL.md) | Evaluating one X-ray candidate | Checks catalogs and prior reports, tests for detector artifacts, and assesses the evidence for variability, pulsations, and possible counterparts. |
