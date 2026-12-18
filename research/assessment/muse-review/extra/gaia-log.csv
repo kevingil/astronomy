@@ -1,0 +1,4 @@
+target,status,sha256,url
+A,200,bbdc300d38d23bc98ab8f3e69d33b07e57ebde7b42bdfda3f7adff52154efdd9,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=62.79612676+-48.32793786&-c.rs=120&-out.max=500&-out=Source%2CRA_ICRS%2CDE_ICRS%2CGmag&-out.add=_r&-sort=_r
+B,200,c62b4822cef429c9e7c89bfb1d5e068c656cc8ce6c5352881d270d2898ccba73,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=62.79437212+-48.32654893&-c.rs=120&-out.max=500&-out=Source%2CRA_ICRS%2CDE_ICRS%2CGmag&-out.add=_r&-sort=_r
+ACT,200,ef55c3b55f17680011707c5e3a2623709427a3be68dde9faaed0990d09f701b7,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=63.547706+-46.20719&-c.rs=120&-out.max=500&-out=Source%2CRA_ICRS%2CDE_ICRS%2CGmag&-out.add=_r&-sort=_r

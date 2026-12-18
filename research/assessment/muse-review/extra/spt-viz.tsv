@@ -1,0 +1,80 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-18T01:08:54 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-18T01:08:54	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII%2F292&-c=62.79525+-48.32724&-c.rs=13&-out.max=80&-out.add=_r%2C_RAJ%2C_DEJ&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=062.795250-48.327240,rs=13.	
+#Constraint -sort=_r
+
+#RESOURCE=yCat_7292
+#Name: VII/292
+#Title: DESI Legacy Imaging Surveys DR8 photometric redshifts (Duncan, 2022)
+#INFO	ivoid=ivo://cds.vizier/vii/292	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/vii/292	    IVOID of underlying data collection
+#INFO	creator=Duncan K.J.	    First author or institution
+#INFO	cites=bibcode:2022MNRAS.512.3662D	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/292	    Dataset landing page
+#INFO	publication_date=2025-06-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	VII_292_north:
+#Name: VII/292/north
+#Title: Legacy Surveys DR8 North Photometric Redshifts catalog (323 213 867 sources)
+#Column	_r	(F6.3)	Distance from center (062.795250000000-48.327240000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F18.14)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F18.14)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	id	(I16)	Unique object identifier combining release, brickid and objid (id)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F16.12)	Right Ascension (J2000.0) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F16.12)	Declination (J2000.0) (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	release	(I4)	LS DR8 release number - denoting the camera and filter set used (release)	[ucd=instr.setup;instr.filter]
+#Column	brickid	(I6)	LS DR8 brick number (brickid)	[ucd=meta.id]
+#Column	objid	(I5)	LS DR 8 catalogue object number within this brick (objid)	[ucd=meta.id]
+#Column	type	(A4)	Optical morphological model: PSF, REX, DEV, EXP or COMP (type) (1)	[ucd=src.morph.type;meta.modelled]
+#Column	pstar	(F6.3)	? Star likelihood based on colours from GMM star-QSO classification (pstar)	[ucd=stat.likelihood]
+#Column	gmmcomp	(A2)	Best-matching GMM component used to derive photo-z estimate (gmmcomp)	[ucd=stat.param]
+#Column	zphot	(F6.3)	Photo-z estimate - mean of the normally distributed photo-z posterior (zphot)	[ucd=src.redshift.phot]
+#Column	e_zphot	(F6.3)	? Uncertainty on zphot - standard deviation of the normally distributed photo-z posterior (zphot_err)	[ucd=stat.error]
+#Column	fclean	(I1)	? Photometry reliability flag, =1 for sources free of blending or imaging artefacts (flag_clean)	[ucd=meta.code]
+#Column	fqual	(I1)	Photo-z reliability flag, =1 for sources expected to have well-constrained estimates and 'flag_clean = 1' (flag_qual)	[ucd=meta.code.qual]
+#Table	VII_292_south:
+#Name: VII/292/south
+#Title: Legacy Surveys DR8 South Photometric Redshifts catalog (1 252 523 992 sources)
+#Column	_r	(F6.3)	Distance from center (062.795250000000-48.327240000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F18.14)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F18.14)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	id	(I16)	Unique object identifier combining release, brickid and objid (id)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F16.12)	Right Ascension (J2000.0) (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F16.12)	Declination (J2000.0) (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	release	(I4)	LS DR8 release number - denoting the camera and filter set used (release)	[ucd=instr.setup;instr.filter]
+#Column	brickid	(I6)	LS DR8 brick number (brickid)	[ucd=meta.id]
+#Column	objid	(I5)	LS DR 8 catalogue object number within this brick (objid)	[ucd=meta.id]
+#Column	type	(A4)	Optical morphological model: PSF, REX, DEV, EXP or COMP (type) (1)	[ucd=src.morph.type;meta.modelled]
+#Column	pstar	(F6.3)	? Star likelihood based on colours from GMM star-QSO classification (pstar)	[ucd=stat.likelihood]
+#Column	gmmcomp	(A2)	Best-matching GMM component used to derive photo-z estimate (gmmcomp)	[ucd=stat.param]
+#Column	zphot	(F6.3)	Photo-z estimate - mean of the normally distributed photo-z posterior (zphot)	[ucd=src.redshift.phot]
+#Column	e_zphot	(F6.3)	? Uncertainty on zphot - standard deviation of the normally distributed photo-z posterior (zphot_err)	[ucd=stat.error]
+#Column	fclean	(I1)	? Photometry reliability flag, =1 for sources free of blending or imaging artefacts (flag_clean)	[ucd=meta.code]
+#Column	fqual	(I1)	Photo-z reliability flag, =1 for sources expected to have well-constrained estimates and 'flag_clean = 1' (flag_qual)	[ucd=meta.code.qual]
+_r	_RAJ2000	_DEJ2000	id	RAJ2000	DEJ2000	release	brickid	objid	type	pstar	gmmcomp	zphot	e_zphot	fclean	fqual
+arcsec	deg	deg	 	deg	deg	 	 	 	 	 	 	 	 	 	
+------	------------------	------------------	----------------	----------------	----------------	----	------	-----	----	------	--	------	------	-	-
+ 1.887	062.79572333109499	-48.32765930916199	8000084129000646	062.795723331095	-48.327659309162	8000	 84129	  646	DEV 	 0.001	D1	 0.380	 0.035	0	0
+ 3.150	062.79429341202800	-48.32663910821001	8000084129000761	062.794293412028	-48.326639108210	8000	 84129	  761	EXP 	 0.007	E6	 0.789	 0.081	0	0
+ 6.087	062.79589670409200	-48.32560476637902	8000084129000653	062.795896704092	-48.325604766379	8000	 84129	  653	REX 	 0.000	R4	 0.436	 0.044	1	1
+ 6.595	062.79249812172701	-48.32714643360201	8000084129000707	062.792498121727	-48.327146433602	8000	 84129	  707	EXP 	 0.000	E5	 1.207	 0.287	0	0
+ 6.692	062.79700931908101	-48.32868466895099	8000084129000654	062.797009319081	-48.328684668951	8000	 84129	  654	REX 	 0.004	R4	 0.359	 0.088	1	1
+ 7.265	062.79349904635901	-48.32559172312700	8000084129000726	062.793499046359	-48.325591723127	8000	 84129	  726	PSF 	 0.276	P2	 0.427	 0.129	0	0
+ 7.592	062.79396335127102	-48.32916748091800	8000084129000689	062.793963351271	-48.329167480918	8000	 84129	  689	EXP 	 0.001	E0	 0.856	 0.229	0	0
+ 7.818	062.79850245320900	-48.32704126189100	8000084129000668	062.798502453209	-48.327041261891	8000	 84129	  668	DEV 	 0.430	D9	 0.330	 0.034	1	1
+11.895	062.79263240316901	-48.33004853915401	8000084129000677	062.792632403169	-48.330048539154	8000	 84129	  677	EXP 	 0.004	E6	 0.551	 0.088	1	1
+12.605	062.79817616874202	-48.32432883104100	8000084129000659	062.798176168742	-48.324328831041	8000	 84129	  659	REX 	 0.000	R4	 0.589	 0.063	1	1
+

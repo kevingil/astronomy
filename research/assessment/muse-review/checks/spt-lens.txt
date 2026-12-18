@@ -1,0 +1,19 @@
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+magnesium 1.0 1.876
+magnesium 1.55 1.714
+magnesium 1.75 1.663
+magnesium 2.05 1.625
+magnesium 2.35 1.717
+joint 1.0 1.728
+joint 1.55 1.65
+joint 1.75 1.596
+joint 2.05 1.587
+joint 2.35 1.608
+two_flows  1.633
