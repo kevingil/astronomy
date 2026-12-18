@@ -1,6 +1,6 @@
 # Scientific review of the 15 retired SkyDex drafts
 
-> [18 December follow-up on ACT 200 and the SPT inner pair](muse-review/). Two new, narrower measurements are ready for review. Keep the original drafts retired. The decisions below describe the 17 December review.
+> [18 December physical tests](physical/) supersede the [candidate measurement review](muse-review/). Shelve ACT 200 and the SPT inner pair. J0224 west stays shortlisted. The historical decisions below date to 17 December.
 
 17 December 2026 UTC · [Active queue](../../findings/queue.csv) · [All 54 positions](../review/ledger.csv) · [New catalog requests](lookups.csv)
 

@@ -1,5 +1,7 @@
 # Two candidate measurements from VLT/MUSE
 
+> **Superseded.** The [physical review](../physical/) shelves both reports. Preserve the measurement checks below as research.
+
 18 December 2026 UTC · Review before submission · ESO programme 116.28YT.001
 
 J0224 west remains on the shortlist by request. Both reports below are prepared separately on the SkyDex fork. The older drafts stay retired. Neither report claims discovery priority.
