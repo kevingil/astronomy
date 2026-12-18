@@ -52,7 +52,7 @@ The Euclid Q1 catalog positions are 0.777″ apart. The earlier stellar extracti
 
 ## Video credits
 
-The zoom begins after a two-second hold. The catalog outline appears at 0:05. The view switches to visible light at 0:12, then the blue gas map fades in at 0:19. From 0:23, the labels pair each redshift and estimated travel time with its source. The model takes over at 0:32, starting at the same positions as the two peaks.
+The zoom begins after a two-second hold. The catalog outline appears at 0:05. The view switches to visible light at 0:12, then the blue gas map fades in at 0:19. From 0:23, the labels pair each redshift and estimated travel time with its source. At 0:31 the gas map fades back to Euclid’s H-band image. The view widens from 3.32″ to 6.9″ and centers on the infrared glow. From 0:34 to 0:36, the glow dissolves into a 3D illustration looking straight along the proposed alignment.
 
 The opening stays in infrared light. The wide fields use 2MASS H-band images from [CDS HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) with enhanced stars and constellation lines from [D3-Celestial](https://github.com/ofrohn/d3-celestial). The zoom continues into the ESA Euclid DR1 NISP H-band mosaic. The visible-light close-up uses Euclid VIS. The gold outline comes from the [DR1 segmentation map](../../research/spt-ne/perimeter/priority/field/seg-16553.fits). The two images above have the same field of view and separate brightness stretches. No blur was added to the Euclid infrared image.
 
@@ -71,6 +71,6 @@ The wider Euclid crop uses bytes 65040960–154800959 inclusive of the H mosaic 
 
 </details>
 
-The [final 14 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxies lined up, then the camera swings to the side. The galaxies stay fixed in the model. Both galaxies use the same soft white and pale blue palette. The illustration does not establish their true colors, shapes or sizes. The spacing and surrounding galaxies are illustrative.
+The [final 14 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxy centers superimposed to represent the view from Earth. This simplifies the measured 0.777″ offset. Only then does the camera move around the two fixed galaxies to show the possible depth. Both use diffuse, pale blue and white stellar disks with faint, irregular arcs. The illustration does not establish their true colors, shapes or sizes. The spacing and surrounding galaxies are illustrative.
 
-The videos, still and GIF belong to this investigation only. The separate SkyDex package is prepared for review and has not been submitted.
+The videos, still and GIF belong to this investigation only. The [published SkyDex report](https://skydex.org/spt0411-euclid-pair) is separate from these illustrations.
