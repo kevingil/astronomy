@@ -83,10 +83,14 @@ def fetch_tesscut_cube(
     except Exception:
         target_xy = ((flux.shape[2] - 1) / 2.0, (flux.shape[1] - 1) / 2.0)
 
-    # Store basic WCS header cards + pointing info
+    # Store full linear WCS header cards + pointing info (TESSCut uses PC+CDELT!)
     meta["wcs_cards"] = {
         k: str(hdr2[k])
-        for k in ("CTYPE1", "CTYPE2", "CRPIX1", "CRPIX2", "CRVAL1", "CRVAL2", "CD1_1", "CD1_2", "CD2_1", "CD2_2")
+        for k in (
+            "CTYPE1", "CTYPE2", "CRPIX1", "CRPIX2", "CRVAL1", "CRVAL2",
+            "CDELT1", "CDELT2", "PC1_1", "PC1_2", "PC2_1", "PC2_2",
+            "CD1_1", "CD1_2", "CD2_1", "CD2_2",
+        )
         if k in hdr2
     }
     meta["t_min"] = float(np.nanmin(t))
@@ -167,3 +171,25 @@ def load_cube_npz(path: Path) -> CutoutCube:
             meta=hdr.get("meta", {}),
             ref_flux=ref_flux,
         )
+
+
+def pixel_to_sky(cube: CutoutCube, x: float, y: float) -> tuple[float, float]:
+    """Convert 0-indexed cutout pixel (x, y) to (ra_deg, dec_deg) using saved TESSCut WCS."""
+    cards = cube.meta.get("wcs_cards") or {}
+    if not cards or not any(k in cards for k in ("PC1_1", "CD1_1")):
+        return float(cube.ra), float(cube.dec)
+    from astropy.io import fits
+
+    hdr = fits.Header()
+    for k, v in cards.items():
+        if k in ("CTYPE1", "CTYPE2"):
+            hdr[k] = str(v)
+        else:
+            try:
+                hdr[k] = float(v)
+            except ValueError:
+                hdr[k] = str(v)
+    w = WCS(hdr)
+    sc = w.pixel_to_world(float(x), float(y))
+    return float(sc.ra.deg), float(sc.dec.deg)
+
