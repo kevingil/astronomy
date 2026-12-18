@@ -10,8 +10,22 @@ Read the finding and its measurement table first. Use [finding-review](../findin
 ## Plan the edit
 
 1. Identify the full movie and any excerpts. Record their durations, the requested changes and the shots to preserve. For revisions, inspect the existing frames at the cuts. Reuse approved footage when possible.
-2. Write the question a first-time viewer would ask. Sketch the sequence from the initial impression through the new observation and measurement to the proposed explanation. Read only the headlines. They should tell that story.
+2. Write the question a first-time viewer would ask. State what earlier records already showed, what was still ambiguous and what this analysis adds. Check images, individual detection tables, merged catalogs and published interpretations separately. A single merged entry can contain two previously cataloged peaks.
 3. For a square social video, start with a two-second hold on the opening question, then zoom for about 3 seconds. Keep the question readable through the zoom. Adjust the hold separately from the zoom speed. Let the next heading take over as the camera settles.
+
+## Tell one story that a viewer can check
+
+Write a plain-language answer first. Then plan the shots around what changes the answer. Use the [SPT J0411 catalog comparison](../../findings/spt0411-pair/catalogs.md) as an example.
+
+| What the viewer needs | What to show | Example wording |
+| --- | --- | --- |
+| A question they can see | A real image with the relevant catalog boundary | “One galaxy or two?” |
+| Why the picture alone leaves doubt | The same field in a more revealing band | “Euclid recorded two spots in visible light. Both could be part of one galaxy.” |
+| The observation that helps decide | Register the second instrument's measurement on the same image | “The Very Large Telescope traced glowing gas to the fainter spot.” |
+| Concrete evidence | Attach each value to its signal while both spots are visible | “Gas near the faint spot · z ≈ 0.32046” and “Stars at the bright spot · z ≈ 0.4240” |
+| Why it matters | Translate the numbers into one consequence. Carry the aligned image into the model | “If the gas belongs to the faint galaxy, the two could be about 1.2 billion light-years apart today.” |
+
+Keep the main measurement in the video. Put the details needed to check it in the linked finding. For each factual shot, record the time, instrument and band, data release, position or scoped identifier, source file or table row, and measurement method. Link the calculation and state uncertainties, assumptions and what would settle an open question. Identify archival data reused in a new analysis. Only claim a first detection if the prior-work review supports it.
 
 ## Write for a phone screen
 
@@ -23,6 +37,11 @@ Read the finding and its measurement table first. Use [finding-review](../findin
 - For a possible alignment, start the model at the measured positions, then turn the camera into the aligned view. Move the camera around fixed 3D positions. Use small background galaxies for parallax. Introduce the aligned view with a short caption such as “From here, they line up”. Let the camera move speak for itself. Leave space above the galaxies for a conditional conclusion in the final view. Mark the model as illustrative and show which features are hypothetical in the accompanying text. Avoid lensing arcs without evidence for lensing.
 
 ## Review and deliver
+
+Review the story twice before export.
+
+- **First-time viewer.** Play it muted at phone size. Read only the headlines, then watch the pictures. Can you explain why there was a question, what the second measurement changed and what remains possible? Remove any slide that only repeats the last one.
+- **Astronomer.** Trace every number and outline to its source. Check that labels stay with the right object through each transition, that independent observations really use different data, and that the conclusion still holds at the stated confidence. If a result depends on an assignment, put the condition above the illustration where the result appears.
 
 Use FFmpeg and FFprobe to check the encoded files. Inspect the opening, middle of each transition, settled measurements, first model frame and ending at phone size. Check for overlapping titles, truncated labels, markers over text, and sudden jumps. Compare approved sections using decoded frames when claiming an exact match.
 

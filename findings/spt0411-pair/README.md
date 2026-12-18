@@ -12,7 +12,9 @@ The same patch of sky looks like a single glow in Euclid’s infrared image and 
 
 ![Euclid’s H-band and visible-light images of the same 4.8 arcseconds of sky](images/euclid-bands.png)
 
-All [13 segmentation maps](../../research/spt-ne/perimeter/priority/field/labels.csv) assign both positions to one entry within each map. The maps share exposures. Euclid’s [individual frame catalogs](../../research/spt-ne/perimeter/priority/field/epochs/) sometimes list two detections. The records show how the software grouped the light. They do not tell us which images researchers inspected or how they interpreted the pair.
+**Euclid had already cataloged both spots in visible light.** Two of three Q1 frames and all 12 DR1 image stacks we checked list them separately. Yet all [13 merged catalog maps](../../research/spt-ne/perimeter/priority/field/labels.csv) put both positions in one entry per map. Some maps share exposures.
+
+One galaxy can contain several bright regions. So the question is whether these two spots belong to the same galaxy or lie at very different distances. [Compare the earlier records, names and our proposed interpretation](catalogs.md).
 
 As the universe expands, it stretches light. We measured that stretch in two different patterns recorded with the MUSE instrument on the Very Large Telescope.
 
