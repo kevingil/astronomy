@@ -1,0 +1,4 @@
+name,status,bytes,sha256,url
+environment.pdf,200,17628338,8513fb62dc68ad497f84190bf0aa9111bf1eaa95212f7e51e86864b4bec628fa,https://arxiv.org/pdf/2612.28618
+source.tar,200,18164148,3f44c84da474dd7baa9d42d91dad53eea6b8028aa9648eb763465bfd6e31f8e2,https://arxiv.org/src/2612.28618
+environment.html,200,696128,8bf5936d4efb1926e2c0105cef13ed15087920457e08ba3cc3c08af6f8a36efd,https://arxiv.org/html/2612.28618v1

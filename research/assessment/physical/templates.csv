@@ -1,0 +1,15 @@
+name,url,sha
+VIS.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Euclid/VIS.vis,c4f9aedd15455adfea3c4598831f6c717f03382fab9c5dba82b5d23b90220468
+Y.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Euclid/NISP.Y,3fe7828235552cf4d7c1013988881ca8b702fe482f4671b4a48cea8645dac88b
+J.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Euclid/NISP.J,e7420cd1e5529973a91b87172acd8fac7dc3f4be557d39dcc8f28df2405c3b30
+H.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=Euclid/NISP.H,cff7be57e9021eabddc5a68e50e11788cc3fc738cf6b8d190e4700a39441a623
+g.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CTIO/DECam.g,08c59e8eb7f94a0aec23cda4daf9cf1ff162a0af708c3ed1f733fcc88bfda0a3
+r.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CTIO/DECam.r,4eb97088c25ce3afc167299451be245b11a40c88331a2a1ed66bdde643afc2b7
+i.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CTIO/DECam.i,fe80225c199b556b580c81ae5616fd0748802b102bb6aa135dfb79202eaa9b44
+z.xml,https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=CTIO/DECam.z,48df8d93a2c19f9bd2d64f84804dd1d2ea2af524a2529314366844800c19716f
+t1.dat,https://raw.githubusercontent.com/gbrammer/eazy-photoz/master/templates/EAZY_v1.0/eazy_v1.0_sed1.dat,2247dba9c39f16d8fa427dbca9d5558fa4b48c3137925d8359491f135353bdaa
+t2.dat,https://raw.githubusercontent.com/gbrammer/eazy-photoz/master/templates/EAZY_v1.0/eazy_v1.0_sed2.dat,74c147b0e89fb88f614decf710d5bf479aa10872bada2da9b1146f21dfd85a14
+t3.dat,https://raw.githubusercontent.com/gbrammer/eazy-photoz/master/templates/EAZY_v1.0/eazy_v1.0_sed3.dat,99068e09f2ea515ecaeefbde131e245fb34232ab9eb3d1674fb47296707f81d0
+t4.dat,https://raw.githubusercontent.com/gbrammer/eazy-photoz/master/templates/EAZY_v1.0/eazy_v1.0_sed4.dat,b246708bf1af40c5b5a6e858c801715d700a112f00e0cf0e57224b5ccdbd991e
+t5.dat,https://raw.githubusercontent.com/gbrammer/eazy-photoz/master/templates/EAZY_v1.0/eazy_v1.0_sed5.dat,0868ca420fc865f24b4e3913701c5a61721f80f983f227ef27d79a25e0d56a31
+t6.dat,https://raw.githubusercontent.com/gbrammer/eazy-photoz/master/templates/EAZY_v1.0/eazy_v1.0_sed6.dat,bc93238bb3a2be167c75dda18c8f7ebfe3fb769423ee507c3a453b46cee4cea7

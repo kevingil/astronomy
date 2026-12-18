@@ -1,0 +1,277 @@
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-O3 8504.928711 98
+0-O3 8504.957031 98
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+2-O3 8504.930176 98
+3-O3 8504.929688 98
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+0-weak 8423.707031 97
+4-O3 8504.930664 98
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-weak 8423.678711 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+2-weak 8423.680176 97
+3-weak 8423.679688 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+4-weak 8423.680664 97
+0-Hb 8256.207031 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-Hb 8256.178711 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+2-Hb 8256.180176 97
+3-Hb 8256.179688 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+4-Hb 8256.180664 97
+0-Hg 7366.207031 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-Hg 7366.178711 97
+2-Hg 7366.180176 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+3-Hg 7366.179688 97
+4-Hg 7366.180664 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-O2 6316.178711 97
+0-O2 6316.207031 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+2-O2 6316.180176 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+3-O2 6316.179688 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+4-O2 6316.180664 97
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/measure.py:69: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[side], axis=0)
+findings/code/muse-act0414-200/measure.py:71: RuntimeWarning: Mean of empty slice
+  im = np.nanmean(a[win], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/field.py:21: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[(abs(d) > 12) & (abs(d) < 35)], axis=0)
+findings/code/muse-act0414-200/field.py:22: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(a[abs(d) < 3.5], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/field.py:21: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[(abs(d) > 12) & (abs(d) < 35)], axis=0)
+findings/code/muse-act0414-200/field.py:22: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(a[abs(d) < 3.5], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/field.py:21: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[(abs(d) > 12) & (abs(d) < 35)], axis=0)
+findings/code/muse-act0414-200/field.py:22: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(a[abs(d) < 3.5], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/field.py:21: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[(abs(d) > 12) & (abs(d) < 35)], axis=0)
+findings/code/muse-act0414-200/field.py:22: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(a[abs(d) < 3.5], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/field.py:21: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[(abs(d) > 12) & (abs(d) < 35)], axis=0)
+findings/code/muse-act0414-200/field.py:22: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(a[abs(d) < 3.5], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-act0414-200/field.py:21: RuntimeWarning: All-NaN slice encountered
+  co = np.nanmedian(a[(abs(d) > 12) & (abs(d) < 35)], axis=0)
+findings/code/muse-act0414-200/field.py:22: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(a[abs(d) < 3.5], axis=0) - co
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+z 0.7108517 oxygen ratio 3.0040447504302925 lookback 6.55101447244274 Gyr
+Position {'x': '111.316', 'y': '118.462', 'ra': '63.54770552', 'dec': '-46.20719014'}
+A median [O III] 5008 control 10.11
+neg1 median [O III] 5008 control -0.57
+neg2 median [O III] 5008 control -0.97
+west median [O III] 5008 control 1.92
+pos2 median [O III] 5008 control 1.57
+0 O3 knot, ring max, west2, southeast2 11.92 1.81 -1.26 -0.17
+0 weak knot, ring max, west2, southeast2 3.37 1.67 -0.8 -0.5
+1 O3 knot, ring max, west2, southeast2 11.68 1.74 -0.32 -1.36
+1 weak knot, ring max, west2, southeast2 5.88 1.23 0.21 0.02
+2 O3 knot, ring max, west2, southeast2 16.33 1.7 -0.04 0.69
+2 weak knot, ring max, west2, southeast2 5.15 1.11 -1.83 -1.13
+3 O3 knot, ring max, west2, southeast2 10.25 1.86 -0.99 -1.39
+3 weak knot, ring max, west2, southeast2 1.27 2.04 0.49 -0.11
+4 O3 knot, ring max, west2, southeast2 10.9 2.35 0.37 -0.31
+4 weak knot, ring max, west2, southeast2 2.27 0.8 0.41 -1.01
+0 O3 knot, ring max, west2, southeast2 11.92 1.81 -1.26 -0.17
+0 weak knot, ring max, west2, southeast2 3.37 1.67 -0.8 -0.5
+1 O3 knot, ring max, west2, southeast2 11.68 1.74 -0.32 -1.36
+1 weak knot, ring max, west2, southeast2 5.88 1.23 0.21 0.02
+2 O3 knot, ring max, west2, southeast2 16.33 1.7 -0.04 0.69
+2 weak knot, ring max, west2, southeast2 5.15 1.11 -1.83 -1.13
+3 O3 knot, ring max, west2, southeast2 10.25 1.86 -0.99 -1.39
+3 weak knot, ring max, west2, southeast2 1.27 2.04 0.49 -0.11
+4 O3 knot, ring max, west2, southeast2 10.9 2.35 0.37 -0.31
+4 weak knot, ring max, west2, southeast2 2.27 0.8 0.41 -1.01
+ESO science hashes and re-extraction passed

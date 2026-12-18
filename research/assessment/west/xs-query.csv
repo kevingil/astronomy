@@ -1,0 +1,2 @@
+name,status,bytes,sha256,url
+xs.csv,200,1674,2aac14b6a69aec9b7efadea5fabac597f61587fcc42f9cc17d60a3c1fad8af6d,https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+instrument_name%2Cobs_id%2Cobs_publisher_did%2Ctarget_name%2Cs_ra%2Cs_dec%2Cem_min%2Cem_max%2Caccess_url+FROM+ivoa.ObsCore+WHERE+s_ra+BETWEEN+36.105+AND+36.115+AND+s_dec+BETWEEN+-47.195+AND+-47.188+AND+dataproduct_type%3D%27spectrum%27+AND+em_min%3C9.14e-7+AND+em_max%3E9.14e-7

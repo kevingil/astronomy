@@ -1,0 +1,2 @@
+name,status,bytes,sha256,url
+eso-slits.csv,200,2042,08b76b91d2655d46ea0ac7f91ea17f23eaac7fec2575c083676d43e285b1ca30,https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+200+instrument_name%2Cobs_id%2Ctarget_name%2Cs_ra%2Cs_dec%2Cem_min%2Cem_max%2Cs_resolution+FROM+ivoa.ObsCore+WHERE+s_ra+BETWEEN+36.105+AND+36.115+AND+s_dec+BETWEEN+-47.195+AND+-47.188+AND+dataproduct_type%3D%27spectrum%27

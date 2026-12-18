@@ -1,0 +1,2 @@
+# Preserve byte-for-byte VizieR responses for the receipt hashes.
+extra/*.tsv -text -whitespace

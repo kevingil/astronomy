@@ -1,5 +1,7 @@
 # Scientific review of the 15 retired SkyDex drafts
 
+> [18 December physical tests](physical/) supersede the [candidate measurement review](muse-review/). Shelve ACT 200 and the SPT inner pair. [J0224 west](west/) matches the reported emitter LE3 and is also shelved. The historical decisions below date to 17 December.
+
 17 December 2026 UTC · [Active queue](../../findings/queue.csv) · [All 54 positions](../review/ledger.csv) · [New catalog requests](lookups.csv)
 
 One measurement is prepared for review. The other 53 positions stay in research. No new submissions were made. The older Chandra result [already merged as #1825](https://github.com/macrogrants/skydex/pull/1825) is outside this decision.
@@ -12,7 +14,7 @@ One measurement is prepared for review. The other 53 positions stay in research.
 |---|---|---|
 | [SPT northeast gas](../spt-gas/) | Replace only the 242 analysis with the [optical pair comparison](../../findings/spt0411-pair/). Keep 226 and 84 here. | Test the velocity field at 226 with independent data. Establish what the 84 redshift adds to earlier spectroscopy. |
 | [SPT inner pair](../spt0411-inner/) | Hold. Both gas measurements survive. The lens and two-region models predict nearly equally well. | Predict position, parity and resolved velocity structure without fitting the pair itself. |
-| [J0224 west](../j0224-gas/) | Hold. Two JWST programs establish a gas peak. Host and prior component identification remain open. | Match individual ASPIRE and Q-IFU sources and obtain line-free images away from the diffraction spike. |
+| [J0224 west](../j0224-gas/) | Shelve. The [deep review](west/) identifies this as LE3. | Resolve a stellar host or distinct kinematics in another line. |
 | [SPT plume](../spt-plume/) | Hold. A velocity trend alone does not identify the cause. | Model rotation and nearby emission with uncertainties and an independently chosen direction. |
 | [SPT arc](../spt-arc/) | Hold. Aperture moved after inspection. | Secure another transition at a fixed position in separate spectra. |
 | [ACT 200](../act0414-200/) | Hold. The gas measurement survives. | Compare component spectroscopy and test spatial continuity with nearby gas. |

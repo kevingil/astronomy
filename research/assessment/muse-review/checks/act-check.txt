@@ -1,0 +1,53 @@
+## skydex check summary
+
+- **Data / code receipt** `findings/assets/muse-act0414-200/field.webp` — `sha256:60c17021112042ed…`
+- **Data / code receipt** `findings/assets/muse-act0414-200/spectra.webp` — `sha256:5d5083d4254458f2…`
+- **Data / code receipt** `findings/code/muse-act0414-200/Hb.csv` — `sha256:72443a80d297d54a…`
+- **Data / code receipt** `findings/code/muse-act0414-200/Hg.csv` — `sha256:bf99dc95b8de84ab…`
+- **Data / code receipt** `findings/code/muse-act0414-200/O2.csv` — `sha256:f8a4b767150ebbb2…`
+- **Data / code receipt** `findings/code/muse-act0414-200/O3.csv` — `sha256:1db8914036ebba89…`
+- **Data / code receipt** `findings/code/muse-act0414-200/alignment.csv` — `sha256:7a08e36a8829d298…`
+- **Data / code receipt** `findings/code/muse-act0414-200/archive.py` — `sha256:a3b7560452a80c52…`
+- **Data / code receipt** `findings/code/muse-act0414-200/continuum.csv` — `sha256:45e915af7b6969c4…`
+- **Data / code receipt** `findings/code/muse-act0414-200/contrast.csv` — `sha256:292095bbd544a00c…`
+- **Data / code receipt** `findings/code/muse-act0414-200/contrasts.py` — `sha256:54ee13013725bf53…`
+- **Data / code receipt** `findings/code/muse-act0414-200/controls.csv` — `sha256:9fd726588c75ecb5…`
+- **Data / code receipt** `findings/code/muse-act0414-200/discovery.csv` — `sha256:9dafe7e1936ccf98…`
+- **Data / code receipt** `findings/code/muse-act0414-200/field.csv` — `sha256:17acc102c9a14911…`
+- **Data / code receipt** `findings/code/muse-act0414-200/field.py` — `sha256:2c056251f4de1ecf…`
+- **Data / code receipt** `findings/code/muse-act0414-200/figure.py` — `sha256:b128888c292461d6…`
+- **Data / code receipt** `findings/code/muse-act0414-200/hypotheses.csv` — `sha256:c8847eb997a289c7…`
+- **Data / code receipt** `findings/code/muse-act0414-200/inputs.csv` — `sha256:c00706bc485d962a…`
+- **Data / code receipt** `findings/code/muse-act0414-200/localize.csv` — `sha256:cc20ad7029082c25…`
+- **Data / code receipt** `findings/code/muse-act0414-200/localize.py` — `sha256:4acded0c73071fa4…`
+- **Data / code receipt** `findings/code/muse-act0414-200/measure.py` — `sha256:9013dc32a5d18a86…`
+- **Data / code receipt** `findings/code/muse-act0414-200/methods.txt` — `sha256:11672358db374f31…`
+- **Data / code receipt** `findings/code/muse-act0414-200/position.csv` — `sha256:8a2c57341f75ad0e…`
+- **Data / code receipt** `findings/code/muse-act0414-200/requirements.txt` — `sha256:a82684feaf31c5e4…`
+- **Data / code receipt** `findings/code/muse-act0414-200/results.csv` — `sha256:c2e15ede9c90502b…`
+- **Data / code receipt** `findings/code/muse-act0414-200/selection.csv` — `sha256:3acd820241eec20b…`
+- **Data / code receipt** `findings/code/muse-act0414-200/spectra.csv` — `sha256:4f8069304681f348…`
+- **Data / code receipt** `findings/code/muse-act0414-200/verify.py` — `sha256:5495bfa55705c4c9…`
+- **Data / code receipt** `findings/code/muse-act0414-200/weak.csv` — `sha256:97c2948664227b11…`
+### `findings/muse-act0414-200.md` (`id: muse-act0414-200`, `kind: Candidate compact emission region with a measured gas redshift`, `sha256:cbef7108bdc45ef1…`)
+
+| Check | Result | Detail |
+| --- | --- | --- |
+| Internal skydex dedup | **CLEAR** | 0 matches across 1451 existing finding(s) |
+| Viewer schema | **CLEAR** | `viewer: figure` validated for `skydex.org/muse-act0414-200` |
+| Code & calculations | **CLEAR** | 27 file(s) attached (567 KB total) |
+| UAT topics | **CLEAR** | `Spectroscopy` (1558), `Galaxy clusters` (584) |
+| Readability (advisory) | **OK** | 328 words |
+| SIMBAD (host / object class) | **UNAVAILABLE** | SIMBAD timeout/error: HTTP Error 404: Not Found |
+| Gaia DR3 (all-sky star / blend) | **UNAVAILABLE** | Gaia DR3 timeout/error: The read operation timed out |
+| Gaia DR4 BH candidates (126) | **UNAVAILABLE** | Gaia DR4 BH TAP error: The read operation timed out |
+| Gaia DR3 & DR4 NSS orbits | **UNAVAILABLE** | DR3: The read operation timed out; DR4: The read operation timed out |
+| Gaia DR4 exoplanets (9,595) | **UNAVAILABLE** | Gaia DR4 exoplanets TAP error: The read operation timed out |
+| NASA Exoplanet Archive | **CLEAR** | 0 confirmed exoplanets within 30" |
+| AAVSO VSX (variable stars) | **CLEAR** | 0 AAVSO VSX variables within 20" |
+| ALeRCE / ZTF (transients/alerts) | **CLEAR** | 0 ZTF/ALeRCE alert objects within 15" |
+| NED (extragalactic / lenses / AGN) | **MATCH_FOUND** | 2MASS J04141121-4612280 (Extragalactic) @ 3.3"; WISEA J041411.95-461230.3 (G, z=0.190) @ 6.9"; WISEA J041412.20-461213.5 (Extragalactic) @ 14.6" |
+| Literature (OpenAlex / arXiv) | **SKIPPED** | no standard catalog designation in `identifiers` to search |
+| IMCCE SkyBoT (Solar System at epoch) | **SKIPPED** | stationary entry (`moving: false`) |
+
+> **Scope note:** External checks above are advisory context only (never hard-fail CI). `HOST_CATALOGUED` means the host star is in the survey catalogue as expected, not that the claimed companion or phenomenon was already reported. Automated queries cover only the specific catalogues listed in this table (they do not exhaustively search full-text papers under alternate designations or unpublished survey queues); domain-specific checks belong in `known_check:`.

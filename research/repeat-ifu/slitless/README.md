@@ -1,5 +1,7 @@
 # J0224 west in the ASPIRE grism
 
+> **Follow-up on 18 December 2026.** The [western peak matches LE3](../../assessment/west/). Keep this earlier assessment as research.
+
 [Protocol](protocol.md) · [Exposure strips](frames.csv) · [Quasar registration](qso.csv) · [Measurements](scores.csv)
 
 **The combined 2022 data favor the predicted oxygen lines. The split test fell short.** The six NIRCam dithers of 11 August 2022 are a single observation from program 2078, separate from both 2024 NIRSpec visits. The original position and redshift come from [the NIRSpec investigation](../). The quasar is about 27 detector pixels away across the dispersion direction. Its continuum location is within 0.16 pixel of the prediction on every dither.

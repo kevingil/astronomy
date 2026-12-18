@@ -1,0 +1,104 @@
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+0-Ne 7360.03125 121
+0-O2 7085.03125 125
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+0-Hg 8270.03125 117
+0-Hd 7810.03125 117
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+0-Hb 9265.03125 69
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-O2 7085.027832 125
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-Ne 7360.027832 121
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-Hd 7810.027832 117
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+1-Hb 9265.027832 69
+1-Hg 8270.027832 117
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+2-O2 7085.021973 125
+2-Ne 7360.021973 121
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+2-Hd 7810.021973 117
+2-Hg 8270.021973 117
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+2-Hb 9265.021973 69
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+3-O2 7085.01709 125
+3-Ne 7360.01709 121
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+3-Hg 8270.01709 117
+3-Hd 7810.01709 117
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+3-Hb 9265.01709 69
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-spt0411-inner/measure.py:120: RuntimeWarning: All-NaN slice encountered
+  cont = np.nanmedian(data[(abs(s) > 13) & (abs(s) < 42)], axis=0)
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+findings/code/muse-spt0411-inner/measure.py:120: RuntimeWarning: All-NaN slice encountered
+  cont = np.nanmedian(data[(abs(s) > 13) & (abs(s) < 42)], axis=0)
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'unitfix' made the change 'Changed units:
+  'angstrom' -> 'Angstrom'. [astropy.wcs.wcs]
+Planck18 Gyr 7.6055038808092315 Gyr
+z 0.9218864 0.9219362 separation 6.529928789534542 arcsec
+Observed velocity difference (km/s) 7.768133944785393
+Planck18 lookback 7.605112125638828 Gyr
+Lower residual with own width: 24 of 24
+0 width ranges A and B 1.02611 1.41015 1.55191 2.01
+1 width ranges A and B 1.04021 1.38447 1.55565 2.13132
+2 width ranges A and B 1.00706 1.34867 1.59568 1.97215
+3 width ranges A and B 1.02829 1.38019 1.63629 2.12023
+0 width ranges A and B 1.02611 1.41015 1.55191 2.01
+1 width ranges A and B 1.04021 1.38447 1.55565 2.13132
+2 width ranges A and B 1.00706 1.34867 1.59568 1.97215
+3 width ranges A and B 1.02829 1.38019 1.63629 2.12023
+ESO science hashes and re-extraction passed

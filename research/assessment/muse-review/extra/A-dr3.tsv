@@ -1,0 +1,60 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-18T01:17:48 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-18T01:17:48	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=62.79612676+-48.32793786&-c.rs=120&-out.max=500&-out=Source%2CRA_ICRS%2CDE_ICRS%2CGmag&-out.add=_r&-sort=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=062.796127-48.327938,rs=120.	
+#Constraint -sort=_r
+
+#RESOURCE=yCat_1355
+#Name: I/355
+#Title: Gaia DR3 Part 1. Main source (Gaia Collaboration, 2022)
+#INFO	ivoid=ivo://cds.vizier/i/355	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/i/355	    IVOID of underlying data collection
+#INFO	creator=Gaia collaboration	    First author or institution
+#INFO	cites=bibcode:2022yCat.1355....0G	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/I/355	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.1355	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-12-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	I_355_gaiadr3:
+#Name: I/355/gaiadr3
+#Title: Gaia DR3 source catalog (1811709771 sources)
+#Column	_r	(F7.3)	Distance from center (062.79612676000-48.32793786000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Source	(I19)	Unique source identifier (unique within a particular Data Release) (source_id)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F15.11)	Right ascension (ICRS) at Ep=2016.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination (ICRS) at Ep=2016.0 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F9.6)	? G-band mean magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+_r	Source	RA_ICRS	DE_ICRS	Gmag
+arcsec	 	deg	deg	mag
+-------	-------------------	---------------	---------------	---------
+ 20.838	4830809099477125760	062.79270868900	-48.33326152536	19.799774
+ 36.103	4830809275569824768	062.79221630758	-48.31825217035	18.661170
+ 36.246	4830809103772599680	062.78639030384	-48.33564971158	14.077182
+ 36.736	4830809275571291264	062.79147624307	-48.31821317671	15.199807
+ 40.429	4830809099477123712	062.79176611439	-48.33878745536	21.414358
+ 48.248	4830809236916086144	062.81184604949	-48.31954879911	20.750563
+ 59.193	4830809030757652864	062.82034944127	-48.32462465723	20.274157
+ 59.501	4830809236916090112	062.81548245547	-48.31756793732	21.412018
+ 66.889	4830809275571291008	062.78917889295	-48.30994106145	19.718120
+ 82.424	4830812093070286208	062.76194434840	-48.32516659050	20.983475
+ 85.022	4830809035051646976	062.83001436513	-48.32086225741	20.927849
+ 93.904	4830808996397907712	062.83116312219	-48.33968036518	20.265404
+ 95.595	4830809069411399808	062.79101873058	-48.35427416457	20.905941
+101.093	4830807656368112384	062.75753837026	-48.33936058533	17.945972
+102.631	4830808897614617856	062.82154809420	-48.35089876591	20.260899
+107.270	4830808893318685440	062.81278618111	-48.35560107010	18.823202
+114.038	4830809065117376000	062.79208402288	-48.35950095600	19.405660
+116.551	4830812093069838336	062.74836368845	-48.32164646178	15.921639
+
