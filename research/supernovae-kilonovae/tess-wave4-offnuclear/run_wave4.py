@@ -38,7 +38,8 @@ from astropy.time import Time
 import astropy.units as u
 from scipy.ndimage import uniform_filter1d
 
-ROOT = Path(__file__).resolve().parents[1]
+WAVE4_DIR = Path(__file__).resolve().parent
+ROOT = WAVE4_DIR.parent / "tess-transients"
 sys.path.insert(0, str(ROOT))
 
 from tesshunt.catalogs import (
@@ -53,8 +54,8 @@ from tesshunt.detectors.v19_offnuclear_glrt import OffNuclearVraennGlrtDetectorV
 from tesshunt.models import make_tess_epsf
 from tesshunt.vetting import make_bda_figure
 
-CACHE_DIR = ROOT / "cache" / "wave4_cubes"
-OUT_DIR = ROOT / "runs" / "wave4"
+CACHE_DIR = WAVE4_DIR / "cache" / "wave4_cubes"
+OUT_DIR = WAVE4_DIR / "runs"
 
 _WORKER_DET = None
 

@@ -42,20 +42,21 @@ Swept **`4,226 / 4,226` (100.0%)** pre-ATLAS-South southern massive galaxy-secto
   - [`vetting.py`](tesshunt/vetting.py) — Before/During/After (BDA) difference-image cutout & light-curve renderer
   - [`detectors/`](tesshunt/detectors/) — Pluggable detector ladder (`v0` → `v18`) + [`vraenn_model.py`](tesshunt/detectors/vraenn_model.py)
 - [`scripts/`](scripts/) — Benchmark builder (`build_benchmark_cache.py`), evaluator (`run_eval.py`), VRAENN trainer (`train_vraenn.py`), and pipelined archival scanners (`run_wave1.py`, `run_wave2.py`, `run_wave3.py`)
-- [`../../tests/test_tesshunt.py`](../../tests/test_tesshunt.py) — Unit & synthetic KN/asteroid injection tests (`5 / 5` passing)
+- [`../../tests/test_tesshunt.py`](../../../tests/test_tesshunt.py) — Unit & synthetic KN/asteroid injection tests (`6 / 6` passing)
+- [`../tess-wave4-offnuclear/`](../tess-wave4-offnuclear/) — Wave 4 off-nuclear (`r ≤ 3.5 px`) post-Sector-39 (Cycles 5–8) expansion (`v19.2`, [`WAVE4_REPORT.md`](../tess-wave4-offnuclear/WAVE4_REPORT.md))
 
 ## Reproduction
 
 ```bash
-# Run unit tests
-PYTHONPATH=research/tess-transients .venv/bin/python -c "import tests.test_tesshunt as m; [getattr(m, n)() for n in dir(m) if n.startswith('test_')]"
+# Run all 6 unit tests (nuclear + off-nuclear)
+PYTHONPATH=research/supernovae-kilonovae/tess-transients .venv/bin/python -c "import tests.test_tesshunt as m; [getattr(m, n)() for n in dir(m) if n.startswith('test_')]"
 
-# Evaluate v18 on Dev-Bench
-PYTHONPATH=research/tess-transients .venv/bin/python research/tess-transients/scripts/run_eval.py v18_compstar_vraenn_glrt:CompStarVraennGlrtDetectorV18 --split dev
+# Evaluate v18 or v19 on Dev-Bench
+PYTHONPATH=research/supernovae-kilonovae/tess-transients .venv/bin/python research/supernovae-kilonovae/tess-transients/scripts/run_eval.py v18_compstar_vraenn_glrt:CompStarVraennGlrtDetectorV18 --split dev
 
 # Evaluate promoted v17 on sealed Lockbox-Bench
-PYTHONPATH=research/tess-transients .venv/bin/python research/tess-transients/scripts/run_eval.py v17_villar_vraenn_glrt:VillarVraennGlrtDetectorV17 --split lockbox
+PYTHONPATH=research/supernovae-kilonovae/tess-transients .venv/bin/python research/supernovae-kilonovae/tess-transients/scripts/run_eval.py v17_villar_vraenn_glrt:VillarVraennGlrtDetectorV17 --split lockbox
 
-# Run Wave 3 pipelined scanner (resume-safe)
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=research/tess-transients .venv/bin/python research/tess-transients/scripts/run_wave3.py --offset 500 --limit 100
+# Resume Wave 4 off-nuclear post-S39 scanner
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python research/supernovae-kilonovae/tess-wave4-offnuclear/run_wave4.py --max-dl 60 --offset 200 --limit 60 --threshold 7.80
 ```
