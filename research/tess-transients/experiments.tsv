@@ -20,3 +20,4 @@ timestamp_utc	split	detector	version	H_score	rec_kn_faint_far01	rec_sn_faint_far
 2026-12-18T08:24:16Z	lockbox	v0_baseline	0.1	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	1.0	1.0	0.0	110.4	672.869	634.718	Sealed Lockbox baseline reference
 2026-12-18T08:25:49Z	lockbox	v16_clean_dual_glrt	16.3	0.0132	0.0	0.0	0.0	0.0658	17.29	17.01	0.1	0.1	0.9286	1.0	0.0	437.0	5.879	4.947	Sealed Lockbox verification of frozen winning detector v16.3
 2026-12-18T08:27:33Z	lockbox	v17_villar_vraenn_glrt	17.0	0.0125	0.0	0.0	0.0	0.0627	17.29	17.01	0.2	0.2	0.9286	1.0	0.0	476.2	5.879	4.947	Sealed Lockbox verification of Villar (2010.11194) VRAENN+IF ensemble v17.0
+2026-12-18T09:16:55Z	dev	v18_compstar_vraenn_glrt	18.0	0.0	0.0	0.0	0.0	0.0	17.18	0.0	0.5625	0.5625	0.9583	0.9583	0.0	690.1	5.945	5.754	v18: Wave-2 upgrade adding comparison-star thermal focus veto + 9x9 neighbor-bleed veto on top of v17 Villar VRAENN+GLRT
