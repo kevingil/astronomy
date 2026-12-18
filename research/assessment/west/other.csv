@@ -1,0 +1,16 @@
+name,status,bytes,sha256,url
+products230225216.json,200,175110,46d7bb5510b863b59071af7537f5dcb6c42cdad02a0dfbff17d6e842f0f2a6cf,https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Products%22%2C+%22params%22%3A+%7B%22obsid%22%3A+%22230225216%22%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+5000%2C+%22page%22%3A+1%7D
+products230488363.json,200,250812,a13bbdf2d2c9a68aa321970838bf5e66193fc6c89cdc5b5c75a533385e214fa8,https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Products%22%2C+%22params%22%3A+%7B%22obsid%22%3A+%22230488363%22%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+5000%2C+%22page%22%3A+1%7D
+products355432940.json,200,98234,90b446b5562c853dc87094c435e787e61e9346c8e2012b575990371a78b5840c,https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A+%22Mast.Caom.Products%22%2C+%22params%22%3A+%7B%22obsid%22%3A+%22355432940%22%7D%2C+%22format%22%3A+%22json%22%2C+%22pagesize%22%3A+5000%2C+%22page%22%3A+1%7D
+fig.json,200,17520,99ce6bb1dd06cb51ffe8b189e10f76d725c6a301ccf799054f35f76234a67ed0,https://api.figshare.com/v2/articles/34550424
+cross0.json,200,7106,21b866ef57e96fa9ef3aa9681c09ec57325ba413c25ef1b98e7447d9647e65d9,https://api.crossref.org/works?query=%22J0224-4711%22&rows=50&filter=from-pub-date%3A2025-01-01&select=DOI%2Ctitle%2Cpublished
+zen0.json,200,442,738a7c48b4916aa59a2a496072eb404a2e0ea2f20219899e0dd81b1612abf312,https://zenodo.org/api/records?q=%22J0224-4711%22&size=25
+cross1.json,200,7960,b58fae900190fca7c05770c7359a99359a1eee7c87a7271ebc408dca3f11abc9,https://api.crossref.org/works?query=Prieto-Jim%C3%A9nez+quasar+GA-NIFS+companions&rows=50&filter=from-pub-date%3A2025-01-01&select=DOI%2Ctitle%2Cpublished
+zen1.json,200,172550,c1e28cfe8faf84e4d9e690a7931b9d5fc3b920a1cc864a97a50734e45215f966,https://zenodo.org/api/records?q=Prieto-Jim%C3%A9nez+quasar+GA-NIFS+companions&size=25
+cross2.json,429,0,,https://api.crossref.org/works?query=ASPIRE+OIII+Wang+Champagne+quasar+galaxies&rows=50&filter=from-pub-date%3A2025-01-01&select=DOI%2Ctitle%2Cpublished
+zen2.json,200,151180,9a9b2ae4e0c030098d30d7291bd8c94379d21367199465213a7216e72a6bceda,https://zenodo.org/api/records?q=ASPIRE+OIII+Wang+Champagne+quasar+galaxies&size=25
+pr.json,200,161399,df1f8df37c474b6a2b7c1280344a3a9b9014878d59dcbb476bab86bc8e911ecb,https://api.datacite.org/dois?query=creators.name%3A%22Prieto-Jim%C3%A9nez%22&page%5Bsize%5D=100
+ap.json,200,46855,6ccb43fe3abc2db525094e04ab3fd0318c34d3f47bee376e221b3f61ee87c7a5,https://api.datacite.org/dois?query=ASPIRE+OIII+quasars&page%5Bsize%5D=100
+arx0.xml,200,7065,c326a262ec05fa298bde35e3ce24c9ae5e01341880471e523ac542ccd2301e36,https://export.arxiv.org/api/query?search_query=all%3AJ0224&sortBy=submittedDate&sortOrder=descending&max_results=80
+arx1.xml,200,52051,ce667585069a8fe3c2b3d61a62b70d51747cdcbe8884c774eca9af807b32dfa6,https://export.arxiv.org/api/query?search_query=au%3APrieto-Jimenez&sortBy=submittedDate&sortOrder=descending&max_results=80
+arx2.xml,200,195441,3958482e60f4d52a37ecd55249d4121099790e032eb234964fc3a65cb5356da4,https://export.arxiv.org/api/query?search_query=all%3AASPIRE&sortBy=submittedDate&sortOrder=descending&max_results=80

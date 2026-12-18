@@ -1,6 +1,6 @@
 # SPT J0411 and ACT J0414 | Final physical review
 
-18 December 2026 UTC · **Shelve both SkyDex drafts.** The [gas measurements](../muse-review/) remain useful. The data do not yet identify a repeated galaxy image at SPT or a separate galaxy at ACT. J0224 west stays on the shortlist. The earlier published [SPT northeast entry](https://skydex.org/spt0411-euclid-pair) is a different system.
+18 December 2026 UTC · **Shelve both SkyDex drafts.** The [gas measurements](../muse-review/) remain useful. The data do not yet identify a repeated galaxy image at SPT or a separate galaxy at ACT. The [subsequent J0224 review](../west/) also shelves the western peak. The earlier published [SPT northeast entry](https://skydex.org/spt0411-euclid-pair) is a different system.
 
 ## SPT J0411 · Does the foreground galaxy show the same source twice?
 

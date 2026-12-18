@@ -39,7 +39,7 @@ Use this folder to pick up an unfinished investigation. Start with the observati
 | [ACT J0414](act-dr11/) | Peak 192 has extended light. Neither additional emission nor absorption securely confirms its oxygen interpretation. |
 | [GS347](gs347/) | Three off-center multi-line peaks are close to existing Webb catalog positions. |
 | [SPT doublet search](oxygen/) | Native spectra recover the inner pair. None of the other isolated peaks has persuasive support in three transition groups. |
-| [Webb repeat visits](repeat-ifu/) | Two programs detect gas at z ≈ 6.5211 west of J0224. A resolved stellar host and novelty remain unconfirmed. |
+| [Webb repeat visits](repeat-ifu/) | The [western gas peak](assessment/west/) matches LE3. The host remains unresolved. Shelved. |
 | [UDS](more-muse/uds/) | Six positive peaks repeated. Two trace a velocity gradient across one cataloged galaxy. |
 | [FCC 224](more-muse/leda/) | All five positive repeats lie close to Hubble catalog positions. |
 | [SPT0421 south](more-muse/south/) | A wider map links three apparent offsets to the same bright source. |

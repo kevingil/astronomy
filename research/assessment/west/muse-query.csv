@@ -1,0 +1,2 @@
+name,status,bytes,sha256,url
+muse.csv,200,926,d1723e36cb41b7ea4cd0ef2b58b2a3574f238d322036cfed370fa1fd5a12b5c2,https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+obs_publisher_did%2Cobs_id%2Ctarget_name%2Ct_min%2Ct_max%2Ct_exptime%2Cs_resolution%2Cem_min%2Cem_max%2Cobs_release_date+FROM+ivoa.ObsCore+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2C36.10992%2C-47.19147%29%2Cs_region%29+AND+instrument_name%3D%27MUSE%27
