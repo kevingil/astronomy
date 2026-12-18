@@ -1,0 +1,23 @@
+milestone,utc,basis,source,sha256
+GA-NIFS dataset registered,2026-11-05T16:41:56.000Z,DataCite registered,https://doi.org/10.17909/9z3n-8k88,e409d3b7ec474e8da0aff2753f46ab801319c420ea557321ad8db0a996367389
+Inventory script,2026-12-17T01:08:13.753+00:00,original local file mtime,research/repeat-ifu/inventory.py,607687a0808fdacdcb97d5b8ecd2d0cea9ddc8796a1276da6e53255018f2eb0b
+MAST inventory returned,2026-12-17T01:08:27.418382+00:00,response receipt,research/repeat-ifu/requests.csv,5f562a4a3c0a090a9a55f7e396bce94e53bbb147f233817046a8fa3d898d21eb
+20 pairs selected,2026-12-17T01:09:20.765+00:00,original local file mtime,research/repeat-ifu/selected.csv,388d2f7d1eaf629197ecff9d0050a44a04ae3c0d4bdc1ac9f201bd6956986c8e
+Early J0224 science data cached,2026-12-17T01:10:30.957+00:00,"local cache receipt mtime, hash of SCI",jw04691-o001_t001_nirspec_g395h-f290lp_s3d.fits.json,3dafa16cfecbe565d1e259d87d8ee92acf07433df44db8cacf2f806617a315f9
+J0224 trial saved among 92 predictions,2026-12-17T01:12:04.803+00:00,original local file mtime,research/repeat-ifu/trials.csv,850dabb2e638016909b83a19663293b934136c1a14d99f5b9ea2677679ed76f4
+Prediction checksums saved,2026-12-17T01:12:04.806+00:00,original local file mtime,research/repeat-ifu/freeze.sha256,f056bc58f3ab3537a0e22a22da631efcc16a93eb0756c6f591cd069e6d6a139b
+Late J0224 science data cached,2026-12-17T01:13:07.352+00:00,"local cache receipt mtime, hash of SCI",jw04528-o003_t003_nirspec_g395h-f290lp_s3d.fits.json,76309040fef25c39311f3bccfd25411fb208d1faa79f548c2e34843fff806bdc
+Repeat recorded at fixed position,2026-12-17T01:15:37.740+00:00,original local file mtime,research/repeat-ifu/results.csv,707e717fd59271c5aeea08f6807e1d318ae5e5f7b42062ec7dbe1b422437baff
+Individual line fits,2026-12-17T01:17:01.141+00:00,original local file mtime,research/repeat-ifu/native.csv,54d660db1de9425e6e43e235d51b7fd32180addcba306ee7d4419373c5b9acda
+Position relative to quasar,2026-12-17T01:23:15.279+00:00,original local file mtime,research/repeat-ifu/gas.csv,b1b3bf24bba0dff23f51b026508a785261f31df54c540e48fadf99c622928f68
+ALMA carbon check,2026-12-17T01:26:51.595+00:00,original local file mtime,research/repeat-ifu/carbon.csv,fbcd119d6e624e794028a20dd6c0fdb9561044147972f7e5f0956f8dbb0edd4e
+Empirical imaging controls,2026-12-17T01:33:24.949+00:00,original local file mtime,research/repeat-ifu/empirical.csv,67bf598223473d82520843fb2def7c987577b99e87e1072d8cd8e500dfcdaa1b
+Slitless spectra,2026-12-17T02:12:39.566+00:00,original local file mtime,research/repeat-ifu/slitless/scores.csv,8efb1a140e1f869e8ce62979f006e8c91857d2fa1bc47c75ad48664e8abd32d9
+Cross-line direction checks,2026-12-17T02:16:34.378+00:00,original local file mtime,research/repeat-ifu/crosslines.csv,c6156303f40995ab9cc8d8e929768d3753be5ba267295ac28ba2c90e3280af12
+Initial research report,2026-12-17T02:17:12.574+00:00,original local file mtime,research/repeat-ifu/README.md,13ebb30b492184db7b643e9c3e939548c4501705b5c2304a2a88e0ee87575c48
+GA-NIFS submission,2026-12-17T13:11:39Z,"arXiv v1, hash of Atom response",https://arxiv.org/abs/2612.28618v1,c326a262ec05fa298bde35e3ce24c9ae5e01341880471e523ac542ccd2301e36
+First repo commit containing the results,2026-12-17T19:41:36Z,git committer date,https://github.com/kevingil/astronomy/commit/0867153048053c1d88ce2a788b35955d306bde4b,
+First retained follow-up search response,2026-12-18T06:12:30.970+00:00,local cache mtime,inspire1.json,32b79e589b8c7280b53b220bc8697802fadb9246087b7f4a498c0b186bb1bfe0
+Follow-up arXiv results cached,2026-12-18T06:13:28.494+00:00,local cache mtime,arx0.xml,c326a262ec05fa298bde35e3ce24c9ae5e01341880471e523ac542ccd2301e36
+Preprint PDF cached,2026-12-18T06:14:01.295+00:00,local cache mtime,environment.pdf,8513fb62dc68ad497f84190bf0aa9111bf1eaa95212f7e51e86864b4bec628fa
+Research decision committed,2026-12-18T06:38:53Z,git committer date,https://github.com/kevingil/astronomy/commit/18b769a26da1b601e9409f0cf94c520e5bdd047b,
