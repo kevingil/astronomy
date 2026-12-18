@@ -50,9 +50,24 @@ The Euclid Q1 catalog positions are 0.777″ apart. The earlier stellar extracti
 
 ## Video credits
 
-The zoom begins after a two-second pause. The catalog outline appears at 0:05, the close-up at 0:12, the MUSE overlay at 0:19 and the redshift comparison at 0:27. The 3D view starts at 0:36.
+The zoom begins after a two-second hold. The catalog outline appears at 0:05. The view switches to visible light at 0:12, then the blue gas map fades in at 0:19. From 0:23, the labels pair each redshift and estimated travel time with its source. The model takes over at 0:32, starting at the same positions as the two peaks.
 
-The sky view uses DSS2 Red (STScI via CDS) with enhanced stars and constellation lines from [D3-Celestial](https://github.com/ofrohn/d3-celestial). Close-ups use ESA Euclid DR1 [NISP H and VIS imaging](../../research/spt-ne/imaging.csv) and the [DR1 segmentation map](../../research/spt-ne/perimeter/priority/field/seg-16553.fits). The infrared view uses the original H-band mosaic with a brightness stretch and no added blur. The comparison shows the same sky coordinates and scale in each band. Blue in the MUSE overlay highlights oxygen emission averaged over four ESO VLT/MUSE blocks from programme 116.28YT.001. Layer changes compare wavelengths. The bars illustrate estimated travel times.
+The opening stays in infrared light. The wide fields use 2MASS H-band images from [CDS HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) with enhanced stars and constellation lines from [D3-Celestial](https://github.com/ofrohn/d3-celestial). The zoom continues into the ESA Euclid DR1 NISP H-band mosaic. The visible-light close-up uses Euclid VIS. The gold outline comes from the [DR1 segmentation map](../../research/spt-ne/perimeter/priority/field/seg-16553.fits). The two images above have the same field of view and separate brightness stretches. No blur was added to the Euclid infrared image.
+
+Blue in the MUSE overlay highlights oxygen emission averaged over four ESO VLT/MUSE blocks from programme 116.28YT.001. The labels distinguish the redshift of gas near the faint peak from the stellar redshift at the bright peak.
+
+<details>
+<summary>Opening image sources</summary>
+
+The 2MASS fields use the H band at 1.66 μm, centered at RA 62.803185802°, Dec −48.3167906344° (ICRS). Each TAN projection is 1450 × 1450 pixels.
+
+- [42° field](https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2FH&width=1450&height=1450&fov=42&projection=TAN&coordsys=icrs&ra=62.803185802&dec=-48.3167906344&format=fits)
+- [5° field](https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2FH&width=1450&height=1450&fov=5&projection=TAN&coordsys=icrs&ra=62.803185802&dec=-48.3167906344&format=fits)
+- [0.45° field](https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2FH&width=1450&height=1450&fov=0.45&projection=TAN&coordsys=icrs&ra=62.803185802&dec=-48.3167906344&format=fits)
+
+The wider Euclid crop uses bytes 65040960–154800959 inclusive of the H mosaic in the [imaging manifest](../../research/spt-ne/imaging.csv). SHA-256 is `5ef164c446c1c8d0d1b5d84dca8016594c5fa1d1c2dd50d4c2a7e992f3d136d3`. The overlapping pixels match the archived cutout.
+
+</details>
 
 The [final 14 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxies lined up, then the camera swings to the side. The galaxies stay fixed in the model. Both galaxies use the same soft white and pale blue palette. The illustration does not establish their true colors, shapes or sizes. The spacing and surrounding galaxies are illustrative.
 

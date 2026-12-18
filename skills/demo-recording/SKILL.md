@@ -15,16 +15,16 @@ Read the finding and its measurement table first. Use [finding-review](../findin
 
 ## Write for a phone screen
 
-- Use one observation per shot. Lead with what the viewer can see or infer. Put numbers next to the feature they measure. Skip general lessons and repeated summary slides when the next image shows the result.
+- Use one observation per shot. Lead with what the viewer can see or infer. Put numbers next to the feature they measure. Keep the image on screen when a short overlay can replace a separate chart. Skip general lessons and repeated summary slides when the next image shows the result.
 - At 1080 × 1080, start with 60–64 px headlines and 32–35 px regular captions. Keep captions to one or two short lines. Leave space around the image, pointers and plot. Check at 360 px before increasing the type size.
 - Name the telescope and instrument in plain language when the data source changes. Show the original image first, then fade in the registered overlay. Say what its color represents. Use color keys for measurements. For a 3D illustration, prefer natural stellar tones and label the sources directly. Avoid implying measured colors from a single band.
-- For a catalog blend, compare real images in available bands at the same position and scale. Identify the band on screen. Describe what the catalog grouped without guessing what a researcher believed. Never blur a resolved image to manufacture a single detection.
+- For a catalog blend, compare real images in available bands at the same position and scale. Identify the band on screen. Check the intermediate zoom frames for early changes of band or a premature reveal. Describe what the catalog grouped without guessing what a researcher believed. Never blur a resolved image to manufacture a single detection.
 - Label measurements by signal. For example, a gas redshift near a faint spot does not establish that spot's stellar redshift. Preserve the reported precision. Distinguish measured redshifts from estimated travel times. A difference in arrival or emission times alone is not a physical separation.
-- For a possible alignment, dissolve from the evidence into the aligned view. Move the camera around fixed 3D positions. Use small background galaxies for parallax. Introduce the aligned view with a short caption such as “From here, they line up”. Let the camera move speak for itself. Leave space above the galaxies for a conditional conclusion in the final view. Mark the model as illustrative and show which features are hypothetical in the accompanying text. Avoid lensing arcs without evidence for lensing.
+- For a possible alignment, start the model at the measured positions, then turn the camera into the aligned view. Move the camera around fixed 3D positions. Use small background galaxies for parallax. Introduce the aligned view with a short caption such as “From here, they line up”. Let the camera move speak for itself. Leave space above the galaxies for a conditional conclusion in the final view. Mark the model as illustrative and show which features are hypothetical in the accompanying text. Avoid lensing arcs without evidence for lensing.
 
 ## Review and deliver
 
-Use FFmpeg and FFprobe to check the encoded files. Inspect the opening, middle of each transition, settled chart, first model frame and ending at phone size. Check for overlapping titles, truncated labels, markers over text, and sudden jumps. Compare approved sections using decoded frames when claiming an exact match.
+Use FFmpeg and FFprobe to check the encoded files. Inspect the opening, middle of each transition, settled measurements, first model frame and ending at phone size. Check for overlapping titles, truncated labels, markers over text, and sudden jumps. Compare approved sections using decoded frames when claiming an exact match.
 
 The [SPT J0411 example](../../findings/spt0411-pair/) uses a two-second hold, a catalog zoom, a close-up, the MUSE gas overlay, the two redshifts and a direct transition to the aligned view. From the repo root, check the full cut, GIF and excerpt together with
 
@@ -32,7 +32,7 @@ The [SPT J0411 example](../../findings/spt0411-pair/) uses a two-second hold, a 
 project=findings/spt0411-pair
 python skills/demo-recording/scripts/check.py "$project/video/horologium.mp4" \
   --gif "$project/images/horologium.gif" --ending "$project/video/line-of-sight.mp4" \
-  --frames 0 2 3 6 13 21 28 34 36 41 44 49 --sheet /tmp/finding-review.png
+  --frames 0 2 3 4.4 5 7 13 21 25 29 32 34 36 41 49 --sheet /tmp/finding-review.png
 ```
 
 Update the duration, credits and links in the finding. Preserve a short edit list with times, source files and model choices for later revisions. Deliver the full MP4 first and label any excerpt with its duration. Report the checks you actually ran.
