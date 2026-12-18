@@ -3,3 +3,6 @@ xrayhunt_runs/
 __pycache__/
 *.egg-info/
 /build/
+research/tess-transients/cache/
+research/tess-transients/runs/
+
