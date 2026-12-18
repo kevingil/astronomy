@@ -8,7 +8,11 @@ In this patch of sky, the light from a brighter galaxy may have set out **nearly
 
 ## What the pictures tell us
 
-The gold boundary shows which pixels Euclid grouped together in one deep survey map. It doesn't trace a galaxy's physical edge. Euclid's visible-light camera already recorded two distinct peaks inside that boundary. A picture alone can't tell us whether the two peaks belong to one galaxy or whether one galaxy lies behind another.
+The same patch of sky looks like a single glow in Euclid’s infrared image and two peaks in visible light. The gold outline in the video marks one entry in the DR1 deep survey catalog. We overlaid the catalog boundary on the infrared image to show what it encloses.
+
+![Euclid’s H-band and visible-light images of the same 4.8 arcseconds of sky](images/euclid-bands.png)
+
+All [13 segmentation maps](../../research/spt-ne/perimeter/priority/field/labels.csv) assign both positions to one entry within each map. The maps share exposures. Euclid’s [individual frame catalogs](../../research/spt-ne/perimeter/priority/field/epochs/) sometimes list two detections. The records show how the software grouped the light. They do not tell us which images researchers inspected or how they interpreted the pair.
 
 As the universe expands, it stretches light. We measured that stretch in two different patterns recorded with the MUSE instrument on the Very Large Telescope.
 
@@ -17,7 +21,20 @@ As the universe expands, it stretches light. We measured that stretch in two dif
 | Glowing gas closest to the fainter peak | 0.32046 | 3.72 billion years |
 | Starlight at the brighter peak | 0.4240 | 4.61 billion years |
 
-The difference of **0.89 billion years** is a difference in lookback time, calculated using the Planck18 model of cosmic expansion. It describes when the light left, not the age of either galaxy or the distance between them.
+The light left at times **about 890 million years apart**. If the gas belongs to the fainter galaxy and both redshifts mainly reflect cosmic expansion, the estimated separation **today** is **about 1.2 billion light-years**. Space expanded while the light traveled, so the difference in travel times and the present separation give different numbers.
+
+To reproduce the estimates with [Astropy Planck18](https://docs.astropy.org/en/stable/api/astropy.cosmology.realizations.Planck18.html), subtract the lookback times for the first result and the radial comoving distances for the second. The angular separation of 0.777″ makes a negligible contribution at this precision.
+
+```python
+from astropy import units as u
+from astropy.cosmology import Planck18
+
+z = [0.32046, 0.4240]
+t = Planck18.lookback_time(z)
+d = Planck18.comoving_distance(z)
+print((t[1] - t[0]).to(u.Gyr))  # 0.8933 Gyr
+print((d[1] - d[0]).to(u.lyr))  # 1.225 billion light-years
+```
 
 ## How strong is the interpretation?
 
@@ -35,8 +52,8 @@ The Euclid Q1 catalog positions are 0.777″ apart. The earlier stellar extracti
 
 The zoom begins after a two-second pause. The catalog outline appears at 0:05, the close-up at 0:12, the MUSE overlay at 0:19 and the redshift comparison at 0:27. The 3D view starts at 0:36.
 
-The sky view uses DSS2 Red (STScI via CDS) with enhanced stars and constellation lines from [D3-Celestial](https://github.com/ofrohn/d3-celestial). Close-ups use ESA Euclid VIS [imaging](../../research/spt-ne/imaging.csv) and the [DR1 segmentation map](../../research/spt-ne/perimeter/priority/field/seg-16553.fits). Blue highlights oxygen emission averaged over four ESO VLT/MUSE blocks from programme 116.28YT.001. Layer changes compare wavelengths. The bars illustrate estimated travel times.
+The sky view uses DSS2 Red (STScI via CDS) with enhanced stars and constellation lines from [D3-Celestial](https://github.com/ofrohn/d3-celestial). Close-ups use ESA Euclid DR1 [NISP H and VIS imaging](../../research/spt-ne/imaging.csv) and the [DR1 segmentation map](../../research/spt-ne/perimeter/priority/field/seg-16553.fits). The infrared view uses the original H-band mosaic with a brightness stretch and no added blur. The comparison shows the same sky coordinates and scale in each band. Blue in the MUSE overlay highlights oxygen emission averaged over four ESO VLT/MUSE blocks from programme 116.28YT.001. Layer changes compare wavelengths. The bars illustrate estimated travel times.
 
-The [final 14 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxies lined up, then the camera swings to the side. The galaxies stay fixed in the model. Gold marks the brighter, likely more distant galaxy and blue marks the fainter, likely nearer one. The shapes, sizes, colors, spacing and surrounding galaxies are illustrative.
+The [final 14 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxies lined up, then the camera swings to the side. The galaxies stay fixed in the model. Both galaxies use the same soft white and pale blue palette. The illustration does not establish their true colors, shapes or sizes. The spacing and surrounding galaxies are illustrative.
 
 The videos, still and GIF belong to this investigation only. The separate SkyDex package is prepared for review and has not been submitted.
