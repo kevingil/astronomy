@@ -123,6 +123,6 @@ if __name__ == "__main__":
         size=12,
         color=muted,
     )
-    target = ROOT / "findings/spt0411-inner/images/two-redshifts.png"
+    target = ROOT / "research/spt0411-inner/images/two-redshifts.png"
     target.parent.mkdir(parents=True, exist_ok=True)
     f.savefig(target, dpi=130)

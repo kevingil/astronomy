@@ -4,28 +4,28 @@
 
 17 December 2026 · [Decision ledger](ledger.csv) · [Local queue](../../findings/queue.csv) · [Review skill and checklist](../../skills/finding-review/SKILL.md)
 
-The local queue covers 28 positions in 15 reports. None has been submitted. The other 26 positions remain in research. [Final checks on the 12 additional reports](../skydex/final.md) cover 24 positions. **No position yet has a confirmed new physical identity, established physical form and a secure distance together.** This review used the original positions throughout.
+[One observation](../../findings/spt0411-pair/) is queued for human review. The other 53 positions remain in research. [All 15 original drafts](../assessment/) were retired without submission. No position has established novelty, form and distance together.
 
 ## Original three reports
 
 | Report | Supported measurement | What remains open |
 |---|---|---|
-| [ACT 200](../../findings/act0414-200/) | Compact oxygen emission on two nights, z ≈ 0.71085 | Host and lensing. Nearest SIMBAD entry is 6.82″ away at z ≈ 0.190. |
-| [SPT A and B](../../findings/spt0411-inner/) | Two gas peaks 6.53″ apart at z ≈ 0.9219 | The spiral was previously flagged. Multiple imaging, a common source and two separate galaxies remain unproven. |
-| [J0454 SW](../../findings/j0454-sw/) | Compact line emission consistent with z ≈ 6.333 | Single visit. Hβ missed the original threshold. SIMBAD identifies the nearby quasar at 1.72″. |
+| [ACT 200](../../research/act0414-200/) | Compact oxygen emission on two nights, z ≈ 0.71085 | Host and lensing. Nearest SIMBAD entry is 6.82″ away at z ≈ 0.190. |
+| [SPT A and B](../../research/spt0411-inner/) | Two gas peaks 6.53″ apart at z ≈ 0.9219 | The spiral was previously flagged. Multiple imaging, a common source and two separate galaxies remain unproven. |
+| [J0454 SW](../../research/j0454-sw/) | Compact line emission consistent with z ≈ 6.333 | Single visit. Hβ missed the original threshold. SIMBAD identifies the nearby quasar at 1.72″. |
 
-The [offline checker and duplicate screen](../skydex-review.md) covered these specific report versions. The queue pins each report by SHA-256. Check associated assets separately. Before filing, rerun SkyDex against the current repository and open PRs, check batch attachments and refresh external source-level comparisons. Record remaining gaps. A clear offline check only supports the stated scope.
+The [earlier duplicate screen](../skydex-review.md) covered the archived drafts. Check the current report hash in the queue before filing.
 
-## Object assessments for the other 50
+## Object assessments for all 54 positions
 
 The [ten targeted checks](ten/) are complete for the available evidence. None of these 54 positions remains in the automatic follow-up queue. The results include both successful measurements and rejected hypotheses. The ledger links to the original case IDs and records the new triggers.
 
-Use `disposition` and `report_id` to check the submission queue. The `stage` field retains the object assessment for all 50, including the 24 now in observation reports. Only the original four positions have stage `Queued`. The ledger preserves [case decisions](../cases.csv), with aliases resolved to the original case IDs. Open a single row to see the reason, next test, evidence path, redshift basis, model distance, observed form and catalog flags. In grouped cases use the named component only.
+Use `disposition` and `report_id` for submission status. The independent `stage` records the object assessment. The sole proposed measurement concerns an already detected optical source.
 
 | Stage | Positions | How to proceed |
 |---|---:|---|
-| [Shelved after targeted review](ten/) | 10 | Nine now contribute to observation reports. Reopen discovery review only with new evidence. |
-| Hold | 26 | A specific prerequisite is missing or a validation test failed. |
+| [Shelved after targeted review](ten/) | 10 | All ten remain in research. Reopen only with new evidence. |
+| Hold | 30 | A specific prerequisite is missing or a validation test failed. |
 | Gas only | 7 | There is evidence for emitting material. A distinct physical object or new measurement still needs substantiation. |
 | Known | 4 | Prior identification or highlighting prevents an unqualified discovery claim. |
 | Watch | 3 | Reassess if new observations or improved source separation become available. |

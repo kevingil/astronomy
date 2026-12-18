@@ -1,6 +1,6 @@
 # SPT-CL J0411−4819 · Do A and B show the same galaxy?
 
-[Candidate and original spectra](../../../findings/spt0411-inner/) · [Earlier circular model](../model/) · [Euclid and other identifications](../catalog/) · [Test design](protocol.md)
+[Candidate and original spectra](../../../research/spt0411-inner/) · [Earlier circular model](../model/) · [Euclid and other identifications](../catalog/) · [Test design](protocol.md)
 
 **Partial lensing is plausible. The two brightest points cannot yet be identified as images of the same knot.** Both regions contain gas at z ≈ 0.9219. The independent spectral apertures give a velocity difference of about 8 km/s and a lookback time of 7.61 billion years in Planck18 cosmology. A single extended, irregular system and two nearby galaxies remain viable. Even separate galaxies could each be distorted by this cluster.
 
@@ -22,7 +22,7 @@ We fitted the lens using the earlier oxygen brightness and approximate outer arc
 The flexible fit predicts 87 of **96** bright B samples with adequate coverage. It cannot test the other 137. The median velocity differences where a bright prediction exists are 5 km/s from A to B and 15 km/s from B to A. A model can therefore repeat part of B without repeating its brightest point. The counts include many correlated samples. A geometric image anywhere on A's side need not coincide with peak A.
 
 * [Ray tracing](multiple.csv) counts bright pixels with a lens-equation solution across the gap and weights by their observed flux. The finite root searches can miss solutions near a critical curve. [Geometry](geometry.csv) lists roots for B's center and the faint predictions just outside the fit. None gives a clean, independent third image.
-* [Position checks](anchors.csv) use both the [line maxima](../model/peaks.csv) at pixels (132,97) and (154,120), 6.37″ apart, and the [original apertures](../../../findings/spt0411-inner/skydex/findings/code/muse-spt0411-inner/measure.py) at (132,96) and (153,121), 6.53″ apart. The answer to the geometric question in the table holds for both choices. Under the flexible lens the two line maxima ray trace 0.278″ apart. The separately reconstructed brightness maxima are 0.18″ apart, smaller than the approximate 0.36″ and 0.54″ horizontal point responses at the grid center. These widths are local resolution indicators. A blank denotes a failed response test.
+* [Position checks](anchors.csv) use both the [line maxima](../model/peaks.csv) at pixels (132,97) and (154,120), 6.37″ apart, and the [original apertures](../../../research/spt0411-inner/skydex/findings/code/muse-spt0411-inner/measure.py) at (132,96) and (153,121), 6.53″ apart. The answer to the geometric question in the table holds for both choices. Under the flexible lens the two line maxima ray trace 0.278″ apart. The separately reconstructed brightness maxima are 0.18″ apart, smaller than the approximate 0.36″ and 0.54″ horizontal point responses at the grid center. These widths are local resolution indicators. A blank denotes a failed response test.
 * [Opposite-side predictions](opposite.csv) require integrated training signal above 40 on the target side and prediction above 25 in native summed cube units. At least 60% of the modeled weight must come from source cells with summed training response above 0.32. The table tests altered seeing, grid, smoothing, gap and swapped nights at fixed geometry. Swapping nights does not refit the mass.
 * [Mock maps](controls.csv) show why appearance alone is weak evidence. Under the flexible fit the measured correlation is 0.824 across 60 shared bright cells. A fitted four-clump sky with no repeated image gives a median of 0.855, and a mock lens gives 0.903. Each uses 12 realizations of spatially smoothed noise. The simulations are conditional on fits to this field and cannot supply a false-positive rate.
 
@@ -67,8 +67,8 @@ Run from this directory with Python, NumPy, SciPy, Astropy 8, Matplotlib, Pillow
 python3 verify.py
 python3 report.py /tmp/SPT-J0411-inversion.html
 export INNER="$PWD/../../../xrayhunt_runs/ab/inner"
-python3 ../../../findings/spt0411-inner/skydex/findings/code/muse-spt0411-inner/archive.py "$INNER"
+python3 ../../../research/spt0411-inner/skydex/findings/code/muse-spt0411-inner/archive.py "$INNER"
 sh run.sh
 ```
 
-The [archive manifest](../../../findings/spt0411-inner/skydex/findings/code/muse-spt0411-inner/inputs.csv) contains the ESO identifiers and cutouts. Set PYTHON to a specific interpreter if needed. Intermediate arrays default to xrayhunt_runs/ab/j41-cache under the repository root. Set J41_CACHE to change that location. The optional VIS inspection in data.py requires the [Euclid cutout](../catalog/vis.py). It is unnecessary for replay with the recorded knot positions.
+The [archive manifest](../../../research/spt0411-inner/skydex/findings/code/muse-spt0411-inner/inputs.csv) contains the ESO identifiers and cutouts. Set PYTHON to a specific interpreter if needed. Intermediate arrays default to xrayhunt_runs/ab/j41-cache under the repository root. Set J41_CACHE to change that location. The optional VIS inspection in data.py requires the [Euclid cutout](../catalog/vis.py). It is unnecessary for replay with the recorded knot positions.

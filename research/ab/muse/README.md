@@ -2,7 +2,7 @@
 
 [← Tracks A and B](../) · [Selection protocol](protocol.md) · [Additional tests](followup.md) · [Catalog checks](../catalog/)
 
-We tested 959 signed extrema. A trial is a location and a wavelength, so one galaxy can produce several. The two strongest submission candidates are the [ACT emission knot](../../../findings/act0414-200/) and the [SPT inner pair](../../../findings/spt0411-inner/). Their line evidence and novelty checks support different claims.
+We tested 959 signed extrema. A trial is a location and a wavelength, so one galaxy can produce several. The two strongest submission candidates are the [ACT emission knot](../../../research/act0414-200/) and the [SPT inner pair](../../../research/spt0411-inner/). Their line evidence and novelty checks support different claims.
 
 | Field | Initial + / − | Repeated + / − | Files |
 |---|---:|---:|---|
@@ -28,6 +28,6 @@ The axes are 0.2″ pixels with north up and east left. Line panels use independ
 
 ## Reproduction
 
-Use a scratch copy. The scripts overwrite local tables. Install the packages in the [ACT requirements](../../../findings/act0414-200/skydex/findings/code/muse-act0414-200/requirements.txt). Set `MUSE_CACHE` to a directory with at least 4 GB free per active field. Each field transfers about 5–7 GB. From here run `bash pass.sh ne`, `bash pass.sh core` or `bash pass.sh act`. The signed search order is independent of file arrival. Compare the science-array hashes to the original inputs before interpreting any differences. ESO may regenerate transport metadata. Run `python knots.py` and `python maps.py` after the northeast pass. The two findings have smaller standalone replays.
+Use a scratch copy. The scripts overwrite local tables. Install the packages in the [ACT requirements](../../../research/act0414-200/skydex/findings/code/muse-act0414-200/requirements.txt). Set `MUSE_CACHE` to a directory with at least 4 GB free per active field. Each field transfers about 5–7 GB. From here run `bash pass.sh ne`, `bash pass.sh core` or `bash pass.sh act`. The signed search order is independent of file arrival. Compare the science-array hashes to the original inputs before interpreting any differences. ESO may regenerate transport metadata. Run `python knots.py` and `python maps.py` after the northeast pass. The two findings have smaller standalone replays.
 
 One ACT product is shifted by about 8.3″. The initial search for small offsets failed and extraction stopped at an image boundary. The revised registration uses full-image correlation to initialize large displacements. Pixels without full aperture support are missing, so those measurements cannot satisfy the all-products rule. The single Euclid anchor on this product is unreliable. We use the first product for absolute positions. Each set of continuum images is saved for audit. Spectral channels are matched by wavelength, including small rounding differences at band boundaries. The central-field fit uses the original wavelengths for individual spectra.

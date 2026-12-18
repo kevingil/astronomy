@@ -39,7 +39,7 @@ assert min(float(r["miss"]) for r in read("locations.csv", 20) if r["miss"]) > 0
 sky = read("skydex.csv", 2272)
 assert all("spt0411-inner" not in r["path"] for r in sky)
 cases = read(
-    "../../../findings/spt0411-inner/skydex/findings/code/muse-spt0411-inner/lens_cases.csv",
+    "../../../research/spt0411-inner/skydex/findings/code/muse-spt0411-inner/lens_cases.csv",
     11,
 )
 for kind, table in [

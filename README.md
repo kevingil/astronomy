@@ -4,13 +4,11 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 ## Findings
 
-[All 15 locally queued reports](findings/) cover 28 positions. [See the 12 latest reports and validation results](research/skydex/final.md). None of the queued reports has been submitted.
+[One measurement for review](findings/) · [Decisions on all 15 previous reports](research/assessment/). No new submission has been sent.
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
-| [<img src="findings/act0414-200/skydex/findings/assets/muse-act0414-200/field.webp" width="240" alt="Oxygen emission in the ACT field">](findings/act0414-200/) | **ACT J0414 emission knot** | **Ready for submission.** Two nights support compact gas emission at z ≈ 0.71085. Its host and lensing status are open. | [Read investigation](findings/act0414-200/) |
-| [<img src="findings/spt0411-inner/skydex/findings/assets/muse-spt0411-inner/field.webp" width="240" alt="Two oxygen peaks across the central galaxy">](findings/spt0411-inner/) | **SPT J0411 inner pair** | **Ready for submission.** Two regions share a gas redshift near 0.9219. Their identity remains open. | [Read investigation](findings/spt0411-inner/) |
-| [<img src="findings/j0454-sw/skydex/findings/assets/jwst-j0454-sw/sky.png" width="240" alt="JWST continuum, oxygen map and line profiles at J0454 SW">](findings/j0454-sw/) | **J0454 SW** | **Ready for submission.** Three JWST lines support a candidate emitter at z ≈ 6.333 behind a known quasar. One visit. Host and discovery priority remain open. | [Read investigation](findings/j0454-sw/) |
+| [<img src="findings/spt0411-pair/images/horologium.png" width="240" alt="One catalog outline and two peaks of light">](findings/spt0411-pair/) | **SPT J0411 · One galaxy or two?** | Two galaxies may overlap in one Euclid catalog entry. Their light may have left nearly 900 million years apart. | [Watch the animation](findings/spt0411-pair/) |
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 
 ## Open research
@@ -29,6 +27,7 @@ Start work in `research/`. When a claim is ready to share, put the report and re
 | Skill | When to use it | What it does |
 | --- | --- | --- |
 | [finding-review](skills/finding-review/SKILL.md) | Is this object new? | Coordinates checks of identity, priority, distance and form. Unresolved cases can be shelved. |
+| [demo-recording](skills/demo-recording/SKILL.md) | Making or revising a public video of a finding | Plans the story, credits instruments, explains measurements and checks the finished cut at phone size. |
 | [SkyDex report-astro-discovery](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) | Can we report this observation? | Use the upstream skill. See the separate [50-position review](research/skydex/) for candidate measurements and remaining checks. |
 | [xray-swarm](skills/xray-swarm/SKILL.md) | Starting an X-ray search across many fields | Divides the search into fields, sets selection criteria, and reserves observations for independent checks. Records which candidates passed or failed and why. |
 | [xray-vet](skills/xray-vet/SKILL.md) | Evaluating one X-ray candidate | Checks catalogs and prior reports, tests for detector artifacts, and assesses the evidence for variability, pulsations, and possible counterparts. |

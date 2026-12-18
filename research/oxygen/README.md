@@ -2,7 +2,7 @@
 
 [Protocol](protocol.md) · [Trials](trials.csv) · [Repeat scores](results.csv) · [Native profiles](profiles.csv)
 
-The strongest isolated three-group recovery is **central trial 3**, the previously investigated [inner feature](../../findings/spt0411-inner/). The fitted [O II] separation of 5.49 Å agrees approximately with the predicted 5.36 Å. This is a useful recovery control. Its identity as a separate galaxy remains open. **No additional isolated galaxy is established.**
+The strongest isolated three-group recovery is **central trial 3**, the previously investigated [inner feature](../../research/spt0411-inner/). The fitted [O II] separation of 5.49 Å agrees approximately with the predicted 5.36 Å. This is a useful recovery control. Its identity as a separate galaxy remains open. **No additional isolated galaxy is established.**
 
 | Field | Positive tests | Positive repeats | Negative tests | Negative repeats |
 |---|---:|---:|---:|---:|

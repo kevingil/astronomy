@@ -1,25 +1,25 @@
-# SkyDex observation reports · 17 December 2026 UTC
+# Archived SkyDex checks · 17 December 2026 UTC
 
-**12 packages passed local review. None was submitted.** They cover 24 positions and 23 findings. The [local queue](../../findings/queue.csv) now contains 15 reports covering 28 of the 54 positions. The original three reports retain their original SHA-256 hashes. The other 26 positions remain in research, with 21 holds and five declined claims.
+**Superseded.** The 12 draft packages passed the earlier technical checks and were retired without submission. See [current decisions](../assessment/) and the [live queue](../../findings/queue.csv).
 
 A pass means the bounded observation has supporting measurements, the numerical checks and package validation passed, and the duplicate review found no conflicting report. Discovery priority, physical identity and distance remain separate [object assessments](../review/ledger.csv). All ten previously shelved discovery cases remain shelved.
 
 ## Decisions
 
-| Queued report | Positions | What the check established |
+| Retired draft | Positions | What the earlier check established |
 |---|---:|---|
-| [ACT J0414](../../findings/act-wide/skydex/findings/act-wide.md) | 2 | The doublet separation at 192 favors oxygen on both nights. Trial 4 survives a second subtraction and lies 8.07″ from ACT 200. Its weaker companion is sensitive to subtraction. |
-| [SPT gas](../../findings/spt-gas/skydex/findings/spt-gas.md) | 3 | Resolved fits favor the fainter optical peak at 242. The nearest SPT-GMOS entries are 14.02″, 6.83″ and 4.45″ from 226, 242 and 84. Euclid and GALEX precedents are credited. |
-| [SPT single lines](../../findings/spt-lines/skydex/findings/spt-lines.md) | 3 | Trial 225 is an alias of 379. Peaks 318 and 186 exceed all 1,502 control apertures in each split. Neither has a qualifying companion. |
-| [SPT arc](../../findings/spt-arc/skydex/findings/spt-arc.md) | 1 | The carbon peak is offset from the brightest light. Euclid inspectors previously marked the region. The nearby SPT-GMOS spectrum has a different redshift. |
-| [SPT plume](../../findings/spt-plume/skydex/findings/spt-plume.md) | 2 | One structure. The two oxygen profiles fall by 178 and 212 km/s. Masked hydrogen and oxygen remain strongest along the selected direction. |
-| [J0148 peak 8](../../findings/j0148-offset/skydex/findings/j0148-offset.md) | 1 | The original and adjusted apertures give 2.24 and 4.88. The adjustment is exploratory. No second galaxy claim. |
-| [J0224 west](../../findings/j0224-gas/skydex/findings/j0224-gas.md) | 1 | Two programs agree within 0.01″ in western offset. Neither the grism split nor the carbon search gives a further confirmation. The source-level ASPIRE comparison is incomplete. |
-| [Carousel](../../findings/carousel-gas/skydex/findings/carousel-gas.md) | 1 | Four main oxygen fits give a mean redshift of 0.495621. Both older hydrogen tests failed. The known arc is at a different redshift. |
-| [ESO 399-20](../../findings/eso399-gas/skydex/findings/eso399-gas.md) | 1 | Mean velocities from five nights agree within 1 km/s. The disk can explain both. Prior resolved-map coverage remains uncertain. |
-| [Registered MUSE lines](../../findings/registered-lines/skydex/findings/registered-lines.md) | 4 | Five features repeat after field alignment. E0525 B failed and appears only in the controls. J0148 at 7382.5 Å is 9.6″ from peak 8. |
-| [Chandra pilot](../../findings/chandra-pilot/skydex/findings/chandra-pilot.md) | 2 | Replaying the two contributing fields recovered peak 6 of 27 and peak 14 of 32. The latter is about 356″ from peak 8 in [PR 1825](https://github.com/macrogrants/skydex/pull/1825). |
-| [Chandra survey](../../findings/chandra-survey/skydex/findings/chandra-survey.md) | 3 | F02 retains 76 counts in the archived processing table. F15 changed by −1 and +2 in ObsIDs 28303 and 28672. Individual causes are unresolved. The second F13 concentration contributes no events inside the nominal background ring within 2″ of its center. |
+| [ACT J0414](../../research/act-wide/skydex/findings/act-wide.md) | 2 | The doublet separation at 192 favors oxygen on both nights. Trial 4 survives a second subtraction and lies 8.07″ from ACT 200. Its weaker companion is sensitive to subtraction. |
+| [SPT gas](../../research/spt-gas/skydex/findings/spt-gas.md) | 3 | Resolved fits favor the fainter optical peak at 242. The nearest SPT-GMOS entries are 14.02″, 6.83″ and 4.45″ from 226, 242 and 84. Euclid and GALEX precedents are credited. |
+| [SPT single lines](../../research/spt-lines/skydex/findings/spt-lines.md) | 3 | Trial 225 is an alias of 379. Peaks 318 and 186 exceed all 1,502 control apertures in each split. Neither has a qualifying companion. |
+| [SPT arc](../../research/spt-arc/skydex/findings/spt-arc.md) | 1 | The carbon peak is offset from the brightest light. Euclid inspectors previously marked the region. The nearby SPT-GMOS spectrum has a different redshift. |
+| [SPT plume](../../research/spt-plume/skydex/findings/spt-plume.md) | 2 | One structure. The two oxygen profiles fall by 178 and 212 km/s. Masked hydrogen and oxygen remain strongest along the selected direction. |
+| [J0148 peak 8](../../research/j0148-offset/skydex/findings/j0148-offset.md) | 1 | The original and adjusted apertures give 2.24 and 4.88. The adjustment is exploratory. No second galaxy claim. |
+| [J0224 west](../../research/j0224-gas/skydex/findings/j0224-gas.md) | 1 | Two programs agree within 0.01″ in western offset. Neither the grism split nor the carbon search gives a further confirmation. The source-level ASPIRE comparison is incomplete. |
+| [Carousel](../../research/carousel-gas/skydex/findings/carousel-gas.md) | 1 | Four main oxygen fits give a mean redshift of 0.495621. Both older hydrogen tests failed. The known arc is at a different redshift. |
+| [ESO 399-20](../../research/eso399-gas/skydex/findings/eso399-gas.md) | 1 | Mean velocities from five nights agree within 1 km/s. The disk can explain both. Prior resolved-map coverage remains uncertain. |
+| [Registered MUSE lines](../../research/registered-lines/skydex/findings/registered-lines.md) | 4 | Five features repeat after field alignment. E0525 B failed and appears only in the controls. J0148 at 7382.5 Å is 9.6″ from peak 8. |
+| [Chandra pilot](../../research/chandra-pilot/skydex/findings/chandra-pilot.md) | 2 | Replaying the two contributing fields recovered peak 6 of 27 and peak 14 of 32. The latter is about 356″ from peak 8 in [PR 1825](https://github.com/macrogrants/skydex/pull/1825). |
+| [Chandra survey](../../research/chandra-survey/skydex/findings/chandra-survey.md) | 3 | F02 retains 76 counts in the archived processing table. F15 changed by −1 and +2 in ObsIDs 28303 and 28672. Individual causes are unresolved. The second F13 concentration contributes no events inside the nominal background ring within 2″ of its center. |
 
 ## Validation record
 

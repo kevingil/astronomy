@@ -1,10 +1,10 @@
 # SPT J0411 · submission decision
 
-[Candidate dossier](../../../findings/spt0411-inner/) · [SkyDex text](../../../findings/spt0411-inner/skydex/findings/muse-spt0411-inner.md) · [Earlier reconstructions](../inversion/) · [Prior identifications](../catalog/)
+[Candidate dossier](../../../research/spt0411-inner/) · [SkyDex text](../../../research/spt0411-inner/skydex/findings/muse-spt0411-inner.md) · [Earlier reconstructions](../inversion/) · [Prior identifications](../catalog/)
 
-**Ready for review as a paired gas redshift and candidate association. Hold the counterimage claim.** Four nights give [O II] and supporting Hβ at z ≈ 0.9219 in two regions 6.53″ apart. A lies in foreground glare. B is near a previously flagged spiral. The light left the gas about 7.61 billion years ago. The measurements do not establish the identity of the stars producing the light near B, the number of galaxies, their intrinsic shape or a new multiply imaged source plane.
+**Research only. See the [current decision](../../assessment/).** Four nights give [O II] and supporting Hβ at z ≈ 0.9219 in two regions 6.53″ apart. A lies in foreground glare. B is near a previously flagged spiral. The light left the gas about 7.61 billion years ago. The measurements do not establish the identity of the stars producing the light near B, the number of galaxies, their intrinsic shape or a new multiply imaged source plane.
 
-![Three MUSE maps at the same scale showing the cluster, outer absorption arc and inner oxygen](../../../findings/spt0411-inner/images/two-redshifts.png)
+![Three MUSE maps at the same scale showing the cluster, outer absorption arc and inner oxygen](../../../research/spt0411-inner/images/two-redshifts.png)
 
 Each panel covers 20″. North is up. The cross marks the foreground center. The middle panel shows the absorbed light near the Mg II doublet, averaged over four nights and smoothed by 0.18″ for display. The third shows continuum-subtracted oxygen, excluding the redshifted outer arc in wavelength. These are different transitions from two redshifts. The outer arc redshift was published by [Euclid DR1](https://arxiv.org/pdf/2611.15891#page=4).
 
@@ -41,7 +41,7 @@ Training uses 21–22 October 2025 and scoring uses 24–25 October. The line ce
 
 ## Reproduction
 
-Use the [candidate environment](../../../findings/spt0411-inner/skydex/findings/code/muse-spt0411-inner/requirements.txt) with Python 3.12. Run from this directory. The standalone candidate includes its own spectrum and fixed-model checks. The full analysis below also needs the Astro repository.
+Use the [candidate environment](../../../research/spt0411-inner/skydex/findings/code/muse-spt0411-inner/requirements.txt) with Python 3.12. Run from this directory. The standalone candidate includes its own spectrum and fixed-model checks. The full analysis below also needs the Astro repository.
 
 ```sh
 python3 verify.py

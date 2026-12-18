@@ -13,7 +13,11 @@ Work only on the supplied positions. One coordinator owns the cohort, service lo
 - **Can this observation go to SkyDex?** Use the official [report-astro-discovery skill](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) directly. Fetch its current version and template through the GitHub connector or repository tools. Do not vendor a second copy. If unavailable, report that gap and identify any dated guidance used. A narrower finding can survive a failed discovery claim.
 - **Both questions?** Give two decisions. After a novelty-only review, flag promising measurements and offer the separate SkyDex review. When already requested, perform it in the same pass. Include shelved and cataloged positions. Do not reopen the discovery search or infer a submission decision from the discovery stage.
 
-For SkyDex pass the position, aliases, actual measured result, controls, contrary evidence, known sources and open checks. Group repeated detections before distributing work. Track a separate [claim assessment](../../research/skydex/) per position. For this repository use `python research/skydex/check.py --report spt-gas` to get one compact group. The discovery lease commands below handle the novelty queue only. Keep publication and external contact subject to explicit authorization.
+For SkyDex pass the position, aliases, actual measured result, controls, contrary evidence, known sources and open checks. Group repeated detections before distributing work. Track a separate [claim assessment](../../research/skydex/) per position. For this repository use `python research/skydex/check.py --report spt0411-euclid-pair` to get one compact group. The discovery lease commands below handle the novelty queue only. Keep publication and external contact subject to explicit authorization.
+
+## Before moving research into findings
+
+Record what changes for another observer, which competing explanation was tested, and what remains uncertain. Keep a comparative measurement, useful bound or testable identification distinct from the detection itself. Repeating an extraction or passing the package checker alone does not establish scientific value. Require a reproducible path from observations to the primary measurement and label reused exposures. Group homogeneous detections from one search and track every held position in research. When replacing a queue, preserve the draft provenance and update the ledger and links. See the [worked example](../../research/assessment/).
 
 ## Start small
 

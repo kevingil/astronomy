@@ -18,7 +18,7 @@
 
 Use this folder to pick up an unfinished investigation. Start with the observation IDs, check what has already failed, and look for evidence that could change the decision. The register includes grouped searches, comparison samples, known sources and rejected interpretations. Its row count is not a count of discoveries.
 
-[Tracks A and B](ab/) cover ALMA, Webb and MUSE. Two candidate reports are in the [findings index](../findings/). The register retains controls, gas features and ambiguous identifications from the same searches.
+[Tracks A and B](ab/) cover ALMA, Webb and MUSE. The [assessment](assessment/) explains why the earlier reports are retired. The register retains controls, gas features and ambiguous identifications from the same searches.
 
 ## Expanded search for distinct galaxies
 

@@ -1,0 +1,29 @@
+obs_collection,dataproduct_type,instrument_name,n
+euclid_DpdMerBksMosaic,image,DECam,4
+euclid_DpdMerBksMosaic,image,NISP,3
+euclid_DpdMerBksMosaic,image,VIS,1
+euclid_DpdNirCalibratedFrame,image,NISP,12
+euclid_DpdVisCalibratedQuadFrame,image,VIS,7
+euclid_dr1_deep_DpdMerBksMosaic,image,DECam,4
+euclid_dr1_deep_DpdMerBksMosaic,image,NISP,3
+euclid_dr1_deep_DpdMerBksMosaic,image,VIS,1
+euclid_dr1_DpdNirStackedFrame,image,NISP,38
+euclid_dr1_DpdVisStackedFrame,image,VIS,12
+euclid_dr1_wide_DpdMerBksMosaic,image,DECam,44
+euclid_dr1_wide_DpdMerBksMosaic,image,NISP,33
+euclid_dr1_wide_DpdMerBksMosaic,image,VIS,11
+iras_iris,image,IRAS,16
+iras_issa,image,IRAS,4
+neowiser,image,WISE,1191
+spherex_dr1,image,SPHEREx,306
+spherex_dr1_cube,cube,SPHEREx,1
+spherex_qr3,image,SPHEREx,123
+spitzer_cosmic_dawn,image,IRAC,2
+twomass_allsky,image,2MASS Survey Camera,3
+twomass_full,image,2MASS Survey Camera,3
+twomass_sixdeg,image,2MASS Survey Camera,12
+wise_2bandcryo,image,WISE,58
+wise_allsky,image,WISE,283
+wise_allwise,image,WISE,4
+wise_prelim,image,WISE,160
+wise_prelim_2bandcryo,image,WISE,58

@@ -1,0 +1,5 @@
+query,rows,types,collections
+mast-local.json,21,image,GALEX HLSP TESS
+mast-cone.json,31,image timeseries,GALEX HLSP TESS
+mast-ROMAN.json,0,,
+mast-HST.json,0,,
