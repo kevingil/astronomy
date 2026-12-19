@@ -10,7 +10,14 @@ moving: false
 discoverer: Kevin (@kevingil)
 discovered_date: '2026-12-17'
 coords: {ra_deg: 62.8031858022, dec_deg: -48.3167906344}
-identifiers: ["Euclid Q1 VIS 003607-00-1 3-6.E NUMBER 3648", "Euclid Q1 VIS 003607-00-1 3-6.E NUMBER 3647", "Euclid DR1 deep MER object -628033555483169418"]
+identifiers:
+  - "Euclid DR1 J041112.805-481900.99"
+  - "Euclid DR1 J041112.804-481900.98"
+  - "Euclid DR1 deep MER object -628033555483169418"
+  - "Euclid Q1 VIS 003607-00-1 3-6.E NUMBER 3648"
+  - "Euclid Q1 VIS 003607-00-1 3-6.E NUMBER 3647"
+  - "J041112.76-481900.4"
+  - "J041112.81-481901.0"
 viewer: figure
 images:
   cutout: findings/assets/spt0411-euclid-pair/cutout.webp
@@ -20,9 +27,10 @@ images:
   figure: findings/assets/spt0411-euclid-pair/comparison.webp
   figure_caption: "Upper panels show the oxygen map and gas fits. Ratios below one favor 3648. Below, 3647 consistently gives z ≈ 0.4240 while the stellar result for 3648 depends on the template."
 summary_rows:
-  - {label: "Optical separation", value: "0.777″"}
-  - {label: "Gas near fainter peak", value: "z ≈ 0.32046", dim: "All 20 maps favor 3648"}
-  - {label: "Brighter peak starlight", value: "z ≈ 0.4240", dim: "Two absorption templates"}
+  - {label: "Merged Euclid ID", value: "Euclid DR1 J041112.805-481900.99", dim: "Deep MER segment 101284308016352"}
+  - {label: "Optical separation", value: "0.777″", dim: "PA 323.6° (NW / SE)"}
+  - {label: "NW peak gas (3648)", value: "z ≈ 0.32046", dim: "J041112.76-481900.4 · all 20 maps"}
+  - {label: "SE peak starlight (3647)", value: "z ≈ 0.4240", dim: "J041112.81-481901.0 · two templates"}
   - {label: "Estimated lookback gap", value: "0.89 Gyr", dim: "Planck18, if associated"}
 reproduce:
   command: "python3 findings/code/spt0411-euclid-pair/verify.py && python3 findings/code/spt0411-euclid-pair/controls.py && python3 findings/code/spt0411-euclid-pair/stellar.py"
@@ -72,7 +80,7 @@ A patch of sky that Euclid groups into one catalog entry may contain two galaxie
 
 ## Introduction
 
-The [Euclid Q1 visible-light catalog](https://eas.esac.esa.int/sas-dd/data?TAPCLIENT=ASTROQUERY&RELEASE=q1&FILE_NAME=EUC_VIS_SWL-CAT-003607-00-1-0000000__20241016T234235.448549Z.fits&RETRIEVAL_TYPE=FILE) already separates peaks 3648 and 3647 by 0.777″ on detector 3-6.E of frame 3607-00-1. Yet all 13 Q1 and DR1 merged-catalog maps checked here assign both positions the same label within each map, including segment 101284308016352 in the deep survey. Can the light be separated by redshift?
+The [Euclid Q1 visible-light catalog](https://eas.esac.esa.int/sas-dd/data?TAPCLIENT=ASTROQUERY&RELEASE=q1&FILE_NAME=EUC_VIS_SWL-CAT-003607-00-1-0000000__20241016T234235.448549Z.fits&RETRIEVAL_TYPE=FILE) already separates northwest peak 3648 (`J041112.76-481900.4`) and southeast peak 3647 (`J041112.81-481901.0`) by 0.777″ (PA 323.6°) on detector 3-6.E of frame 3607-00-1. Yet all 13 Q1 and DR1 merged-catalog maps checked here assign both positions the same label within each map, including deep-survey entry `Euclid DR1 J041112.805-481900.99` (segment 101284308016352; wide-survey `Euclid DR1 J041112.804-481900.98`). Can the light be separated by redshift?
 
 ## Methods
 

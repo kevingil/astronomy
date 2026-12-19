@@ -44,11 +44,11 @@ We compared five features of the gas light in each of four observations. All 20 
 
 The interpretation remains a **candidate superposition**. Light from the brighter spot leaks into the fainter one. One stellar template supports the lower redshift for the faint spot and the other usually picks up the higher redshift. A separate spectrum of the faint starlight could settle the question. We found no earlier report assigning both redshifts in the sources checked, and cannot claim to be first.
 
-[Review the PR text](PR.md) · [Review the evidence for prior work](../../research/assessment/spt0411-pair/) · [Read the proposed SkyDex report](skydex/findings/spt0411-euclid-pair.md) · [Reproduce the measurements](skydex/findings/code/spt0411-euclid-pair/)
+[SkyDex report](https://skydex.org/spt0411-euclid-pair) · [Merged submission #2166](https://github.com/macrogrants/skydex/pull/2166) · [PR notes](PR.md) · [Review the evidence for prior work](../../research/assessment/spt0411-pair/) · [Read the local SkyDex report](skydex/findings/spt0411-euclid-pair.md) · [Reproduce the measurements](skydex/findings/code/spt0411-euclid-pair/)
 
 ![Oxygen map, 20 position comparisons and redshift estimates from gas and stellar templates](skydex/findings/assets/spt0411-euclid-pair/comparison.webp)
 
-The Euclid Q1 catalog positions are 0.777″ apart. The earlier stellar extraction uses fitted positions separated by 0.804″ for research peaks 242 and 236. Both analyses use the same MUSE observations.
+The Euclid Q1 catalog positions are 0.777″ apart (PA 323.6°): northwest component `Euclid DR1 J041112.805-481900.99 NW` (`J041112.76-481900.4`, VIS 3648) and southeast component `SE` (`J041112.81-481901.0`, VIS 3647). The earlier stellar extraction uses fitted positions separated by 0.804″ for research peaks 242 and 236. Both analyses use the same MUSE observations.
 
 ## Video credits
 
@@ -73,4 +73,4 @@ The wider Euclid crop uses bytes 65040960–154800959 inclusive of the H mosaic 
 
 The [final 14 seconds](video/line-of-sight.mp4) show the proposed alignment. The model starts with the galaxies lined up, then the camera swings to the side. The galaxies stay fixed in the model. Both galaxies use the same soft white and pale blue palette. The illustration does not establish their true colors, shapes or sizes. The spacing and surrounding galaxies are illustrative.
 
-The videos, still and GIF belong to this investigation only. The separate SkyDex package is prepared for review and has not been submitted.
+The videos, still and GIF belong to this investigation only. The separate SkyDex report was merged in [PR #2166](https://github.com/macrogrants/skydex/pull/2166) and is live at [skydex.org/spt0411-euclid-pair](https://skydex.org/spt0411-euclid-pair).
