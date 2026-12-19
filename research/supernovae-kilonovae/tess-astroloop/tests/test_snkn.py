@@ -1,0 +1,249 @@
+"""Comprehensive verification suite for snkn Looped Spatiotemporal Differential Transformers.
+
+Tests:
+  1. ContinuousRoPE1D & SpatialRoPE2D relative invariance
+  2. DifferentialAttention + QK-Norm + Sandwich RMSNorm + OuroExitGate shapes & numerical stability
+  3. AstroLoop1D & AstroLoopCube forward/backward with randomized loop depths & Truncated BPTT
+  4. Strict sign-equivariance (sign=+1 vs sign=-1) of 16-ch and spatiotemporal cube feature extractors
+  5. End-to-end synthetic TESS training + counterfactual detection of nuclear & off-nuclear kilonovae
+     under camera thermal-focus ripples (confirming common-mode cancellation + transient recovery!)
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+import torch
+from torch.utils.data import DataLoader
+
+from snkn.config import (
+    AstroLoop1DConfig,
+    AstroLoopCubeConfig,
+    CubeFeatureConfig,
+    SequenceFeatureConfig,
+    TrainConfig,
+)
+from snkn.data.cube import CutoutCube
+from snkn.data.dataset import ShardedCubeDataset, ShardedSequenceDataset
+from snkn.data.features import extract_full_sector_sequence, extract_spatiotemporal_cube
+from snkn.detect import AstroLoop1DDetector, AstroLoopCubeDetector
+from snkn.models import AstroLoop1D, AstroLoopCube, ContinuousRoPE1D, SpatialRoPE2D
+from snkn.physics import generate_kn_flux_curve, inject_stationary_transient, make_tess_epsf
+from snkn.train import ouro_looped_loss, train_loop_model
+
+
+def _make_synthetic_tess_cube(
+    seed: int = 0,
+    n_frames: int = 600,
+    thermal_amp: float = 0.04,
+    add_kn_mag: float | None = None,
+    kn_offset_px: tuple[float, float] = (0.0, 0.0),
+) -> CutoutCube:
+    """Create a realistic synthetic 17x17 TESS cube with host galaxy, comparison stars, thermal ripple, and downlink gap."""
+    rng = np.random.default_rng(seed)
+    H, W = 17, 17
+    tx, ty = 8.0, 8.0
+
+    # Two TESS orbits separated by a 1.4-day downlink gap
+    t1 = np.linspace(1500.0, 1512.8, n_frames // 2)
+    t2 = np.linspace(1514.2, 1527.0, n_frames - n_frames // 2)
+    t = np.concatenate([t1, t2])
+    T = len(t)
+
+    # Static scene: central galaxy + 4 bright comparison stars in outer ring
+    static = np.full((H, W), 120.0, dtype=np.float32)
+    static += 2500.0 * make_tess_epsf((H, W), tx, ty, sigma=0.9)
+    comp_positions = [(2.5, 3.0, 6000.0), (14.0, 3.5, 5000.0), (3.0, 14.0, 4500.0), (13.5, 13.5, 5500.0)]
+    for sx, sy, amp in comp_positions:
+        static += amp * make_tess_epsf((H, W), sx, sy, sigma=0.85)
+
+    # Shared camera thermal-focus breathing ripple (co-varies across host & all comparison stars!)
+    t_rel = t - t[0]
+    ripple = thermal_amp * (
+        np.sin(2.0 * np.pi * t_rel / 9.5 + rng.uniform(0, 6.28))
+        + 0.7 * np.exp(-np.minimum(np.abs(t_rel), np.abs(t_rel - 14.2)) / 1.8)
+    )
+    sky = 80.0 * np.exp(-t_rel / 6.0) + 15.0 * np.sin(2.0 * np.pi * t_rel / 13.5)
+
+    flux = static[None, :, :] * (1.0 + ripple[:, None, None]) + sky[:, None, None]
+    noise_std = np.sqrt(np.maximum(flux, 10.0) / 1400.0 + 4.0)
+    flux = (flux + rng.normal(0.0, 1.0, size=flux.shape) * noise_std).astype(np.float32)
+    flux_err = noise_std.astype(np.float32)
+
+    if add_kn_mag is not None:
+        lc_kn, _ = generate_kn_flux_curve(t, t0=1506.0, peak_mag=add_kn_mag, variant="gw170817", rng=rng)
+        flux = inject_stationary_transient(
+            flux, t, lc_kn, cx=tx + kn_offset_px[0], cy=ty + kn_offset_px[1], psf_sigma=0.85, rng=rng
+        )
+
+    return CutoutCube(
+        cube_id=f"SYN_{seed}",
+        time=t,
+        flux=flux,
+        flux_err=flux_err,
+        quality=np.zeros(T, dtype=np.int32),
+        target_xy=(tx, ty),
+        ra=120.0,
+        dec=-45.0,
+        sector=35,
+        camera=2,
+        ccd=3,
+        cadence_sec=1800.0,
+    )
+
+
+def test_continuous_and_spatial_rope_invariance():
+    rope1d = ContinuousRoPE1D(dim=16)
+    q = torch.randn(2, 4, 32, 16)
+    k = torch.randn(2, 4, 32, 16)
+    t = torch.linspace(0.0, 27.0, 32).unsqueeze(0).expand(2, -1)
+    t_shifted = t + 1234.5
+
+    c1, s1 = rope1d.compute_cos_sin(t)
+    c2, s2 = rope1d.compute_cos_sin(t_shifted)
+    dot1 = (rope1d(q, c1, s1) * rope1d(k, c1, s1)).sum(dim=-1)
+    dot2 = (rope1d(q, c2, s2) * rope1d(k, c2, s2)).sum(dim=-1)
+    # Dot product of q(t_i) . k(t_i) must be strictly shift-invariant!
+    assert torch.allclose(dot1, dot2, atol=1e-4)
+
+    rope2d = SpatialRoPE2D(dim=16)
+    coords = torch.randn(2, 25, 2)
+    coords_shifted = coords + torch.tensor([[[3.2, -1.7]]])
+    q2 = torch.randn(2, 4, 25, 16)
+    k2 = torch.randn(2, 4, 25, 16)
+    cs1 = rope2d.compute_cos_sin(coords)
+    cs2 = rope2d.compute_cos_sin(coords_shifted)
+    d1 = torch.einsum("bhid,bhjd->bhij", rope2d(q2, *cs1), rope2d(k2, *cs1))
+    d2 = torch.einsum("bhid,bhjd->bhij", rope2d(q2, *cs2), rope2d(k2, *cs2))
+    assert torch.allclose(d1, d2, atol=1e-4)
+
+
+def test_feature_extractors_strict_sign_equivariance():
+    cube = _make_synthetic_tess_cube(seed=7)
+    # Test BOTH v5.1 (18-ch / 6-feat) and backward-compatible v5.0 (16-ch / 4-feat)!
+    for n_ch in (16, 18):
+        s_cfg = SequenceFeatureConfig(n_time_bins=128, n_channels=n_ch)
+        fp = extract_full_sector_sequence(cube, cfg=s_cfg, sign=+1)
+        fm = extract_full_sector_sequence(cube, cfg=s_cfg, sign=-1)
+        assert fp is not None and fm is not None
+        assert fp["x"].shape == (128, n_ch)
+        # Signed channels 0..14 must strictly negate; unsigned channels 15.. must stay strictly invariant!
+        assert np.allclose(fp["x"][:, :15], -fm["x"][:, :15], atol=1e-4)
+        assert np.allclose(fp["x"][:, 15:], fm["x"][:, 15:], atol=1e-5)
+        assert np.allclose(fp["mask"], fm["mask"])
+
+    for n_feat in (4, 6):
+        c_cfg = CubeFeatureConfig(n_time_bins=64, core_size=9, n_outer_tokens=8, token_features=n_feat)
+        cp = extract_spatiotemporal_cube(cube, cfg=c_cfg, sign=+1)
+        cm = extract_spatiotemporal_cube(cube, cfg=c_cfg, sign=-1)
+        assert cp is not None and cm is not None
+        assert cp["tokens"].shape == (64, 89, n_feat)
+        assert np.allclose(cp["tokens"][:, :, 0], -cm["tokens"][:, :, 0], atol=1e-4)
+        assert np.allclose(cp["tokens"][:, :, 1:], cm["tokens"][:, :, 1:], atol=1e-5)
+
+
+def test_astroloop_1d_and_cube_forward_backward_t_bptt():
+    # 1. AstroLoop1D (v5.1 18-ch) with loops > t_bptt (exercises Truncated BPTT + Ouro multi-step loss)
+    cfg1d = AstroLoop1DConfig(n_channels=18, d_model=64, n_heads=4, n_prelude=1, n_core=1, n_coda=1, default_loops=4, t_bptt=2)
+    m1d = AstroLoop1D(cfg1d)
+    B, L, C = 4, 64, 18
+    x_in = torch.randn(B, L, C)
+    times = torch.linspace(0, 27, L).unsqueeze(0).expand(B, -1)
+    valid = torch.ones(B, L)
+    pm = torch.zeros(B, L)
+    pm[:, 20:32] = 1.0
+    target = torch.randn(B, L, 5)
+
+    out = m1d(x_in, times, valid, pm, n_loops=5, return_all_steps=True)
+    assert len(out.mu_steps) == 2  # Only last t_bptt=2 steps decoded under truncated BPTT in train mode
+    assert out.mu.shape == (B, L, 5)
+    assert torch.allclose(out.exit_probs.sum(dim=1), torch.ones(B), atol=1e-5)
+    loss, metrics = ouro_looped_loss(out.mu_steps, out.log_sigma_steps, out.exit_probs, target, pm)
+    loss.backward()
+    assert np.isfinite(metrics["loss"])
+    assert any(p.grad is not None and torch.isfinite(p.grad).all() for p in m1d.parameters())
+
+    # 2. AstroLoopCube (v5.1 6-feat)
+    cfg_c = AstroLoopCubeConfig(token_features=6, d_model=64, n_heads=4, n_prelude=1, n_core=1, n_coda=1, default_loops=3, t_bptt=3)
+    mc = AstroLoopCube(cfg_c)
+    B, L, S = 2, 32, 89
+    tok = torch.randn(B, L, S, 6)
+    t_c = torch.linspace(0, 27, L).unsqueeze(0).expand(B, -1)
+    coords = torch.randn(B, S, 2)
+    is_out = torch.zeros(B, S, dtype=torch.bool)
+    is_out[:, 81:] = True
+    val_c = torch.ones(B, L)
+    pm_c = torch.zeros(B, L, S)
+    pm_c[:, 10:16, :9] = 1.0
+    tgt_c = torch.randn(B, L, S)
+
+    out_c = mc(tok, t_c, coords, is_out, val_c, pm_c, n_loops=3, return_all_steps=True)
+    assert out_c.mu.shape == (B, L, S)
+    assert len(out_c.mu_steps) == 3
+    loss_c, metrics_c = ouro_looped_loss(out_c.mu_steps, out_c.log_sigma_steps, out_c.exit_probs, tgt_c, pm_c)
+    loss_c.backward()
+    assert np.isfinite(metrics_c["loss"])
+
+
+def test_end_to_end_train_and_thermal_ripple_kilonova_recovery():
+    """Verify AstroLoop1D learns to cancel thermal-focus ripples from comparison stars and recover a KN."""
+    s_cfg = SequenceFeatureConfig(n_time_bins=96)
+    xs, ts, ms = [], [], []
+    for i in range(48):
+        c = _make_synthetic_tess_cube(seed=100 + i, n_frames=400, thermal_amp=0.05)
+        f = extract_full_sector_sequence(c, cfg=s_cfg, sign=1)
+        assert f is not None
+        xs.append(f["x"])
+        ts.append(f["times"])
+        ms.append(f["mask"])
+
+    tcfg = TrainConfig(epochs=16, batch_size=16, lr=2.5e-3, use_bf16=False, loop_min=2, loop_max=3)
+    ds = ShardedSequenceDataset.from_arrays(np.stack(xs), np.stack(ts), np.stack(ms), train_cfg=tcfg, seq_cfg=s_cfg)
+    loader = DataLoader(ds, batch_size=16, shuffle=True)
+
+    mcfg = AstroLoop1DConfig(d_model=64, n_heads=4, n_prelude=1, n_core=1, n_coda=1, default_loops=3, t_bptt=3)
+    model = AstroLoop1D(mcfg)
+    summary = train_loop_model(model, loader, None, tcfg, device_str="cpu")
+    assert summary["history"][-1]["train"]["nll_last"] < summary["history"][0]["train"]["nll_last"]
+
+    det = AstroLoop1DDetector(model, seq_cfg=s_cfg, fast_loops=2, deep_loops=4, n_blocks=6)
+    quiet_cube = _make_synthetic_tess_cube(seed=999, n_frames=400, thermal_amp=0.05, add_kn_mag=None)
+    kn_cube = _make_synthetic_tess_cube(seed=999, n_frames=400, thermal_amp=0.05, add_kn_mag=14.5)
+
+    ev_q = det.detect(quiet_cube, sign=1)
+    ev_kn = det.detect(kn_cube, sign=1)
+    sc_q = ev_q[0].score if ev_q else 0.0
+    sc_kn = ev_kn[0].score if ev_kn else 0.0
+    assert sc_kn > sc_q + 2.0, f"Expected KN score ({sc_kn:.2f}) >> quiet thermal ripple score ({sc_q:.2f})"
+
+
+def test_end_to_end_astroloop_cube_off_nuclear_detection():
+    """Verify AstroLoopCube detects an off-nuclear kilonova at ~55 arcsec (2.6 px from host center)."""
+    c_cfg = CubeFeatureConfig(n_time_bins=48, core_size=9, n_outer_tokens=8)
+    toks, ts, cs_arr, outs, ms = [], [], [], [], []
+    for i in range(16):
+        c = _make_synthetic_tess_cube(seed=200 + i, n_frames=300, thermal_amp=0.04)
+        f = extract_spatiotemporal_cube(c, cfg=c_cfg, sign=1)
+        assert f is not None
+        toks.append(f["tokens"])
+        ts.append(f["times"])
+        cs_arr.append(f["coords"])
+        outs.append(f["is_outer"])
+        ms.append(f["mask"])
+
+    tcfg = TrainConfig(epochs=4, batch_size=8, lr=2e-3, use_bf16=False, loop_min=2, loop_max=2)
+    ds = ShardedCubeDataset.from_arrays(
+        np.stack(toks), np.stack(ts), np.stack(cs_arr), np.stack(outs), np.stack(ms), core_size=9, train_cfg=tcfg
+    )
+    loader = DataLoader(ds, batch_size=8, shuffle=True)
+
+    mcfg = AstroLoopCubeConfig(d_model=64, n_heads=4, n_prelude=1, n_core=1, n_coda=1, default_loops=2, t_bptt=2)
+    model = AstroLoopCube(mcfg)
+    train_loop_model(model, loader, None, tcfg, device_str="cpu")
+
+    det = AstroLoopCubeDetector(model, cube_cfg=c_cfg, fast_loops=2, deep_loops=3, n_time_blocks=4)
+    off_kn = _make_synthetic_tess_cube(seed=888, n_frames=300, thermal_amp=0.04, add_kn_mag=14.5, kn_offset_px=(2.5, -1.0))
+    evs = det.detect(off_kn, sign=1)
+    assert len(evs) >= 1
+    # Verify detected offset is genuinely off-nuclear (~56" = hypot(2.5, -1.0)*21")
+    assert evs[0].offset_arcsec >= 30.0, f"Expected off-nuclear detection >=30\", got {evs[0].offset_arcsec}\""

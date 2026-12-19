@@ -1,0 +1,12 @@
+/.venv/
+__pycache__/
+*.pyc
+/data/
+/cache/
+/checkpoints/
+/runs/
+*.pt
+*.npz
+*.fits
+*.parquet
+*.h5
