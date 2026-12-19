@@ -8,12 +8,12 @@
 
 In [Euclid Q1 VIS observation 3607](../../research/spt-ne/perimeter/priority/field/epochs/q1-hits.csv), use frame `00-1`, detector `3-6.E`, extension 138 (zero-based). Search the [original FITS catalog](https://eas.esac.esa.int/sas-dd/data?TAPCLIENT=ASTROQUERY&RELEASE=q1&FILE_NAME=EUC_VIS_SWL-CAT-003607-00-1-0000000__20241016T234235.448549Z.fits&RETRIEVAL_TYPE=FILE) by `NUMBER`. Use each number once. The search extract includes the same rows around both target positions.
 
-| Visible spot | NUMBER | RA (J2000, °) | Dec (J2000, °) | Our research label | Proposed interpretation |
-| --- | ---: | ---: | ---: | --- | --- |
-| Fainter | 3648 | 62.80318580 | −48.31679063 | 242 | Nearer galaxy if the gas at z ≈ 0.32046 belongs to it |
-| Brighter | 3647 | 62.80337834 | −48.31696430 | 236 | More distant galaxy with stellar absorption at z ≈ 0.4240 |
+| Visible spot | Component | Truncated J2000 | NUMBER | RA (J2000, °) | Dec (J2000, °) | Our research label | Proposed interpretation |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Fainter | `Euclid DR1 J041112.805-481900.99 NW` | `J041112.76-481900.4` | 3648 | 62.80318580 | −48.31679063 | 242 | Nearer galaxy if the gas at z ≈ 0.32046 belongs to it |
+| Brighter | `Euclid DR1 J041112.805-481900.99 SE` | `J041112.81-481901.0` | 3647 | 62.80337834 | −48.31696430 | 236 | More distant galaxy with stellar absorption at z ≈ 0.4240 |
 
-The numbers identify detections within this detector file. Both have extraction flags of 3, warning of overlapping light and a split during processing. We found no established individual names for the two proposed galaxies in the records reviewed. SPT-CL J0411−4819 identifies the galaxy cluster in this direction.
+The `NUMBER` values identify detections within this detector file; both have extraction flags of 3, warning of overlapping light and a split during processing. Peak 3648 lies 0.777″ from 3647 at position angle 323.6° (0.46″ W, 0.63″ N), so we label the resolved components `NW` and `SE` relative to the published deep-survey merged entry `Euclid DR1 J041112.805-481900.99` and list their IAU-truncated J2000 coordinates (`JHHMMSS.ss±DDMMSS.s`; Euclid-precision truncated positions are `J041112.764-481900.44` and `J041112.810-481901.07`). We found no established individual proper names for the two proposed galaxies in the records reviewed. SPT-CL J0411−4819 identifies the galaxy cluster in this direction.
 
 ## Why the video shows one catalog entry
 
