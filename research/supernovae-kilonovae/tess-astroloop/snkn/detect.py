@@ -89,6 +89,26 @@ def _temporal_matched_filter_peaks(
         if np.isfinite(sc) and sc > -1e5:
             peaks.append((sc, track, float(times[idx]), float(dur_d), idx))
 
+    # v0.6.0 Asymmetric Half-SN Edge Templates (catches SN 2025kjo-style Day-0 declines & late-sector rises!)
+    # Strictly Bartlett red-noise normalized so slow 27-day thermal slopes NEVER inflate the 1% FAR null tail!
+    if any(tr in ("sn_mid", "sn_slow") for tr, _ in scales_days):
+        v_idx = np.where(ok)[0]
+        if len(v_idx) >= 24:
+            tv = times[v_idx]
+            zv = z[v_idx]
+            t_start, t_end = float(tv[0]), float(tv[-1])
+            if t_end - t_start >= 16.0:
+                red_scale = max(_bartlett_red_noise_scale(z, ok, max_lag=12), 1.0)
+                for tr_name, raw_k, anchor_i in [
+                    ("sn_edge_decay", np.exp(-(tv - t_start) / 8.0), int(v_idx[0])),
+                    ("sn_edge_rise", np.exp(-(t_end - tv) / 6.0), int(v_idx[-1])),
+                ]:
+                    k0 = raw_k - float(np.mean(raw_k))
+                    kn = np.sqrt(float(np.sum(k0 * k0)) + 1e-9)
+                    sc_edge = 0.72 * float(np.dot(zv, k0) / (kn * red_scale))
+                    if np.isfinite(sc_edge) and sc_edge > 0.0:
+                        peaks.append((sc_edge, tr_name, float(times[anchor_i]), 8.0, anchor_i))
+
     peaks.sort(key=lambda x: -x[0])
     return peaks
 
@@ -368,7 +388,7 @@ class AstroLoopCubeDetector:
     """Unified Nuclear + Off-Nuclear (0" - 84") 3D Spatiotemporal Looped World Model Detector."""
 
     name = "astro_loop_cube"
-    version = "4.0"
+    version = "0.6.0"
 
     def __init__(
         self,
@@ -380,6 +400,7 @@ class AstroLoopCubeDetector:
         n_time_blocks: int = 4,
         off_nuclear_only: bool = False,
         use_30m_vetoes: bool = True,
+        dual_track_slow: bool = True,
         device: torch.device | None = None,
     ):
         self.model = model.eval()
@@ -394,6 +415,7 @@ class AstroLoopCubeDetector:
         self.n_time_blocks = n_time_blocks
         self.off_nuclear_only = off_nuclear_only
         self.use_30m_vetoes = use_30m_vetoes
+        self.dual_track_slow = dual_track_slow and (model.cfg.token_features >= 5)
         self.device = device or next(model.parameters()).device
 
     @torch.no_grad()
@@ -405,13 +427,14 @@ class AstroLoopCubeDetector:
         is_outer: np.ndarray,
         valid: np.ndarray,
         n_loops: int,
-    ) -> tuple[np.ndarray, np.ndarray]:
-        """Compute full 3D counterfactual anomaly map Z(L, cs, cs).
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        """Compute full 3D counterfactual anomaly maps (fast-block + full-sector slow-SN).
 
         For v5.1 multi-scale trained models (token_features >= 5), uses 5 overlapping 5x5 masks
         (1 nuclear-centered [2:7,2:7] scoring interior [3:6,3:6] + 4 corner 5x5 masks scoring
         off-nuclear pixels) eliminating nuclear PSF boundary leakage while staying 100% in-distribution!
-        For legacy v5.0 checkpoints (token_features == 4), preserves 2x2 quadrant tiling.
+        When dual_track_slow=True, appends 5 full-sector masked passes in the same batch so slow
+        off-nuclear SNe (6-25d) cannot leak across temporal block boundaries.
         """
         L, S, F = tokens.shape
         cs = self.cube_cfg.core_size
@@ -440,19 +463,30 @@ class AstroLoopCubeDetector:
                     tile_specs.append((q, q))
 
         t_edges = np.linspace(0, L, self.n_time_blocks + 1, dtype=int)
-        B = len(tile_specs) * self.n_time_blocks
+        n_tiles = len(tile_specs)
+        B_fast = n_tiles * self.n_time_blocks
+        B_slow = n_tiles if self.dual_track_slow else 0
+        B = B_fast + B_slow
 
         tok_b = np.repeat(tokens[None, :, :, :], B, axis=0)
         pm_b = np.zeros((B, L, S), dtype=np.float32)
 
         bi = 0
-        specs = []
+        specs_fast = []
         for tb in range(self.n_time_blocks):
             t0, t1 = int(t_edges[tb]), int(t_edges[tb + 1])
             for m_idx, s_idx in tile_specs:
                 pm_b[bi, t0:t1, m_idx] = 1.0
                 tok_b[bi, t0:t1, m_idx, 0] = 0.0
-                specs.append((bi, t0, t1, s_idx))
+                specs_fast.append((bi, t0, t1, s_idx))
+                bi += 1
+
+        specs_slow = []
+        if self.dual_track_slow:
+            for m_idx, s_idx in tile_specs:
+                pm_b[bi, :, m_idx] = 1.0
+                tok_b[bi, :, m_idx, 0] = 0.0
+                specs_slow.append((bi, 0, L, s_idx))
                 bi += 1
 
         use_bf16 = self.device.type in ("mps", "cuda")
@@ -469,33 +503,42 @@ class AstroLoopCubeDetector:
             )
         mu_np = out.mu.float().cpu().numpy()
         sig_np = np.exp(out.log_sigma.float().cpu().numpy())
-
-        mu_acc = np.zeros((L, S_core), dtype=np.float32)
-        sig_acc = np.zeros((L, S_core), dtype=np.float32)
-        cnt_acc = np.zeros((L, S_core), dtype=np.float32)
-        for idx_b, t0, t1, s_idx in specs:
-            mu_acc[t0:t1, s_idx] += mu_np[idx_b][t0:t1, s_idx]
-            sig_acc[t0:t1, s_idx] += sig_np[idx_b][t0:t1, s_idx]
-            cnt_acc[t0:t1, s_idx] += 1.0
-
-        cnt_acc = np.maximum(cnt_acc, 1.0)
-        mu_core = (mu_acc / cnt_acc).reshape(L, cs, cs)
-        sig_core = np.maximum((sig_acc / cnt_acc).reshape(L, cs, cs), 0.35)
         obs_core = tokens[:, :S_core, 0].reshape(L, cs, cs)
-        resid_core = obs_core - mu_core
-        z_cube = resid_core / sig_core
-        return z_cube, resid_core
+
+        def _assemble(spec_list: list[tuple[int, int, int, list[int]]]) -> tuple[np.ndarray, np.ndarray]:
+            mu_acc = np.zeros((L, S_core), dtype=np.float32)
+            sig_acc = np.zeros((L, S_core), dtype=np.float32)
+            cnt_acc = np.zeros((L, S_core), dtype=np.float32)
+            for idx_b, t0, t1, s_idx in spec_list:
+                mu_acc[t0:t1, s_idx] += mu_np[idx_b][t0:t1, s_idx]
+                sig_acc[t0:t1, s_idx] += sig_np[idx_b][t0:t1, s_idx]
+                cnt_acc[t0:t1, s_idx] += 1.0
+            cnt_acc = np.maximum(cnt_acc, 1.0)
+            mu_core = (mu_acc / cnt_acc).reshape(L, cs, cs)
+            sig_core = np.maximum((sig_acc / cnt_acc).reshape(L, cs, cs), 0.35)
+            resid_core = obs_core - mu_core
+            z_cube = resid_core / sig_core
+            return z_cube, resid_core
+
+        z_fast, resid_fast = _assemble(specs_fast)
+        if self.dual_track_slow:
+            z_slow, resid_slow = _assemble(specs_slow)
+        else:
+            z_slow, resid_slow = z_fast, resid_fast
+        return z_fast, resid_fast, z_slow, resid_slow
 
     def _extract_3d_candidates(
         self,
-        z_cube: np.ndarray,
-        resid_core: np.ndarray,
+        z_fast: np.ndarray,
+        resid_fast: np.ndarray,
+        z_slow: np.ndarray,
+        resid_slow: np.ndarray,
         feats: dict,
         cube: CutoutCube,
         clean: CleanedDifferenceCube | None,
         loops_used: int,
     ) -> list[CandidateEvent]:
-        L, cs, _ = z_cube.shape
+        L, cs, _ = z_fast.shape
         times, valid = feats["times"], feats["mask"]
         ok = valid > 0.5
         if np.sum(ok) < 16:
@@ -506,46 +549,55 @@ class AstroLoopCubeDetector:
 
         psf_ker = make_tess_epsf((5, 5), 2.0, 2.0, sigma=psf_sigma, oversample=2)
         psf_ker = psf_ker / np.sqrt(float(np.sum(psf_ker**2)) + 1e-9)
-        z_spatial = nd_convolve(z_cube, psf_ker[None, :, :], mode="constant", cval=0.0)
+        z_spatial_fast = nd_convolve(z_fast, psf_ker[None, :, :], mode="constant", cval=0.0)
+        z_spatial_slow = (
+            nd_convolve(z_slow, psf_ker[None, :, :], mode="constant", cval=0.0)
+            if self.dual_track_slow
+            else z_spatial_fast
+        )
 
-        scales = (("kn_fast", 0.8), ("kn_red", 2.5), ("sn_mid", 6.0), ("sn_slow", 12.0))
-        raw_cands: list[tuple[float, str, float, float, int, int, int, float]] = []
-        for cy in range(1, cs - 1):
-            for cx in range(1, cs - 1):
-                gx, gy = float(x0 + cx), float(y0 + cy)
-                if self.off_nuclear_only and np.hypot(gx - tx, gy - ty) < 1.1:
-                    continue
-                z_pix_raw = z_spatial[:, cy, cx]
-                med_p = float(np.median(z_pix_raw[ok]))
-                b_scale = _bartlett_red_noise_scale(z_pix_raw, ok, max_lag=3)
-                z_pix_ts = (z_pix_raw - med_p) / max(b_scale, 0.8)
+        track_configs = [
+            (z_fast, resid_fast, z_spatial_fast, (("kn_fast", 0.8), ("kn_red", 2.5))),
+            (z_slow, resid_slow, z_spatial_slow, (("sn_mid", 6.0), ("sn_slow", 12.0))),
+        ]
+        raw_cands: list[tuple[float, str, float, float, int, int, int, float, np.ndarray]] = []
+        for z_src, resid_src, z_sp, scales in track_configs:
+            for cy in range(1, cs - 1):
+                for cx in range(1, cs - 1):
+                    gx, gy = float(x0 + cx), float(y0 + cy)
+                    if self.off_nuclear_only and np.hypot(gx - tx, gy - ty) < 1.1:
+                        continue
+                    z_pix_raw = z_sp[:, cy, cx]
+                    med_p = float(np.median(z_pix_raw[ok]))
+                    b_scale = _bartlett_red_noise_scale(z_pix_raw, ok, max_lag=3)
+                    z_pix_ts = (z_pix_raw - med_p) / max(b_scale, 0.8)
 
-                peaks = _temporal_matched_filter_peaks(z_pix_ts, times, valid, scales_days=scales)
-                if not peaks:
-                    continue
-                sc, track, tp_rel, dur_d, t_idx = peaks[0]
-                if sc < 2.5:
-                    continue
+                    peaks = _temporal_matched_filter_peaks(z_pix_ts, times, valid, scales_days=scales)
+                    if not peaks:
+                        continue
+                    sc, track, tp_rel, dur_d, t_idx = peaks[0]
+                    if sc < 2.5:
+                        continue
 
-                w_lo, w_hi = max(0, t_idx - 1), min(L, t_idx + 2)
-                z_w = z_pix_ts[w_lo:w_hi]
-                ok_w = ok[w_lo:w_hi]
-                peak_frac = float(z_pix_ts[t_idx]) / max(float(np.sum(np.maximum(z_w[ok_w], 0.0))), 1e-4)
-                if dur_d <= 1.2 and peak_frac > 0.78:
-                    sc *= 0.25
+                    w_lo, w_hi = max(0, t_idx - 1), min(L, t_idx + 2)
+                    z_w = z_pix_ts[w_lo:w_hi]
+                    ok_w = ok[w_lo:w_hi]
+                    peak_frac = float(z_pix_ts[t_idx]) / max(float(np.sum(np.maximum(z_w[ok_w], 0.0))), 1e-4)
+                    if dur_d <= 1.2 and peak_frac > 0.78:
+                        sc *= 0.25
 
-                win = (np.abs(times - tp_rel) <= max(0.5 * dur_d, 0.6)) & ok
-                z_win = np.mean(z_cube[win], axis=0) if np.any(win) else z_cube[t_idx]
-                local_max_y, local_max_x = np.unravel_index(int(np.argmax(z_win)), z_win.shape)
-                drift_px = float(np.hypot(local_max_x - cx, local_max_y - cy))
-                if drift_px > 1.8:
-                    sc *= 0.60
+                    win = (np.abs(times - tp_rel) <= max(0.5 * dur_d, 0.6)) & ok
+                    z_win = np.mean(z_src[win], axis=0) if np.any(win) else z_src[t_idx]
+                    local_max_y, local_max_x = np.unravel_index(int(np.argmax(z_win)), z_win.shape)
+                    drift_px = float(np.hypot(local_max_x - cx, local_max_y - cy))
+                    if drift_px > 1.8:
+                        sc *= 0.60
 
-                raw_cands.append((sc, track, tp_rel, dur_d, t_idx, cx, cy, drift_px))
+                    raw_cands.append((sc, track, tp_rel, dur_d, t_idx, cx, cy, drift_px, resid_src))
 
         raw_cands.sort(key=lambda r: -r[0])
         events: list[CandidateEvent] = []
-        for sc, track, tp_rel, dur_d, t_idx, cx, cy, drift_px in raw_cands:
+        for sc, track, tp_rel, dur_d, t_idx, cx, cy, drift_px, resid_src in raw_cands:
             gx, gy = float(x0 + cx), float(y0 + cy)
             if any(
                 abs((feats["t0_btjd"] + tp_rel) - ev.t_peak) < 2.0 and np.hypot(gx - ev.x_px, gy - ev.y_px) < 2.5
@@ -558,7 +610,7 @@ class AstroLoopCubeDetector:
                 sc = float(sc * fl_m * ast_m)
 
             off_arcsec = float(np.hypot(gx - tx, gy - ty) * 21.0)
-            pk_flux = max(float(resid_core[t_idx, cy, cx] * feats["core_scales"][cy, cx]) * 3.5, 1e-3)
+            pk_flux = max(float(resid_src[t_idx, cy, cx] * feats["core_scales"][cy, cx]) * 3.5, 1e-3)
             events.append(
                 CandidateEvent(
                     cube_id=cube.cube_id,
@@ -590,15 +642,15 @@ class AstroLoopCubeDetector:
             return []
         clean_v = clean if self.use_30m_vetoes else None
 
-        z_cube, resid_core = self._counterfactual_3d_z_map(
+        z_f, res_f, z_s, res_s = self._counterfactual_3d_z_map(
             feats["tokens"], feats["times"], feats["coords"], feats["is_outer"], feats["mask"], n_loops=self.fast_loops
         )
-        events = self._extract_3d_candidates(z_cube, resid_core, feats, cube, clean_v, loops_used=self.fast_loops)
+        events = self._extract_3d_candidates(z_f, res_f, z_s, res_s, feats, cube, clean_v, loops_used=self.fast_loops)
         if events and events[0].score >= self.refine_thresh and self.deep_loops > self.fast_loops:
-            z_cube, resid_core = self._counterfactual_3d_z_map(
+            z_f, res_f, z_s, res_s = self._counterfactual_3d_z_map(
                 feats["tokens"], feats["times"], feats["coords"], feats["is_outer"], feats["mask"], n_loops=self.deep_loops
             )
-            events = self._extract_3d_candidates(z_cube, resid_core, feats, cube, clean_v, loops_used=self.deep_loops)
+            events = self._extract_3d_candidates(z_f, res_f, z_s, res_s, feats, cube, clean_v, loops_used=self.deep_loops)
         return events
 
 
@@ -610,7 +662,7 @@ class AstroLoopUnifiedDetector:
     """
 
     name = "astro_loop_unified"
-    version = "4.0"
+    version = "0.6.0"
 
     def __init__(
         self,
@@ -651,5 +703,84 @@ class AstroLoopUnifiedDetector:
             if all(abs(ev.t_peak - prev.t_peak) >= 2.0 or np.hypot(ev.x_px - prev.x_px, ev.y_px - prev.y_px) >= 2.0 for prev in final):
                 final.append(ev)
                 if len(final) >= 4:
+                    break
+        return final
+
+
+class ClassicalGLRTDetector:
+    """Pure non-neural classical baseline: CPM-deshifted linear comp-star ridge + matched-filter GLRT.
+
+    Uses the exact same preprocessing, MAD normalization, asymmetric temporal matched filter,
+    and 30m flare / 3D asteroid vetoes as AstroLoop1DDetector — with ZERO neural network —
+    so Lockbox-Bench v2 comparisons measure the exact marginal gain of the Transformer world model.
+    """
+
+    name = "classical_cpm_glrt"
+    version = "0.6.0"
+
+    def __init__(self, ring_pen: float = 0.25, use_30m_vetoes: bool = True):
+        self.ring_pen = float(ring_pen)
+        self.use_30m_vetoes = bool(use_30m_vetoes)
+        self.seq_cfg = SequenceFeatureConfig(n_channels=18)
+
+    def detect(self, cube: CutoutCube, sign: int = 1) -> list[CandidateEvent]:
+        clean = prepare_difference_cube(cube, sign=sign, apply_v5_cpm=True)
+        if clean is None:
+            return []
+        feats = extract_full_sector_sequence(cube, cfg=self.seq_cfg, sign=sign, clean=clean)
+        if feats is None:
+            return []
+        x, times, valid = feats["x"], feats["times"], feats["mask"]
+        ok = valid > 0.5
+        if np.sum(ok) < 24:
+            return []
+
+        # Per-cube linear comparison-star ridge regression (strictly sign-equivariant)
+        X_reg = x[ok, 5:15].astype(np.float64)
+        y = x[ok, 0].astype(np.float64)
+        w = np.linalg.solve(X_reg.T @ X_reg + 2.0 * np.eye(10), X_reg.T @ y)
+        r0 = (x[:, 0].astype(np.float64) - x[:, 5:15].astype(np.float64) @ w).astype(np.float32)
+
+        med = float(np.median(r0[ok]))
+        mad = float(np.median(np.abs(r0[ok] - med))) * 1.4826 + 1e-4
+        z = np.clip((r0 - med - self.ring_pen * np.abs(x[:, 2])) / mad, -12.0, 12.0)
+
+        peaks = _temporal_matched_filter_peaks(
+            z, times, valid, scales_days=(("kn_fast", 0.8), ("kn_red", 2.5), ("sn_mid", 6.0), ("sn_slow", 12.0))
+        )
+        raw_events: list[CandidateEvent] = []
+        for sc, track, tp_rel, dur_d, idx in peaks:
+            tp_btjd = feats["t0_btjd"] + tp_rel
+            fl_m, ast_m = 1.0, 1.0
+            if self.use_30m_vetoes and sc >= 3.5:
+                fl_m, ast_m = _check_30m_flare_and_3d_asteroid(
+                    clean, tp_btjd, dur_d, float(cube.target_xy[0]), float(cube.target_xy[1])
+                )
+            sc_final = float(sc * fl_m * ast_m)
+            pk_flux_eps = max(float(r0[idx]) * feats["ch0_scale_eps"], 1e-3)
+            raw_events.append(
+                CandidateEvent(
+                    cube_id=cube.cube_id,
+                    score=sc_final,
+                    t_peak=tp_btjd,
+                    t_start=tp_btjd - 0.35 * dur_d,
+                    duration_days=dur_d,
+                    peak_flux_eps=pk_flux_eps,
+                    peak_mag=float(flux_eps_to_mag(pk_flux_eps, zp=cube.zp_tess)),
+                    track=track,
+                    x_px=float(cube.target_xy[0]),
+                    y_px=float(cube.target_xy[1]),
+                    offset_arcsec=0.0,
+                    loops_used=0,
+                    diagnostics={"raw_mf": round(sc, 2), "flare_mult": fl_m, "ast_mult": ast_m},
+                )
+            )
+
+        raw_events.sort(key=lambda e: -e.score)
+        final: list[CandidateEvent] = []
+        for ev in raw_events:
+            if all(abs(ev.t_peak - prev.t_peak) >= 2.0 for prev in final):
+                final.append(ev)
+                if len(final) >= 3:
                     break
         return final

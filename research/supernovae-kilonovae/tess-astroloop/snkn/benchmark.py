@@ -189,14 +189,41 @@ def build_benchmark_v2_trials(
     return trials
 
 
+def wilson_ci95(k: int, n: int) -> list[float]:
+    """95% Wilson score binomial confidence interval [lo, hi]."""
+    if n <= 0:
+        return [0.0, 0.0]
+    z = 1.959963984540054
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = (z * np.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
+    return [round(max(0.0, float(center - half)), 4), round(min(1.0, float(center + half)), 4)]
+
+
+def average_precision(pos_scores: list[float], neg_scores: list[float]) -> float:
+    """Exact step-wise Average Precision (PR-AUC) for positive vs negative scores."""
+    if not pos_scores or not neg_scores:
+        return 0.0
+    scores = np.array(pos_scores + neg_scores, dtype=np.float64)
+    labels = np.array([1] * len(pos_scores) + [0] * len(neg_scores), dtype=np.int32)
+    order = np.argsort(-scores, kind="mergesort")
+    y = labels[order]
+    tp = np.cumsum(y)
+    fp = np.cumsum(1 - y)
+    prec = tp / np.maximum(tp + fp, 1)
+    ap = float(np.sum(prec[y == 1]) / max(len(pos_scores), 1))
+    return round(ap, 4)
+
+
 def evaluate_detector(detector: Any, trials: list[BenchmarkTrial]) -> dict[str, Any]:
-    """Run detector on all trials and compute calibrated FAR thresholds, m50 completeness, and impostor rejection."""
+    """Run detector on all trials and compute calibrated FAR thresholds, CIs, PR-AUC, mag curves, and impostor rejection."""
     t0 = time.time()
     records = []
     for tr in trials:
         evs = detector.detect(tr.cube, sign=tr.sign)
         top_score = float(evs[0].score) if evs else 0.0
-        # For positives, also require temporal proximity (within 6 days of true peak) if true_tpeak known
+        # For positives, also require temporal proximity (within 6.5 days of true peak) if true_tpeak known
         matched_score = 0.0
         if evs and tr.is_positive and tr.true_tpeak is not None:
             for ev in evs:
@@ -220,10 +247,33 @@ def evaluate_detector(detector: Any, trials: list[BenchmarkTrial]) -> dict[str, 
     neg_all = neg_clean + neg_inv
     th_02 = float(np.quantile(neg_all, 0.98)) if neg_all else 5.0
     th_01 = float(np.quantile(neg_all, 0.99)) if neg_all else 6.0
+    th_005 = float(np.quantile(neg_all, 0.995)) if neg_all else 6.5
+
+    def _hits_n(cat: str, th: float) -> tuple[int, int]:
+        sub = [r for r in records if r["category"] == cat]
+        return sum(1 for r in sub if r["score"] >= th), len(sub)
 
     def _recall(cat: str, th: float) -> float:
-        sub = [r for r in records if r["category"] == cat]
-        return float(np.mean([r["score"] >= th for r in sub])) if sub else 0.0
+        k, n = _hits_n(cat, th)
+        return float(k / n) if n else 0.0
+
+    def _precision_at_th(pos_cats: tuple[str, ...], th: float) -> float:
+        tp = sum(1 for r in records if r["category"] in pos_cats and r["score"] >= th)
+        fp = sum(1 for s in neg_all if s >= th)
+        return round(float(tp / max(tp + fp, 1)), 4)
+
+    def _recall_by_mag(cats: tuple[str, ...], th: float) -> list[dict[str, Any]]:
+        edges = [(0.0, 16.0, "<16.0"), (16.0, 17.0, "16.0-17.0"), (17.0, 17.5, "17.0-17.5"), (17.5, 18.0, "17.5-18.0"), (18.0, 18.5, "18.0-18.5"), (18.5, 99.0, ">=18.5")]
+        out = []
+        sub = [r for r in records if r["category"] in cats and r["mag"] is not None]
+        for lo, hi, lbl in edges:
+            b = [r for r in sub if lo <= r["mag"] < hi]
+            if not b:
+                continue
+            k = sum(1 for r in b if r["score"] >= th)
+            n = len(b)
+            out.append({"bin": lbl, "hits": k, "n": n, "recall": round(k / n, 4), "ci95": wilson_ci95(k, n)})
+        return out
 
     def _m50(cats: tuple[str, ...], th: float) -> float:
         """Monotonic 50% completeness magnitude (0.35-mag bins, stopping once completeness falls < 50%)."""
@@ -246,7 +296,19 @@ def evaluate_detector(detector: Any, trials: list[BenchmarkTrial]) -> dict[str, 
     inv_far = float(np.mean([s >= th_01 for s in neg_inv])) if neg_inv else 0.0
     ast_rej = 1.0 - _recall("neg_asteroid", th_01)
     flare_rej = 1.0 - _recall("neg_flare", th_01)
-    real_bright = [r["score"] >= th_01 for r in records if r["category"] == "real_sn" and r["mag"] is not None and r["mag"] <= 17.5]
+    real_bright_recs = [r for r in records if r["category"] == "real_sn" and r["mag"] is not None and r["mag"] <= 17.5]
+    rb_k = sum(1 for r in real_bright_recs if r["score"] >= th_01)
+    rb_n = len(real_bright_recs)
+
+    rsn_k, rsn_n = _hits_n("real_sn", th_01)
+    knn_k, knn_n = _hits_n("inj_kn_nuc", th_01)
+    kno_k, kno_n = _hits_n("inj_kn_off", th_01)
+    snn_k, snn_n = _hits_n("inj_sn_nuc", th_01)
+    sno_k, sno_n = _hits_n("inj_sn_off", th_01)
+
+    rsn_scores = [r["score"] for r in records if r["category"] == "real_sn"]
+    knn_scores = [r["score"] for r in records if r["category"] == "inj_kn_nuc"]
+    kno_scores = [r["score"] for r in records if r["category"] == "inj_kn_off"]
 
     return {
         "detector": f"{getattr(detector, 'name', 'unknown')}:{getattr(detector, 'version', '0')}",
@@ -254,12 +316,45 @@ def evaluate_detector(detector: Any, trials: list[BenchmarkTrial]) -> dict[str, 
         "elapsed_sec": round(time.time() - t0, 2),
         "thresh_far02": round(th_02, 3),
         "thresh_far01": round(th_01, 3),
-        "real_sn_recall_far01": round(_recall("real_sn", th_01), 4),
-        "real_sn_bright_le17p5": round(float(np.mean(real_bright)), 4) if real_bright else 0.0,
-        "kn_nuc_recall_far01": round(_recall("inj_kn_nuc", th_01), 4),
-        "kn_off_recall_far01": round(_recall("inj_kn_off", th_01), 4),
-        "sn_nuc_recall_far01": round(_recall("inj_sn_nuc", th_01), 4),
-        "sn_off_recall_far01": round(_recall("inj_sn_off", th_01), 4),
+        "thresh_far005": round(th_005, 3),
+        "counts": {
+            "real_sn": rsn_n,
+            "real_sn_bright": rb_n,
+            "inj_kn_nuc": knn_n,
+            "inj_kn_off": kno_n,
+            "inj_sn_nuc": snn_n,
+            "inj_sn_off": sno_n,
+            "neg_clean": len(neg_clean),
+            "neg_inv": len(neg_inv),
+            "neg_null_total": len(neg_all),
+        },
+        "real_sn_recall_far01": round(rsn_k / max(rsn_n, 1), 4),
+        "real_sn_recall_far02": round(_recall("real_sn", th_02), 4),
+        "real_sn_recall_far005": round(_recall("real_sn", th_005), 4),
+        "real_sn_ci95": wilson_ci95(rsn_k, rsn_n),
+        "real_sn_bright_le17p5": round(rb_k / max(rb_n, 1), 4) if rb_n else 0.0,
+        "real_sn_bright_ci95": wilson_ci95(rb_k, rb_n),
+        "kn_nuc_recall_far01": round(knn_k / max(knn_n, 1), 4),
+        "kn_nuc_ci95": wilson_ci95(knn_k, knn_n),
+        "kn_off_recall_far01": round(kno_k / max(kno_n, 1), 4),
+        "kn_off_ci95": wilson_ci95(kno_k, kno_n),
+        "sn_nuc_recall_far01": round(snn_k / max(snn_n, 1), 4),
+        "sn_off_recall_far01": round(sno_k / max(sno_n, 1), 4),
+        "precision_far01": {
+            "real_sn": _precision_at_th(("real_sn",), th_01),
+            "kn_nuc": _precision_at_th(("inj_kn_nuc",), th_01),
+            "kn_off": _precision_at_th(("inj_kn_off",), th_01),
+        },
+        "pr_auc": {
+            "real_sn": average_precision(rsn_scores, neg_all),
+            "kn_nuc": average_precision(knn_scores, neg_all),
+            "kn_off": average_precision(kno_scores, neg_all),
+        },
+        "recall_by_mag": {
+            "real_sn": _recall_by_mag(("real_sn",), th_01),
+            "kn_nuc": _recall_by_mag(("inj_kn_nuc",), th_01),
+            "kn_off": _recall_by_mag(("inj_kn_off",), th_01),
+        },
         "kn_nuc_m50": _m50(("inj_kn_nuc",), th_01),
         "kn_off_m50": _m50(("inj_kn_off",), th_01),
         "sn_nuc_m50": _m50(("inj_sn_nuc",), th_01),

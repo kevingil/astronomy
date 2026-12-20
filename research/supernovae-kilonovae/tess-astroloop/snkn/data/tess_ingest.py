@@ -98,8 +98,26 @@ def fetch_tesscut_cube(
         wcs = WCS(hdr2)
         tx, ty = wcs.world_to_pixel(coord)
         target_xy = (float(tx), float(ty))
+        # Preserve compact FITS WCS + detector (ccd_col, ccd_row) in meta for v0.6.0 geometry & instant WCS vetting!
+        meta["wcs_hdr"] = hdr2.tostring(sep="\n", endcard=False, padding=False)
     except Exception:
         target_xy = ((flux.shape[2] - 1) / 2.0, (flux.shape[1] - 1) / 2.0)
+
+    # Extract TESS CCD detector column/row origin (for radial optical-axis PSF & aluminum strap proximity!)
+    for k_col in ("1CRV4P", "CRV4P1", "CCD_COL"):
+        if k_col in hdr2:
+            try:
+                meta["ccd_col"] = float(hdr2[k_col]) + target_xy[0]
+                break
+            except Exception:
+                pass
+    for k_row in ("2CRV4P", "CRV4P2", "CCD_ROW"):
+        if k_row in hdr2:
+            try:
+                meta["ccd_row"] = float(hdr2[k_row]) + target_xy[1]
+                break
+            except Exception:
+                pass
 
     cube = CutoutCube(
         cube_id=cube_id,
@@ -196,6 +214,23 @@ def fetch_superstamp_tiles(
     except Exception:
         wcs = None
 
+    base_col = None
+    base_row = None
+    for kc in ("1CRV4P", "CRV4P1", "CCD_COL"):
+        if kc in hdr2:
+            try:
+                base_col = float(hdr2[kc])
+                break
+            except Exception:
+                pass
+    for kr in ("2CRV4P", "CRV4P2", "CCD_ROW"):
+        if kr in hdr2:
+            try:
+                base_row = float(hdr2[kr])
+                break
+            except Exception:
+                pass
+
     H, W = base_cube.flux.shape[1], base_cube.flux.shape[2]
     ny = H // tile_size
     nx = W // tile_size
@@ -224,6 +259,12 @@ def fetch_superstamp_tiles(
             else:
                 t_ra, t_dec = float(ra), float(dec)
 
+            t_meta: dict[str, Any] = {"source": "superstamp", "stamp_id": stamp_id}
+            if base_col is not None:
+                t_meta["ccd_col"] = base_col + x0 + center_off
+            if base_row is not None:
+                t_meta["ccd_row"] = base_row + y0 + center_off
+
             tiles.append(
                 CutoutCube(
                     cube_id=f"{stamp_id}_r{iy}c{ix}",
@@ -238,7 +279,7 @@ def fetch_superstamp_tiles(
                     camera=base_cube.camera,
                     ccd=base_cube.ccd,
                     cadence_sec=base_cube.cadence_sec,
-                    meta={"source": "superstamp", "stamp_id": stamp_id},
+                    meta=t_meta,
                 )
             )
     return tiles

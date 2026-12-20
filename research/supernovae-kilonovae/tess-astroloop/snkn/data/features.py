@@ -49,6 +49,10 @@ class CleanedDifferenceCube:
     sky_gy: np.ndarray  # (T,) signed sky y-gradient (multiplied by sign)
     sky_abs: np.ndarray  # (T,) unsigned absolute outer-sky background (e-/s, sign-invariant)
     orbit_prox: np.ndarray  # (T,) unsigned [0, 1] proximity to orbit boundaries / downlink gaps
+    sky_dt_log: np.ndarray  # (T,) v0.6.0 unsigned Earthshine wave rate-of-change log1p(|dSky/dt|)/6
+    qual_event_prox: np.ndarray  # (T,) v0.6.0 unsigned proximity to TESS QUALITY desat/stray-light flags
+    edge_prox: np.ndarray  # (T,) v0.6.0 unsigned proximity to sector start/end edges
+    det_geom: float  # v0.6.0 unsigned detector camera/optical-axis/strap geometry scalar
     psf_sigma: float
     tx: float
     ty: float
@@ -75,25 +79,41 @@ def _quiet_cpm_and_deshift(
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
     rr = np.hypot(xx - tx, yy - ty)
 
-    # 1. Global sub-pixel pointing deshifting against static image gradients on outer pixels (r >= 2.8 px)
+    # 1. v0.6.0 2nd-order Taylor sub-pixel pointing & 54-day velocity-aberration deshifting on outer pixels (r >= 2.8 px)
+    #    Cancels BOTH 1st-order dipoles (gx, gy) AND 2nd-order quadratic PSF curvature (gxx, gyy, gxy) that otherwise
+    #    mimics mid-sector monopoles on 54-day Cycle 8 sectors (ESO 115-017 S97)! Strictly linear -> exact sign=±1!
+    gxy_st, gxx_st = np.gradient(gx_st)
+    gyy_st, _ = np.gradient(gy_st)
+
     outer_grad_m = (rr >= 2.8) & (xx >= 1) & (xx < W - 1) & (yy >= 1) & (yy < H - 1)
     if np.sum(outer_grad_m) < 16:
         outer_grad_m = np.ones((H, W), dtype=bool)
 
     gx_o = gx_st[outer_grad_m]
     gy_o = gy_st[outer_grad_m]
-    # Weight by gradient energy (clipped so a single saturated star doesn't dominate)
+    gxx_o = 0.5 * gxx_st[outer_grad_m]
+    gyy_o = 0.5 * gyy_st[outer_grad_m]
+    gxy_o = gxy_st[outer_grad_m]
+    # Weight by inverse static flux (clipped so a single saturated star doesn't dominate)
     g_w = 1.0 / (np.maximum(np.abs(static_img[outer_grad_m]), 25.0) + 50.0)
-    G = np.column_stack([gx_o, gy_o])  # (N_o, 2)
+    G = np.column_stack([gx_o, gy_o, gxx_o, gyy_o, gxy_o])  # (N_o, 5)
     GtW = G.T * g_w[None, :]
-    gram = GtW @ G + 1e-2 * np.eye(2)
-    proj_g = np.linalg.solve(gram, GtW)  # (2, N_o)
+    # Stronger ridge on 2nd-order terms prevents noise overfitting while cleanly cancelling 54-day aberration curvature
+    gram = GtW @ G + np.diag([1e-2, 1e-2, 0.25, 0.25, 0.25])
+    proj_g = np.linalg.solve(gram, GtW)  # (5, N_o)
 
-    # Fitted per-frame sub-pixel shifts (dx_t, dy_t) -> strictly linear in raw_diff!
-    shifts = raw_diff[:, outer_grad_m] @ proj_g.T  # (T, 2)
+    # Fitted per-frame Taylor shift coefficients -> strictly linear in raw_diff!
+    shifts = raw_diff[:, outer_grad_m] @ proj_g.T  # (T, 5)
     shift_x = shifts[:, 0]
     shift_y = shifts[:, 1]
-    deshifted = raw_diff - shift_x[:, None, None] * gx_st[None, :, :] - shift_y[:, None, None] * gy_st[None, :, :]
+    deshifted = (
+        raw_diff
+        - shift_x[:, None, None] * gx_st[None, :, :]
+        - shift_y[:, None, None] * gy_st[None, :, :]
+        - shifts[:, 2:3, None] * (0.5 * gxx_st)[None, :, :]
+        - shifts[:, 3:4, None] * (0.5 * gyy_st)[None, :, :]
+        - shifts[:, 4:5, None] * gxy_st[None, :, :]
+    )
 
     # 2. Full-sector variable-star-free quiet-CPM cleaning (strictly outer pixels r >= 3.2 px!).
     #    CRITICAL: NEVER fit free per-orbit [1, t, exp] polynomials to target pixels, which would
@@ -141,9 +161,16 @@ def _quiet_cpm_and_deshift(
     else:
         resid = deshifted.copy()
 
-    # Second light pass of local sub-pixel deshifting on cleaned residuals (cancels any per-orbit residual dipole!)
+    # Second light pass of local sub-pixel deshifting (1st + 2nd order) on cleaned residuals!
     shifts2 = resid[:, outer_grad_m] @ proj_g.T
-    resid = resid - shifts2[:, 0:1, None] * gx_st[None, :, :] - shifts2[:, 1:2, None] * gy_st[None, :, :]
+    resid = (
+        resid
+        - shifts2[:, 0:1, None] * gx_st[None, :, :]
+        - shifts2[:, 1:2, None] * gy_st[None, :, :]
+        - shifts2[:, 2:3, None] * (0.5 * gxx_st)[None, :, :]
+        - shifts2[:, 3:4, None] * (0.5 * gyy_st)[None, :, :]
+        - shifts2[:, 4:5, None] * gxy_st[None, :, :]
+    )
     shift_x = shift_x + shifts2[:, 0]
     shift_y = shift_y + shifts2[:, 1]
 
@@ -235,6 +262,48 @@ def prepare_difference_cube(cube: CutoutCube, sign: int = 1, apply_v5_cpm: bool 
         dist_edge = np.minimum(to - to[0], to[-1] - to)
         orbit_prox[orb] = np.exp(-dist_edge / 1.5).astype(np.float32)
 
+    # v0.6.0 unsigned instrument telemetry channels (100% sign-invariant!):
+    # 1. Sector start/end edge proximity
+    sec_edge_dist = np.minimum(t_g - t_g[0], t_g[-1] - t_g)
+    edge_prox = np.exp(-sec_edge_dist / 2.0).astype(np.float32)
+
+    # 2. Lagged Earthshine sky rate-of-change |dSky/dt| (e-/s per day)
+    if len(t_g) >= 2:
+        dt_s = np.maximum(np.diff(t_g), 1.0 / 48.0)
+        dsky = np.abs(np.diff(sky_abs)) / dt_s
+        dsky_pad = np.concatenate([[dsky[0]], dsky])
+        sky_dt_log = np.clip(np.log1p(dsky_pad) / 6.0, 0.0, 2.0).astype(np.float32)
+    else:
+        sky_dt_log = np.zeros(len(t_g), dtype=np.float32)
+
+    # 3. TESS QUALITY engineering bitmask timer (bits: 2=coarse_pt, 4=argabrightening, 5=wheel_desat, 7=manual, 11=stray_light)
+    qual_event_prox = np.zeros(len(t_g), dtype=np.float32)
+    if cube.quality is not None and len(cube.quality) == len(cube.time):
+        q_mask = (cube.quality.astype(np.int64) & (4 | 16 | 32 | 128 | 2048)) != 0
+        t_q = cube.time[q_mask]
+        t_q = t_q[np.isfinite(t_q)]
+        if len(t_q) > 0:
+            idx_q = np.searchsorted(t_q, t_g)
+            d_min = np.full(len(t_g), 999.0, dtype=np.float64)
+            hi_ok = idx_q < len(t_q)
+            d_min[hi_ok] = np.minimum(d_min[hi_ok], np.abs(t_q[idx_q[hi_ok]] - t_g[hi_ok]))
+            lo_ok = idx_q > 0
+            d_min[lo_ok] = np.minimum(d_min[lo_ok], np.abs(t_g[lo_ok] - t_q[idx_q[lo_ok] - 1]))
+            qual_event_prox = np.exp(-d_min / 0.5).astype(np.float32)
+
+    # 4. Detector geometry scalar: camera (1..4) + optical-axis radial distance + CCD strap column proximity
+    cam_n = (float(np.clip(cube.camera, 1, 4)) - 1.0) / 3.0 if cube.camera > 0 else 0.0
+    ccd_col = cube.meta.get("ccd_col") if isinstance(cube.meta, dict) else None
+    ccd_row = cube.meta.get("ccd_row") if isinstance(cube.meta, dict) else None
+    if ccd_col is not None and ccd_row is not None:
+        r_cam_n = float(np.clip(np.hypot(float(ccd_col) - 1068.0, float(ccd_row) - 1024.0) / 1480.0, 0.0, 1.2))
+        # TESS CCD backplane aluminum straps run vertically every ~128 px across active imaging columns
+        strap_dist = abs(((float(ccd_col) - 44.0) % 128.0) - 64.0)
+        strap_prox = float(np.exp(-((64.0 - strap_dist) / 10.0)))
+        det_geom = float(0.4 * cam_n + 0.4 * r_cam_n + 0.2 * strap_prox)
+    else:
+        det_geom = float(0.4 * cam_n)
+
     psf_sigma = estimate_local_psf_sigma(static_img)
     return CleanedDifferenceCube(
         t=t_g,
@@ -251,6 +320,10 @@ def prepare_difference_cube(cube: CutoutCube, sign: int = 1, apply_v5_cpm: bool 
         sky_gy=sky_gy,
         sky_abs=sky_abs,
         orbit_prox=orbit_prox,
+        sky_dt_log=sky_dt_log,
+        qual_event_prox=qual_event_prox,
+        edge_prox=edge_prox,
+        det_geom=det_geom,
         psf_sigma=psf_sigma,
         tx=tx,
         ty=ty,
@@ -376,6 +449,7 @@ def extract_full_sector_sequence(
     )
     comp_lcs = np.zeros((T, cfg.n_comp_stars), dtype=np.float64)
     focus_proxies = []
+    width_proxies = []
     for k, (sx, sy, s_val) in enumerate(stars):
         s_psf = make_tess_epsf((H, W), float(sx), float(sy), sigma=clean.psf_sigma, oversample=2).astype(np.float64)
         s_norm = max(float(np.sum(s_psf**2)), 1e-9)
@@ -386,19 +460,32 @@ def extract_full_sector_sequence(
         if np.any(m_ring):
             ring_f = np.mean(clean.raw_diff[:, m_ring], axis=1) / max(s_val, 20.0)
             focus_proxies.append(ring_f - 0.25 * comp_lcs[:, k])
+        # v0.6.0 PSF second-moment width proxy: radial r^2-weighted differential flux (strictly linear -> exact sign=±1!)
+        m_w = sr <= 2.6
+        if np.any(m_w):
+            r2_w = (sr[m_w] ** 2) - float(np.mean(sr[m_w] ** 2))
+            width_proxies.append((clean.raw_diff[:, m_w] @ r2_w) / max(s_val * len(r2_w), 20.0))
 
     if stars:
         comp_med = np.median(comp_lcs[:, : len(stars)], axis=1)
         focus_ch = np.median(np.stack(focus_proxies, axis=1), axis=1) if focus_proxies else np.zeros(T)
+        psf_width_ch = np.median(np.stack(width_proxies, axis=1), axis=1) if width_proxies else np.zeros(T)
     else:
         comp_med = np.zeros(T)
         focus_ch = np.zeros(T)
+        psf_width_ch = np.zeros(T)
 
-    # Assemble 16-ch (v5.0) or 18-ch (v5.1) sequence:
+    # Assemble 16-ch (v0.5.0), 18-ch (v0.5.1), or 24-ch (v0.6.0) sequence:
     #   [0..14]: flux-signed channels (negate cleanly under sign=-1)
     #   [15]:    orbit_prox (unsigned [0, 1])
-    #   [16]:    v5.1 sky_excess_log = log1p(max(0, sky_abs - p10)) / 6.0 (unsigned Earthshine sensor)
-    #   [17]:    v5.1 host_static_log = log1p(max(0, host_static_eps)) / 10.0 (unsigned host brightness)
+    #   [16]:    v0.5.1 sky_excess_log (unsigned Earthshine sensor)
+    #   [17]:    v0.5.1 host_static_log (unsigned host brightness)
+    #   [18]:    v0.6.0 psf_width_ts (signed comparison-star PSF second-moment width breathing)
+    #   [19]:    v0.6.0 d_shift_dt (signed sub-pixel pointing velocity)
+    #   [20]:    v0.6.0 sky_dt_log (unsigned Earthshine wave rate-of-change)
+    #   [21]:    v0.6.0 qual_event_prox (unsigned TESS QUALITY momentum-dump / stray-light timer)
+    #   [22]:    v0.6.0 sector_edge_prox (unsigned distance to sector start/end)
+    #   [23]:    v0.6.0 det_geom (unsigned camera / optical-axis / CCD strap geometry)
     raw = np.zeros((T, cfg.n_channels), dtype=np.float64)
     raw[:, 0] = ch0
     raw[:, 1] = ch1
@@ -414,6 +501,15 @@ def extract_full_sector_sequence(
     raw[:, 14] = clean.shift_x + clean.shift_y
     raw[:, 15] = clean.orbit_prox
 
+    if cfg.n_channels >= 19:
+        raw[:, 18] = psf_width_ch
+    if cfg.n_channels >= 20:
+        sh_sum = clean.shift_x.astype(np.float64) + clean.shift_y.astype(np.float64)
+        if T >= 2:
+            dt_sh = np.maximum(np.diff(clean.t), 1.0 / 48.0)
+            dsh = np.diff(sh_sum) / dt_sh
+            raw[:, 19] = np.concatenate([[dsh[0]], dsh])
+
     sky_p10 = float(np.percentile(clean.sky_abs, 10))
     sky_exc = np.maximum(clean.sky_abs - sky_p10, 0.0)
     sky_exc_log = np.clip(np.log1p(sky_exc) / 6.0, 0.0, 2.0).astype(np.float32)
@@ -422,7 +518,8 @@ def extract_full_sector_sequence(
 
     std_raw = np.zeros((T, cfg.n_channels), dtype=np.float32)
     scales = np.ones(cfg.n_channels, dtype=np.float32)
-    for c in range(15):
+    signed_std_cols = [c for c in list(range(15)) + [18, 19] if c < cfg.n_channels]
+    for c in signed_std_cols:
         if np.all(raw[:, c] == 0.0):
             std_raw[:, c] = 0.0
             scales[c] = 1.0
@@ -433,6 +530,14 @@ def extract_full_sector_sequence(
         std_raw[:, 16] = sky_exc_log
     if cfg.n_channels >= 18:
         std_raw[:, 17] = host_static_log
+    if cfg.n_channels >= 21:
+        std_raw[:, 20] = clean.sky_dt_log
+    if cfg.n_channels >= 22:
+        std_raw[:, 21] = clean.qual_event_prox
+    if cfg.n_channels >= 23:
+        std_raw[:, 22] = clean.edge_prox
+    if cfg.n_channels >= 24:
+        std_raw[:, 23] = float(clean.det_geom)
 
     t0 = float(clean.t[0])
     t_span = max(cfg.sector_span_days, float(clean.t[-1] - t0) + 1e-3)
@@ -578,6 +683,17 @@ def extract_spatiotemporal_cube(
         sky_exc_log = np.clip(np.log1p(np.maximum(clean.sky_abs - sky_p10, 0.0)) / 6.0, 0.0, 2.0)
         sky_sums = np.bincount(b_idx, weights=sky_exc_log, minlength=L)
         tokens[ok, :, 5] = (sky_sums[ok] / counts[ok]).astype(np.float32)[:, None]
+    if cfg.token_features >= 7:
+        sdt_sums = np.bincount(b_idx, weights=clean.sky_dt_log, minlength=L)
+        tokens[ok, :, 6] = (sdt_sums[ok] / counts[ok]).astype(np.float32)[:, None]
+    if cfg.token_features >= 8:
+        qp_sums = np.bincount(b_idx, weights=clean.qual_event_prox, minlength=L)
+        tokens[ok, :, 7] = (qp_sums[ok] / counts[ok]).astype(np.float32)[:, None]
+    if cfg.token_features >= 9:
+        ep_sums = np.bincount(b_idx, weights=clean.edge_prox, minlength=L)
+        tokens[ok, :, 8] = (ep_sums[ok] / counts[ok]).astype(np.float32)[:, None]
+    if cfg.token_features >= 10:
+        tokens[ok, :, 9] = float(clean.det_geom)
 
     return {
         "tokens": tokens,

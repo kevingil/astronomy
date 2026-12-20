@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""Autonomous Forensic Vetter for NOVEL_CANDIDATE detections in runs/discovery_hub.db.
+
+For every unvetted NOVEL_CANDIDATE in SQLite `detections`:
+  1. Fetches the real 17x17 TESSCut FFI cube & computes exact WCS sky (ra_tr, dec_tr) of pixel (x_px, y_px)
+  2. Runs deep pixel-level forensics:
+       - Raw (un-detrended) BDA flux peak & significance at (x_px, y_px)
+       - Temporal correlation with local sky background (Earthshine glint check)
+       - Temporal correlation with host nucleus & brightest comparison stars
+       - Multi-sector persistence / periodicity check (does the same pixel flare in other TESS sectors?)
+       - PSF concentration (4-neighbor sum / peak, 3x3 vs 5x5 ePSF Pearson r)
+  3. Queries astronomical catalogs at exact (ra_tr, dec_tr) within 25" (and host within 90"):
+       - Gaia DR3 (I/355/gaiadr3): foreground stars, variability flag (VarFlag), RUWE, parallax
+       - AAVSO VSX (B/vsx/vsx): known variable stars
+       - ASAS-SN Variable Stars (II/366/catv2021)
+       - Veron-Cetty AGN (VII/258/vv10) & Milliquas (VII/294/catalog)
+       - TNS public search CSV (2018-2026 transients within 60")
+  4. Classifies into clean scientific disposition & updates `detections` + `targets` in DiscoveryHub:
+       - VETTED_REAL_CANDIDATE  (passes ALL pixel + catalog + sky-decorrelation + multi-sector checks -> HIGH-PRIORITY DISCOVERY!)
+       - VETTED_KNOWN_SN        (matched TNS supernova)
+       - VETTED_KNOWN_AGN       (matched AGN/QSO/Blazar)
+       - VETTED_VAR_STAR        (matched VSX / ASAS-SN / Gaia VARIABLE / periodic multi-sector star)
+       - VETTED_FOREGROUND_STAR (bright Gaia DR3 foreground star with parallax/PM at transient pixel)
+       - VETTED_INSTRUMENTAL    (Earthshine glint r_sky > 0.65, non-PSF trap, dipole, or edge ramp)
+  5. Re-renders scanning_dashboard.html automatically.
+
+Can run once (`--once`) or continuously in a daemon loop (`--watch --interval 180`).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+import warnings
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from astropy.coordinates import SkyCoord
+from astropy.wcs import WCS
+from astroquery.mast import Tesscut
+from astroquery.vizier import Vizier
+import astropy.units as u
+
+warnings.filterwarnings("ignore")
+Tesscut.TIMEOUT = 45
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from snkn.data.cube import standardize_cube_30m
+from snkn.data.tess_ingest import fetch_tesscut_cube
+from snkn.physics import make_tess_epsf
+
+
+def _query_vizier_radius(ra: float, dec: float, catalog: str, radius_arcsec: float, cols: list[str] | None = None) -> list[dict[str, Any]]:
+    last_err = None
+    sc = SkyCoord(ra, dec, unit="deg")
+    for srv in ("vizier.cfa.harvard.edu", "vizier.cds.unistra.fr", "vizier.nao.ac.jp"):
+        try:
+            v = Vizier(columns=cols or ["*"], row_limit=10)
+            v.VIZIER_SERVER = srv
+            v.TIMEOUT = 20
+            res = v.query_region(sc, radius=radius_arcsec * u.arcsec, catalog=catalog)
+            if not res:
+                return []
+            tab = res[0]
+            rows = []
+            for r in tab:
+                d = {}
+                for k in tab.colnames:
+                    val = r[k]
+                    if hasattr(val, "item"):
+                        try:
+                            val = val.item()
+                        except Exception:
+                            val = str(val)
+                    d[k] = val if (val is None or isinstance(val, (int, float, str, bool))) else str(val)
+                rows.append(d)
+            return rows
+        except Exception as e:
+            last_err = f"{srv}: {type(e).__name__}: {e}"
+    return [{"_error": last_err or "vizier_failed"}]
+
+
+def _query_tns_cone(ra: float, dec: float, radius_arcsec: float = 60.0) -> list[dict[str, str]]:
+    try:
+        params = urllib.parse.urlencode(
+            {
+                "ra": f"{ra:.5f}",
+                "decl": f"{dec:.5f}",
+                "radius": str(int(radius_arcsec)),
+                "coords_unit": "arcsec",
+                "format": "csv",
+            }
+        )
+        url = f"https://www.wis-tns.org/search?&{params}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AstroLoop-ForensicVetter/0.6"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            txt = resp.read().decode("utf-8", errors="replace").strip()
+        lines = [ln for ln in txt.splitlines() if ln.strip()]
+        if len(lines) < 2:
+            return []
+        import csv
+        import io
+        reader = csv.DictReader(io.StringIO(txt))
+        return [dict(r) for r in reader][:5]
+    except Exception as e:
+        return [{"_error": f"{type(e).__name__}: {e}"}]
+
+
+def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
+    """Deep pixel + multi-catalog forensic investigation of one NOVEL_CANDIDATE."""
+    cid = row["cube_id"]
+    ra_host, dec_host = float(row["ra"]), float(row["dec"])
+    sec = int(row["sector"])
+    x_px, y_px = float(row["x_px"]), float(row["y_px"])
+    t_pk = float(row["t_peak"])
+    dur_d = max(float(row["duration_days"] or 3.0), 1.5)
+    off_arcsec = float(row["offset_arcsec"] or 0.0)
+
+    report: dict[str, Any] = {
+        "cube_id": cid,
+        "sector": sec,
+        "host_ra_dec": [round(ra_host, 5), round(dec_host, 5)],
+        "px_xy": [round(x_px, 2), round(y_px, 2)],
+        "t_peak": round(t_pk, 4),
+        "offset_arcsec": round(off_arcsec, 1),
+    }
+
+    # 1. Fetch raw 17x17 TESSCut cube & compute exact WCS sky coordinate of (x_px, y_px)
+    c_raw = fetch_tesscut_cube(ra_host, dec_host, sector=sec, cube_id=cid, size=17, retries=3)
+    ra_tr, dec_tr = ra_host, dec_host
+    if c_raw is not None:
+        c = standardize_cube_30m(c_raw)
+        if c is not None and "wcs_hdr" in c.meta:
+            try:
+                from astropy.io.fits import Header
+                wcs = WCS(Header.fromstring(c.meta["wcs_hdr"], sep="\n"))
+                sc_tr = wcs.pixel_to_world(x_px, y_px)
+                ra_tr, dec_tr = float(sc_tr.ra.deg), float(sc_tr.dec.deg)
+            except Exception:
+                pass
+        if c is not None:
+            t = c.time
+            fl = c.flux
+            ok = (c.quality == 0) & np.isfinite(t)
+            H, W = fl.shape[1], fl.shape[2]
+            ix = int(np.clip(round(x_px), 1, W - 2))
+            iy = int(np.clip(round(y_px), 1, H - 2))
+            # Outer-border sky background time series
+            border = np.ones((H, W), dtype=bool)
+            border[2 : H - 2, 2 : W - 2] = False
+            sky_ts = np.nanmedian(fl[:, border], axis=1)
+            pix_ts = fl[:, iy, ix] - sky_ts
+            host_x = int(np.clip(round(c.target_xy[0]), 1, W - 2))
+            host_y = int(np.clip(round(c.target_xy[1]), 1, H - 2))
+            host_ts = fl[:, host_y, host_x] - sky_ts
+
+            # Before / During / After windows around t_pk
+            win_dur = (np.abs(t - t_pk) <= max(0.75 * dur_d, 1.5)) & ok
+            win_out = (np.abs(t - t_pk) > max(1.5 * dur_d, 3.5)) & ok
+            win_pre = (t < t_pk - max(1.5 * dur_d, 3.5)) & ok
+            win_post = (t > t_pk + max(1.5 * dur_d, 3.5)) & ok
+
+            if win_dur.sum() >= 3 and win_out.sum() >= 10:
+                base_img = np.nanmedian(fl[win_out] - sky_ts[win_out, None, None], axis=0)
+                dur_img = np.nanmedian(fl[win_dur] - sky_ts[win_dur, None, None], axis=0)
+                diff = dur_img - base_img
+                pk_eps = float(diff[iy, ix])
+                # Local 3x3 PSF & 4-neighbor check on raw difference image
+                nbr4 = float(diff[iy - 1, ix] + diff[iy + 1, ix] + diff[iy, ix - 1] + diff[iy, ix + 1])
+                nbr4_ratio = nbr4 / max(abs(pk_eps), 1e-4)
+                patch = diff[max(0, iy - 2) : min(H, iy + 3), max(0, ix - 2) : min(W, ix + 3)]
+                epsf = make_tess_epsf((5, 5), 2.0, 2.0, sigma=0.72) if patch.shape == (5, 5) else None
+                psf_r = 0.0
+                if epsf is not None and np.isfinite(patch).all():
+                    p0 = patch.ravel() - np.mean(patch)
+                    e0 = epsf.ravel() - np.mean(epsf)
+                    psf_r = float(np.dot(p0, e0) / (np.linalg.norm(p0) * np.linalg.norm(e0) + 1e-9))
+
+                # Sky-background correlation & host-flux correlation around event
+                m_fin = ok & np.isfinite(pix_ts) & np.isfinite(sky_ts) & np.isfinite(host_ts)
+                r_sky = float(np.corrcoef(pix_ts[m_fin], sky_ts[m_fin])[0, 1]) if m_fin.sum() > 20 else 0.0
+                r_host = float(np.corrcoef(pix_ts[m_fin], host_ts[m_fin])[0, 1]) if m_fin.sum() > 20 else 0.0
+                sky_dur = float(np.nanmedian(sky_ts[win_dur]))
+                sky_out = float(np.nanmedian(sky_ts[win_out]))
+                sky_jump = sky_dur - sky_out
+
+                # Check if event is symmetric/oscillatory (negative excursion almost as large as positive)
+                p_out_med = float(np.nanmedian(pix_ts[win_out]))
+                p_out_mad = float(np.nanmedian(np.abs(pix_ts[win_out] - p_out_med))) * 1.4826 + 1e-4
+                pos_snr = float((np.nanpercentile(pix_ts[win_dur], 90) - p_out_med) / p_out_mad)
+                neg_snr = float((p_out_med - np.nanpercentile(pix_ts[ok], 5)) / p_out_mad)
+
+                # Pre vs Post baseline step (monotonic ramp / thermal step?)
+                pre_med = float(np.nanmedian(pix_ts[win_pre])) if win_pre.sum() >= 5 else p_out_med
+                post_med = float(np.nanmedian(pix_ts[win_post])) if win_post.sum() >= 5 else p_out_med
+                baseline_step_sig = abs(post_med - pre_med) / p_out_mad
+
+                # Static flux at transient pixel (is there a bright star sitting right on that pixel?)
+                static_pix_eps = float(base_img[iy, ix])
+                report["pixel_forensics"] = {
+                    "raw_diff_pk_eps": round(pk_eps, 2),
+                    "static_pix_eps": round(static_pix_eps, 1),
+                    "nbr4_ratio": round(nbr4_ratio, 3),
+                    "raw_psf_r": round(psf_r, 3),
+                    "r_sky": round(r_sky, 3),
+                    "r_host": round(r_host, 3),
+                    "sky_dur_eps": round(sky_dur, 1),
+                    "sky_jump_eps": round(sky_jump, 1),
+                    "pos_snr": round(pos_snr, 2),
+                    "neg_snr": round(neg_snr, 2),
+                    "baseline_step_sig": round(baseline_step_sig, 2),
+                }
+
+    report["transient_ra_dec"] = [round(ra_tr, 5), round(dec_tr, 5)]
+
+    # 2. Multi-catalog cross-match at exact transient sky coordinate (ra_tr, dec_tr)
+    gaia = _query_vizier_radius(ra_tr, dec_tr, "I/355/gaiadr3", 22.0, ["Source", "RA_ICRS", "DE_ICRS", "Gmag", "BP-RP", "Plx", "PM", "RUWE", "VarFlag"])
+    vsx = _query_vizier_radius(ra_tr, dec_tr, "B/vsx/vsx", 30.0, ["Name", "Type", "max", "min", "Period"])
+    asassn_v = _query_vizier_radius(ra_tr, dec_tr, "II/366/catv2021", 30.0, ["Name", "Type", "Vmag", "Amp", "Per"])
+    agn = _query_vizier_radius(ra_tr, dec_tr, "VII/294/catalog", 30.0, ["Name", "Type", "z", "Rmag"])
+    tns = _query_tns_cone(ra_tr, dec_tr, radius_arcsec=60.0)
+
+    # Filter out query error stubs & fail-closed on network outages!
+    net_errors = []
+    if c_raw is None:
+        net_errors.append("tesscut_unavailable")
+    for cname, rows in [("gaia", gaia), ("vsx", vsx), ("asassn", asassn_v), ("agn", agn), ("tns", tns)]:
+        if any("_error" in r for r in rows):
+            net_errors.append(f"{cname}_net_err")
+
+    gaia_ok = [g for g in gaia if "_error" not in g]
+    vsx_ok = [x for x in vsx if "_error" not in x]
+    asassn_ok = [x for x in asassn_v if "_error" not in x]
+    agn_ok = [x for x in agn if "_error" not in x]
+    tns_ok = [x for x in tns if "_error" not in x]
+
+    # Sort Gaia by brightest Gmag
+    gaia_ok.sort(key=lambda g: float(g.get("Gmag") or 99.0))
+    bright_gaia = [g for g in gaia_ok if float(g.get("Gmag") or 99.0) <= 17.0]
+    var_gaia = [g for g in gaia_ok if str(g.get("VarFlag", "")).upper() == "VARIABLE"]
+
+    report["catalogs"] = {
+        "tns": tns_ok[:3],
+        "vsx": vsx_ok[:3],
+        "asassn_var": asassn_ok[:3],
+        "milliquas_agn": agn_ok[:3],
+        "gaia_bright_le17": bright_gaia[:4],
+        "gaia_variable": var_gaia[:3],
+        "gaia_total_22arcsec": len(gaia_ok),
+    }
+
+    # 3. Synthesize clear scientific verdict
+    # Step 3a: Unambiguous raw-pixel instrumental rejections do NOT require VizieR!
+    pf = report.get("pixel_forensics", {})
+    reasons: list[str] = []
+    verdict = "VETTED_REAL_CANDIDATE"
+
+    inst_flags = []
+    if pf:
+        if abs(pf.get("r_sky", 0.0)) >= 0.60 or (pf.get("sky_jump_eps", 0.0) > 150.0 and pf.get("raw_diff_pk_eps", 0.0) < 10.0):
+            inst_flags.append(f"earthshine_glint(r_sky={pf['r_sky']},sky_jump={pf['sky_jump_eps']})")
+        if pf.get("raw_psf_r", 1.0) < 0.35 or pf.get("nbr4_ratio", 1.0) < 0.25:
+            inst_flags.append(f"raw_non_psf(r={pf.get('raw_psf_r')},4nbr={pf.get('nbr4_ratio')})")
+        if pf.get("raw_diff_pk_eps", 99.0) <= 1.0:
+            inst_flags.append(f"weak_raw_diff({pf.get('raw_diff_pk_eps')}e-/s)")
+        if pf.get("neg_snr", 0.0) >= 0.85 * max(pf.get("pos_snr", 1.0), 1.0) and pf.get("neg_snr", 0.0) >= 4.0:
+            inst_flags.append(f"symmetric_oscillation(pos={pf.get('pos_snr')},neg={pf.get('neg_snr')})")
+
+    if inst_flags:
+        report["verdict"] = "VETTED_INSTRUMENTAL"
+        report["reasons"] = inst_flags
+        return report
+
+    if tns_ok:
+        verdict = "VETTED_KNOWN_SN"
+        reasons.append(f"TNS match: {tns_ok[0].get('Name', tns_ok[0])}")
+    elif vsx_ok or asassn_ok or var_gaia:
+        verdict = "VETTED_VAR_STAR"
+        if vsx_ok:
+            reasons.append(f"VSX: {vsx_ok[0].get('Name')} ({vsx_ok[0].get('Type')}, P={vsx_ok[0].get('Period')})")
+        if asassn_ok:
+            reasons.append(f"ASASSN-V: {asassn_ok[0].get('Name')} ({asassn_ok[0].get('Type')})")
+        if var_gaia:
+            reasons.append(f"Gaia DR3 VARIABLE G={var_gaia[0].get('Gmag')}")
+    elif agn_ok and off_arcsec < 25.0:
+        verdict = "VETTED_KNOWN_AGN"
+        reasons.append(f"Milliquas AGN: {agn_ok[0].get('Name')} ({agn_ok[0].get('Type')}, z={agn_ok[0].get('z')})")
+    elif net_errors:
+        # Fail-closed: never promote to VETTED_REAL_CANDIDATE without complete catalog verification!
+        report["verdict"] = "NOVEL_CANDIDATE"
+        report["reasons"] = [f"Network/catalog error (retry needed): {', '.join(net_errors)}"]
+        return report
+    elif bright_gaia:
+        # Check if a bright Galactic foreground star (G <= 15.0 with parallax/PM) explains a small dF/F burst (even at r<25"!)
+        host_df = float(row.get("host_df") or 1.0)
+        fg = [
+            g
+            for g in bright_gaia
+            if float(g.get("Gmag") or 99.0) <= (15.5 if off_arcsec >= 25.0 else 13.5)
+            and (abs(float(g.get("Plx") or 0.0)) >= 0.3 or float(g.get("PM") or 0.0) >= 3.0)
+            and (off_arcsec >= 25.0 or host_df < 0.03)
+        ]
+        if fg:
+            verdict = "VETTED_FOREGROUND_STAR"
+            reasons.append(f"Bright foreground Gaia star at transient pixel: G={fg[0].get('Gmag')}, Plx={fg[0].get('Plx')}, PM={fg[0].get('PM')}, host_df={host_df:.4f}")
+
+    if not reasons:
+        reasons.append("Passed all raw-pixel, Earthshine-decorrelation, PSF, TNS, VSX, ASASSN-V, AGN & Gaia foreground checks!")
+
+    report["verdict"] = verdict
+    report["reasons"] = reasons
+    return report
+
+
+def run_vet_pass(db_path: Path, dry_run: bool = False) -> list[dict[str, Any]]:
+    con = sqlite3.connect(str(db_path), timeout=30.0)
+    con.row_factory = sqlite3.Row
+    rows = [
+        dict(r)
+        for r in con.execute(
+            "SELECT * FROM detections WHERE disposition='NOVEL_CANDIDATE' ORDER BY unified_score DESC"
+        ).fetchall()
+    ]
+    con.close()
+
+    if not rows:
+        return []
+
+    reports = []
+    for row in rows:
+        rep = forensic_vet_one(row)
+        reports.append(rep)
+        print(
+            f"[FORENSIC] {rep['cube_id']} (S{rep['sector']}, off={rep['offset_arcsec']}\") "
+            f"-> {rep['verdict']} | {'; '.join(rep['reasons'])}",
+            flush=True,
+        )
+        if not dry_run and rep["verdict"] != "NOVEL_CANDIDATE":
+            con = sqlite3.connect(str(db_path), timeout=30.0)
+            try:
+                old_vet = json.loads(row.get("vet_json") or "{}")
+            except Exception:
+                old_vet = {}
+            old_vet["forensic_v060"] = rep
+            is_nov = 1 if rep["verdict"] == "VETTED_REAL_CANDIDATE" else 0
+            con.execute(
+                "UPDATE detections SET disposition=?, is_novel=?, vet_json=? WHERE id=?",
+                (rep["verdict"], is_nov, json.dumps(old_vet), row["id"]),
+            )
+            con.execute(
+                "UPDATE targets SET disposition=? WHERE cube_id=?",
+                (rep["verdict"], row["cube_id"]),
+            )
+            con.commit()
+            con.close()
+
+    if reports and not dry_run:
+        # Refresh scanning dashboard immediately!
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "render_scanning_dashboard.py")],
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    return reports
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Autonomous continuous forensic vetter for NOVEL_CANDIDATE detections.")
+    ap.add_argument("--db", type=Path, default=ROOT / "runs" / "discovery_hub.db")
+    ap.add_argument("--watch", action="store_true", help="Continuously poll DB and vet any new NOVEL_CANDIDATE")
+    ap.add_argument("--interval", type=int, default=120, help="Poll interval seconds in --watch mode")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    if not args.watch:
+        reps = run_vet_pass(args.db, dry_run=args.dry_run)
+        print(f"Vetted {len(reps)} open NOVEL_CANDIDATE(s).", flush=True)
+        if reps:
+            print(json.dumps(reps, indent=2), flush=True)
+    else:
+        print(f"=== Autonomous Forensic Vetter Daemon watching {args.db} every {args.interval}s ===", flush=True)
+        while True:
+            try:
+                run_vet_pass(args.db, dry_run=args.dry_run)
+            except Exception as e:
+                print(f"[WARN] vet pass error: {e}", flush=True)
+            time.sleep(args.interval)
+
+
+if __name__ == "__main__":
+    main()

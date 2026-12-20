@@ -76,8 +76,14 @@ def ouro_looped_loss(
     step_loss_weight: float = 0.35,
     exit_kl_weight: float = 0.05,
     loss_weight: torch.Tensor | None = None,
+    step_loss_mode: str = "uniform",
 ) -> tuple[torch.Tensor, dict[str, float]]:
-    """Ouro entropy-regularized multi-step objective across loop depths k = 1..K."""
+    """Ouro multi-step objective across loop depths k = 1..K.
+
+    step_loss_mode='uniform': Original Ouro Stage I (equal intermediate supervision + uniform exit KL).
+    step_loss_mode='ramp': Final-step dominant + quadratic depth ramp (w_k ~ k^2), letting early loops
+      build latent representations and later loops specialize in iterative residual refinement!
+    """
     K = len(mu_steps)
     step_nlls = torch.stack(
         [masked_gaussian_nll(mu_steps[k], log_sigma_steps[k], target, pred_mask, weight=loss_weight) for k in range(K)],
@@ -87,17 +93,26 @@ def ouro_looped_loss(
     p = exit_probs.float().clamp(min=1e-6)
     p = p / p.sum(dim=1, keepdim=True)
 
-    # 1. Exit-weighted expected NLL
-    weighted_nll = (p * step_nlls).sum(dim=1).mean()
-    # 2. Uniform intermediate supervision (forces every loop depth to stay calibrated)
-    mean_step_nll = step_nlls.mean()
-    # 3. KL(p || Uniform(K)) prevents early-exit collapse (Ouro Stage I)
-    if K > 1:
-        kl_uniform = (p * (torch.log(p) + math.log(K))).sum(dim=1).mean()
-    else:
+    if step_loss_mode == "ramp":
+        # Final-step primary loss + gentle quadratic ramp on earlier steps (no Loop-1 short-circuit penalty!)
+        w_k = torch.linspace(1.0, float(K), K, device=step_nlls.device).pow(2)
+        w_k = w_k / w_k.sum()
+        ramp_nll = (step_nlls * w_k.unsqueeze(0)).sum(dim=1).mean()
+        final_nll = step_nlls[:, -1].mean()
         kl_uniform = torch.zeros((), device=step_nlls.device)
+        total = final_nll + step_loss_weight * ramp_nll
+    else:
+        # 1. Exit-weighted expected NLL
+        weighted_nll = (p * step_nlls).sum(dim=1).mean()
+        # 2. Uniform intermediate supervision (forces every loop depth to stay calibrated)
+        mean_step_nll = step_nlls.mean()
+        # 3. KL(p || Uniform(K)) prevents early-exit collapse (Ouro Stage I)
+        if K > 1:
+            kl_uniform = (p * (torch.log(p) + math.log(K))).sum(dim=1).mean()
+        else:
+            kl_uniform = torch.zeros((), device=step_nlls.device)
+        total = weighted_nll + step_loss_weight * mean_step_nll + exit_kl_weight * kl_uniform
 
-    total = weighted_nll + step_loss_weight * mean_step_nll + exit_kl_weight * kl_uniform
     metrics = {
         "loss": float(total.detach().item()),
         "nll_first": float(step_nlls[:, 0].mean().detach().item()),
@@ -145,6 +160,7 @@ def train_loop_model(
     train_cfg: TrainConfig,
     save_path: Path | None = None,
     device_str: str = "auto",
+    mps_mem_fraction: float = 0.65,
 ) -> dict[str, Any]:
     """Train AstroLoop1D or AstroLoopCube with Ouro multi-step loss and Huginn depth randomization."""
     torch.manual_seed(train_cfg.seed)
@@ -152,8 +168,8 @@ def train_loop_model(
 
     device = select_device(device_str)
     if device.type == "mps":
-        # Hard-cap Metal wired memory pool at 40% of unified RAM (~25 GB on 64 GB M5 Max) to prevent OS OOM crashes!
-        configure_mps_memory_cap(0.40)
+        # Cap Metal wired memory pool (default 65% on 64 GB M5 Max -> ~41 GB max, leaving headroom for OS & CPU sweep!)
+        configure_mps_memory_cap(min(max(float(mps_mem_fraction), 0.25), 0.78))
     is_cube = isinstance(model, AstroLoopCube)
     model = model.to(device)
     ema_model = copy.deepcopy(model).eval()
@@ -231,6 +247,7 @@ def train_loop_model(
                     step_loss_weight=train_cfg.step_loss_weight,
                     exit_kl_weight=train_cfg.exit_kl_weight,
                     loss_weight=lw,
+                    step_loss_mode=train_cfg.step_loss_mode,
                 )
 
             loss.backward()

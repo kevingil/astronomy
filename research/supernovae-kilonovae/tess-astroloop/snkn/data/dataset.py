@@ -29,7 +29,8 @@ class ShardedSequenceDataset(Dataset):
         self.seq_cfg = seq_cfg or SequenceFeatureConfig()
         self.is_train = is_train
 
-        # Two-pass pre-allocation eliminates the 2x np.concatenate peak RAM spike at 50k scale!
+        # Two-pass pre-allocation eliminates the 2x np.concatenate peak RAM spike at 50k+ scale!
+        # Supports seamlessly mixing v0.5.1 (18-ch) & v0.6.0 (24-ch) shards via clean zero-padding on trailing channels.
         sorted_paths = sorted(shard_paths)
         counts: list[int] = []
         L_dim, C_dim = 256, self.seq_cfg.n_channels
@@ -37,15 +38,17 @@ class ShardedSequenceDataset(Dataset):
             with np.load(p, allow_pickle=False) as d:
                 sh = d["x"].shape
                 counts.append(int(sh[0]))
-                L_dim, C_dim = int(sh[1]), int(sh[2])
+                L_dim = int(sh[1])
+                C_dim = max(C_dim, int(sh[2]))
         total_n = sum(counts)
-        self.x = np.empty((total_n, L_dim, C_dim), dtype=np.float16)
+        self.x = np.zeros((total_n, L_dim, C_dim), dtype=np.float16)
         self.times = np.empty((total_n, L_dim), dtype=np.float32)
         self.mask = np.empty((total_n, L_dim), dtype=np.uint8)
         off = 0
         for p, n in zip(sorted_paths, counts):
             with np.load(p, allow_pickle=False) as d:
-                self.x[off : off + n] = d["x"]
+                arr_x = d["x"]
+                self.x[off : off + n, :, : arr_x.shape[2]] = arr_x
                 self.times[off : off + n] = d["times"]
                 self.mask[off : off + n] = d["mask"]
             off += n
@@ -143,22 +146,25 @@ class ShardedCubeDataset(Dataset):
         core_size: int = 9,
         train_cfg: TrainConfig | None = None,
         is_train: bool = True,
+        target_features: int = 10,
     ):
         self.core_size = core_size
         self.train_cfg = train_cfg or TrainConfig()
         self.is_train = is_train
 
-        # Two-pass pre-allocation eliminates the 2x (~14 GB) np.concatenate peak RAM spike at 50k scale!
+        # Two-pass pre-allocation eliminates the 2x (~14 GB) np.concatenate peak RAM spike at 50k+ scale!
+        # Supports seamlessly mixing v0.5.1 (6-feat) & v0.6.0 (10-feat) shards via zero-padding on trailing channels.
         sorted_paths = sorted(shard_paths)
         counts: list[int] = []
-        L_dim, S_dim, F_dim = 128, 89, 6
+        L_dim, S_dim, F_dim = 128, 89, target_features
         for p in sorted_paths:
             with np.load(p, allow_pickle=False) as d:
                 sh = d["tokens"].shape
                 counts.append(int(sh[0]))
-                L_dim, S_dim, F_dim = int(sh[1]), int(sh[2]), int(sh[3])
+                L_dim, S_dim = int(sh[1]), int(sh[2])
+                F_dim = max(F_dim, int(sh[3]))
         total_n = sum(counts)
-        self.tokens = np.empty((total_n, L_dim, S_dim, F_dim), dtype=np.float16)
+        self.tokens = np.zeros((total_n, L_dim, S_dim, F_dim), dtype=np.float16)
         self.times = np.empty((total_n, L_dim), dtype=np.float32)
         self.coords = np.empty((total_n, S_dim, 2), dtype=np.float16)
         self.is_outer = np.empty((total_n, S_dim), dtype=np.bool_)
@@ -166,7 +172,8 @@ class ShardedCubeDataset(Dataset):
         off = 0
         for p, n in zip(sorted_paths, counts):
             with np.load(p, allow_pickle=False) as d:
-                self.tokens[off : off + n] = d["tokens"]
+                arr_t = d["tokens"]
+                self.tokens[off : off + n, :, :, : arr_t.shape[3]] = arr_t
                 self.times[off : off + n] = d["times"]
                 self.coords[off : off + n] = d["coords"]
                 self.is_outer[off : off + n] = d["is_outer"]

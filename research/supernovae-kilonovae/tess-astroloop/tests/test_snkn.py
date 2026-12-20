@@ -120,19 +120,20 @@ def test_continuous_and_spatial_rope_invariance():
 
 def test_feature_extractors_strict_sign_equivariance():
     cube = _make_synthetic_tess_cube(seed=7)
-    # Test BOTH v5.1 (18-ch / 6-feat) and backward-compatible v5.0 (16-ch / 4-feat)!
-    for n_ch in (16, 18):
+    # Test v0.5.0 (16/4), v0.5.1 (18/6), AND v0.6.0 (24/10) instrument contracts!
+    for n_ch in (16, 18, 24):
         s_cfg = SequenceFeatureConfig(n_time_bins=128, n_channels=n_ch)
         fp = extract_full_sector_sequence(cube, cfg=s_cfg, sign=+1)
         fm = extract_full_sector_sequence(cube, cfg=s_cfg, sign=-1)
         assert fp is not None and fm is not None
         assert fp["x"].shape == (128, n_ch)
-        # Signed channels 0..14 must strictly negate; unsigned channels 15.. must stay strictly invariant!
-        assert np.allclose(fp["x"][:, :15], -fm["x"][:, :15], atol=1e-4)
-        assert np.allclose(fp["x"][:, 15:], fm["x"][:, 15:], atol=1e-5)
+        signed = [c for c in s_cfg.signed_channels if c < n_ch]
+        unsigned = [c for c in range(n_ch) if c not in signed]
+        assert np.allclose(fp["x"][:, signed], -fm["x"][:, signed], atol=1e-4)
+        assert np.allclose(fp["x"][:, unsigned], fm["x"][:, unsigned], atol=1e-5)
         assert np.allclose(fp["mask"], fm["mask"])
 
-    for n_feat in (4, 6):
+    for n_feat in (4, 6, 10):
         c_cfg = CubeFeatureConfig(n_time_bins=64, core_size=9, n_outer_tokens=8, token_features=n_feat)
         cp = extract_spatiotemporal_cube(cube, cfg=c_cfg, sign=+1)
         cm = extract_spatiotemporal_cube(cube, cfg=c_cfg, sign=-1)
@@ -247,3 +248,50 @@ def test_end_to_end_astroloop_cube_off_nuclear_detection():
     assert len(evs) >= 1
     # Verify detected offset is genuinely off-nuclear (~56" = hypot(2.5, -1.0)*21")
     assert evs[0].offset_arcsec >= 30.0, f"Expected off-nuclear detection >=30\", got {evs[0].offset_arcsec}\""
+
+
+def test_discovery_hub_and_rate_limiter(tmp_path):
+    """Verify SQLite WAL DiscoveryHub weighted claiming, crash recovery, reflections & rate limiter."""
+    from snkn.hub import DiscoveryHub, TokenBucketRateLimiter
+
+    lim = TokenBucketRateLimiter(rate_per_sec=200.0, burst=4)
+    for _ in range(5):
+        lim.acquire()
+    assert lim.stats()["total_requests"] == 5
+
+    hub = DiscoveryHub(tmp_path / "hub.db")
+    rows = [
+        {"cube_id": f"T1_{i}", "tier": "tier1_gw_o4", "ra": 10.0 + i, "dec": -20.0, "sector": 70, "priority": 100 - i}
+        for i in range(4)
+    ] + [
+        {"cube_id": f"T2_{i}", "tier": "tier2_south_ztfblind", "ra": 50.0 + i, "dec": -45.0, "sector": 65, "priority": 50 - i}
+        for i in range(4)
+    ]
+    assert hub.upsert_targets(rows) == 8
+    assert hub.upsert_targets(rows) == 0  # Idempotent upsert
+    batch = hub.claim_next_targets_weighted({"tier1_gw_o4": 0.6, "tier2_south_ztfblind": 0.4}, batch_size=5)
+    assert len(batch) == 5
+    assert hub.reset_stale_in_progress() == 5
+    hub.mark_target_done("T1_0", 4.2, 6.8, 5.85, 42.0, "NOVEL_CANDIDATE")
+    hub.record_detection(
+        {
+            "cube_id": "T1_0",
+            "tier": "tier1_gw_o4",
+            "ra": 10.0,
+            "dec": -20.0,
+            "sector": 70,
+            "score_1d": 4.2,
+            "score_3d": 6.8,
+            "unified_score": 5.85,
+            "is_novel": 1,
+            "disposition": "NOVEL_CANDIDATE",
+        }
+    )
+    hub.log_reflection("artifact_pointing_dipole", "obs1", "fix1", tier="tier1_gw_o4", cube_id="T1_0")
+    hub.log_reflection("artifact_pointing_dipole", "obs2", "fix1", tier="tier1_gw_o4", cube_id="T1_1")
+    hub.record_telemetry(44.2, 1.8, 1.15)
+    summary = hub.get_summary()
+    assert len(summary["tiers"]) == 2
+    assert len(summary["detections"]) == 1
+    assert summary["reflections"][0]["occurrences"] == 2
+    hub.close()
