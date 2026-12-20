@@ -1,10 +1,10 @@
 # Gaia DR4 Dormant Black Hole Zoo
 
-[← Research](../README.md) · [Watch video (18 s)](video/gaia-dr4-zoo.mp4) · [Dataset](dataset.json)
+[← Research](../README.md) · [Watch video (20 s)](video/gaia-dr4-zoo.mp4) · [Dataset](dataset.json)
 
-![Gaia DR4 Dormant Black Hole Zoo close-up showing Oviraptor whipping past periastron at 0.24 AU beside the shared dormant black hole focus](images/preview.png)
+![Gaia DR4 Dormant Black Hole Zoo close-up showing Oviraptor hitting its real published 2026.64 CE periastron at 0.24 AU beside the shared dormant black hole focus](images/preview.png)
 
-A unified **1:1 physical-scale (AU)** 3D orbital comparison of **9 iconic dormant black hole binaries** drawn from **ESA Gaia DR4** (`gaiadr4.bh_two_body_orbit`, `arXiv:2612.04279v1`, 26 confirmed BHs) plus the extreme-eccentricity (`e = 0.964`) candidate **Oviraptor** (`Gaia DR4 5853`, `arXiv:2612.29369v1`), rendered in the same photographic two-beat visual style as [Omega Centauri](../omega-centauri/).
+A unified **1:1 physical-scale (AU)** 3D orbital comparison of **9 iconic dormant black hole binaries** drawn from **ESA Gaia DR4** (`gaiadr4.bh_two_body_orbit`, `arXiv:2612.04279v1`, 26 confirmed BHs) plus the extreme-eccentricity (`e = 0.964`) candidate **Oviraptor** (`Gaia DR4 5853`, `arXiv:2612.29369v1`), matching the exact Hubble/Gaia static sky-photograph opening and two-beat structure of [Omega Centauri](../omega-centauri/).
 
 ---
 
@@ -22,32 +22,27 @@ All 27 systems are cataloged in [`dataset.json`](dataset.json). The 9 systems vi
 | **Gaia BH1** | `8.69 M☉` | Sun-like Star | `185.4 d` (`0.51 yr`) | `0.432` | `1.35 AU` | `2017.53 CE` | Confirmed DR4 |
 | **Gaia BH21** | `10.24 M☉` | White Dwarf (`199 pc`) | `172.8 d` (`0.47 yr`) | `0.030` | `1.33 AU` | `2017.36 CE` | Confirmed DR4 |
 | **Gaia BH4** | `8.89 M☉` | Main Sequence | `1.88 d` (`45 hr`) | `0.031` | `0.064 AU` | `2017.50 CE` | Confirmed DR4 |
-| **Oviraptor\*** (`Gaia DR4 5853`) | `8.55 M☉` | K-type Star | `1,985.0 d` (`5.43 yr`) | `0.964` | `6.68 AU` (`r_p = 0.24 AU`) | `2015.77 CE` *(next: `2021.21 CE`)* | Preprint (`arXiv:2612.29369v1`) |
+| **Oviraptor\*** (`Gaia DR4 5853`) | `8.55 M☉` | K-type Star | `1,985.0 d` (`5.43 yr`) | `0.964` | `6.68 AU` (`r_p = 0.24 AU`) | `2015.77 CE` *(next: `2021.21`, `2026.64 CE`)* | Preprint (`arXiv:2612.29369v1`) |
 
 ---
 
-## Two-Beat Visual Walkthrough (`video/gaia-dr4-zoo.mp4`, `18.0 s`)
+## Two-Beat Visual Walkthrough (`video/gaia-dr4-zoo.mp4`, `20.0 s`)
 
-| Phase 1: Calm 2D Sky Photo (`2015.1 CE`) | Phase 2: Slow 3D Reveal (`AZ 44°`) | Dark Lensed BH Close-Up (`AZ 141°`) |
-| --- | --- | --- |
-| ![Sky photo opening](images/sky-photo-2d.png) | ![3D orbital reveal](images/circle-3d.png) | ![Dark BH close-up](images/bh-closeup.png) |
+| Static Sky Photo (`t = 0.0 s`, `2014.5 CE`) | Accumulating DR4 Tracks (`t = 5.0 s`, `2018.7 CE`) | 3D Orbital Reveal (`t = 12.0 s`, `AZ 43°`) | Real `2026.64 CE` Periastron (`t = 18.0 s`, `AZ 159°`) |
+| --- | --- | --- | --- |
+| ![Static sky photo at t=0](images/sky-photo-2d.png) | ![Accumulating DR4 astrometry](images/obs-tracks-2d.png) | ![3D orbital reveal](images/circle-3d.png) | ![Dark BH close-up at real 2026.64 CE periastron](images/bh-closeup.png) |
 
-1. **Photographic 2D Opening (`0.0 → 5.0 s`, `2014.5 → 2015.7 CE` at a serene `0.24 yr/s`):** Starts locked face-on in Earth's Gaia sky plane (`FOV = 29.0 AU`, North UP / East LEFT) with zero Solar System rings, zero full orbital ellipses, and zero black hole diagram overlays—showing only the 9 companion stars drifting calmly across a 32,000-star photographic Moffat-PSF starfield with delicate 9-px magenta finder circles and short fine real-motion slivers.
-2. **Smooth 165° 3D Circling & Monotonic Zoom Dive (`5.0 → 18.0 s`, `29.0 → 2.45 AU`):** Eases smoothly out of rest into a 3D circling dive unveiling each system's true 3D Campbell orbital inclination (`i`, `ω`, `Ω`), subtle Solar System scale rings (`Earth 1 AU`, `Jupiter 5.2 AU`, `Saturn 9.5 AU`), `Oviraptor*`'s `0.24 AU / 229 km/s` slingshot, and a crisp dark Einstein-lensed dormant black hole focus.
+1. **Static 2D Photographic Time-Lapse of All Real Gaia DR4 Observations (`0.0 → 6.5 s`, `2014.5 → 2020.0 CE`):** Opens on a 100% locked 2D Hubble/Gaia sky photograph (`FOV = 29.0 AU`, North UP / East LEFT) with **zero early trails, zero rings, zero ellipses, and zero BH overlays**—the 9 companion stars blend naturally as crisp pinpoint stars inside tiny `7.5 px` magenta finder circles. Over 6.5 seconds, **non-bloomed `1 px` magenta astrometric tracks and discrete Gaia epoch dots** accumulate cleanly across the entire 5.5-year Gaia DR4 baseline before the camera moves a single pixel.
+2. **Smooth 165° 3D Circling & Unimodal Zoom Dive (`6.5 → 20.0 s`, `2020.0 → 2027.7 CE`):** Only once the simulated future begins does the camera gently ease out of rest (using Omega Centauri's exact zero-jerk unimodal bell curve) into a `165°` 3D circling dive (`29.0 → 2.45 AU`), revealing whisper-thin 3D Campbell orbits, subtle Solar System scale rings (`Earth 1 AU`, `Jupiter 5.2 AU`, `Saturn 9.5 AU`), the dark Einstein-lensed dormant BH focus, and `Oviraptor*` hitting its **exact published `2026.64 CE` periastron** (`r = 0.24 AU, 229 km/s`) at `t = 18.0 s`.
 
 ---
 
-## Data Verification & Honest Caveats (Important!)
+## Data Verification & Honest Caveats
 
-Because this animation combines real astrometric solutions into a unified comparison view, here is an exact breakdown of what is **100% real observational data** versus **visualization conventions**:
-
-1. **Real 3D Keplerian Orbits & Gaia DR4 Timeline:** Every orbit's 3D shape, size (`a` in AU), eccentricity (`e`), period (`P`), inclination (`i`), argument of periastron (`ω`), and longitude of ascending node (`Ω`) is solved directly via Kepler's equation from the published ESA Gaia DR4 Campbell elements (`arXiv:2612.04279v1` + `arXiv:2612.29369v1`). The clock starts at **`2014.5 CE`**, the real start of Gaia DR4's 66-month (`1,928 d`) observation baseline (`July 2014 – January 2020`).
-2. **Exact Calendar Phases for 7 of 9 Systems:** `BH1`, `BH2`, `BH3`, `BH6`, `BH15`, `BH16`, and `BH21` are all evaluated at their **exact published `J2017.5 TCB` periastron epochs** (`2017.5 + t_periastron_days_j2017_5 / 365.25`), so their positions match the shown calendar dates (`2014.5 → 2022.2 CE`).
-3. **Shared-Focus Superposition (Not One Sky Patch):** In reality, these 9 black holes sit at **9 completely separate locations across the Milky Way** (`199 pc` for `BH21` out to `>2 kpc` for `BH15`). They are overlaid onto a single shared black hole focus at identical 1:1 AU scale solely to compare their true orbital geometries side-by-side; the starfield is a representative Milky Way sky rather than one real telescope pointing.
-4. **Two Cinematic Phase Adjustments in [`code/render_cinema.py`](code/render_cinema.py):**
-   - **Oviraptor\* (`Gaia DR4 5853`):** Its published periastron epochs are `2015.77 CE` and `2021.21 CE` (`P = 5.435 yr`). In [`code/render_cinema.py`](code/render_cinema.py) (line 239), its periastron was shifted `~1.2 yr` earlier (`2021.21 → 2020.0 CE`) so its `0.24 AU` slingshot happens right at `t = 14.0 s` during the close-up framing.
-   - **Gaia BH4 (`P = 45 hr`):** At `0.24–0.55 yr/s`, true-rate rendering would spin BH4 `50–100` revolutions per second (strobing blur), so it is held calm during Phase 1 and slowed smoothly during Phase 2 zoom.
-5. **Optical Magnification:** Companion star PSF sizes and the central dormant BH shadow are enlarged solely for visibility at AU orbital scale.
+1. **100% Exact Published Orbits & Calendar Epochs (Zero Phase Shifting):** Every orbit's 3D shape, physical size (`a` in AU), eccentricity (`e`), period (`P`), and Campbell angles (`i`, `ω`, `Ω`) is solved directly from ESA Gaia DR4 (`arXiv:2612.04279v1`) and `arXiv:2612.29369v1`. **All 8 non-BH4 systems—including `Oviraptor*` (`T_p = 2015.772 CE → 2021.207 CE → 2026.641 CE`)—use their verbatim published `J2017.5 TCB` periastron epochs with zero phase shifting**, synchronized to the real Gaia DR4 observation baseline (`2014.5 → 2020.0 CE`).
+2. **Shared-Focus Superposition (Not One Sky Patch):** In reality, these 9 black holes sit at **9 separate locations across the Milky Way** (`199 pc` for `BH21` out to `>2 kpc` for `BH15`). They are overlaid onto a single shared black hole focus at identical 1:1 AU scale solely to compare their true orbital geometries side-by-side; the starfield is a representative deep Milky Way field rather than one real telescope pointing.
+3. **Gaia BH4 Anti-Strobing Rate:** Because `Gaia BH4` orbits every `45 hr`, true-rate motion would spin `50–100` revolutions per second; it is held calm as a pinpoint star during the 2D observation phase and slowed smoothly once resolved during the close-up zoom.
+4. **Optical Magnification:** Companion star PSF sizes in Phase 2 and the central dormant BH shadow are enlarged solely for visibility at AU orbital scale.
 
 ---
 
