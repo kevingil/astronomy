@@ -115,6 +115,46 @@ def _query_tns_cone(ra: float, dec: float, radius_arcsec: float = 60.0) -> list[
         return [{"_error": f"{type(e).__name__}: {e}"}]
 
 
+def _query_skybot_cone(ra: float, dec: float, t_peak_btjd: float, radius_arcsec: float = 90.0) -> list[dict[str, Any]]:
+    """Query IMCCE SkyBoT via astroquery for known Solar System asteroids/comets near (ra, dec) at BTJD epoch."""
+    if not np.isfinite(t_peak_btjd) or t_peak_btjd < 1000.0:
+        return []
+    try:
+        from astropy.time import Time
+        from astroquery.imcce import Skybot
+
+        Skybot.TIMEOUT = 20
+        sc = SkyCoord(ra, dec, unit="deg")
+        ep = Time(float(t_peak_btjd) + 2457000.0, format="jd")
+        res = Skybot.cone_search(sc, (max(radius_arcsec, 45.0) * u.arcsec).to(u.deg), ep)
+        if res is None or len(res) == 0:
+            return []
+        rows = []
+        for r in res:
+            try:
+                vmag = float(r["V"].value if hasattr(r["V"], "value") else r["V"])
+            except Exception:
+                vmag = 99.0
+            try:
+                dist_as = float(r["centerdist"].to_value(u.arcsec) if hasattr(r["centerdist"], "to_value") else r["centerdist"])
+            except Exception:
+                dist_as = 999.0
+            if vmag <= 20.5 and dist_as <= radius_arcsec:
+                rows.append(
+                    {
+                        "Num": str(r["Number"]),
+                        "Name": str(r["Name"]),
+                        "Class": str(r["Type"]),
+                        "Vmag": round(vmag, 2),
+                        "Dist_arcsec": round(dist_as, 1),
+                    }
+                )
+        rows.sort(key=lambda x: x["Dist_arcsec"])
+        return rows[:5]
+    except Exception as e:
+        return [{"_error": f"{type(e).__name__}: {e}"}]
+
+
 def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     """Deep pixel + multi-catalog forensic investigation of one NOVEL_CANDIDATE."""
     cid = row["cube_id"]
@@ -228,6 +268,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     asassn_v = _query_vizier_radius(ra_tr, dec_tr, "II/366/catv2021", 30.0, ["Name", "Type", "Vmag", "Amp", "Per"])
     agn = _query_vizier_radius(ra_tr, dec_tr, "VII/294/catalog", 30.0, ["Name", "Type", "z", "Rmag"])
     tns = _query_tns_cone(ra_tr, dec_tr, radius_arcsec=60.0)
+    skybot = _query_skybot_cone(ra_tr, dec_tr, t_pk, radius_arcsec=90.0)
 
     # Filter out query error stubs & fail-closed on network outages!
     net_errors = []
@@ -242,6 +283,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     asassn_ok = [x for x in asassn_v if "_error" not in x]
     agn_ok = [x for x in agn if "_error" not in x]
     tns_ok = [x for x in tns if "_error" not in x]
+    skybot_ok = [x for x in skybot if "_error" not in x]
 
     # Sort Gaia by brightest Gmag
     gaia_ok.sort(key=lambda g: float(g.get("Gmag") or 99.0))
@@ -250,6 +292,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
 
     report["catalogs"] = {
         "tns": tns_ok[:3],
+        "skybot_asteroids": skybot_ok[:3],
         "vsx": vsx_ok[:3],
         "asassn_var": asassn_ok[:3],
         "milliquas_agn": agn_ok[:3],
@@ -283,6 +326,10 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     if tns_ok:
         verdict = "VETTED_KNOWN_SN"
         reasons.append(f"TNS match: {tns_ok[0].get('Name', tns_ok[0])}")
+    elif skybot_ok:
+        verdict = "VETTED_ASTEROID"
+        a0 = skybot_ok[0]
+        reasons.append(f"IMCCE SkyBoT asteroid: {a0.get('Name')} ({a0.get('Class')}, V={a0.get('Vmag')}, d={a0.get('Dist_arcsec')}\")")
     elif vsx_ok or asassn_ok or var_gaia:
         verdict = "VETTED_VAR_STAR"
         if vsx_ok:

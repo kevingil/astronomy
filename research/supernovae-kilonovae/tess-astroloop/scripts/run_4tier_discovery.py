@@ -411,11 +411,12 @@ def vet_candidate_upgraded(
     elif s3_scaled > s1 and float(row["inv_3d"]) >= 0.75 * max(float(row["score_3d"]), 1e-3):
         reasons.append("high_inv_null_3d")
         reason_cats.append("high_inv_null")
-    # v0.5.2: require BOTH img_snr >= 12 AND host_df >= 0.015 to override +/-1.5d sector-edge guard!
-    if near_edge and (img_snr < 12.0 or host_df < 0.015):
+    # v0.7.1: Never kill bright real SNe (pk_pos >= 8 e-/s with clean PSF & quiet comp stars!) on edge/orbit guards!
+    clean_bright_psf = (pk_pos >= 8.0 and psf_corr >= 0.60 and comp_df < 0.025 and dipole_ratio < 0.45)
+    if near_edge and not clean_bright_psf and (img_snr < 12.0 or host_df < 0.015):
         reasons.append("sector_edge_ramp")
         reason_cats.append("sector_edge_ramp")
-    if near_orbit_gap and host_df < 0.025:
+    if near_orbit_gap and not clean_bright_psf and host_df < 0.025:
         reasons.append(f"post_orbit_gap_settling({min_gap_dist:.2f}d)")
         reason_cats.append("post_orbit_gap_settling")
     if post_earthshine and img_snr < 12.0:

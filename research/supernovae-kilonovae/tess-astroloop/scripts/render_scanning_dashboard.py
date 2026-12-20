@@ -25,7 +25,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TESS AstroLoop v5.1 — 4-Tier Live Discovery &amp; Context Hub</title>
+  <title>TESS AstroLoop-SNKN v0.6 — Multi-Tier Live Discovery &amp; Context Hub</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
@@ -35,9 +35,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <header class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--card-border)]">
       <div class="space-y-1 min-w-0">
         <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">TESS AstroLoop v5.1 — 4-Tier Discovery Hub</h1>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">TESS AstroLoop-SNKN v0.6 — Live Discovery Hub</h1>
           <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--primary)]">
-            50k Unified 1D+3D (MPS bf16)
+            106k Base + Dual-Stream SNKN (MPS bf16)
           </span>
         </div>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
@@ -75,6 +75,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>T2 South</span>
             <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>T3 Deep</span>
             <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:var(--chart-4)"></span>T4 Dusty</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:var(--chart-5)"></span>T5 Super-Stamp</span>
             <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full" style="background:var(--error)"></span>Novel</span>
           </div>
         </div>
@@ -110,6 +111,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <option value="tier2_south_ztfblind">Tier 2: South ZTF-Blind</option>
             <option value="tier3_deep_100_200mpc">Tier 3: Deep 100-200 Mpc</option>
             <option value="tier4_dusty_lowb">Tier 4: Dusty Low-|b|</option>
+            <option value="tier5_untargeted_superstamp">Tier 5: Phase 3 Super-Stamp</option>
           </select>
           <select id="filter-disp" class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5 text-xs">
             <option value="non_rejected" selected>Real &amp; Novel (Hide Rejected)</option>
@@ -167,7 +169,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       tier1_gw_o4: { label: "Tier 1: O4 GW Kilonovae", short: "T1 GW", color: "var(--chart-1)", desc: "LVK O4 BNS/NSBH/MassGap 90% skymap hosts" },
       tier2_south_ztfblind: { label: "Tier 2: South ZTF-Blind", short: "T2 South", color: "var(--chart-2)", desc: "Dec < -30 deg, 10-120 Mpc, full 3D off-nuclear" },
       tier3_deep_100_200mpc: { label: "Tier 3: Deep 100-200 Mpc", short: "T3 Deep", color: "var(--chart-3)", desc: "8x cosmic volume shell, Cycles 5-8" },
-      tier4_dusty_lowb: { label: "Tier 4: Dusty Low-|b|", short: "T4 Dusty", color: "var(--chart-4)", desc: "5 <= |b| < 15 deg, TESS red-optical cuts dust" }
+      tier4_dusty_lowb: { label: "Tier 4: Dusty Low-|b|", short: "T4 Dusty", color: "var(--chart-4)", desc: "5 <= |b| < 15 deg, TESS red-optical cuts dust" },
+      tier5_untargeted_superstamp: { label: "Tier 5: Phase 3 Super-Stamp", short: "T5 P3", color: "var(--chart-5)", desc: "Untargeted multi-tile FFIs (all hosts + orphans, ZTF-blind)" }
     };
 
     function esc(s) {

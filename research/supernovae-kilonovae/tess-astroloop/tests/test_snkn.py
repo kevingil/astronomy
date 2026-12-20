@@ -295,3 +295,78 @@ def test_discovery_hub_and_rate_limiter(tmp_path):
     assert len(summary["detections"]) == 1
     assert summary["reflections"][0]["occurrences"] == 2
     hub.close()
+
+
+def test_v061_dual_stream_snkn_and_superstamp_wcs():
+    """Verify v0.6.1 Dual-Stream Stream-B sign equivariance, SNKN heads, and exact Phase 3 WCS slicing."""
+    from astropy.io import fits
+    from astropy.wcs import WCS
+    from scripts.run_phase3_untargeted_superstamp import slice_superstamp_to_tiles
+    from snkn.data.features import extract_stream_b_1d, extract_stream_b_cube, prepare_difference_cube
+    from snkn.models.snkn_head import AstroLoopSNKN1D, AstroLoopSNKNCube
+
+    cube = _make_synthetic_tess_cube(seed=42, n_frames=360)
+    cl_p = prepare_difference_cube(cube, sign=+1, apply_v5_cpm=True)
+    cl_m = prepare_difference_cube(cube, sign=-1, apply_v5_cpm=True)
+    assert cl_p is not None and cl_m is not None
+    sb1_p = extract_stream_b_1d(cl_p, n_time_bins=128)
+    sb1_m = extract_stream_b_1d(cl_m, n_time_bins=128)
+    assert np.allclose(sb1_p[:, :7], -sb1_m[:, :7], atol=1e-4)
+    assert np.allclose(sb1_p[:, 7:], sb1_m[:, 7:], atol=1e-5)
+
+    sbc_p = extract_stream_b_cube(cl_p, n_time_bins=64, core_size=9)
+    sbc_m = extract_stream_b_cube(cl_m, n_time_bins=64, core_size=9)
+    assert np.allclose(sbc_p[:, :, :2], -sbc_m[:, :, :2], atol=1e-4)
+    assert np.allclose(sbc_p[:, :, 2:], sbc_m[:, :, 2:], atol=1e-5)
+
+    # Forward pass of AstroLoopSNKN1D & AstroLoopSNKNCube
+    bb1 = AstroLoop1D(AstroLoop1DConfig(n_channels=24, d_model=64, n_heads=4, n_prelude=1, n_core=1, n_coda=1, default_loops=1, t_bptt=1))
+    m1 = AstroLoopSNKN1D(bb1, d_head=64, n_heads=4, n_layers=1)
+    out1 = m1(torch.randn(2, 64, 24), torch.randn(2, 64, 10), torch.linspace(0, 27, 64).unsqueeze(0).expand(2, -1), torch.ones(2, 64))
+    assert out1.event_logit.shape == (2,) and out1.time_logits.shape == (2, 64) and out1.class_logits.shape == (2, 3)
+
+    bbc = AstroLoopCube(AstroLoopCubeConfig(token_features=10, d_model=64, n_heads=4, n_prelude=1, n_core=1, n_coda=1, default_loops=1, t_bptt=1))
+    mc = AstroLoopSNKNCube(bbc, d_head=64, n_heads=4, n_layers=1)
+    outc = mc(
+        torch.randn(2, 32, 89, 10),
+        torch.randn(2, 32, 81, 3),
+        torch.linspace(0, 27, 32).unsqueeze(0).expand(2, -1),
+        torch.randn(2, 89, 2),
+        torch.cat([torch.zeros(2, 81, dtype=torch.bool), torch.ones(2, 8, dtype=torch.bool)], dim=1),
+        torch.ones(2, 32),
+    )
+    assert outc.event_logit.shape == (2,) and outc.st_logits.shape == (2, 32, 81)
+
+    # Exact WCS preservation on a 51x51 (3x3 = 9 tiles) synthetic super-stamp
+    hdr = fits.Header()
+    hdr["NAXIS"] = 2
+    hdr["NAXIS1"] = 51
+    hdr["NAXIS2"] = 51
+    hdr["CTYPE1"] = "RA---TAN"
+    hdr["CTYPE2"] = "DEC--TAN"
+    hdr["CRPIX1"] = 26.0
+    hdr["CRPIX2"] = 26.0
+    hdr["CRVAL1"] = 120.0
+    hdr["CRVAL2"] = -45.0
+    hdr["CDELT1"] = -21.0 / 3600.0
+    hdr["CDELT2"] = 21.0 / 3600.0
+    parent_wcs = WCS(hdr)
+    super_cube = CutoutCube(
+        cube_id="P3_TEST",
+        time=np.linspace(3000.0, 3025.0, 60),
+        flux=np.full((60, 51, 51), 200.0, dtype=np.float32),
+        flux_err=np.ones((60, 51, 51), dtype=np.float32),
+        quality=np.zeros(60, dtype=np.int32),
+        target_xy=(25.0, 25.0),
+        ra=120.0,
+        dec=-45.0,
+        sector=90,
+        meta={"wcs_hdr": hdr.tostring(sep="\n")},
+    )
+    tiles = slice_superstamp_to_tiles(super_cube, grid_n=3, base_id="P3_TEST")
+    assert len(tiles) == 9
+    # Check tile r=2, c=1 pixel (5, 7) matches parent pixel (1*17 + 5, 2*17 + 7) to < 0.001 arcsec!
+    t_r2c1 = [t for t, _, _ in tiles if t.cube_id == "P3_TEST_r2c1"][0]
+    sub_wcs = WCS(fits.Header.fromstring(t_r2c1.meta["wcs_hdr"], sep="\n"))
+    sep = sub_wcs.pixel_to_world(5.0, 7.0).separation(parent_wcs.pixel_to_world(22.0, 41.0)).arcsec
+    assert sep < 1e-3, f"WCS tile slice drift {sep}\" >= 0.001\""

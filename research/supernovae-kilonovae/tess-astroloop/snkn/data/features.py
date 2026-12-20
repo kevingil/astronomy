@@ -56,6 +56,7 @@ class CleanedDifferenceCube:
     psf_sigma: float
     tx: float
     ty: float
+    deshifted: np.ndarray | None = None  # (T, H, W) v0.7.1 2nd-order deshifted ONLY (ZERO CPM self-subtraction!)
 
 
 def _quiet_cpm_and_deshift(
@@ -176,6 +177,7 @@ def _quiet_cpm_and_deshift(
 
     return (
         resid.astype(np.float32),
+        deshifted.astype(np.float32),
         gx_st.astype(np.float32),
         gy_st.astype(np.float32),
         shift_x.astype(np.float32),
@@ -235,16 +237,18 @@ def prepare_difference_cube(cube: CutoutCube, sign: int = 1, apply_v5_cpm: bool 
     raw_diff = (f_sub - static_img[None, :, :]).astype(np.float32)
 
     if apply_v5_cpm:
-        diff, gx_st, gy_st, shift_x, shift_y = _quiet_cpm_and_deshift(t_g, f_sub, static_img, tx, ty)
+        diff, deshifted_only, gx_st, gy_st, shift_x, shift_y = _quiet_cpm_and_deshift(t_g, f_sub, static_img, tx, ty)
     else:
         gy_st, gx_st = np.gradient(static_img.astype(np.float32))
         diff = raw_diff.copy()
+        deshifted_only = raw_diff.copy()
         shift_x = np.zeros(len(t_g), dtype=np.float32)
         shift_y = np.zeros(len(t_g), dtype=np.float32)
 
     # Apply sign strictly to flux-signed quantities -> exact sign=±1 equivariance!
     sgn = float(1 if sign >= 0 else -1)
     diff = diff * sgn
+    deshifted_only = deshifted_only * sgn
     raw_diff = raw_diff * sgn
     shift_x = shift_x * sgn
     shift_y = shift_y * sgn
@@ -327,6 +331,7 @@ def prepare_difference_cube(cube: CutoutCube, sign: int = 1, apply_v5_cpm: bool 
         psf_sigma=psf_sigma,
         tx=tx,
         ty=ty,
+        deshifted=deshifted_only,
     )
 
 
@@ -707,3 +712,138 @@ def extract_spatiotemporal_cube(
         "target_xy": (clean.tx, clean.ty),
         "psf_sigma": clean.psf_sigma,
     }
+
+
+def _diff_noise_scale(y: np.ndarray) -> float:
+    """Strictly sign-invariant first-difference photometric noise (immune to slow 15-27d SN MAD self-inflation!)."""
+    if len(y) < 6:
+        return 1.0
+    dy = np.diff(y.astype(np.float64))
+    med_d = float(np.median(dy))
+    sig = float(np.median(np.abs(dy - med_d))) * 1.4826 / np.sqrt(2.0)
+    return max(sig, 1e-3)
+
+
+def extract_stream_b_1d(clean: CleanedDifferenceCube, n_time_bins: int = 256, clip_sigma: float = 40.0) -> np.ndarray:
+    """v0.7.1 Stream B (L, 10): Un-CPM-subtracted, diff-noise-normalized 2nd-order deshifted 1D channels.
+
+    Preserves 100% of slow 15-27 day supernovae (SN2025gxs, SN2024bhp, SN2023pwl, SN2025tqg) that
+    otherwise lose 60-80% of their flux to SVD CPM subtraction or global MAD self-inflation!
+    Strictly sign=±1 equivariant on channels 0..6 and sign-invariant on unsigned channels 7..9.
+    """
+    t_g = clean.t
+    t0 = float(t_g[0])
+    span = max(float(t_g[-1] - t0), 1.0)
+    L = int(n_time_bins)
+    b_idx = np.clip(((t_g - t0) / span * L).astype(np.int64), 0, L - 1)
+    counts = np.bincount(b_idx, minlength=L)
+    ok = counts > 0
+
+    desh = clean.deshifted if clean.deshifted is not None else clean.raw_diff
+    raw = clean.raw_diff
+    T, H, W = desh.shape
+    ix = int(np.clip(round(clean.tx), 2, W - 3))
+    iy = int(np.clip(round(clean.ty), 2, H - 3))
+
+    # Signed target & reference time series (ZERO SVD CPM subtraction!)
+    f_3x3 = np.sum(desh[:, iy - 1 : iy + 2, ix - 1 : ix + 2], axis=(1, 2)).astype(np.float64)
+    f_1x1 = desh[:, iy, ix].astype(np.float64)
+    f_5x5 = np.sum(desh[:, iy - 2 : iy + 3, ix - 2 : ix + 3], axis=(1, 2)).astype(np.float64)
+    f_ring = f_5x5 - f_3x3
+    f_raw3 = np.sum(raw[:, iy - 1 : iy + 2, ix - 1 : ix + 2], axis=(1, 2)).astype(np.float64)
+
+    # Local [P, gx, gy] shift-invariant monopole on un-CPM-subtracted deshifted patch
+    epsf = make_tess_epsf((5, 5), clean.tx - (ix - 2), clean.ty - (iy - 2), sigma=clean.psf_sigma, oversample=2)
+    gx_p = clean.gx_static[iy - 2 : iy + 3, ix - 2 : ix + 3].astype(np.float64)
+    gy_p = clean.gy_static[iy - 2 : iy + 3, ix - 2 : ix + 3].astype(np.float64)
+    M = np.column_stack([epsf.ravel(), gx_p.ravel(), gy_p.ravel()])
+    pinv_M = np.linalg.pinv(M)
+    f_mono = (desh[:, iy - 2 : iy + 3, ix - 2 : ix + 3].reshape(T, 25).astype(np.float64) @ pinv_M[0])
+
+    # Outer comparison-star median flux (un-CPM-subtracted!) so head sees global thermal/focus trends
+    yy, xx = np.mgrid[0:H, 0:W]
+    rr = np.hypot(xx - clean.tx, yy - clean.ty)
+    comp_m = (rr >= 4.0) & (clean.static_img > np.percentile(clean.static_img, 75))
+    if np.sum(comp_m) < 4:
+        comp_m = rr >= 4.0
+    f_comp = np.median(desh[:, comp_m], axis=1).astype(np.float64)
+
+    # Bin to L=256 first, then normalize strictly by first-difference photometric noise!
+    def _bin_norm(arr: np.ndarray) -> tuple[np.ndarray, float, float]:
+        s = np.bincount(b_idx, weights=arr, minlength=L)
+        b = np.zeros(L, dtype=np.float64)
+        b[ok] = s[ok] / counts[ok]
+        bv = b[ok]
+        sd = _diff_noise_scale(bv)
+        med = float(np.median(bv)) if len(bv) else 0.0
+        mad = float(np.median(np.abs(bv - med))) * 1.4826 + 1e-4 if len(bv) else sd
+        out = np.zeros(L, dtype=np.float32)
+        out[ok] = np.clip((bv - med) / sd, -clip_sigma, clip_sigma).astype(np.float32)
+        return out, sd, mad
+
+    out = np.zeros((L, 10), dtype=np.float32)
+    out[:, 0], sd3, mad3 = _bin_norm(f_3x3)
+    out[:, 1], _, _ = _bin_norm(f_1x1)
+    out[:, 2], _, _ = _bin_norm(f_3x3 - 0.35 * f_ring)
+    out[:, 3], _, _ = _bin_norm(f_ring)
+    out[:, 4], _, _ = _bin_norm(f_comp)
+    out[:, 5], _, _ = _bin_norm(f_mono)
+    out[:, 6], _, _ = _bin_norm(f_raw3)
+
+    # Unsigned diagnostic channels (strictly sign-invariant!)
+    st3 = float(np.sum(np.maximum(clean.static_img[iy - 1 : iy + 2, ix - 1 : ix + 2], 0.0)))
+    out[:, 7] = float(np.clip(np.log1p(st3) / 10.0, 0.0, 2.0))
+    sky_p10 = float(np.percentile(clean.sky_abs, 10))
+    sky_exc = np.clip(np.log1p(np.maximum(clean.sky_abs - sky_p10, 0.0)) / 6.0, 0.0, 2.0)
+    out[ok, 8] = (np.bincount(b_idx, weights=sky_exc, minlength=L)[ok] / counts[ok]).astype(np.float32)
+    out[:, 9] = float(np.clip((mad3 / max(sd3, 1e-3)) - 1.0, 0.0, 10.0) / 5.0)
+    return out
+
+
+def extract_stream_b_cube(clean: CleanedDifferenceCube, n_time_bins: int = 128, core_size: int = 9, clip_sigma: float = 40.0) -> np.ndarray:
+    """v0.7.1 3D Stream B (L, 81, 3): Un-CPM-subtracted, diff-noise-normalized 9x9 core pixel cube.
+
+    Eliminates off-nuclear CPM self-subtraction (e.g. SN2025imw at 51") and slow-SN MAD self-inflation!
+    Channels: [0]=deshifted/sig_diff (signed), [1]=raw_diff/sig_diff (signed), [2]=mad/sig_diff excess (unsigned).
+    """
+    t_g = clean.t
+    t0 = float(t_g[0])
+    span = max(float(t_g[-1] - t0), 1.0)
+    L = int(n_time_bins)
+    b_idx = np.clip(((t_g - t0) / span * L).astype(np.int64), 0, L - 1)
+    counts = np.bincount(b_idx, minlength=L)
+    ok = counts > 0
+
+    desh = clean.deshifted if clean.deshifted is not None else clean.raw_diff
+    raw = clean.raw_diff
+    T, H, W = desh.shape
+    half = core_size // 2
+    x0 = int(np.clip(round(clean.tx) - half, 0, W - core_size))
+    y0 = int(np.clip(round(clean.ty) - half, 0, H - core_size))
+
+    d_core = desh[:, y0 : y0 + core_size, x0 : x0 + core_size].reshape(T, core_size * core_size).astype(np.float64)
+    r_core = raw[:, y0 : y0 + core_size, x0 : x0 + core_size].reshape(T, core_size * core_size).astype(np.float64)
+    S = core_size * core_size
+
+    # Fast vectorized temporal binning
+    d_bin = np.zeros((L, S), dtype=np.float64)
+    r_bin = np.zeros((L, S), dtype=np.float64)
+    np.add.at(d_bin, b_idx, d_core)
+    np.add.at(r_bin, b_idx, r_core)
+    d_bin[ok] /= counts[ok, None]
+    r_bin[ok] /= counts[ok, None]
+
+    out = np.zeros((L, S, 3), dtype=np.float32)
+    dv = d_bin[ok]
+    rv = r_bin[ok]
+    if len(dv) >= 6:
+        med_d = np.median(dv, axis=0, keepdims=True)
+        dd = np.diff(dv, axis=0)
+        sig_d = np.maximum(np.median(np.abs(dd - np.median(dd, axis=0, keepdims=True)), axis=0, keepdims=True) * 1.4826 / np.sqrt(2.0), 1e-2)
+        mad_d = np.median(np.abs(dv - med_d), axis=0, keepdims=True) * 1.4826 + 1e-3
+        med_r = np.median(rv, axis=0, keepdims=True)
+        out[ok, :, 0] = np.clip((dv - med_d) / sig_d, -clip_sigma, clip_sigma).astype(np.float32)
+        out[ok, :, 1] = np.clip((rv - med_r) / sig_d, -clip_sigma, clip_sigma).astype(np.float32)
+        excess = np.clip((mad_d / sig_d) - 1.0, 0.0, 10.0) / 5.0
+        out[:, :, 2] = excess.astype(np.float32)
+    return out
