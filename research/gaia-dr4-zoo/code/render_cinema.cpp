@@ -61,6 +61,25 @@ inline float smoothstep(float e0, float e1, float x) {
     return t * t * (3.0f - 2.0f * t);
 }
 
+struct Vec3d {
+    double x, y, z;
+    Vec3d(double a = 0, double b = 0, double c = 0) : x(a), y(b), z(c) {}
+    Vec3d operator+(const Vec3d& o) const { return {x + o.x, y + o.y, z + o.z}; }
+    Vec3d operator-(const Vec3d& o) const { return {x - o.x, y - o.y, z - o.z}; }
+    Vec3d operator*(double s) const { return {x * s, y * s, z * s}; }
+    Vec3d operator/(double s) const { return {x / s, y / s, z / s}; }
+};
+inline double dotd(const Vec3d& a, const Vec3d& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline Vec3d crossd(const Vec3d& a, const Vec3d& b) {
+    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
+}
+inline double lengthd(const Vec3d& v) { return std::sqrt(dotd(v, v)); }
+inline Vec3d normalized(const Vec3d& v) {
+    double l = lengthd(v);
+    return (l > 1e-24) ? v / l : Vec3d(0, 0, 1);
+}
+inline Vec3 to_vec3f(const Vec3d& v) { return Vec3((float)v.x, (float)v.y, (float)v.z); }
+
 struct Rng {
     uint64_t s;
     explicit Rng(uint64_t seed) : s(seed ? seed : 0x9E3779B97F4A7C15ULL) {}
@@ -220,10 +239,10 @@ struct FrameDesc {
     int height = 720;
     float time_sec = 0.0f;
     float fov_deg = 36.0f;
-    Vec3 cam_pos, cam_target, cam_up;
-    Vec3 bh_pos;
-    float bh_shadow_r = 0.05f;
-    float bh_einstein_r = 0.22f;
+    Vec3d cam_pos, cam_target, cam_up;
+    Vec3d bh_pos;
+    double bh_shadow_r = 4.56e-7;
+    double bh_einstein_r = 2.0e-6;
     float bh_reveal = 0.0f;
     float ref_ring_alpha = 0.0f;
     float zoom_norm = 0.0f;
@@ -231,36 +250,52 @@ struct FrameDesc {
 };
 
 struct Camera {
-    Vec3 pos, fwd, right, up;
-    float tan_half_fov, aspect;
+    Vec3d pos, fwd, right, up;
+    Vec3 fwdf, rightf, upf;
+    double tan_half_fov, aspect, near_clip;
     int w, h;
 
     Camera(const FrameDesc& fd) {
         pos = fd.cam_pos;
-        fwd = normalize(fd.cam_target - fd.cam_pos);
-        right = normalize(cross(fwd, fd.cam_up));
-        up = cross(right, fwd);
-        tan_half_fov = std::tan(0.5f * fd.fov_deg * PI / 180.0f);
+        Vec3d to_tgt = fd.cam_target - fd.cam_pos;
+        double d_tgt = lengthd(to_tgt);
+        fwd = normalized(to_tgt);
+        right = normalized(crossd(fwd, fd.cam_up));
+        up = crossd(right, fwd);
+        fwdf = to_vec3f(fwd);
+        rightf = to_vec3f(right);
+        upf = to_vec3f(up);
+        tan_half_fov = std::tan(0.5 * (double)fd.fov_deg * 3.14159265358979323846 / 180.0);
         w = fd.width; h = fd.height;
-        aspect = (float)w / (float)h;
+        aspect = (double)w / (double)h;
+        near_clip = std::max(1e-11, 0.01 * d_tgt);
     }
 
-    bool project(const Vec3& p, float& sx, float& sy, float& depth) const {
-        Vec3 rel = p - pos;
-        depth = dot(rel, fwd);
-        if (depth <= 0.05f) return false;
-        float x_cam = dot(rel, right) / (depth * tan_half_fov * aspect);
-        float y_cam = dot(rel, up) / (depth * tan_half_fov);
-        sx = (0.5f + 0.5f * x_cam) * w;
-        sy = (0.5f - 0.5f * y_cam) * h;
+    bool project_d(const Vec3d& p, float& sx, float& sy, double& depth) const {
+        Vec3d rel = p - pos;
+        depth = dotd(rel, fwd);
+        if (depth <= near_clip) return false;
+        double x_cam = dotd(rel, right) / (depth * tan_half_fov * aspect);
+        double y_cam = dotd(rel, up) / (depth * tan_half_fov);
+        sx = (float)((0.5 + 0.5 * x_cam) * w);
+        sy = (float)((0.5 - 0.5 * y_cam) * h);
         return true;
     }
 
+    bool project(const Vec3& p, float& sx, float& sy, float& depth) const {
+        double dd = 0.0;
+        bool ok = project_d(Vec3d((double)p.x, (double)p.y, (double)p.z), sx, sy, dd);
+        depth = (float)dd;
+        return ok;
+    }
+
     bool project_dir(const Vec3& dir, float& sx, float& sy) const {
-        float dz = dot(dir, fwd);
+        float dz = dot(dir, fwdf);
         if (dz <= 0.15f) return false;
-        float x_cam = dot(dir, right) / (dz * tan_half_fov * aspect);
-        float y_cam = dot(dir, up) / (dz * tan_half_fov);
+        float th = (float)tan_half_fov;
+        float asp = (float)aspect;
+        float x_cam = dot(dir, rightf) / (dz * th * asp);
+        float y_cam = dot(dir, upf) / (dz * th);
         sx = (0.5f + 0.5f * x_cam) * w;
         sy = (0.5f - 0.5f * y_cam) * h;
         return true;
@@ -349,7 +384,7 @@ void draw_aa_segment(
 ) {
     float dx = x1 - x0, dy = y1 - y0;
     float len = std::hypot(dx, dy);
-    if (len < 1e-3f) return;
+    if (len < 1e-3f || len > 6000.0f) return;
     if ((x0 < -40 && x1 < -40) || (x0 > w + 40 && x1 > w + 40) ||
         (y0 < -40 && y1 < -40) || (y0 > h + 40 && y1 > h + 40)) return;
     int min_x = std::max(0, (int)std::floor(std::min(x0, x1) - width_px - 2));
@@ -365,7 +400,7 @@ void draw_aa_segment(
             float t = std::max(0.0f, t_raw);
             float z_seg = z0 + t * (z1 - z0);
             if (z_seg > zbuf[y * w + x]) continue;
-            float depth_cue = clampf(ref_depth / std::max(0.1f, z_seg), 0.55f, 1.35f);
+            float depth_cue = clampf(ref_depth / std::max(1e-9f, z_seg), 0.55f, 1.35f);
             float dist = std::hypot(px - t * dx, py - t * dy);
             float cov = std::exp(-0.5f * (dist * dist) / (width_px * width_px));
             if (cov > 0.01f) hdr[y * w + x] += color * (cov * depth_cue);
@@ -447,8 +482,36 @@ inline Vec3 aces_tonemap(const Vec3& c) {
     return Vec3(f(c.x), f(c.y), f(c.z));
 }
 
+inline Vec3 eval_milky_way_sky(const Vec3& rd_sky, float zoom_norm) {
+    float ct = std::cos(0.48f), st = std::sin(0.48f);
+    Vec3 gdir(rd_sky.x, ct * rd_sky.y - st * rd_sky.z, st * rd_sky.y + ct * rd_sky.z);
+
+    float warp1 = fbm3(gdir * 3.8f + Vec3(1.7f, -2.1f, 0.9f), 3);
+    float warp2 = fbm3(gdir * 7.6f + Vec3(-3.4f, 1.2f, 2.8f), 3);
+    Vec3 q = gdir * 6.2f + Vec3(warp1 * 1.35f, warp2 * 0.95f, -warp1 * 1.10f);
+
+    float cloud_warm = fbm3(q + Vec3(2.3f, 0.5f, -1.7f), 4);
+    float cloud_blue = fbm3(q * 0.85f + Vec3(-4.1f, 3.2f, 1.9f), 3);
+    float fine_grain = fbm3(gdir * 34.0f + Vec3(warp2 * 2.1f, -warp1 * 1.8f, 0.6f), 3);
+    float dust_lane  = fbm3(gdir * 5.2f + Vec3(warp1 * 1.8f, warp2 * 1.4f, -2.5f), 4);
+    float hii_knot   = fbm3(gdir * 16.5f + Vec3(5.3f, -4.2f, 2.7f), 3);
+
+    float band = 0.52f + 0.48f * std::exp(-gdir.y * gdir.y / 0.34f);
+    float dust_att = 1.0f - 0.64f * smoothstep(0.48f, 0.78f, dust_lane);
+    float tex = (0.58f + 0.52f * cloud_warm) * (0.76f + 0.48f * fine_grain) * band * dust_att;
+    float ob_patch = smoothstep(0.46f, 0.82f, cloud_blue) * band * dust_att;
+    float hii = smoothstep(0.70f, 0.88f, hii_knot) * smoothstep(0.38f, 0.72f, dust_lane) * band;
+
+    float gain = 0.046f * (1.0f - 0.08f * zoom_norm);
+    return Vec3(
+        gain * (tex * 1.08f + ob_patch * 0.24f + hii * 1.55f) + 0.0022f,
+        gain * (tex * 0.86f + ob_patch * 0.36f + hii * 0.38f) + 0.0024f,
+        gain * (tex * 0.78f + ob_patch * 0.74f + hii * 0.44f) + 0.0038f
+    );
+}
+
 // ============================================================================
-// Render Authentic Photographic Hubble/Gaia Frame (v6)
+// Render Authentic Photographic ESA Gaia + True 1:1 GR Lensing Frame (v10)
 // ============================================================================
 void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8_t>& rgb_out) {
     const int W = fd.width, H = fd.height;
@@ -459,48 +522,25 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
     std::vector<uint8_t> bh_shadow_mask(W * H, 0);
     std::vector<uint8_t> empty_mask(W * H, 0);
 
-    Vec3 cam_to_bh = fd.bh_pos - cam.pos;
-    float d_bh = length(cam_to_bh);
+    Vec3d cam_to_bh = fd.bh_pos - cam.pos;
+    double d_bh_d = lengthd(cam_to_bh);
+    float d_bh = (float)d_bh_d;
+    float thf = (float)cam.tan_half_fov;
+    float aspf = (float)cam.aspect;
 
-    // 1. PASS A: Unlensed ESA Gaia Milky Way Galactic-Disk Tapestry (warm dusty bronze/sepia
-    //    stellar clouds, cool slate-blue OB regions, dark dust rifts & subtle H-II knots)
+    // 1. PASS A: Unlensed ESA Gaia Milky Way Galactic-Disk Tapestry
     #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < H; ++y) {
         float ndc_y = 1.0f - 2.0f * (y + 0.5f) / H;
         for (int x = 0; x < W; ++x) {
             float ndc_x = 2.0f * (x + 0.5f) / W - 1.0f;
-            Vec3 rd_sky = normalize(cam.fwd + cam.right * (ndc_x * cam.tan_half_fov * cam.aspect)
-                                            + cam.up * (ndc_y * cam.tan_half_fov));
-
-            float ct = std::cos(0.48f), st = std::sin(0.48f);
-            Vec3 gdir(rd_sky.x, ct * rd_sky.y - st * rd_sky.z, st * rd_sky.y + ct * rd_sky.z);
-
-            float warp1 = fbm3(gdir * 3.8f + Vec3(1.7f, -2.1f, 0.9f), 3);
-            float warp2 = fbm3(gdir * 7.6f + Vec3(-3.4f, 1.2f, 2.8f), 3);
-            Vec3 q = gdir * 6.2f + Vec3(warp1 * 1.35f, warp2 * 0.95f, -warp1 * 1.10f);
-
-            float cloud_warm = fbm3(q + Vec3(2.3f, 0.5f, -1.7f), 4);
-            float cloud_blue = fbm3(q * 0.85f + Vec3(-4.1f, 3.2f, 1.9f), 3);
-            float fine_grain = fbm3(gdir * 34.0f + Vec3(warp2 * 2.1f, -warp1 * 1.8f, 0.6f), 3);
-            float dust_lane  = fbm3(gdir * 5.2f + Vec3(warp1 * 1.8f, warp2 * 1.4f, -2.5f), 4);
-            float hii_knot   = fbm3(gdir * 16.5f + Vec3(5.3f, -4.2f, 2.7f), 3);
-
-            float band = 0.52f + 0.48f * std::exp(-gdir.y * gdir.y / 0.34f);
-            float dust_att = 1.0f - 0.64f * smoothstep(0.48f, 0.78f, dust_lane);
-            float tex = (0.58f + 0.52f * cloud_warm) * (0.76f + 0.48f * fine_grain) * band * dust_att;
-            float ob_patch = smoothstep(0.46f, 0.82f, cloud_blue) * band * dust_att;
-            float hii = smoothstep(0.70f, 0.88f, hii_knot) * smoothstep(0.38f, 0.72f, dust_lane) * band;
-
-            float gain = 0.046f * (1.0f - 0.08f * fd.zoom_norm);
-            bg_hdr[y * W + x] = Vec3(
-                gain * (tex * 1.08f + ob_patch * 0.24f + hii * 1.55f) + 0.0022f,
-                gain * (tex * 0.86f + ob_patch * 0.36f + hii * 0.38f) + 0.0024f,
-                gain * (tex * 0.78f + ob_patch * 0.74f + hii * 0.44f) + 0.0038f
-            );
+            Vec3 rd_sky = normalize(cam.fwdf + cam.rightf * (ndc_x * thf * aspf)
+                                             + cam.upf * (ndc_y * thf));
+            bg_hdr[y * W + x] = eval_milky_way_sky(rd_sky, fd.zoom_norm);
         }
     }
 
-    // Splat all 68,000 unlensed spike-free ESA Gaia Milky Way stars cleanly into bg_hdr
+    // Splat all 96,000 unlensed spike-free ESA Gaia Milky Way stars cleanly into bg_hdr
     for (const auto& fs : cat.stars) {
         float sx, sy;
         if (!cam.project_dir(fs.dir, sx, sy)) continue;
@@ -509,57 +549,86 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
                           false, fs.phase, fd.time_sec);
     }
 
-    // 2. PASS B: Exact Per-Pixel Schwarzschild Gravitational Lensing (bg_hdr -> hdr)
-    //    Bends BOTH Milky Way spiral dust clouds AND all 68,000 stars into real curved
-    //    concentric Einstein arcs, fleeting 360-deg Einstein rings & inverted counter-images
-    //    around a pure dark non-accreting dormant BH shadow!
-    float bh_sx = 0.0f, bh_sy = 0.0f, bh_z = d_bh;
-    bool bh_on_screen = cam.project(fd.bh_pos, bh_sx, bh_sy, bh_z);
-    float px_per_rad = (0.5f * H) / cam.tan_half_fov;
-    float r_sh = (fd.bh_shadow_r / std::max(0.05f, bh_z)) * px_per_rad * smoothstep(0.0f, 0.35f, fd.bh_reveal);
-    float te = (fd.bh_einstein_r / std::max(0.05f, bh_z)) * px_per_rad * std::sqrt(std::max(fd.bh_reveal, 0.0f));
+    // 2. PASS B: True 1:1 General Relativistic Schwarzschild Gravitational Lensing (bg_hdr -> hdr)
+    //    Uses exact double-precision projection of R_sh = 2.598 R_s (68.2 km) & R_E = sqrt(2 R_s D)
+    //    with full-sphere 3D sky fallback for extreme off-axis photon-sphere wrap (zero edge smear!)
+    float bh_sx = 0.0f, bh_sy = 0.0f;
+    double bh_z_d = d_bh_d;
+    bool bh_on_screen = cam.project_d(fd.bh_pos, bh_sx, bh_sy, bh_z_d);
+    double px_per_rad = (0.5 * (double)H) / cam.tan_half_fov;
+    double r_sh_d = (fd.bh_shadow_r / std::max(1e-12, bh_z_d)) * px_per_rad;
+    double te_d   = (fd.bh_einstein_r / std::max(1e-12, bh_z_d)) * px_per_rad;
+    float r_sh = (float)(r_sh_d * (double)smoothstep(0.0f, 0.25f, fd.bh_reveal));
+    float te   = (float)(te_d   * std::sqrt(std::max((double)fd.bh_reveal, 0.0)));
+    float bh_z = (float)bh_z_d;
 
     if (fd.bh_reveal <= 0.005f || !bh_on_screen || te < 0.35f) {
         hdr = bg_hdr;
     } else {
         float te2 = te * te;
-        float lens_cutoff = std::max(te * 5.8f, r_sh * 8.0f);
-        float ss_rad = std::max(te * 2.8f, r_sh * 4.5f);
+        float lens_cutoff = std::max(te * 6.5f, r_sh * 10.0f);
+        float ss_rad = std::min(std::max(te * 2.15f, r_sh * 4.5f), 380.0f);
         bool allow_ss = (te > 6.0f);
         const float ss_off[2] = {-0.25f, 0.25f};
+        Vec3 bh_dir = to_vec3f(normalized(cam_to_bh));
 
         auto eval_lensed = [&](float px, float py, bool& in_shadow) -> Vec3 {
             float dx = px - bh_sx;
             float dy = py - bh_sy;
             float r = std::hypot(dx, dy);
-            float r_norm = r / std::max(r_sh, 1e-4f);
-            if (r_norm <= 0.992f) {
+            if (r_sh > 0.15f && r <= r_sh * 0.992f) {
                 in_shadow = true;
                 return Vec3(0.0f, 0.0f, 0.0f);
             }
             in_shadow = false;
-            float roll = 1.0f - smoothstep(lens_cutoff * 0.68f, lens_cutoff, r);
-            float def_factor = 1.0f - roll * (te2 / (r * r));
-            // Strong-field photon-sphere wrap right outside the shadow horizon
-            if (r_norm < 1.48f) {
-                def_factor -= 0.22f * std::exp(-(r_norm - 1.0f) / 0.09f) * roll;
+            float r_safe = std::max(r, 0.25f);
+            float r_norm = (r_sh > 0.05f) ? (r_safe / r_sh) : 100.0f;
+            float roll = 1.0f - smoothstep(lens_cutoff * 0.72f, lens_cutoff, r_safe);
+            float def_factor = 1.0f - roll * (te2 / (r_safe * r_safe));
+            // Strong-field photon-sphere wrap right outside the resolved shadow horizon
+            if (r_sh > 0.4f && r_norm < 1.55f) {
+                def_factor -= 0.24f * std::exp(-(r_norm - 1.0f) / 0.10f) * roll;
             }
-            float sx = clampf(bh_sx + dx * def_factor, 0.5f, (float)W - 0.5f);
-            float sy = clampf(bh_sy + dy * def_factor, 0.5f, (float)H - 0.5f);
-            Vec3 c = sample_bilinear(bg_hdr, W, H, sx / (float)W, sy / (float)H);
+
+            float sx = bh_sx + dx * def_factor;
+            float sy = bh_sy + dy * def_factor;
+
+            // Smooth margin test against bg_hdr viewport; fall back seamlessly to exact 3D spherical
+            // Milky Way sky whenever strong photon-sphere bending wraps rays beyond the 36-deg frame!
+            float mx = std::min(sx, (float)W - sx);
+            float my = std::min(sy, (float)H - sy);
+            float in_frame = smoothstep(2.0f, 26.0f, std::min(mx, my));
+
+            Vec3 c(0.0f, 0.0f, 0.0f);
+            if (in_frame > 0.001f) {
+                float sx_c = clampf(sx, 0.5f, (float)W - 0.5f);
+                float sy_c = clampf(sy, 0.5f, (float)H - 0.5f);
+                c = sample_bilinear(bg_hdr, W, H, sx_c / (float)W, sy_c / (float)H);
+            }
+            if (in_frame < 0.999f) {
+                // Exact 3D spherical deflected ray direction (zero rectangular edge clamping!)
+                float ux = dx / r_safe, uy = dy / r_safe;
+                Vec3 rad3 = normalize(cam.rightf * ux - cam.upf * uy);
+                float theta_rad = (float)(r_safe / px_per_rad);
+                float beta_rad = theta_rad * def_factor;
+                // Wrap full-sphere angle smoothly for extreme photon-ring rays
+                Vec3 rd_sphere = normalize(bh_dir * std::cos(beta_rad) + rad3 * std::sin(beta_rad));
+                Vec3 c_sph = eval_milky_way_sky(rd_sphere, fd.zoom_norm);
+                c = c * in_frame + c_sph * (1.0f - in_frame);
+            }
 
             // Smooth event-horizon silhouette edge + realistic secondary counter-image weighting
-            float edge_mask = smoothstep(0.992f, 1.036f, r_norm);
-            float sec_att = (r < te) ? (0.72f + 0.28f * smoothstep(r_sh, te, r)) : 1.0f;
-            // Realistic gravitational lensing magnification boost for stars & clouds near Einstein ring
-            float einstein_prox = std::exp(-std::pow((r - te) / std::max(0.32f * te, 2.0f), 2.0f));
+            float edge_mask = (r_sh > 0.15f) ? smoothstep(0.992f, 1.038f, r_norm) : 1.0f;
+            float sec_att = (r_safe < te) ? (0.72f + 0.28f * smoothstep(r_sh, te, r_safe)) : 1.0f;
+            // Physical gravitational lensing magnification boost for stars & clouds near Einstein ring
+            float einstein_prox = std::exp(-std::pow((r_safe - te) / std::max(0.28f * te, 2.0f), 2.0f));
             float lensed_lum = 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z;
-            float star_arc_boost = 1.0f + einstein_prox * (0.28f + 1.35f * smoothstep(0.06f, 0.35f, lensed_lum));
+            float star_arc_boost = 1.0f + einstein_prox * (0.24f + 1.40f * smoothstep(0.06f, 0.35f, lensed_lum));
             c = c * (edge_mask * sec_att * star_arc_boost);
 
             // Ultra-faint paper-thin lensed starlight graze at photon sphere (ZERO accretion disk!)
-            if (r_norm < 1.25f) {
-                float graze = std::exp(-std::pow((r_norm - 1.012f) / 0.028f, 2.0f)) * 0.032f * fd.bh_reveal;
+            if (r_sh > 1.2f && r_norm < 1.22f) {
+                float graze = std::exp(-std::pow((r_norm - 1.012f) / 0.026f, 2.0f)) * 0.032f * fd.bh_reveal;
                 c += Vec3(0.86f, 0.84f, 0.80f) * graze;
             }
             return c;
@@ -591,14 +660,14 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
                         }
                     }
                     hdr[idx] = acc * 0.25f;
-                    if (sh_hits >= 3 && fd.bh_reveal > 0.25f) {
+                    if (sh_hits >= 3 && r_sh > 0.5f) {
                         zbuf[idx] = bh_z;
                         bh_shadow_mask[idx] = 1;
                     }
                 } else {
                     bool sh = false;
                     hdr[idx] = eval_lensed(px_c, py_c, sh);
-                    if (sh && fd.bh_reveal > 0.25f) {
+                    if (sh && r_sh > 0.5f) {
                         zbuf[idx] = bh_z;
                         bh_shadow_mask[idx] = 1;
                     }

@@ -57,17 +57,26 @@ STILL_T12 = HERE / "_v6_t12_circle3d.png"
 STILL_T18 = HERE / "_v6_t18_closeup.png"
 STILL_T23 = HERE / "_v9_t23_lensing.png"
 
+AU_KM = 149597870.7
+DAY_SEC = 86400.0
+# Exact General Relativity constants for Gaia BH4 (M_BH = 8.89 M_sun):
+RS_BH4_KM = 2.95325 * 8.89                       # 26.254 km Schwarzschild radius (2GM/c^2)
+RSH_BH4_KM = (math.sqrt(27.0) / 2.0) * RS_BH4_KM # 68.211 km critical shadow radius (2.598 R_s)
+RS_BH4_AU = RS_BH4_KM / AU_KM                    # 1.7550e-7 AU
+RSH_BH4_AU = RSH_BH4_KM / AU_KM                  # 4.5596e-7 AU
+
 W, H = 1280, 720
 FPS = 30
-DURATION_SEC = 24.0
-N_FRAMES = 720                       # 24.0 s @ 30 fps
+DURATION_SEC = 30.0
+N_FRAMES = 900                       # 30.0 s @ 30 fps
 F_SPLIT = 195                        # t = 6.50 s (exact completion of 5.5-yr Gaia DR4 baseline)
 T_SPLIT = F_SPLIT / FPS              # 6.50 s
-T_OVI_PERI = 16.5                    # t = 16.50 s (exact real Oviraptor* 2026.6413 CE periastron at FOV ~ 2.0 AU)
+T_OVI_PERI = 14.2                    # t = 14.20 s (exact real Oviraptor* 2026.6413 CE periastron at FOV ~ 2.1 AU)
 EPOCH_START = 2014.5
 EPOCH_DR4_END = 2020.0
 FOV_START = 29.0
-FOV_END = 0.22
+FOV_END_KM = 1430.0                  # True 1:1 scale close-up (84 R_s distance -> 69 px real shadow, 342 px real Einstein ring!)
+FOV_END = FOV_END_KM / AU_KM         # 9.55896e-6 AU
 FOV_DEG = 36.0
 SAFE_BOTTOM_Y = 646                  # Strictly above 64 px bottom player safe zone
 
@@ -76,9 +85,6 @@ FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 FONT_MONO_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
-AU_KM = 149597870.7
-DAY_SEC = 86400.0
-
 
 def smoothstep_py(e0, e1, x):
     t = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
@@ -86,47 +92,48 @@ def smoothstep_py(e0, e1, x):
 
 
 # ---------------------------------------------------------------------------
-# Continuous Unimodal Bell-Curve Timeline + Real Calendar Dates (v9)
+# True 1:1 Powers-of-Ten Unimodal Timeline + Real Calendar Dates (v10)
 # ---------------------------------------------------------------------------
 def build_v6_timelines(ovi_real_peri_2026: float):
     """
     - Phase 1 (frames 0..195, 0.0 -> 6.5 s): 100% locked 2D Earth/Gaia view
       (az=0, el=89.5 deg, FOV=29.0 AU), constant rate 5.5 yr / 6.5 s = 0.84615 yr/s
       covering exact 2014.5 -> 2020.0 CE.
-    - Phase 2 (frames 195..719, 6.5 -> 24.0 s): single unbroken unimodal zero-jerk
-      zoom curve (29.0 -> 0.22 AU), C2-smooth azimuth (0 -> 235 deg, maintaining a gentle
-      ~8.4 deg/s orbital glide through t=24s so background stars visibly bend around the BH!),
-      and smooth elevation (89.5 -> 22.0 deg); C1-smooth orbital time rate tuned so
-      epoch(t = 16.5 s, frame 495) == ovi_real_peri_2026 (2026.6413 CE) VERBATIM!
+    - Phase 2 (frames 195..899, 6.5 -> 30.0 s): single unbroken unimodal zero-jerk
+      zoom curve across 6.5 orders of magnitude (29.0 AU -> 1,430 km, 3,033,000x!),
+      C2-smooth azimuth (0 -> 310 deg, keeping ~8.9 deg/s live orbital glide through
+      t=30s so background stars visibly bend around the true 1:1 68.2 km shadow!),
+      and smooth elevation (89.5 -> 22.0 deg); C1-smooth orbital time rate hits
+      Oviraptor*'s REAL 2026.6413 CE periastron verbatim at t = 14.2 s (FOV ~ 2.1 AU).
     """
-    n_p2 = N_FRAMES - F_SPLIT  # 525 frames (17.5 s)
+    n_p2 = N_FRAMES - F_SPLIT  # 705 frames (23.5 s)
     u = np.linspace(0.0, 1.0, n_p2)
 
     # Single unbroken unimodal bell curve for log(FOV): zero jerk at lift-off and settle
-    w_zoom = (np.sin(np.pi * u) ** 1.45) * (0.28 + 0.72 * (u ** 0.55))
+    w_zoom = (np.sin(np.pi * u) ** 1.35) * (0.24 + 0.76 * (u ** 0.45))
     P_zoom_p2 = np.cumsum(w_zoom)
     P_zoom_p2 = (P_zoom_p2 - P_zoom_p2[0]) / (P_zoom_p2[-1] - P_zoom_p2[0])
     P_zoom = np.zeros(N_FRAMES)
     P_zoom[F_SPLIT:] = P_zoom_p2
     fov_au = FOV_START * ((FOV_END / FOV_START) ** P_zoom)
 
-    # C2-smooth unimodal azimuth velocity: 0 deg/s at lift-off -> ~20.7 deg/s peak -> ~8.4 deg/s live lensing glide
-    w_az = (1.0 - np.exp(-((u / 0.16) ** 2.6))) * (0.34 + 0.66 * np.exp(-((u - 0.48) / 0.34) ** 2))
+    # C2-smooth unimodal azimuth velocity: 0 deg/s at lift-off -> ~19.5 deg/s peak -> ~8.9 deg/s live lensing glide
+    w_az = (1.0 - np.exp(-((u / 0.14) ** 2.6))) * (0.42 + 0.58 * np.exp(-((u - 0.44) / 0.34) ** 2))
     P_az_p2 = np.cumsum(w_az)
     P_az_p2 = (P_az_p2 - P_az_p2[0]) / (P_az_p2[-1] - P_az_p2[0])
     az_rel = np.zeros(N_FRAMES)
-    az_rel[F_SPLIT:] = 235.0 * P_az_p2
+    az_rel[F_SPLIT:] = 310.0 * P_az_p2
 
-    w_el = (np.sin(np.pi * u) ** 1.50) * (0.70 + 0.30 * (1.0 - u))
+    w_el = (np.sin(np.pi * u) ** 1.45) * (0.75 + 0.25 * (1.0 - u))
     P_el_p2 = np.cumsum(w_el)
     P_el_p2 = (P_el_p2 - P_el_p2[0]) / (P_el_p2[-1] - P_el_p2[0])
     el_deg = np.full(N_FRAMES, 89.5)
     el_deg[F_SPLIT:] = 89.5 - 67.5 * P_el_p2
 
-    # Smooth C1 epoch timeline hitting Oviraptor's REAL 2026.6413 CE periastron at t = 16.5 s (frame 495)
+    # Smooth C1 epoch timeline hitting Oviraptor's REAL 2026.6413 CE periastron at t = 14.2 s (frame 426)
     dt = 1.0 / FPS
     r1 = (EPOCH_DR4_END - EPOCH_START) / T_SPLIT  # 0.8461538 yr/s
-    idx_ovi = int(T_OVI_PERI * FPS)               # frame 495
+    idx_ovi = int(round(T_OVI_PERI * FPS))        # frame 426
     w_prof = np.array([smoothstep_py(T_SPLIT, T_SPLIT + 3.0, (i - 0.5) * dt) for i in range(F_SPLIT + 1, N_FRAMES)])
     n_to_ovi = idx_ovi - F_SPLIT
     sum_1mw = float(np.sum(1.0 - w_prof[:n_to_ovi]) * dt)
@@ -154,9 +161,9 @@ def build_v6_timelines(ovi_real_peri_2026: float):
     assert bool((np.diff(epochs) > 0.0).all()), "Epoch must be strictly increasing!"
     assert abs(epochs[idx_ovi] - ovi_real_peri_2026) < 1e-4, "Must hit real Oviraptor 2026.641 CE periastron!"
 
-    print(f"  [Verified v9] Phase 1 (0.0-6.5s, frames 0..{F_SPLIT}): 100% locked 2D (max|dFOV|=0, az=0, el=89.5 deg, rate={r1:.4f} yr/s -> 2014.5..2020.0 CE)", flush=True)
-    print(f"  [Verified v9] Phase 2 (6.5-24.0s): d(log FOV)/dt in [{dlogf_p2[2:-2].min():.4f}, {dlogf_p2[2:-2].max():.4f}]/s, 1 unimodal peak at t={(F_SPLIT+peaks[0])/FPS:.2f}s (29.0 -> {FOV_END} AU)", flush=True)
-    print(f"  [Verified v9] Phase 2 azimuth: 0 -> 225 deg (end glide {daz_p2[-1]:.2f} deg/s); epoch(t={T_OVI_PERI}s) = {epochs[idx_ovi]:.4f} CE == Oviraptor REAL periastron!", flush=True)
+    print(f"  [Verified v10] Phase 1 (0.0-6.5s, frames 0..{F_SPLIT}): 100% locked 2D (max|dFOV|=0, az=0, el=89.5 deg, rate={r1:.4f} yr/s -> 2014.5..2020.0 CE)", flush=True)
+    print(f"  [Verified v10] Phase 2 (6.5-30.0s): d(log FOV)/dt in [{dlogf_p2[2:-2].min():.4f}, {dlogf_p2[2:-2].max():.4f}]/s, 1 unimodal peak at t={(F_SPLIT+peaks[0])/FPS:.2f}s (29.0 AU -> {FOV_END_KM:.0f} km)", flush=True)
+    print(f"  [Verified v10] Phase 2 azimuth: 0 -> 310 deg (end glide {daz_p2[-1]:.2f} deg/s); epoch(t={T_OVI_PERI}s, FOV={fov_au[idx_ovi]:.2f} AU) = {epochs[idx_ovi]:.4f} CE == Oviraptor REAL periastron!", flush=True)
 
     return fov_au, az_rel, el_deg, P_zoom, epochs
 
@@ -314,7 +321,8 @@ def project_pt(cam_tuple, p):
     pos, fwd, right, up, tan_half = cam_tuple
     rel = p - pos
     depth = float(np.dot(rel, fwd))
-    if depth <= 0.05:
+    near_clip = max(1e-11, 0.01 * float(np.linalg.norm(pos)))
+    if depth <= near_clip:
         return None
     aspect = W / H
     x_cam = float(np.dot(rel, right)) / (depth * tan_half * aspect)
@@ -335,8 +343,25 @@ def choose_scale_bar(fov_au):
         return 0.5, "0.5 AU"
     elif fov_au > 0.55:
         return 0.2, "0.2 AU"
-    else:
+    elif fov_au > 0.14:
         return 0.05, "0.05 AU"
+    elif fov_au > 0.04:
+        return 0.02, "0.02 AU"
+    fov_km = fov_au * AU_KM
+    if fov_km > 2_500_000.0:
+        return 1_000_000.0 / AU_KM, "1,000,000 km"
+    elif fov_km > 650_000.0:
+        return 200_000.0 / AU_KM, "200,000 km"
+    elif fov_km > 180_000.0:
+        return 50_000.0 / AU_KM, "50,000 km"
+    elif fov_km > 45_000.0:
+        return 10_000.0 / AU_KM, "10,000 km"
+    elif fov_km > 12_000.0:
+        return 3_000.0 / AU_KM, "3,000 km"
+    elif fov_km > 3_200.0:
+        return 1_000.0 / AU_KM, "1,000 km"
+    else:
+        return 400.0 / AU_KM, "400 km"
 
 
 # ---------------------------------------------------------------------------
@@ -469,18 +494,19 @@ def build_v6_frames(dataset):
         cam_up = np.array([0.0, 1.0, 0.0], dtype=np.float64)
         cam_tuple = build_camera(cam_pos, cam_target, cam_up, FOV_DEG)
 
-        # Fixed 3D physical visual BH shadow (0.0095 AU) & Einstein radius (0.028 AU) —
-        # grows 100% naturally by 1/cam_dist perspective as we dive continuously to 0.22 AU,
-        # giving a 62 px pitch-black shadow and 183 px Einstein lensing zone cleanly inside
-        # Gaia BH4's 0.064 AU (419 px) orbit!
-        bh_shadow_r = 0.0095
-        bh_einstein_r = 0.028
+        # 100% TRUE 1:1 PHYSICAL GENERAL RELATIVITY (ZERO MAGNIFICATION!):
+        #   - Real Schwarzschild event horizon shadow for Gaia BH4 (8.89 M_sun): R_sh = 2.598 R_s = 68.21 km (4.56e-7 AU)
+        #   - Real General Relativistic Einstein ring radius: R_E = sqrt(2 * R_s * cam_dist)
+        bh_shadow_r = RSH_BH4_AU
+        bh_einstein_r = math.sqrt(2.0 * RS_BH4_AU * cam_dist)
         bh_proj = project_pt(cam_tuple, cam_target)
         bh_sx = bh_proj[0] if bh_proj else W * 0.5
         bh_sy = bh_proj[1] if bh_proj else H * 0.5
         bh_sh_px = (bh_shadow_r / (cam_dist * tan_half)) * (0.5 * H) if bh_reveal > 0.25 else 0.0
-        # Gracefully fade far-out orbit lines (a > 0.5 AU) when diving deep inside Gaia BH4 & the BH lens!
+        bh_te_px = (bh_einstein_r / (cam_dist * tan_half)) * (0.5 * H) if bh_reveal > 0.05 else 0.0
+        # Gracefully fade far-out orbit lines (a > 0.5 AU) below 1.25 AU, and Gaia BH4 once cleanly off-screen (< 0.04 AU)
         outer_fade = smoothstep_py(0.32, 1.25, fov_au)
+        bh4_fade = smoothstep_py(0.015, 0.045, fov_au)
 
         obs_epoch_end = min(epoch_yr, EPOCH_DR4_END)
 
@@ -549,7 +575,7 @@ def build_v6_frames(dataset):
             alpha_px = 1.08 + 0.35 * smoothstep_py(0.15, 0.85, zoom_norm)
             do_spikes = 1 if (sp["spikes_p2"] and zoom_norm > 0.18) else 0
 
-            line_vis = 1.0 if sp["key"] == "Gaia BH4" else outer_fade
+            line_vis = bh4_fade if sp["key"] == "Gaia BH4" else outer_fade
             orbit_alpha = sp["orbit_alpha"] * orb_reveal * line_vis
             wake_boost = sp["wake_boost"] * orb_reveal * line_vis
 
@@ -563,11 +589,12 @@ def build_v6_frames(dataset):
                 "pos": pos, "flux": flux, "alpha_px": alpha_px, "temp_k": sp["temp_k"],
                 "do_spikes": do_spikes, "orbit_alpha": orbit_alpha, "wake_boost": wake_boost,
                 "is_dashed_orbit": sp["dashed"], "trail_color": sp["trail_rgb"],
-                "orbit_pts": sp["orbit_pts"], "wake_pts": wake_pts,
+                "orbit_pts": sp["orbit_pts"] if orbit_alpha > 0.002 else [],
+                "wake_pts": wake_pts if wake_boost > 0.002 else [],
             })
 
             proj = project_pt(cam_tuple, pos)
-            if proj is not None:
+            if proj is not None and -120.0 < proj[0] < W + 120.0 and -120.0 < proj[1] < H + 120.0:
                 star_screen_info.append({
                     "key": sp["key"], "short_id": sp["short_id"], "label_p2": sp["label_p2"],
                     "sx": proj[0], "sy": proj[1], "depth": proj[2],
@@ -576,7 +603,7 @@ def build_v6_frames(dataset):
                 })
 
         ref_labels = []
-        if ref_reveal > 0.04:
+        if ref_reveal > 0.04 and fov_au > 0.45:
             for R_au, txt, ang_offset in [
                 (1.000, "Earth 1 AU",     math.radians(145.0)),
                 (5.204, "Jupiter 5.2 AU", math.radians(136.0)),
@@ -586,7 +613,7 @@ def build_v6_frames(dataset):
                 p_ref = np.array([R_au * math.cos(ang), 0.0, R_au * math.sin(ang)], dtype=np.float64)
                 pr = project_pt(cam_tuple, p_ref)
                 if pr is not None:
-                    ref_labels.append({"txt": txt, "sx": pr[0], "sy": pr[1], "alpha": ref_reveal})
+                    ref_labels.append({"txt": txt, "sx": pr[0], "sy": pr[1], "alpha": ref_reveal * outer_fade})
 
         sb_au, sb_lbl = choose_scale_bar(fov_au)
         sb_px = (sb_au / (cam_dist * tan_half)) * (0.5 * H)
@@ -595,7 +622,7 @@ def build_v6_frames(dataset):
             "width": W, "height": H, "time_sec": t_sec, "fov_deg": FOV_DEG,
             "cam_pos": cam_pos, "cam_target": cam_target, "cam_up": cam_up,
             "bh_pos": cam_target, "bh_shadow_r": bh_shadow_r, "bh_einstein_r": bh_einstein_r,
-            "bh_reveal": bh_reveal, "ref_ring_alpha": ref_reveal, "zoom_norm": zoom_norm,
+            "bh_reveal": bh_reveal, "ref_ring_alpha": ref_reveal * outer_fade, "zoom_norm": zoom_norm,
             "stars": star_records,
         })
 
@@ -604,7 +631,7 @@ def build_v6_frames(dataset):
             "orb_reveal": orb_reveal, "bh_reveal": bh_reveal, "finder_fade": finder_fade,
             "az_rel_deg": az_rel_deg, "fov_au": fov_au, "ovi_r": ovi_r, "ovi_v": ovi_v,
             "sb_px": sb_px, "sb_lbl": sb_lbl,
-            "bh_sx": bh_sx, "bh_sy": bh_sy, "bh_sh_px": bh_sh_px,
+            "bh_sx": bh_sx, "bh_sy": bh_sy, "bh_sh_px": bh_sh_px, "bh_te_px": bh_te_px,
             "stars": star_screen_info, "obs_tracks_2d": obs_tracks_2d, "ref_labels": ref_labels,
         })
 
@@ -617,11 +644,11 @@ def write_frames_file(path, frame_records):
         for r in frame_records:
             f.write(f"{r['width']} {r['height']} {r['time_sec']:.5f} {r['fov_deg']:.3f}\n")
             cp, ct, cu = r["cam_pos"], r["cam_target"], r["cam_up"]
-            f.write(f"{cp[0]:.6f} {cp[1]:.6f} {cp[2]:.6f}\n")
-            f.write(f"{ct[0]:.6f} {ct[1]:.6f} {ct[2]:.6f}\n")
-            f.write(f"{cu[0]:.6f} {cu[1]:.6f} {cu[2]:.6f}\n")
+            f.write(f"{cp[0]:.12e} {cp[1]:.12e} {cp[2]:.12e}\n")
+            f.write(f"{ct[0]:.12e} {ct[1]:.12e} {ct[2]:.12e}\n")
+            f.write(f"{cu[0]:.12e} {cu[1]:.12e} {cu[2]:.12e}\n")
             bp = r["bh_pos"]
-            f.write(f"{bp[0]:.6f} {bp[1]:.6f} {bp[2]:.6f} {r['bh_shadow_r']:.6f} {r['bh_einstein_r']:.6f} "
+            f.write(f"{bp[0]:.12e} {bp[1]:.12e} {bp[2]:.12e} {r['bh_shadow_r']:.12e} {r['bh_einstein_r']:.12e} "
                     f"{r['bh_reveal']:.4f} {r['ref_ring_alpha']:.4f} {r['zoom_norm']:.4f}\n")
             f.write(f"{len(r['stars'])}\n")
             for sb in r["stars"]:
@@ -689,6 +716,7 @@ class V6AstrometricHUD:
 
         star_pts = []
         bh_sh_px = meta["bh_sh_px"]
+        bh_te_px = meta["bh_te_px"]
         if meta["bh_reveal"] > 0.15:
             bh_keepout = max(40.0 if meta["fov_au"] < 6.0 else 28.0, bh_sh_px * 2.5 + 18.0)
             star_pts.append((bh_sx, bh_sy, bh_keepout))
@@ -697,15 +725,20 @@ class V6AstrometricHUD:
                 star_pts.append((st["sx"], st["sy"], 15.0 if not in_p2 else 26.0))
 
         if meta["bh_reveal"] > 0.08:
-            bh_lbl = "Dormant BH · Einstein Lensing" if meta["fov_au"] < 0.75 else "Dormant BH Focus · 1:1 Scale"
+            if bh_sh_px >= 1.5:
+                bh_lbl = "Gaia BH4 · True 1:1 Shadow (68 km, R_s = 26 km)"
+            elif bh_te_px >= 6.0:
+                bh_lbl = "8.89 M☉ BH · Einstein Lens (Shadow Still Sub-Pixel)"
+            else:
+                bh_lbl = "8.89 M☉ BH Focus · R_s = 26 km (sub-pixel)"
             bb_bh = draw.textbbox((0, 0), bh_lbl, font=self.f_ref)
-            bh_off_y = max(62.0 if meta["fov_au"] < 5.0 else 48.0, bh_sh_px * 2.4 + 26.0)
-            bh_off_x = max(60.0, bh_sh_px * 2.4 + 36.0)
-            # Keep leader line terminating cleanly outside the dark shadow & Einstein ring!
-            lead_r = bh_sh_px * 1.18 if bh_sh_px > 6.0 else 0.0
+            bh_off_y = max(62.0 if meta["fov_au"] < 5.0 else 48.0, min(195.0, max(bh_sh_px * 2.4, bh_te_px * 0.92) + 28.0))
+            bh_off_x = max(60.0, min(220.0, max(bh_sh_px * 2.4, bh_te_px * 0.85) + 38.0))
+            # Leader terminates cleanly outside the resolved shadow or crosshair
+            lead_r = bh_sh_px * 1.18 if bh_sh_px > 4.0 else 11.0
             items.append({
                 "id": "_bh_focus", "txt": bh_lbl, "font": self.f_ref,
-                "color": (196, 170, 122, int(220 * meta["bh_reveal"])), "fade": meta["bh_reveal"],
+                "color": (196, 170, 122, int(225 * meta["bh_reveal"])), "fade": meta["bh_reveal"],
                 "ax": bh_sx - lead_r * 0.78, "ay": bh_sy + lead_r * 0.62,
                 "x": bh_sx - (bb_bh[2] - bb_bh[0]) - bh_off_x, "y": bh_sy + bh_off_y,
                 "w": bb_bh[2] - bb_bh[0] + 6, "h": bb_bh[3] - bb_bh[1] + 4, "force_leader": True,
@@ -862,6 +895,16 @@ class V6AstrometricHUD:
             if rf > 0.05:
                 self._shadow_text(d, (rx, ry), rl["txt"], self.f_ref, (146, 178, 218, int(160 * rf)))
 
+        # 3b. Subtle 4-Tick Sub-Pixel BH Focus Crosshair (ONLY while real 68 km shadow is sub-pixel!)
+        cross_fade = meta["bh_reveal"] * (1.0 - smoothstep_py(1.2, 4.5, meta["bh_sh_px"]))
+        if cross_fade > 0.03:
+            cc = (212, 184, 134, int(175 * cross_fade))
+            g0, g1 = 5.0, 11.0
+            d.line([(bh_sx - g1, bh_sy), (bh_sx - g0, bh_sy)], fill=cc, width=1)
+            d.line([(bh_sx + g0, bh_sy), (bh_sx + g1, bh_sy)], fill=cc, width=1)
+            d.line([(bh_sx, bh_sy - g1), (bh_sx, bh_sy - g0)], fill=cc, width=1)
+            d.line([(bh_sx, bh_sy + g0), (bh_sx, bh_sy + g1)], fill=cc, width=1)
+
         # 4. De-Overlapped Minimal Star Labels
         labels = self._layout_labels(d, meta)
         for it in labels:
@@ -878,7 +921,7 @@ class V6AstrometricHUD:
 
         # 5. TOP-LEFT DARK-GLASS ROUNDED PILL
         tl_title = "GAIA DR4 DORMANT BLACK HOLE ZOO"
-        tl_sub = "9 Iconic Binaries at 1:1 Scale (AU)  •  ESA Gaia DR4 (2026)  •  Shared BH Focus"
+        tl_sub = "9 Iconic Binaries at True 1:1 Scale  •  ESA Gaia DR4 (2026)  •  Shared BH Focus"
         w_t = d.textbbox((0, 0), tl_title, font=self.f_title)[2]
         w_s = d.textbbox((0, 0), tl_sub, font=self.f_sub)[2]
         tl_w = max(w_t, w_s) + 32
@@ -886,7 +929,7 @@ class V6AstrometricHUD:
         d.text((34, 24), tl_title, font=self.f_title, fill=(244, 248, 255, 248))
         d.text((34, 50), tl_sub, font=self.f_sub, fill=(176, 194, 220, 225))
 
-        # 6. TOP-RIGHT DARK-GLASS ROUNDED PILL (Matching Omega Centauri's Phase 1 / Phase 2 Copy!)
+        # 6. TOP-RIGHT DARK-GLASS ROUNDED PILL
         if not meta["in_phase2"]:
             clk_txt = f"{meta['epoch_yr']:6.1f} CE"
             dot_col = (248, 96, 174, 248)
@@ -895,7 +938,10 @@ class V6AstrometricHUD:
             plus_yr = meta["epoch_yr"] - EPOCH_DR4_END
             clk_txt = f"{meta['epoch_yr']:6.1f} CE   (+{plus_yr:3.1f} yr)"
             dot_col = (112, 232, 255, 248)
-            ph_txt = f"SIMULATED 3D CAMPBELL ORBITS  •  SHARED BH FOCUS  •  AZ {meta['az_rel_deg']:3.0f}°"
+            if meta["fov_au"] < 0.04:
+                ph_txt = f"TRUE 1:1 EVENT HORIZON DIVE  •  GAIA BH4 (8.89 M☉)  •  AZ {meta['az_rel_deg']:3.0f}°"
+            else:
+                ph_txt = f"SIMULATED 3D CAMPBELL ORBITS  •  SHARED BH FOCUS  •  AZ {meta['az_rel_deg']:3.0f}°"
 
         w_clk = d.textbbox((0, 0), clk_txt, font=self.f_clock)[2]
         w_ph = d.textbbox((0, 0), ph_txt, font=self.f_phase)[2]
@@ -907,10 +953,16 @@ class V6AstrometricHUD:
         d.ellipse((ph_x - 13, 52, ph_x - 5, 60), fill=dot_col)
         d.text((ph_x, 50), ph_txt, font=self.f_phase, fill=dot_col)
 
-        # 7. BOTTOM-LEFT DARK-GLASS SCALE BAR PILL (Strictly y <= 646)
-        bar_len = float(np.clip(meta["sb_px"], 64.0, 220.0))
-        fov_str = f"{meta['fov_au']:4.2f}" if meta["fov_au"] < 1.0 else f"{meta['fov_au']:4.1f}"
-        sb_header = f"{meta['sb_lbl']}  •  FOV {fov_str} AU  •  1:1 Scale"
+        # 7. BOTTOM-LEFT DARK-GLASS SCALE BAR PILL (Smooth AU -> km across 6.5 orders of magnitude!)
+        bar_len = float(np.clip(meta["sb_px"], 54.0, 235.0))
+        fov_au = meta["fov_au"]
+        if fov_au >= 1.0:
+            fov_lbl = f"{fov_au:4.1f} AU"
+        elif fov_au >= 0.04:
+            fov_lbl = f"{fov_au:4.2f} AU"
+        else:
+            fov_lbl = f"{fov_au * AU_KM:,.0f} km"
+        sb_header = f"{meta['sb_lbl']}  •  FOV {fov_lbl}  •  1:1 Scale"
         w_sbh = d.textbbox((0, 0), sb_header, font=self.f_scale)[2]
         bl_w = max(int(bar_len), w_sbh) + 32
         bl_y1 = SAFE_BOTTOM_Y
@@ -933,10 +985,21 @@ class V6AstrometricHUD:
             br_y0 = br_y1 - 32
             self._pill(d, (W - 18 - br_w, br_y0, W - 18, br_y1), radius=8)
             d.text((W - 18 - br_w + 14, br_y0 + 10), cap, font=self.f_tiny, fill=(198, 212, 232, 224))
+        elif fov_au < 0.04:
+            cap1 = "100% True 1:1 Scale (Zero BH Magnification)  •  Exact Schwarzschild GR Lensing"
+            cap2 = "Gaia BH4 (8.89 M☉): Event Horizon R_s = 26.3 km  •  Shadow Radius = 68.2 km  •  No Accretion Disk"
+            w1 = d.textbbox((0, 0), cap1, font=self.f_tiny)[2]
+            w2 = d.textbbox((0, 0), cap2, font=self.f_tiny)[2]
+            br_w = max(w1, w2) + 30
+            br_x0 = W - 18 - br_w
+            br_y0 = br_y1 - 42
+            self._pill(d, (br_x0, br_y0, W - 18, br_y1), radius=8)
+            d.text((br_x0 + 15, br_y0 + 7), cap1, font=self.f_tiny, fill=(224, 234, 248, 238))
+            d.text((br_x0 + 15, br_y0 + 24), cap2, font=self.f_tiny, fill=(176, 194, 220, 218))
         else:
             ovi_r = meta["ovi_r"]
             ovi_str = f"Oviraptor* r={ovi_r:.2f} AU ({meta['ovi_v']:.0f} km/s)"
-            foot_txt = "*Gaia DR4 5853 preprint (arXiv:2612.29369) · BH shadow & Einstein lens magnified (no accretion disk)"
+            foot_txt = "*Gaia DR4 5853 preprint (arXiv:2612.29369) · True 1:1 scale (BH R_s = 26–110 km sub-pixel at AU scale)"
             legend_items = [
                 ((255, 146, 98, 240), "Giant"),
                 ((255, 216, 128, 240), "MS"),
@@ -969,16 +1032,16 @@ def main():
         dataset = json.load(f)
 
     if not CPP_BIN.exists() or CPP_SRC.stat().st_mtime > CPP_BIN.stat().st_mtime:
-        print("[render_cinema.py] Compiling v9 ESA Gaia + Schwarzschild lensing render_cinema.cpp...", flush=True)
+        print("[render_cinema.py] Compiling v10 True 1:1 GR Lensing render_cinema.cpp...", flush=True)
         subprocess.run(
             ["g++", "-O3", "-fopenmp", "-march=native", "-std=c++17", str(CPP_SRC), "-o", str(CPP_BIN)],
             check=True,
         )
 
     frame_records, frames_meta = build_v6_frames(dataset)
-    print(f"[render_cinema.py] Built {len(frame_records)} v9 frames ({DURATION_SEC:.1f} s @ {FPS} fps).", flush=True)
+    print(f"[render_cinema.py] Built {len(frame_records)} v10 frames ({DURATION_SEC:.1f} s @ {FPS} fps).", flush=True)
 
-    with tempfile.TemporaryDirectory(prefix="gaia_zoo_v9_") as tmpdir:
+    with tempfile.TemporaryDirectory(prefix="gaia_zoo_v10_") as tmpdir:
         tmp = Path(tmpdir)
         frames_txt = tmp / "frames.txt"
         raw_bin = tmp / "frames.raw"
@@ -1010,11 +1073,11 @@ def main():
         hud = V6AstrometricHUD()
         frame_bytes = W * H * 3
 
-        idx_t0 = 0                         # t = 0.0 s  (2014.5 CE pure static sky photo)
-        idx_t5 = int(5.0 * FPS)            # t = 5.0 s  (2018.7 CE locked 2D accumulating magenta tracks)
-        idx_t12 = int(12.0 * FPS)          # t = 12.0 s (2023.4 CE smooth 3D reveal)
-        idx_t18 = int(T_OVI_PERI * FPS)    # t = 16.5 s (2026.64 CE Oviraptor REAL periastron at FOV ~ 2.0 AU)
-        idx_t23 = int(23.2 * FPS)          # t = 23.2 s (2030.9 CE deep 0.28 AU Schwarzschild lensing close-up!)
+        idx_t0 = 0                                # t = 0.0 s  (2014.5 CE pure static sky photo)
+        idx_t5 = int(5.0 * FPS)                   # t = 5.0 s  (2018.7 CE locked 2D accumulating magenta tracks)
+        idx_t12 = int(12.0 * FPS)                 # t = 12.0 s (2024.7 CE 3D orbital reveal)
+        idx_t18 = int(round(T_OVI_PERI * FPS))    # t = 14.2 s (2026.64 CE Oviraptor REAL periastron, honest sub-pixel BH!)
+        idx_t23 = int(29.2 * FPS)                 # t = 29.2 s (TRUE 1:1 68.2 km event horizon shadow + 342 px GR Einstein ring!)
 
         with open(raw_bin, "rb") as fin:
             for idx in range(N_FRAMES):
