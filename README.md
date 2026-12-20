@@ -4,7 +4,7 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 ## Findings
 
-[One measurement for review](findings/) · [Decisions on all 15 previous reports](research/assessment/). No new submission has been sent.
+[One measurement for review](findings/) · [Decisions on all 15 previous reports](research/surveys/assessment/). No new submission has been sent.
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
@@ -13,12 +13,12 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 ## Open research
 
-[Submission queue](findings/queue.csv) · [Current assessment ledger and catalog checks](research/review/)
+[Submission queue](findings/queue.csv) · [Current assessment ledger and catalog checks](research/surveys/review/)
 
-- [ALMA and MUSE searches](research/ab/) include signed trials, prior identifications and the lens geometry test.
+- [ALMA and MUSE searches](research/surveys/ab/) include signed trials, prior identifications and the lens geometry test.
 - [Research handoffs](research/) include J0148 peak 8, F02-003 and previously cataloged galaxies with potential redshift measurements.
 - [Search register](research/REGISTER.md) lists what repeated, why a claim stopped and what could change the decision. [Download the CSV](research/cases.csv).
-- [Next searches](research/next/) lists public ALMA and MUSE observations, prior reports and tests to run before interpreting a signal.
+- [Next searches](research/surveys/next/) lists public ALMA and MUSE observations, prior reports and tests to run before interpreting a signal.
 
 Start work in `research/`. When a claim is ready to share, put the report and reproducible evidence under `findings/<project-name>/` and add it above. Keep a link to any public submission in the report.
 
@@ -28,7 +28,7 @@ Start work in `research/`. When a claim is ready to share, put the report and re
 | --- | --- | --- |
 | [finding-review](skills/finding-review/SKILL.md) | Is this object new? | Coordinates checks of identity, priority, distance and form. Unresolved cases can be shelved. |
 | [demo-recording](skills/demo-recording/SKILL.md) | Making or revising a public video of a finding | Plans the story, credits instruments, explains measurements and checks the finished cut at phone size. |
-| [SkyDex report-astro-discovery](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) | Can we report this observation? | Use the upstream skill. See the separate [50-position review](research/skydex/) for candidate measurements and remaining checks. |
+| [SkyDex report-astro-discovery](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) | Can we report this observation? | Use the upstream skill. See the separate [50-position review](research/surveys/skydex/) for candidate measurements and remaining checks. |
 | [xray-swarm](skills/xray-swarm/SKILL.md) | Starting an X-ray search across many fields | Divides the search into fields, sets selection criteria, and reserves observations for independent checks. Records which candidates passed or failed and why. |
 | [xray-vet](skills/xray-vet/SKILL.md) | Evaluating one X-ray candidate | Checks catalogs and prior reports, tests for detector artifacts, and assesses the evidence for variability, pulsations, and possible counterparts. |
 | [emission-line-vet](skills/emission-line-vet/SKILL.md) | Checking faint galaxies and possible lensed images | Isolates oxygen and hydrogen lines, tests nearby contaminants and checks whether a lens model explains repeated images. |

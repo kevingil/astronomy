@@ -79,7 +79,7 @@ def process(db, args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["status", "claim", "finish", "retry"])
-    p.add_argument("--ledger", type=Path, default=Path("research/review/ledger.csv"))
+    p.add_argument("--ledger", type=Path, default=Path("research/surveys/review/ledger.csv"))
     p.add_argument("--state", type=Path, default=Path("xrayhunt_runs/review.sqlite"))
     p.add_argument("--worker")
     p.add_argument("--group")

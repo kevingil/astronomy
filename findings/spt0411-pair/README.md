@@ -44,7 +44,7 @@ We compared five features of the gas light in each of four observations. All 20 
 
 The interpretation remains a **candidate superposition**. Light from the brighter spot leaks into the fainter one. One stellar template supports the lower redshift for the faint spot and the other usually picks up the higher redshift. A separate spectrum of the faint starlight could settle the question. We found no earlier report assigning both redshifts in the sources checked, and cannot claim to be first.
 
-[SkyDex report](https://skydex.org/spt0411-euclid-pair) · [Merged submission #2166](https://github.com/macrogrants/skydex/pull/2166) · [PR notes](PR.md) · [Review the evidence for prior work](../../research/assessment/spt0411-pair/) · [Read the local SkyDex report](skydex/findings/spt0411-euclid-pair.md) · [Reproduce the measurements](skydex/findings/code/spt0411-euclid-pair/)
+[SkyDex report](https://skydex.org/spt0411-euclid-pair) · [Merged submission #2166](https://github.com/macrogrants/skydex/pull/2166) · [PR notes](PR.md) · [Review the evidence for prior work](../../research/surveys/assessment/spt0411-pair/) · [Read the local SkyDex report](skydex/findings/spt0411-euclid-pair.md) · [Reproduce the measurements](skydex/findings/code/spt0411-euclid-pair/)
 
 ![Oxygen map, 20 position comparisons and redshift estimates from gas and stellar templates](skydex/findings/assets/spt0411-euclid-pair/comparison.webp)
 

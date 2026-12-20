@@ -1,6 +1,6 @@
 # J0224 west in the ASPIRE grism
 
-> **Follow-up on 18 December 2026.** The [western peak matches LE3](../../assessment/west/). Keep this earlier assessment as research.
+> **Follow-up on 18 December 2026.** The [western peak matches LE3](../../surveys/assessment/west/). Keep this earlier assessment as research.
 
 [Protocol](protocol.md) · [Exposure strips](frames.csv) · [Quasar registration](qso.csv) · [Measurements](scores.csv)
 
@@ -23,4 +23,4 @@ The last three have a stronger local maximum at a displaced pixel. The fixed thr
 
 [Queries](queries.csv) and [returned records](matches.csv) cover DataCite, Zenodo and INSPIRE. The [Prieto-Jiménez dataset](https://doi.org/10.17909/9z3n-8k88) explicitly references J0224 and 4528. Its description does not specify the western location. A [conference presentation](https://doi.org/10.5281/zenodo.18804909) returned by the search has no explicit J0224 or 4711 in the extracted text. This does not exclude unpublished identifications. [ASPIRE](https://arxiv.org/abs/2602.04979) studied this field with these grism observations. Detection in their public exposures makes comparison with their actual object list especially important.
 
-From this folder run `python lookup.py`, `python footprint.py`, `python trace.py`, `python frames.py` and `python measure.py` in order. Use `python priority.py` and `python talk.py` to refresh literature checks. The [module A dispersion calculation](../../more-muse/j0100/compare.py) was checked against a calibrated J0100 spectrum using the same reference file. This extraction uses a local background and continuum estimate without full pipeline error propagation.
+From this folder run `python lookup.py`, `python footprint.py`, `python trace.py`, `python frames.py` and `python measure.py` in order. Use `python priority.py` and `python talk.py` to refresh literature checks. The [module A dispersion calculation](../../surveys/more-muse/j0100/compare.py) was checked against a calibrated J0100 spectrum using the same reference file. This extraction uses a local background and continuum estimate without full pipeline error propagation.

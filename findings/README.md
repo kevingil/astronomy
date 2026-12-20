@@ -1,6 +1,6 @@
 # Findings
 
-[Queue](queue.csv) · [Research decisions](../research/assessment/) · [All 54 positions](../research/review/)
+[Queue](queue.csv) · [Research decisions](../research/surveys/assessment/) · [All 54 positions](../research/surveys/review/)
 
 | Investigation | Status | Supported measurement |
 |---|---|---|

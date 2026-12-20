@@ -1,8 +1,8 @@
 # SkyDex candidate review · 17 December 2026
 
-[SkyDex observation review of the original 50 positions](skydex/) · Object novelty and publication eligibility are separate decisions.
+[SkyDex observation review of the original 50 positions](surveys/skydex/) · Object novelty and publication eligibility are separate decisions.
 
-**Catalog update** · The [current ledger](review/) supersedes the SIMBAD and VizieR coverage counts in this earlier assessment. The original results remain below for reproducibility.
+**Catalog update** · The [current ledger](surveys/review/) supersedes the SIMBAD and VizieR coverage counts in this earlier assessment. The original results remain below for reproducibility.
 
 [Submission guidance](https://github.com/macrogrants/skydex/blob/13dab0b9bd1ec89c7ee23ef0e6d87d5fea751b32/report-astro-discovery.md) · [All 54 positions](confirmation.csv) · [External catalog review](confirmation.md) · [SkyDex proximity flags](skydex-overlaps.csv)
 
@@ -10,11 +10,11 @@ Three candidate reports covering four positions passed the offline SkyDex checke
 
 | Report | Scope of the supported claim | Limit |
 |---|---|---|
-| [ACT 200](../research/act0414-200/) | Compact emission at z ≈ 0.71085 in two nights of MUSE spectroscopy | Host identity and lensing unknown |
-| [SPT A and B](../research/spt0411-inner/) | Two oxygen peaks at z ≈ 0.9219, 6.53″ apart | Previously flagged spiral. No proof of multiple imaging or two new galaxies |
-| [J0454 SW](../research/j0454-sw/) | Compact oxygen and hydrogen emission 1.78″ from the quasar, candidate z ≈ 6.333 | One JWST visit. Hβ missed the original threshold |
+| [ACT 200](act0414-200/) | Compact emission at z ≈ 0.71085 in two nights of MUSE spectroscopy | Host identity and lensing unknown |
+| [SPT A and B](spt0411-inner/) | Two oxygen peaks at z ≈ 0.9219, 6.53″ apart | Previously flagged spiral. No proof of multiple imaging or two new galaxies |
+| [J0454 SW](j0454-sw/) | Compact oxygen and hydrogen emission 1.78″ from the quasar, candidate z ≈ 6.333 | One JWST visit. Hβ missed the original threshold |
 
-[J0224 west](repeat-ifu/) is a strong additional gas measurement. The ASPIRE source-level comparison is incomplete. [Carousel optical 2](more-muse/des0603/) is also a candidate gas measurement. The older spectra failed the full three-line test. Neither has been through this three-package check.
+[J0224 west](repeat-ifu/) is a strong additional gas measurement. The ASPIRE source-level comparison is incomplete. [Carousel optical 2](surveys/more-muse/des0603/) is also a candidate gas measurement. The older spectra failed the full three-line test. Neither has been through this three-package check.
 
 ## Scope of the ledger check
 

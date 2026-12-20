@@ -1,6 +1,6 @@
 # A compact emission feature near 7059 Å in SPT northeast
 
-[Follow-up comparison](evidence/followup.pdf) · [Exposure and line checks](evidence/) · [One-page evidence report](signal.pdf) · [Initial protocol](protocol.md) · [Line follow-up](test.md) · [Earlier trial 225](../../ab/muse/ne-tests.csv) · [Audit](check.py)
+[Follow-up comparison](evidence/followup.pdf) · [Exposure and line checks](evidence/) · [One-page evidence report](signal.pdf) · [Initial protocol](protocol.md) · [Line follow-up](test.md) · [Earlier trial 225](../../surveys/ab/muse/ne-tests.csv) · [Audit](check.py)
 
 **Trial 379 is a real candidate for follow-up. Its line identification, distance, morphology and novelty remain open.** This signal coincides within 0.09″ with our earlier internal trial 225. Both searches use the same MUSE observations. Count it once. The fitted position is approximately ICRS 62.817010°, −48.316846°, about 0.21″ west and 0.04″ north of the selected grid point. This number is local to the single-feature search.
 
@@ -16,7 +16,7 @@ If the strongest line is [O III] 5007, the fitted air wavelength 7059.37 Å give
 
 The [fixed-wavelength test](supports.csv) was set after looking at a preliminary aperture spectrum. It uses the four registered native data blocks, fitting a plane and a circular profile spatially, then a linear continuum and a 1.3 Å dispersion spectral template. We used equal components for the [O II] template. The [joint score](joint.csv) exceeded all but three of 432 comparison positions in each group. These are descriptive ranks over correlated, unmasked positions. The individual requirement failed. Only Hβ exceeded three robust control scatters, with [O III] 4959 at 2.77, [O II] at 2.72 and Hα at 1.57. Three supporting features were required. The measured strong-to-weak oxygen flux ratio of 4.18 is uncertain. The [free profiles](free.csv) sometimes reach width bounds. The weak line images also have unstable centers. The measured Hα and Hβ fluxes do not give a reliable Balmer decrement.
 
-Interpreting the main peak as [O II] at z ≈ 0.894 gives a [doublet model](alternate.csv) pinned to the minimum red-to-blue ratio 0.35. It improves on a single Gaussian in the early group and fits worse in the late group and combined spectrum. The data favor a single narrow peak overall. Other possible transitions including Lyα have not been excluded. See also the [earlier comparisons](../../ab/muse/ne-hypotheses.csv). An independent spectrum resolving [O III] 4959 at the same velocity and confirming Hβ or [O II] would materially change the assessment.
+Interpreting the main peak as [O II] at z ≈ 0.894 gives a [doublet model](alternate.csv) pinned to the minimum red-to-blue ratio 0.35. It improves on a single Gaussian in the early group and fits worse in the late group and combined spectrum. The data favor a single narrow peak overall. Other possible transitions including Lyα have not been excluded. See also the [earlier comparisons](../../surveys/ab/muse/ne-hypotheses.csv). An independent spectrum resolving [O III] 4959 at the same velocity and confirming Hβ or [O II] would materially change the assessment.
 
 ## Search accounting
 

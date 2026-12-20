@@ -5,7 +5,7 @@ description: Run an autoresearch-style agent swarm that hunts for new X-ray obje
 
 # X-ray discovery swarm
 
-For an existing shortlist use [finding-review](../finding-review/SKILL.md) for object novelty and the [upstream SkyDex skill](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) for report eligibility. Use the [separate position assessments](../../research/skydex/) even for known or shelved objects. Assign each related group once and keep the search footprint fixed.
+For an existing shortlist use [finding-review](../finding-review/SKILL.md) for object novelty and the [upstream SkyDex skill](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) for report eligibility. Use the [separate position assessments](../../research/surveys/skydex/) even for known or shelved objects. Assign each related group once and keep the search footprint fixed.
 
 When authorized to delegate, act as the **coordinator**. Split the
 sky into work units, hand them to workers, merge their results, and decide what

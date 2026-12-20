@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "supernovae-kilonovae" / "tess-transients"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "surveys" / "supernovae-kilonovae" / "tess-transients"))
 
 from tesshunt.models import (
     flux_eps_to_mag,
