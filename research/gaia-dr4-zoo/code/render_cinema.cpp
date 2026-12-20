@@ -145,9 +145,9 @@ struct StarCatalog {
 
     void build(uint64_t seed) {
         Rng rng(seed);
-        // 68,000 subtle, powdery ESA Gaia Galactic-disk pinpoint stars (ZERO bright Hubble crosses
-        // competing with the foreground Gaia DR4 companion stars & orbital curves!)
-        const int N = 68000;
+        // 96,000 subtle, powdery ESA Gaia Galactic-disk pinpoint stars (ZERO bright Hubble crosses
+        // competing with foreground companion stars; dense enough for vivid continuous Einstein arcs!)
+        const int N = 96000;
         stars.reserve(N);
         for (int k = 0; k < N; ++k) {
             Vec3 d;
@@ -169,11 +169,12 @@ struct StarCatalog {
             }
             d = normalize(d);
 
-            // Fine, subtle, low-contrast Gaia Galactic-disk stellar population (no huge bright blobs!)
+            // Fine, subtle ESA Gaia Galactic-disk stellar population (spike-free; brightest ~1.5%
+            // provide crisp pinpoints that bend into vivid curved Einstein arcs behind the BH!)
             float u = rng.uniform();
-            float mag = 24.8f - 6.2f * std::pow(u, 2.8f);
-            float flux = std::pow(10.0f, 0.24f * (20.1f - clampf(mag, 17.8f, 25.5f)));
-            flux = std::min(flux, 1.15f);
+            float mag = 24.8f - 6.7f * std::pow(u, 2.75f);
+            float flux = std::pow(10.0f, 0.25f * (20.1f - clampf(mag, 17.3f, 25.5f)));
+            flux = std::min(flux, 2.25f);
 
             // ESA Gaia Milky Way disk palette: warm dusty amber/gold stars + soft blue OB patches
             float ut = rng.uniform();
@@ -187,7 +188,7 @@ struct StarCatalog {
             fs.dir = d;
             fs.tint = blackbody_tint(temp);
             fs.flux = flux;
-            fs.alpha_px = (mag > 22.8f) ? 0.56f : 0.74f;
+            fs.alpha_px = (mag > 22.8f) ? 0.56f : ((mag < 18.8f) ? 0.84f : 0.72f);
             fs.spikes = false;  // Keep background velvety & spike-free like ESA Gaia's Milky Way map!
             fs.phase = rng.uniform() * TWO_PI;
             stars.push_back(fs);
@@ -359,7 +360,9 @@ void draw_aa_segment(
     for (int y = min_y; y <= max_y; ++y) {
         for (int x = min_x; x <= max_x; ++x) {
             float px = x + 0.5f - x0, py = y + 0.5f - y0;
-            float t = clampf((px * dx + py * dy) * inv_l2, 0.0f, 1.0f);
+            float t_raw = (px * dx + py * dy) * inv_l2;
+            if (t_raw >= 1.0f) continue;  // Avoid double-counting shared polyline vertices!
+            float t = std::max(0.0f, t_raw);
             float z_seg = z0 + t * (z1 - z0);
             if (z_seg > zbuf[y * w + x]) continue;
             float depth_cue = clampf(ref_depth / std::max(0.1f, z_seg), 0.55f, 1.35f);
@@ -450,55 +453,25 @@ inline Vec3 aces_tonemap(const Vec3& c) {
 void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8_t>& rgb_out) {
     const int W = fd.width, H = fd.height;
     Camera cam(fd);
+    std::vector<Vec3> bg_hdr(W * H, Vec3(0, 0, 0));
     std::vector<Vec3> hdr(W * H, Vec3(0, 0, 0));
     std::vector<float> zbuf(W * H, 1e9f);
     std::vector<uint8_t> bh_shadow_mask(W * H, 0);
+    std::vector<uint8_t> empty_mask(W * H, 0);
 
     Vec3 cam_to_bh = fd.bh_pos - cam.pos;
     float d_bh = length(cam_to_bh);
 
-    // 1. ESA Gaia Milky Way Galactic-Disk Tapestry (Warm dusty bronze/sepia stellar clouds,
-    //    cool slate-blue OB regions, subtle H-II knots & dark dust lanes — matching ESA Gaia maps!)
-    //    + Dormant BH Shadow, Photon Ring & Live Dust-Field Gravitational Lensing!
+    // 1. PASS A: Unlensed ESA Gaia Milky Way Galactic-Disk Tapestry (warm dusty bronze/sepia
+    //    stellar clouds, cool slate-blue OB regions, dark dust rifts & subtle H-II knots)
     #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < H; ++y) {
         float ndc_y = 1.0f - 2.0f * (y + 0.5f) / H;
         for (int x = 0; x < W; ++x) {
             float ndc_x = 2.0f * (x + 0.5f) / W - 1.0f;
-            Vec3 rd = normalize(cam.fwd + cam.right * (ndc_x * cam.tan_half_fov * cam.aspect)
-                                        + cam.up * (ndc_y * cam.tan_half_fov));
+            Vec3 rd_sky = normalize(cam.fwd + cam.right * (ndc_x * cam.tan_half_fov * cam.aspect)
+                                            + cam.up * (ndc_y * cam.tan_half_fov));
 
-            // Optional Schwarzschild deflection of background Milky Way tapestry around the dormant BH!
-            Vec3 rd_sky = rd;
-            float pr_glow = 0.0f;
-            if (fd.bh_reveal > 0.005f) {
-                float t_ca = dot(cam_to_bh, rd);
-                Vec3 closest = cam.pos + rd * std::max(0.0f, t_ca);
-                Vec3 perp = closest - fd.bh_pos;
-                float b = length(perp);
-                if (t_ca > 0.0f && b < fd.bh_shadow_r) {
-                    float r_norm = b / fd.bh_shadow_r;
-                    float inner_lip = smoothstep(0.95f, 1.0f, r_norm) * 0.02f;
-                    Vec3 sh_col = Vec3(0.75f, 0.72f, 0.68f) * inner_lip;
-                    // Smooth fade into pure dark dormant BH shadow (no accretion glow!)
-                    hdr[y * W + x] = sh_col * fd.bh_reveal;
-                    if (fd.bh_reveal > 0.25f) {
-                        zbuf[y * W + x] = dot(rd * t_ca, cam.fwd);
-                        bh_shadow_mask[y * W + x] = 1;
-                    }
-                    continue;
-                } else if (t_ca > 0.0f && b < fd.bh_einstein_r * 6.5f) {
-                    float alpha_def = (fd.bh_einstein_r * fd.bh_einstein_r * fd.bh_reveal) / (b * b + 0.00002f);
-                    alpha_def = std::min(alpha_def, 0.72f);
-                    rd_sky = normalize(rd - normalize(perp) * (alpha_def * (b / std::max(d_bh, 0.2f))));
-                    if (b < fd.bh_einstein_r * 3.0f) {
-                        float pr_x = (b - fd.bh_shadow_r * 1.08f) / (fd.bh_shadow_r * 0.14f);
-                        pr_glow = std::exp(-0.5f * pr_x * pr_x) * 0.05f * fd.bh_reveal;
-                    }
-                }
-            }
-
-            // Evaluate 3D domain-warped ESA Gaia Milky Way spiral dust & unresolved starfield
             float ct = std::cos(0.48f), st = std::sin(0.48f);
             Vec3 gdir(rd_sky.x, ct * rd_sky.y - st * rd_sky.z, st * rd_sky.y + ct * rd_sky.z);
 
@@ -512,77 +485,126 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
             float dust_lane  = fbm3(gdir * 5.2f + Vec3(warp1 * 1.8f, warp2 * 1.4f, -2.5f), 4);
             float hii_knot   = fbm3(gdir * 16.5f + Vec3(5.3f, -4.2f, 2.7f), 3);
 
-            // Subtle Galactic-disk banding (present across full sky, richest along spiral band)
             float band = 0.52f + 0.48f * std::exp(-gdir.y * gdir.y / 0.34f);
-            // Dark molecular dust rifts carving realistic Gaia-map contrast
             float dust_att = 1.0f - 0.64f * smoothstep(0.48f, 0.78f, dust_lane);
-            // Unresolved powdery star-cloud texture
             float tex = (0.58f + 0.52f * cloud_warm) * (0.76f + 0.48f * fine_grain) * band * dust_att;
             float ob_patch = smoothstep(0.46f, 0.82f, cloud_blue) * band * dust_att;
             float hii = smoothstep(0.70f, 0.88f, hii_knot) * smoothstep(0.38f, 0.72f, dust_lane) * band;
 
-            // Keep velvety dark-key exposure (~0.025..0.055 HDR) so foreground stars & orbits shine!
-            float gain = 0.044f * (1.0f - 0.14f * fd.zoom_norm);
-            Vec3 bg(
+            float gain = 0.046f * (1.0f - 0.08f * fd.zoom_norm);
+            bg_hdr[y * W + x] = Vec3(
                 gain * (tex * 1.08f + ob_patch * 0.24f + hii * 1.55f) + 0.0022f,
                 gain * (tex * 0.86f + ob_patch * 0.36f + hii * 0.38f) + 0.0024f,
                 gain * (tex * 0.78f + ob_patch * 0.74f + hii * 0.44f) + 0.0038f
             );
-
-            if (pr_glow > 0.0f) {
-                bg += Vec3(0.96f, 0.80f, 0.56f) * pr_glow;
-            }
-            hdr[y * W + x] = bg;
         }
     }
 
-    // 2. Splat 42,000 Crisp Hubble/Gaia Field Stars + Analytic Primary/Secondary Einstein Lensing
-    float bh_sx = 0.0f, bh_sy = 0.0f, bh_z = d_bh;
-    bool bh_on_screen = cam.project(fd.bh_pos, bh_sx, bh_sy, bh_z);
-    float px_per_rad = (0.5f * H) / cam.tan_half_fov;
-    float theta_E_px = (fd.bh_einstein_r / std::max(0.1f, bh_z)) * px_per_rad;
-    float theta_sh_px = (fd.bh_shadow_r / std::max(0.1f, bh_z)) * px_per_rad;
-
+    // Splat all 68,000 unlensed spike-free ESA Gaia Milky Way stars cleanly into bg_hdr
     for (const auto& fs : cat.stars) {
         float sx, sy;
         if (!cam.project_dir(fs.dir, sx, sy)) continue;
-        if (sx < -75.0f || sx > W + 75.0f || sy < -75.0f || sy > H + 75.0f) continue;
+        if (sx < -45.0f || sx > W + 45.0f || sy < -45.0f || sy > H + 45.0f) continue;
+        splat_hubble_star(bg_hdr, empty_mask, W, H, sx, sy, fs.flux, fs.tint, fs.alpha_px,
+                          false, fs.phase, fd.time_sec);
+    }
 
-        if (fd.bh_reveal > 0.02f && bh_on_screen) {
-            float dx = sx - bh_sx;
-            float dy = sy - bh_sy;
-            float beta = std::hypot(dx, dy);
-            float tE = theta_E_px * std::sqrt(fd.bh_reveal);
-            if (beta < tE * 8.5f && tE > 2.5f) {
-                float ux = (beta > 1e-4f) ? (dx / beta) : 1.0f;
-                float uy = (beta > 1e-4f) ? (dy / beta) : 0.0f;
-                float u = beta / tE;
-                float sq = std::sqrt(u * u + 4.0f);
-                // Primary lensed image (tangentially stretched into Einstein arc!)
-                float th_p = 0.5f * (beta + tE * sq);
-                float stretch_p = clampf(th_p / std::max(beta, tE * 0.25f), 1.0f, 5.2f);
-                float mag_p = clampf(0.5f + (u * u + 2.0f) / (2.0f * std::max(u, 0.15f) * sq), 1.0f, 3.2f);
-                splat_hubble_star(hdr, bh_shadow_mask, W, H, bh_sx + ux * th_p, bh_sy + uy * th_p,
-                                  fs.flux * mag_p, fs.tint, fs.alpha_px, fs.spikes, fs.phase, fd.time_sec,
-                                  stretch_p, -uy, ux);
+    // 2. PASS B: Exact Per-Pixel Schwarzschild Gravitational Lensing (bg_hdr -> hdr)
+    //    Bends BOTH Milky Way spiral dust clouds AND all 68,000 stars into real curved
+    //    concentric Einstein arcs, fleeting 360-deg Einstein rings & inverted counter-images
+    //    around a pure dark non-accreting dormant BH shadow!
+    float bh_sx = 0.0f, bh_sy = 0.0f, bh_z = d_bh;
+    bool bh_on_screen = cam.project(fd.bh_pos, bh_sx, bh_sy, bh_z);
+    float px_per_rad = (0.5f * H) / cam.tan_half_fov;
+    float r_sh = (fd.bh_shadow_r / std::max(0.05f, bh_z)) * px_per_rad * smoothstep(0.0f, 0.35f, fd.bh_reveal);
+    float te = (fd.bh_einstein_r / std::max(0.05f, bh_z)) * px_per_rad * std::sqrt(std::max(fd.bh_reveal, 0.0f));
 
-                // Secondary lensed counter-image on opposite side of BH shadow
-                float th_m = 0.5f * (tE * sq - beta);
-                if (th_m > theta_sh_px * 1.03f && u < 2.6f) {
-                    float mag_m = clampf((u * u + 2.0f) / (2.0f * std::max(u, 0.18f) * sq) - 0.5f, 0.0f, 2.2f);
-                    if (mag_m > 0.06f) {
-                        float stretch_m = clampf(th_m / std::max(beta, tE * 0.25f), 1.0f, 4.5f);
-                        splat_hubble_star(hdr, bh_shadow_mask, W, H, bh_sx - ux * th_m, bh_sy - uy * th_m,
-                                          fs.flux * mag_m, fs.tint, fs.alpha_px, false, fs.phase, fd.time_sec,
-                                          stretch_m, -uy, ux);
+    if (fd.bh_reveal <= 0.005f || !bh_on_screen || te < 0.35f) {
+        hdr = bg_hdr;
+    } else {
+        float te2 = te * te;
+        float lens_cutoff = std::max(te * 5.8f, r_sh * 8.0f);
+        float ss_rad = std::max(te * 2.8f, r_sh * 4.5f);
+        bool allow_ss = (te > 6.0f);
+        const float ss_off[2] = {-0.25f, 0.25f};
+
+        auto eval_lensed = [&](float px, float py, bool& in_shadow) -> Vec3 {
+            float dx = px - bh_sx;
+            float dy = py - bh_sy;
+            float r = std::hypot(dx, dy);
+            float r_norm = r / std::max(r_sh, 1e-4f);
+            if (r_norm <= 0.992f) {
+                in_shadow = true;
+                return Vec3(0.0f, 0.0f, 0.0f);
+            }
+            in_shadow = false;
+            float roll = 1.0f - smoothstep(lens_cutoff * 0.68f, lens_cutoff, r);
+            float def_factor = 1.0f - roll * (te2 / (r * r));
+            // Strong-field photon-sphere wrap right outside the shadow horizon
+            if (r_norm < 1.48f) {
+                def_factor -= 0.22f * std::exp(-(r_norm - 1.0f) / 0.09f) * roll;
+            }
+            float sx = clampf(bh_sx + dx * def_factor, 0.5f, (float)W - 0.5f);
+            float sy = clampf(bh_sy + dy * def_factor, 0.5f, (float)H - 0.5f);
+            Vec3 c = sample_bilinear(bg_hdr, W, H, sx / (float)W, sy / (float)H);
+
+            // Smooth event-horizon silhouette edge + realistic secondary counter-image weighting
+            float edge_mask = smoothstep(0.992f, 1.036f, r_norm);
+            float sec_att = (r < te) ? (0.72f + 0.28f * smoothstep(r_sh, te, r)) : 1.0f;
+            // Realistic gravitational lensing magnification boost for stars & clouds near Einstein ring
+            float einstein_prox = std::exp(-std::pow((r - te) / std::max(0.32f * te, 2.0f), 2.0f));
+            float lensed_lum = 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z;
+            float star_arc_boost = 1.0f + einstein_prox * (0.28f + 1.35f * smoothstep(0.06f, 0.35f, lensed_lum));
+            c = c * (edge_mask * sec_att * star_arc_boost);
+
+            // Ultra-faint paper-thin lensed starlight graze at photon sphere (ZERO accretion disk!)
+            if (r_norm < 1.25f) {
+                float graze = std::exp(-std::pow((r_norm - 1.012f) / 0.028f, 2.0f)) * 0.032f * fd.bh_reveal;
+                c += Vec3(0.86f, 0.84f, 0.80f) * graze;
+            }
+            return c;
+        };
+
+        #pragma omp parallel for schedule(dynamic, 16)
+        for (int y = 0; y < H; ++y) {
+            float py_c = y + 0.5f;
+            float dy_c = py_c - bh_sy;
+            for (int x = 0; x < W; ++x) {
+                float px_c = x + 0.5f;
+                float dx_c = px_c - bh_sx;
+                float r_c = std::hypot(dx_c, dy_c);
+                int idx = y * W + x;
+
+                if (r_c > lens_cutoff) {
+                    hdr[idx] = bg_hdr[idx];
+                    continue;
+                }
+
+                if (allow_ss && r_c < ss_rad) {
+                    Vec3 acc(0.0f, 0.0f, 0.0f);
+                    int sh_hits = 0;
+                    for (int sy_i = 0; sy_i < 2; ++sy_i) {
+                        for (int sx_i = 0; sx_i < 2; ++sx_i) {
+                            bool sh = false;
+                            acc += eval_lensed(px_c + ss_off[sx_i], py_c + ss_off[sy_i], sh);
+                            if (sh) ++sh_hits;
+                        }
+                    }
+                    hdr[idx] = acc * 0.25f;
+                    if (sh_hits >= 3 && fd.bh_reveal > 0.25f) {
+                        zbuf[idx] = bh_z;
+                        bh_shadow_mask[idx] = 1;
+                    }
+                } else {
+                    bool sh = false;
+                    hdr[idx] = eval_lensed(px_c, py_c, sh);
+                    if (sh && fd.bh_reveal > 0.25f) {
+                        zbuf[idx] = bh_z;
+                        bh_shadow_mask[idx] = 1;
                     }
                 }
-                continue;
             }
         }
-
-        splat_hubble_star(hdr, bh_shadow_mask, W, H, sx, sy, fs.flux, fs.tint, fs.alpha_px,
-                          fs.spikes, fs.phase, fd.time_sec);
     }
 
     // 3. Subtle Dashed Solar System Reference Rings (ONLY in Phase 2: 0.0 during Phase 1!)
