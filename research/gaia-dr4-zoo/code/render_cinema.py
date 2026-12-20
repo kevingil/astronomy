@@ -214,46 +214,88 @@ def relative_state_3d(sys_obj, P_vec, Q_vec, dt_from_peri_days, override_M=None)
     return pos, r_au, v_kms
 
 
-def sample_closed_orbit(sys_obj, P_vec, Q_vec, n_pts=180):
+def _E_to_nu_unwrapped(E_unwrapped, e):
+    """Exact strictly-increasing unwrapped true anomaly nu(E) across all revolutions."""
+    two_pi = 2.0 * math.pi
+    k = math.floor(E_unwrapped / two_pi)
+    E_w = E_unwrapped - two_pi * k
+    nu_w = math.atan2(math.sqrt(max(0.0, 1.0 - e * e)) * math.sin(E_w), math.cos(E_w) - e)
+    if nu_w < 0.0:
+        nu_w += two_pi
+    return two_pi * k + nu_w
+
+
+def _nu_to_E_unwrapped(nu_unwrapped, e):
+    """Exact inverse unwrapped eccentric anomaly E(nu) across all revolutions."""
+    two_pi = 2.0 * math.pi
+    k = math.floor(nu_unwrapped / two_pi)
+    nu_w = nu_unwrapped - two_pi * k
+    E_w = math.atan2(math.sqrt(max(0.0, 1.0 - e * e)) * math.sin(nu_w), e + math.cos(nu_w))
+    if E_w < 0.0:
+        E_w += two_pi
+    return two_pi * k + E_w
+
+
+def _pos_at_nu(a_rel, e, P_vec, Q_vec, nu):
+    r = (a_rel * (1.0 - e * e)) / (1.0 + e * math.cos(nu))
+    return r * (math.cos(nu) * P_vec + math.sin(nu) * Q_vec)
+
+
+def _M_to_nu_unwrapped(M, e):
+    two_pi = 2.0 * math.pi
+    k = math.floor(M / two_pi)
+    E_unw = two_pi * k + solve_kepler_scalar(M, e)
+    return _E_to_nu_unwrapped(E_unw, e)
+
+
+def sample_closed_orbit(sys_obj, P_vec, Q_vec, n_pts=360):
+    """Sample closed ellipse densely in true anomaly so sharp periastron turns stay silky-smooth."""
     a_rel, e = sys_obj["semi_major_axis_au"], sys_obj["eccentricity"]
     pts = []
     for k in range(n_pts):
-        E = 2.0 * math.pi * k / n_pts
-        pts.append(a_rel * ((math.cos(E) - e) * P_vec + math.sqrt(1.0 - e * e) * math.sin(E) * Q_vec))
+        nu = 2.0 * math.pi * k / n_pts
+        pts.append(_pos_at_nu(a_rel, e, P_vec, Q_vec, nu))
     return pts
 
 
-def sample_arc_between_E(sys_obj, P_vec, Q_vec, dt_start_days, dt_end_days, n_pts=64):
+def sample_arc_between_E(sys_obj, P_vec, Q_vec, dt_start_days, dt_end_days, n_pts=240):
+    """Sample observed arc densely in unwrapped true anomaly (zero chords at high-e periastron)."""
     if dt_end_days <= dt_start_days + 1e-4:
         return []
     a_rel, e, P_d = sys_obj["semi_major_axis_au"], sys_obj["eccentricity"], sys_obj["period_days"]
     M0 = 2.0 * math.pi * (dt_start_days / P_d)
     M1 = 2.0 * math.pi * (dt_end_days / P_d)
-    k0 = math.floor(M0 / (2.0 * math.pi))
-    k1 = math.floor(M1 / (2.0 * math.pi))
-    E0 = 2.0 * math.pi * k0 + solve_kepler_scalar(M0, e)
-    E1 = 2.0 * math.pi * k1 + solve_kepler_scalar(M1, e)
+    nu0 = _M_to_nu_unwrapped(M0, e)
+    nu1 = _M_to_nu_unwrapped(M1, e)
     pts = []
     for k in range(n_pts):
         u = k / (n_pts - 1)
-        E = E0 + (E1 - E0) * u
-        pts.append(a_rel * ((math.cos(E) - e) * P_vec + math.sqrt(1.0 - e * e) * math.sin(E) * Q_vec))
+        nu = nu0 + (nu1 - nu0) * u
+        pts.append(_pos_at_nu(a_rel, e, P_vec, Q_vec, nu))
     return pts
 
 
-def sample_wake(sys_obj, P_vec, Q_vec, dt_now_days, span_days, n_pts=44, override_M=None, span_rad=None):
+def sample_wake(sys_obj, P_vec, Q_vec, dt_now_days, span_days, n_pts=160, override_M=None, span_rad=None):
+    """Sample comet wake uniformly in unwrapped true anomaly (eliminating straight-chord corners at periastron)."""
     a_rel, e, P_d = sys_obj["semi_major_axis_au"], sys_obj["eccentricity"], sys_obj["period_days"]
+    if override_M is not None and span_rad is not None:
+        M1 = override_M
+        M0 = override_M - span_rad
+    else:
+        M1 = 2.0 * math.pi * (dt_now_days / P_d)
+        M0 = 2.0 * math.pi * ((dt_now_days - span_days) / P_d)
+    dM = max(1e-9, M1 - M0)
+    nu0 = _M_to_nu_unwrapped(M0, e)
+    nu1 = _M_to_nu_unwrapped(M1, e)
     pts = []
     for k in range(n_pts):
-        u = k / (n_pts - 1)
-        if override_M is not None and span_rad is not None:
-            M = override_M - span_rad * (1.0 - u)
-        else:
-            dt = dt_now_days - span_days * (1.0 - u)
-            M = 2.0 * math.pi * (dt / P_d)
-        E = solve_kepler_scalar(M, e)
-        pos = a_rel * ((math.cos(E) - e) * P_vec + math.sqrt(1.0 - e * e) * math.sin(E) * Q_vec)
-        pts.append((pos, u))
+        frac_nu = k / (n_pts - 1)
+        nu = nu0 + (nu1 - nu0) * frac_nu
+        pos = _pos_at_nu(a_rel, e, P_vec, Q_vec, nu)
+        E_u = _nu_to_E_unwrapped(nu, e)
+        M_u = E_u - e * math.sin(E_u)
+        u_time = max(0.0, min(1.0, (M_u - M0) / dM))
+        pts.append((pos, u_time))
     return pts
 
 
@@ -383,7 +425,7 @@ def build_v6_frames(dataset):
         Pv, Qv = campbell_world_basis(s["inclination_deg"], s["omega_deg"], s["Omega_deg"])
         sp["P_vec"] = Pv
         sp["Q_vec"] = Qv
-        n_pts = 220 if s["eccentricity"] > 0.7 else (72 if s["period_days"] < 5 else 150)
+        n_pts = 480 if s["eccentricity"] > 0.7 else (180 if s["period_days"] < 5 else 300)
         sp["orbit_pts"] = sample_closed_orbit(s, Pv, Qv, n_pts=n_pts)
 
     frame_records = []
@@ -448,20 +490,20 @@ def build_v6_frames(dataset):
                 t_p2 = max(0.0, t_sec - T_SPLIT)
                 m_bh4 = 0.65 + 2.0 * math.pi * (1.45 * max(0.0, t_p2 - 1.5) * smoothstep_py(0.0, 4.0, t_p2))
                 pos, r_au, v_kms = relative_state_3d(s, sp["P_vec"], sp["Q_vec"], dt_days, override_M=m_bh4)
-                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, 0.0, n_pts=36,
+                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, 0.0, n_pts=96,
                                        override_M=m_bh4, span_rad=sp["wake_frac"] * 2.0 * math.pi)
                 obs_3d = []
                 obs_dots_3d = []
             else:
                 pos, r_au, v_kms = relative_state_3d(s, sp["P_vec"], sp["Q_vec"], dt_days)
                 span_days = sp["wake_frac"] * s["period_days"]
-                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, span_days, n_pts=48)
+                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, span_days, n_pts=180)
                 # TRUE ACCUMULATING observed Gaia DR4 path starting at 2014.5 CE up to min(epoch, 2020.0 CE)!
                 # (For short-period BH1/BH21 with P < 5.5 yr, cap at 1 full observed revolution so lines
                 # stay surgical and crisp instead of overdrawing 11x!)
                 acc_days = min(dt_obs_end - dt_obs_start, 0.98 * s["period_days"])
                 if acc_days > 1.0:
-                    obs_3d = sample_arc_between_E(s, sp["P_vec"], sp["Q_vec"], dt_obs_start, dt_obs_start + acc_days, n_pts=72)
+                    obs_3d = sample_arc_between_E(s, sp["P_vec"], sp["Q_vec"], dt_obs_start, dt_obs_start + acc_days, n_pts=240)
                     # Discrete Gaia transit/epoch markers every ~0.45 yr along accumulated real observed track
                     obs_dots_3d = []
                     step_yr = 0.45 if s["period_days"] > 365 else (s["period_days"] / 365.25) / 6.0

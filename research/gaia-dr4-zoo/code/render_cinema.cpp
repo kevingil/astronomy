@@ -145,21 +145,21 @@ struct StarCatalog {
 
     void build(uint64_t seed) {
         Rng rng(seed);
-        // 42,000 multi-magnitude stars on the celestial sphere (~4,000 visible in a 36 deg FOV,
-        // ~75-95 brightest showing delicate chromatic 45-deg Hubble WFC3/UVIS spikes!)
-        const int N = 42000;
+        // 68,000 subtle, powdery ESA Gaia Galactic-disk pinpoint stars (ZERO bright Hubble crosses
+        // competing with the foreground Gaia DR4 companion stars & orbital curves!)
+        const int N = 68000;
         stars.reserve(N);
         for (int k = 0; k < N; ++k) {
             Vec3 d;
-            if (rng.uniform() < 0.45f) {
+            if (rng.uniform() < 0.62f) {
                 float phi = rng.uniform() * TWO_PI - PI;
                 float u1 = std::max(1e-6f, rng.uniform());
                 float u2 = rng.uniform();
-                float z = std::sqrt(-2.0f * std::log(u1)) * std::cos(TWO_PI * u2) * 0.28f;
+                float z = std::sqrt(-2.0f * std::log(u1)) * std::cos(TWO_PI * u2) * 0.34f;
                 z = clampf(z, -0.99f, 0.99f);
                 float r = std::sqrt(std::max(0.0f, 1.0f - z * z));
                 Vec3 gd(r * std::cos(phi), z, r * std::sin(phi));
-                float ct = std::cos(0.65f), st = std::sin(0.65f);
+                float ct = std::cos(0.48f), st = std::sin(0.48f);
                 d = Vec3(gd.x, ct * gd.y - st * gd.z, st * gd.y + ct * gd.z);
             } else {
                 float z = 2.0f * rng.uniform() - 1.0f;
@@ -169,26 +169,26 @@ struct StarCatalog {
             }
             d = normalize(d);
 
-            // Realistic HST magnitude distribution (15.5 .. 25.0) matching Omega Centauri's flux law
+            // Fine, subtle, low-contrast Gaia Galactic-disk stellar population (no huge bright blobs!)
             float u = rng.uniform();
-            float mag = 24.4f - 8.6f * std::pow(u, 2.35f);
-            float flux = std::pow(10.0f, 0.255f * (20.4f - clampf(mag, 15.2f, 25.5f)));
-            flux = std::min(flux, 11.0f);
+            float mag = 24.8f - 6.2f * std::pow(u, 2.8f);
+            float flux = std::pow(10.0f, 0.24f * (20.1f - clampf(mag, 17.8f, 25.5f)));
+            flux = std::min(flux, 1.15f);
 
-            // Warm golden-ivory + blue-white stellar population (matching Omega Centauri's CMD palette)
+            // ESA Gaia Milky Way disk palette: warm dusty amber/gold stars + soft blue OB patches
             float ut = rng.uniform();
             float temp;
-            if (ut < 0.30f) temp = 3600.0f + rng.uniform() * 1100.0f;       // warm K/M orange-gold
-            else if (ut < 0.74f) temp = 4700.0f + rng.uniform() * 1700.0f;  // G/F ivory-warm
-            else if (ut < 0.92f) temp = 6600.0f + rng.uniform() * 2600.0f;  // A crisp white
-            else temp = 10500.0f + rng.uniform() * 9000.0f;                 // hot B sapphire
+            if (ut < 0.38f) temp = 3500.0f + rng.uniform() * 1100.0f;       // warm K/M bronze-amber
+            else if (ut < 0.72f) temp = 4600.0f + rng.uniform() * 1500.0f;  // G/F soft warm ivory
+            else if (ut < 0.88f) temp = 6400.0f + rng.uniform() * 2400.0f;  // A neutral white
+            else temp = 9800.0f + rng.uniform() * 8000.0f;                  // B cool sapphire-indigo
 
             FieldStar fs;
             fs.dir = d;
             fs.tint = blackbody_tint(temp);
             fs.flux = flux;
-            fs.alpha_px = (mag > 22.8f) ? 0.85f : 1.08f;
-            fs.spikes = (flux > 2.25f);  // ~75-95 crisp HST spiked stars visible per 36 deg FOV!
+            fs.alpha_px = (mag > 22.8f) ? 0.56f : 0.74f;
+            fs.spikes = false;  // Keep background velvety & spike-free like ESA Gaia's Milky Way map!
             fs.phase = rng.uniform() * TWO_PI;
             stars.push_back(fs);
         }
@@ -457,8 +457,9 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
     Vec3 cam_to_bh = fd.bh_pos - cam.pos;
     float d_bh = length(cam_to_bh);
 
-    // 1. Warm Golden-Ivory Unresolved Milky Way Star-Cloud Glow (Matching Omega Centauri's Tone!)
-    //    + Dormant BH Shadow & Photon Ring (Strictly invisible during Phase 1!)
+    // 1. ESA Gaia Milky Way Galactic-Disk Tapestry (Warm dusty bronze/sepia stellar clouds,
+    //    cool slate-blue OB regions, subtle H-II knots & dark dust lanes — matching ESA Gaia maps!)
+    //    + Dormant BH Shadow, Photon Ring & Live Dust-Field Gravitational Lensing!
     #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < H; ++y) {
         float ndc_y = 1.0f - 2.0f * (y + 0.5f) / H;
@@ -467,43 +468,69 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
             Vec3 rd = normalize(cam.fwd + cam.right * (ndc_x * cam.tan_half_fov * cam.aspect)
                                         + cam.up * (ndc_y * cam.tan_half_fov));
 
-            float ct = std::cos(0.65f), st = std::sin(0.65f);
-            Vec3 gdir(rd.x, ct * rd.y - st * rd.z, st * rd.y + ct * rd.z);
-            float b_lat = std::abs(gdir.y);
-            float gal_glow = std::exp(-b_lat * b_lat / 0.22f);
-            float mottle = fbm3(gdir * 3.5f + Vec3(4.1f, -2.3f, 1.7f), 3);
-            float r2_scr = ndc_x * ndc_x * 0.48f + ndc_y * ndc_y * 0.65f;
-            float king_like = 1.0f / std::pow(1.0f + r2_scr * 1.45f, 1.15f);
-
-            float diffuse_dim = 1.0f - 0.34f * fd.zoom_norm;
-            float core_glow = diffuse_dim * (0.022f * king_like + 0.0085f * king_like * mottle);
-            float halo_band = diffuse_dim * 0.0065f * gal_glow * (0.55f + 0.65f * mottle);
-
-            Vec3 bg(
-                core_glow * 1.18f + halo_band * 0.68f + 0.0018f,
-                core_glow * 0.95f + halo_band * 0.66f + 0.0022f,
-                core_glow * 0.68f + halo_band * 0.92f + 0.0042f
-            );
-
+            // Optional Schwarzschild deflection of background Milky Way tapestry around the dormant BH!
+            Vec3 rd_sky = rd;
+            float pr_glow = 0.0f;
             if (fd.bh_reveal > 0.005f) {
                 float t_ca = dot(cam_to_bh, rd);
                 Vec3 closest = cam.pos + rd * std::max(0.0f, t_ca);
-                float b = length(closest - fd.bh_pos);
+                Vec3 perp = closest - fd.bh_pos;
+                float b = length(perp);
                 if (t_ca > 0.0f && b < fd.bh_shadow_r) {
                     float r_norm = b / fd.bh_shadow_r;
                     float inner_lip = smoothstep(0.92f, 1.0f, r_norm) * 0.16f;
                     Vec3 sh_col = Vec3(0.95f, 0.80f, 0.58f) * inner_lip;
-                    hdr[y * W + x] = bg * (1.0f - fd.bh_reveal) + sh_col * fd.bh_reveal;
+                    // Smooth fade into pure dark BH shadow
+                    hdr[y * W + x] = sh_col * fd.bh_reveal;
                     if (fd.bh_reveal > 0.25f) {
                         zbuf[y * W + x] = dot(rd * t_ca, cam.fwd);
                         bh_shadow_mask[y * W + x] = 1;
                     }
                     continue;
-                } else if (t_ca > 0.0f && b < fd.bh_einstein_r * 3.0f) {
-                    float pr_x = (b - fd.bh_shadow_r * 1.04f) / (fd.bh_shadow_r * 0.070f);
-                    float pr = std::exp(-0.5f * pr_x * pr_x);
-                    bg += Vec3(0.96f, 0.80f, 0.56f) * (pr * 0.68f * fd.bh_reveal);
+                } else if (t_ca > 0.0f && b < fd.bh_einstein_r * 6.5f) {
+                    float alpha_def = (fd.bh_einstein_r * fd.bh_einstein_r * fd.bh_reveal) / (b * b + 0.0001f);
+                    alpha_def = std::min(alpha_def, 0.72f);
+                    rd_sky = normalize(rd - normalize(perp) * (alpha_def * (b / std::max(d_bh, 0.2f))));
+                    if (b < fd.bh_einstein_r * 3.0f) {
+                        float pr_x = (b - fd.bh_shadow_r * 1.04f) / (fd.bh_shadow_r * 0.070f);
+                        pr_glow = std::exp(-0.5f * pr_x * pr_x) * 0.68f * fd.bh_reveal;
+                    }
                 }
+            }
+
+            // Evaluate 3D domain-warped ESA Gaia Milky Way spiral dust & unresolved starfield
+            float ct = std::cos(0.48f), st = std::sin(0.48f);
+            Vec3 gdir(rd_sky.x, ct * rd_sky.y - st * rd_sky.z, st * rd_sky.y + ct * rd_sky.z);
+
+            float warp1 = fbm3(gdir * 3.8f + Vec3(1.7f, -2.1f, 0.9f), 3);
+            float warp2 = fbm3(gdir * 7.6f + Vec3(-3.4f, 1.2f, 2.8f), 3);
+            Vec3 q = gdir * 6.2f + Vec3(warp1 * 1.35f, warp2 * 0.95f, -warp1 * 1.10f);
+
+            float cloud_warm = fbm3(q + Vec3(2.3f, 0.5f, -1.7f), 4);
+            float cloud_blue = fbm3(q * 0.85f + Vec3(-4.1f, 3.2f, 1.9f), 3);
+            float fine_grain = fbm3(gdir * 34.0f + Vec3(warp2 * 2.1f, -warp1 * 1.8f, 0.6f), 3);
+            float dust_lane  = fbm3(gdir * 5.2f + Vec3(warp1 * 1.8f, warp2 * 1.4f, -2.5f), 4);
+            float hii_knot   = fbm3(gdir * 16.5f + Vec3(5.3f, -4.2f, 2.7f), 3);
+
+            // Subtle Galactic-disk banding (present across full sky, richest along spiral band)
+            float band = 0.52f + 0.48f * std::exp(-gdir.y * gdir.y / 0.34f);
+            // Dark molecular dust rifts carving realistic Gaia-map contrast
+            float dust_att = 1.0f - 0.64f * smoothstep(0.48f, 0.78f, dust_lane);
+            // Unresolved powdery star-cloud texture
+            float tex = (0.58f + 0.52f * cloud_warm) * (0.76f + 0.48f * fine_grain) * band * dust_att;
+            float ob_patch = smoothstep(0.46f, 0.82f, cloud_blue) * band * dust_att;
+            float hii = smoothstep(0.70f, 0.88f, hii_knot) * smoothstep(0.38f, 0.72f, dust_lane) * band;
+
+            // Keep velvety dark-key exposure (~0.025..0.055 HDR) so foreground stars & orbits shine!
+            float gain = 0.044f * (1.0f - 0.14f * fd.zoom_norm);
+            Vec3 bg(
+                gain * (tex * 1.08f + ob_patch * 0.24f + hii * 1.55f) + 0.0022f,
+                gain * (tex * 0.86f + ob_patch * 0.36f + hii * 0.38f) + 0.0024f,
+                gain * (tex * 0.78f + ob_patch * 0.74f + hii * 0.44f) + 0.0038f
+            );
+
+            if (pr_glow > 0.0f) {
+                bg += Vec3(0.96f, 0.80f, 0.56f) * pr_glow;
             }
             hdr[y * W + x] = bg;
         }
@@ -599,7 +626,7 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
         if (sb.orbit_alpha > 0.002f && sb.orbit_pts.size() >= 2) {
             Vec3 ocol = sb.trail_color * sb.orbit_alpha;
             for (size_t i = 0; i < sb.orbit_pts.size(); ++i) {
-                if (sb.is_dashed_orbit && (i % 3 == 2)) continue;
+                if (sb.is_dashed_orbit && ((i % 6) >= 4)) continue;
                 const Vec3& p0 = sb.orbit_pts[i];
                 const Vec3& p1 = sb.orbit_pts[(i + 1) % sb.orbit_pts.size()];
                 float x0, y0, z0, x1, y1, z1;
