@@ -1,6 +1,6 @@
 # A compact emitter west of J0224−4711
 
-> **Follow-up on 18 December 2026.** The [western peak matches LE3](../assessment/west/). Keep this earlier assessment as research.
+> **Follow-up on 18 December 2026.** The [western peak matches LE3](../surveys/assessment/west/). Keep this earlier assessment as research.
 
 [Fixed predictions](trials.csv) · [Repeat results](results.csv) · [Visit IDs](visits.csv) · [Native fits](native.csv) · [Distance calculation](distance.csv) · [Reproduction](replay.md)
 

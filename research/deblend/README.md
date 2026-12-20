@@ -6,7 +6,7 @@
 
 [Two-page report](plume.pdf) · [Protocol](protocol.md) · [Early predictions](NE-trials.csv) · [Later observations](NE-results.csv) · [Audit](check.py)
 
-**Resolved ionized gas at z ≈ 0.431. Discovery priority and physical identity remain open.** The strongest follow-up in this pass concerns the earlier [northeast 14 and 236](../ab/muse/) association. This is a measurement of an extended structure. A separate new galaxy is unproven.
+**Resolved ionized gas at z ≈ 0.431. Discovery priority and physical identity remain open.** The strongest follow-up in this pass concerns the earlier [northeast 14 and 236](../surveys/ab/muse/) association. This is a measurement of an extended structure. A separate new galaxy is unproven.
 
 ![Southern extension in independent MUSE blocks, profiles and velocities](plume.png)
 
@@ -26,7 +26,7 @@ The cross is WISEA J041115.33−481837.8 at the direct VIS position (62.813832°
 
 ![Nearby Euclid sources in the visible and infrared](stamps.png)
 
-Peak IDs are local to this search. The compact source at **62.814962°, −48.313324°** lies 1.45″ from the closest entry in the existing [comparison table](../ab/catalog/catalog.csv) and 1.58″ from the closest primary DR11 position in the brick. VIS widths vary with background from about 0.22″ to 0.25″. The source is present in H. It sits on the plume. A joint Gaussian extraction at 0.43″ dispersion gives [O II] velocities near −159 and −177 km/s in the two groups, while Hβ is unstable and the aperture-only extraction changes the inferred velocity. The [stellar cross-correlation](absorb.md) does not repeat. Template 023 prefers z = 0.6184 in the first sample and ≈0.431 in the second. Template 024 prefers 0.6188 then 0.2046. It is unsafe to assign the gas redshift to this light peak. Source 78, shown beside it, has a stronger template 024 match at 0.7766 and coincident oxygen lines for that different redshift. These fields can contain unrelated sources along the same sightline.
+Peak IDs are local to this search. The compact source at **62.814962°, −48.313324°** lies 1.45″ from the closest entry in the existing [comparison table](../surveys/ab/catalog/catalog.csv) and 1.58″ from the closest primary DR11 position in the brick. VIS widths vary with background from about 0.22″ to 0.25″. The source is present in H. It sits on the plume. A joint Gaussian extraction at 0.43″ dispersion gives [O II] velocities near −159 and −177 km/s in the two groups, while Hβ is unstable and the aperture-only extraction changes the inferred velocity. The [stellar cross-correlation](absorb.md) does not repeat. Template 023 prefers z = 0.6184 in the first sample and ≈0.431 in the second. Template 024 prefers 0.6188 then 0.2046. It is unsafe to assign the gas redshift to this light peak. Source 78, shown beside it, has a stronger template 024 match at 0.7766 and coincident oxygen lines for that different redshift. These fields can contain unrelated sources along the same sightline.
 
 ## Full search
 
@@ -41,7 +41,7 @@ The clearance criterion uses only the compiled field table and one Legacy DR11 p
 
 ![Three northeast redshifts and the central arc in early and later observations](features.png)
 
-Cyan circles are flagged positions. Green crosses show VIS peaks near the comparison catalog. The foreground z ≈ 0.262 galaxy has ring-like hydrogen emission. [Sector fits](annulus.csv) give a velocity change from about −126 to +168 km/s with position angle, consistent with rotation. Central Hβ absorption and the different nitrogen profile limit interpretation of the apparent hole. The z ≈ 0.409 gas overlaps the foreground disk. The SW group coincides with the [previously discussed arc region](../ab/decision/). See also the [line comparison](tracers.png).
+Cyan circles are flagged positions. Green crosses show VIS peaks near the comparison catalog. The foreground z ≈ 0.262 galaxy has ring-like hydrogen emission. [Sector fits](annulus.csv) give a velocity change from about −126 to +168 km/s with position angle, consistent with rotation. Central Hβ absorption and the different nitrogen profile limit interpretation of the apparent hole. The z ≈ 0.409 gas overlaps the foreground disk. The SW group coincides with the [previously discussed arc region](../surveys/ab/decision/). See also the [line comparison](tracers.png).
 
 ## Prior checks and reproduction
 

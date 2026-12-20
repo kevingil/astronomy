@@ -21,7 +21,7 @@ aperture is shown on Euclid VIS at right with a local stretch. Sky
 residuals remain, particularly near Hγ. West is right.
 
 - Central 4, 5 and 9 have resolved doublets near z ≈ 0.922. Their
-  positions are within the [inner system](../ab/decision/). Trial 4
+  positions are within the [inner system](../surveys/ab/decision/). Trial 4
   lies 2″ from trial 5. Its [Ne III] score falls to 0.23 in the
   later local aperture. Neither the number of galaxies nor the
   connection between the two brighter regions is established.

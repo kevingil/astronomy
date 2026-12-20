@@ -1,0 +1,917 @@
+#!/usr/bin/env python3
+"""
+Gaia DR4 Dormant Black Hole Zoo — Photographic Two-Beat Cinema Flight (v5).
+
+Matches Omega Centauri's authentic Hubble/Gaia photographic opening + 4-pill
+dark-glass HUD design & two-beat storytelling (18.0 s, 540 frames @ 30 fps,
+1280x720, H.264 yuv420p -crf 17 -movflags +faststart):
+  - Phase 1 (0.0 -> 5.0 s, 2014.5 -> 2015.7 CE at serene 0.24 yr/s):
+      100% locked 2D Earth/Gaia sky-plane photograph (North UP, East LEFT,
+      FOV = 29.0 AU, ZERO rotation, ZERO zoom, ZERO Solar System rings, ZERO
+      full orbital ellipses, ZERO BH shadow marker). The 9 companion stars sit
+      naturally inside a dense 16,000-star photographic Hubble/Gaia starfield
+      with 45-deg diffraction spikes, marked ONLY by whisper-thin 9-px magenta
+      finder circles (solid for confirmed DR4 BHs, dotted for *Oviraptor),
+      clean minimal IDs, and delicate 1-px rose-magenta real-motion slivers.
+  - Phase 2 (5.0 -> 18.0 s, 2015.7 -> 2021.9 CE, rate smoothly 0.24 -> 0.55 yr/s):
+      Zero-jerk C-infinity ease out of rest into slow majestic 165-deg 3D
+      circling (EL 89.5 -> 30.8 deg) + strictly monotonic zoom dive (29.0 ->
+      2.45 AU), smoothly revealing whisper-thin 3D Campbell orbits, subtle
+      Solar System reference rings (Earth 1 AU / Jupiter 5.2 AU / Saturn 9.5 AU),
+      and the crisp pitch-black Einstein-lensed dormant BH focus—catching
+      Oviraptor* (e=0.964) whipping past periastron (r = 0.24 AU, 229 km/s)
+      at t = 14.0 s.
+
+Outputs in /home/antigravity/bh-orbits-studio/gaia-dr4-zoo/:
+  - cinema.mp4          (1280x720, 30 fps, 18.0 s)
+  - cinema_preview.png  (1280x720 hero still at t = 14.0 s)
+  - _v5_t2_skyphoto.png (t = 2.5 s pure sky-photo Phase 1)
+  - _v5_t10_circle3d.png(t = 10.0 s slow 3D orbital reveal)
+  - _v5_t16_closeup.png (t = 16.5 s dark lensed BH close-up)
+"""
+
+import json
+import math
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+DATASET_PATH = HERE / "dataset.json"
+CPP_SRC = HERE / "render_cinema.cpp"
+CPP_BIN = HERE / "render_cinema"
+VIDEO_OUT = HERE / "cinema.mp4"
+PREVIEW_OUT = HERE / "cinema_preview.png"
+STILL_T2 = HERE / "_v5_t2_skyphoto.png"
+STILL_T10 = HERE / "_v5_t10_circle3d.png"
+STILL_T16 = HERE / "_v5_t16_closeup.png"
+
+W, H = 1280, 720
+FPS = 30
+DURATION_SEC = 18.0
+N_FRAMES = int(DURATION_SEC * FPS)   # 540 frames
+T_PHASE1_END = 5.0                   # 0.0 -> 5.0 s: serene locked 2D photographic opening
+EPOCH_START = 2014.5
+RATE_PHASE1 = 0.24                   # Calm 0.24 yr/s (~5.5x slower than v4!) -> 1.20 yr across 5.0 s
+RATE_PHASE2 = 0.55                   # Smooth ramp to 0.55 yr/s across Phase 2
+EPOCH_PHASE1_END = EPOCH_START + RATE_PHASE1 * T_PHASE1_END  # 2015.70 CE
+SAFE_BOTTOM_Y = 646                  # Strictly above 64 px bottom video-control safe zone
+
+FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+FONT_MONO_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+
+AU_KM = 149597870.7
+DAY_SEC = 86400.0
+
+
+def smoothstep_py(e0, e1, x):
+    t = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
+    return t * t * (3.0 - 2.0 * t)
+
+
+def build_epoch_timeline():
+    """
+    Phase 1 (0.0 -> 5.0 s): serene constant 0.24 yr/s (2014.5 -> 2015.7 CE).
+    Phase 2 (5.0 -> 18.0 s): C1-smooth ramp from 0.24 yr/s -> 0.55 yr/s
+    across 5.0 -> 9.0 s, then steady 0.55 yr/s to ~2022.2 CE (+6.5 yr).
+    """
+    dt = 1.0 / FPS
+    epochs = [EPOCH_START]
+    for i in range(1, N_FRAMES):
+        t_mid = (i - 0.5) * dt
+        if t_mid <= T_PHASE1_END:
+            rate = RATE_PHASE1
+        else:
+            w = smoothstep_py(T_PHASE1_END, T_PHASE1_END + 4.0, t_mid)
+            rate = RATE_PHASE1 + (RATE_PHASE2 - RATE_PHASE1) * w
+        epochs.append(epochs[-1] + rate * dt)
+    return epochs
+
+
+def solve_kepler_scalar(M, e, tol=1e-12):
+    M_w = M % (2.0 * math.pi)
+    E = math.pi if e > 0.8 else M_w + e * math.sin(M_w)
+    for _ in range(65):
+        f = E - e * math.sin(E) - M_w
+        fp = 1.0 - e * math.cos(E)
+        dE = f / fp
+        E -= dE
+        if abs(dE) < tol:
+            break
+    return E
+
+
+def campbell_world_basis(inc_deg, omega_deg, Omega_deg):
+    inc = math.radians(inc_deg)
+    w = math.radians(omega_deg)
+    W_ang = math.radians(Omega_deg)
+    cw, sw = math.cos(w), math.sin(w)
+    cW, sW = math.cos(W_ang), math.sin(W_ang)
+    ci, si = math.cos(inc), math.sin(inc)
+
+    # Sky (x_east, y_north, z_los) -> world (x_east, z_los, y_north)
+    P_vec = np.array([
+        cw * sW + sw * cW * ci,
+        sw * si,
+        cw * cW - sw * sW * ci,
+    ], dtype=np.float64)
+    Q_vec = np.array([
+        -sw * sW + cw * cW * ci,
+        cw * si,
+        -sw * cW - cw * sW * ci,
+    ], dtype=np.float64)
+    return P_vec, Q_vec
+
+
+def relative_state_3d(sys_obj, P_vec, Q_vec, dt_from_peri_days, override_M=None):
+    m1 = sys_obj["comp_mass_msun"]
+    m2 = sys_obj["bh_mass_msun"]
+    a_rel = sys_obj["semi_major_axis_au"]
+    e = sys_obj["eccentricity"]
+    P_d = sys_obj["period_days"]
+
+    M = override_M if override_M is not None else (2.0 * math.pi * (dt_from_peri_days / P_d))
+    E = solve_kepler_scalar(M, e)
+    pos = a_rel * ((math.cos(E) - e) * P_vec + math.sqrt(1.0 - e * e) * math.sin(E) * Q_vec)
+    r_au = float(np.linalg.norm(pos))
+
+    v_rel_au_yr = math.sqrt(4.0 * math.pi**2 * (m1 + m2) * max(1e-9, 2.0 / r_au - 1.0 / a_rel))
+    v_kms = v_rel_au_yr * (AU_KM / (365.25 * DAY_SEC)) * (m2 / (m1 + m2))
+    return pos, r_au, v_kms
+
+
+def sample_closed_orbit(sys_obj, P_vec, Q_vec, n_pts=180):
+    a_rel, e = sys_obj["semi_major_axis_au"], sys_obj["eccentricity"]
+    pts = []
+    for k in range(n_pts):
+        E = 2.0 * math.pi * k / n_pts
+        pts.append(a_rel * ((math.cos(E) - e) * P_vec + math.sqrt(1.0 - e * e) * math.sin(E) * Q_vec))
+    return pts
+
+
+def sample_arc_between(sys_obj, P_vec, Q_vec, dt_start_days, dt_end_days, n_pts=56):
+    if dt_end_days <= dt_start_days + 1e-4:
+        return []
+    a_rel, e, P_d = sys_obj["semi_major_axis_au"], sys_obj["eccentricity"], sys_obj["period_days"]
+    M0 = 2.0 * math.pi * (dt_start_days / P_d)
+    M1 = 2.0 * math.pi * (dt_end_days / P_d)
+    # Solve unwrapped E0 and E1 so interpolating uniformly in E yields silky-smooth high-e periastron arcs!
+    k0 = math.floor(M0 / (2.0 * math.pi))
+    k1 = math.floor(M1 / (2.0 * math.pi))
+    E0 = 2.0 * math.pi * k0 + solve_kepler_scalar(M0, e)
+    E1 = 2.0 * math.pi * k1 + solve_kepler_scalar(M1, e)
+    pts = []
+    for k in range(n_pts):
+        u = k / (n_pts - 1)
+        E = E0 + (E1 - E0) * u
+        pts.append(a_rel * ((math.cos(E) - e) * P_vec + math.sqrt(1.0 - e * e) * math.sin(E) * Q_vec))
+    return pts
+
+
+def sample_wake(sys_obj, P_vec, Q_vec, dt_now_days, span_days, n_pts=44, override_M=None, span_rad=None):
+    a_rel, e, P_d = sys_obj["semi_major_axis_au"], sys_obj["eccentricity"], sys_obj["period_days"]
+    pts = []
+    for k in range(n_pts):
+        u = k / (n_pts - 1)
+        if override_M is not None and span_rad is not None:
+            M = override_M - span_rad * (1.0 - u)
+        else:
+            dt = dt_now_days - span_days * (1.0 - u)
+            M = 2.0 * math.pi * (dt / P_d)
+        E = solve_kepler_scalar(M, e)
+        pos = a_rel * ((math.cos(E) - e) * P_vec + math.sqrt(1.0 - e * e) * math.sin(E) * Q_vec)
+        pts.append((pos, u))
+    return pts
+
+
+def build_camera(cam_pos, cam_target, cam_up, fov_deg):
+    fwd = cam_target - cam_pos
+    fwd /= np.linalg.norm(fwd)
+    right = np.cross(fwd, cam_up)
+    right /= np.linalg.norm(right)
+    up = np.cross(right, fwd)
+    tan_half = math.tan(math.radians(0.5 * fov_deg))
+    return cam_pos, fwd, right, up, tan_half
+
+
+def project_pt(cam_tuple, p):
+    pos, fwd, right, up, tan_half = cam_tuple
+    rel = p - pos
+    depth = float(np.dot(rel, fwd))
+    if depth <= 0.05:
+        return None
+    aspect = W / H
+    x_cam = float(np.dot(rel, right)) / (depth * tan_half * aspect)
+    y_cam = float(np.dot(rel, up)) / (depth * tan_half)
+    sx = (0.5 + 0.5 * x_cam) * W
+    sy = (0.5 - 0.5 * y_cam) * H
+    return sx, sy, depth
+
+
+def choose_scale_bar(fov_au):
+    if fov_au > 14.0:
+        return 5.0, "5 AU"
+    elif fov_au > 6.5:
+        return 2.0, "2 AU"
+    elif fov_au > 3.4:
+        return 1.0, "1 AU"
+    else:
+        return 0.5, "0.5 AU"
+
+
+# ---------------------------------------------------------------------------
+# Build All 540 v5 Frames (Serene Sky-Photo Phase 1 -> Slow 3D Reveal Phase 2)
+# ---------------------------------------------------------------------------
+def build_v5_frames(dataset):
+    by_name = {s["name"]: s for s in dataset["systems"]}
+    epochs = build_epoch_timeline()
+
+    # Align Oviraptor's periastron cleanly at t = 14.0 s (epoch ~2020.0 CE, close-up FOV ~5.6 AU!)
+    # Notice: 2020.0 - 5.435 = 2014.56, so during Phase 1 (2014.5 -> 2015.7 CE) it gracefully sweeps
+    # outward from periastron along its sky path, then arcs out to apastron and plunges straight back
+    # past the dark lensed BH at t = 14.0 s!
+    ovi_hero_epoch = epochs[int(14.0 * FPS)]
+
+    zoo_specs = [
+        {
+            "key": "Gaia BH3",
+            "short_id": "BH3",
+            "label_p2": "BH3 · 31.1 M☉",
+            "peri_epoch": 2017.5 + by_name["Gaia BH3"]["t_periastron_days_j2017_5"] / 365.25,
+            "temp_k": 5150.0, "base_r_au": 0.14, "hdr_boost": 2.9, "spike": 0.52,
+            "orbit_alpha": 0.13, "wake_frac": 0.18, "wake_boost": 0.85, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.95, 0.58, 0.38), "hud_rgb": (245, 178, 134, 240),
+        },
+        {
+            "key": "Gaia BH15",
+            "short_id": "BH15",
+            "label_p2": "BH15 · 37.4 M☉",
+            "peri_epoch": 2017.5 + by_name["Gaia BH15"]["t_periastron_days_j2017_5"] / 365.25,
+            "temp_k": 4350.0, "base_r_au": 0.16, "hdr_boost": 3.2, "spike": 0.62,
+            "orbit_alpha": 0.15, "wake_frac": 0.22, "wake_boost": 0.95, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.98, 0.48, 0.28), "hud_rgb": (250, 152, 114, 244),
+        },
+        {
+            "key": "Gaia BH6",
+            "short_id": "BH6",
+            "label_p2": "BH6 · sdB",
+            "peri_epoch": 2017.5 + by_name["Gaia BH6"]["t_periastron_days_j2017_5"] / 365.25,
+            "temp_k": 18000.0, "base_r_au": 0.13, "hdr_boost": 3.3, "spike": 0.50,
+            "orbit_alpha": 0.13, "wake_frac": 0.20, "wake_boost": 0.85, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.50, 0.68, 1.00), "hud_rgb": (152, 186, 255, 238),
+        },
+        {
+            "key": "Gaia DR4 5853 (Oviraptor)",
+            "short_id": "Oviraptor*",
+            "label_p2": "Oviraptor* · e=0.964",
+            "peri_epoch": ovi_hero_epoch,
+            "temp_k": 4850.0, "base_r_au": 0.14, "hdr_boost": 3.1, "spike": 0.58,
+            "orbit_alpha": 0.20, "wake_frac": 0.12, "wake_boost": 1.25, "dashed": 1, "dotted_finder": 1,
+            "trail_rgb": (0.96, 0.40, 0.80), "hud_rgb": (250, 138, 222, 246),
+        },
+        {
+            "key": "Gaia BH2",
+            "short_id": "BH2",
+            "label_p2": "BH2",
+            "peri_epoch": 2017.5 + by_name["Gaia BH2"]["t_periastron_days_j2017_5"] / 365.25,
+            "temp_k": 4700.0, "base_r_au": 0.13, "hdr_boost": 2.8, "spike": 0.42,
+            "orbit_alpha": 0.12, "wake_frac": 0.22, "wake_boost": 0.82, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.95, 0.68, 0.40), "hud_rgb": (245, 192, 138, 230),
+        },
+        {
+            "key": "Gaia BH16",
+            "short_id": "BH16",
+            "label_p2": "BH16 · e=0.91",
+            "peri_epoch": 2017.5 + by_name["Gaia BH16"]["t_periastron_days_j2017_5"] / 365.25,
+            "temp_k": 5400.0, "base_r_au": 0.12, "hdr_boost": 2.7, "spike": 0.36,
+            "orbit_alpha": 0.12, "wake_frac": 0.20, "wake_boost": 0.88, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.95, 0.78, 0.44), "hud_rgb": (248, 210, 136, 230),
+        },
+        {
+            "key": "Gaia BH1",
+            "short_id": "BH1",
+            "label_p2": "BH1",
+            "peri_epoch": 2017.5 + by_name["Gaia BH1"]["t_periastron_days_j2017_5"] / 365.25,
+            "temp_k": 5850.0, "base_r_au": 0.11, "hdr_boost": 2.8, "spike": 0.35,
+            "orbit_alpha": 0.14, "wake_frac": 0.34, "wake_boost": 0.88, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.95, 0.84, 0.50), "hud_rgb": (250, 222, 148, 234),
+        },
+        {
+            "key": "Gaia BH21",
+            "short_id": "BH21",
+            "label_p2": "BH21 · WD (199 pc)",
+            "peri_epoch": 2017.5 + by_name["Gaia BH21"]["t_periastron_days_j2017_5"] / 365.25,
+            "temp_k": 9400.0, "base_r_au": 0.11, "hdr_boost": 3.8, "spike": 0.72,
+            "orbit_alpha": 0.18, "wake_frac": 0.42, "wake_boost": 1.05, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.42, 0.88, 1.00), "hud_rgb": (128, 232, 255, 245),
+        },
+        {
+            "key": "Gaia BH4",
+            "short_id": "BH4",
+            "label_p2": "BH4 · 45h (0.064 AU)",
+            "peri_epoch": 2017.5,
+            "temp_k": 5750.0, "base_r_au": 0.060, "hdr_boost": 2.5, "spike": 0.20,
+            "orbit_alpha": 0.30, "wake_frac": 0.65, "wake_boost": 0.95, "dashed": 0, "dotted_finder": 0,
+            "trail_rgb": (0.98, 0.82, 0.44), "hud_rgb": (252, 224, 136, 238),
+        },
+    ]
+
+    for sp in zoo_specs:
+        s = by_name[sp["key"]]
+        sp["sys"] = s
+        Pv, Qv = campbell_world_basis(s["inclination_deg"], s["omega_deg"], s["Omega_deg"])
+        sp["P_vec"] = Pv
+        sp["Q_vec"] = Qv
+        n_pts = 220 if s["eccentricity"] > 0.7 else (72 if s["period_days"] < 5 else 150)
+        sp["orbit_pts"] = sample_closed_orbit(s, Pv, Qv, n_pts=n_pts)
+
+    frame_records = []
+    frames_meta = []
+    fov_deg = 36.0
+    tan_half = math.tan(math.radians(0.5 * fov_deg))
+    log_fov_start = math.log10(29.0)
+    log_fov_end = math.log10(2.45)
+
+    for idx in range(N_FRAMES):
+        t_sec = idx / FPS
+        epoch_yr = epochs[idx]
+        in_phase2 = (t_sec >= T_PHASE1_END)
+
+        if not in_phase2:
+            f_cam = 0.0
+            orb_reveal = 0.0
+            ref_reveal = 0.0
+            bh_reveal = 0.0
+            finder_fade = 1.0
+        else:
+            s = min(1.0, (t_sec - T_PHASE1_END) / (DURATION_SEC - T_PHASE1_END))
+            # Zero-jerk C-infinity ease out of rest (f(0)=0, f'(0)=0, f'(s)>0 strictly on (0,1])
+            f_cam = (s * s) / (0.28 + 0.72 * s)
+            orb_reveal = smoothstep_py(T_PHASE1_END, T_PHASE1_END + 2.5, t_sec)
+            ref_reveal = smoothstep_py(T_PHASE1_END + 0.5, T_PHASE1_END + 3.0, t_sec)
+            bh_reveal = smoothstep_py(T_PHASE1_END + 0.2, T_PHASE1_END + 2.6, t_sec)
+            finder_fade = 1.0 - smoothstep_py(T_PHASE1_END, T_PHASE1_END + 1.6, t_sec)
+
+        fov_au = 10.0 ** (log_fov_start + (log_fov_end - log_fov_start) * f_cam)
+        cam_dist = (0.5 * fov_au) / tan_half
+
+        az_rel_deg = 165.0 * f_cam
+        el_deg = 29.0 + 60.5 * math.exp(-3.4 * f_cam)
+        az_rad = math.radians(-90.0 + az_rel_deg)
+        el_rad = math.radians(el_deg)
+
+        cam_target = np.array([0.0, 0.0, 0.0], dtype=np.float64)
+        cam_pos = np.array([
+            cam_dist * math.cos(el_rad) * math.cos(az_rad),
+            cam_dist * math.sin(el_rad),
+            cam_dist * math.cos(el_rad) * math.sin(az_rad),
+        ], dtype=np.float64)
+        cam_up = np.array([0.0, 1.0, 0.0], dtype=np.float64)
+        cam_tuple = build_camera(cam_pos, cam_target, cam_up, fov_deg)
+
+        r_scale = (fov_au / 29.0) ** 0.82
+        bh_shadow_r = 0.036 * ((fov_au / 2.45) ** 0.45)
+        bh_einstein_r = bh_shadow_r * 3.85
+
+        star_records = []
+        star_screen_info = []
+        ovi_r, ovi_v = 0.0, 0.0
+
+        obs_epoch_end = min(epoch_yr, EPOCH_PHASE1_END)
+
+        for sp in zoo_specs:
+            s = sp["sys"]
+            dt_days = (epoch_yr - sp["peri_epoch"]) * 365.25
+            dt_obs_start = (EPOCH_START - sp["peri_epoch"]) * 365.25
+            dt_obs_end = (obs_epoch_end - sp["peri_epoch"]) * 365.25
+
+            if sp["key"] == "Gaia BH4":
+                # Calm steady photographic star during Phase 1 (ZERO frantic strobing!),
+                # smoothly resolving into tight 0.064 AU orbital motion during Phase 2 zoom!
+                bh4_phase_rate = 1.65 * smoothstep_py(T_PHASE1_END + 1.0, T_PHASE1_END + 5.0, t_sec)
+                # Smoothly integrate angle from fixed calm Phase 1 position
+                t_p2 = max(0.0, t_sec - T_PHASE1_END)
+                m_bh4 = 0.65 + 2.0 * math.pi * (0.04 * t_sec + 1.55 * max(0.0, t_p2 - 1.5) * smoothstep_py(0.0, 4.0, t_p2))
+                pos, r_au, v_kms = relative_state_3d(s, sp["P_vec"], sp["Q_vec"], dt_days, override_M=m_bh4)
+                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, 0.0, n_pts=36,
+                                       override_M=m_bh4, span_rad=sp["wake_frac"] * 2.0 * math.pi)
+                obs_pts = []
+                r_star = min(0.012, sp["base_r_au"] * r_scale) if fov_au < 6.0 else sp["base_r_au"] * r_scale
+            else:
+                pos, r_au, v_kms = relative_state_3d(s, sp["P_vec"], sp["Q_vec"], dt_days)
+                span_days = sp["wake_frac"] * s["period_days"]
+                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, span_days, n_pts=48)
+                # Short, crisp photographic real-motion sliver (<= 0.12 * P and <= 240 d) matching Omega Cen HST slivers!
+                max_sliver = min(dt_obs_end - dt_obs_start, 0.12 * s["period_days"], 240.0)
+                obs_pts = sample_arc_between(s, sp["P_vec"], sp["Q_vec"], dt_obs_end - max_sliver, dt_obs_end, n_pts=56)
+                r_star = sp["base_r_au"] * r_scale
+
+            orbit_alpha = sp["orbit_alpha"] * orb_reveal
+            wake_boost = sp["wake_boost"] * orb_reveal
+            # Crisp subtle rose-magenta sliver in Phase 1 (0.72) -> refined pinned accent in Phase 2 (0.24)
+            obs_alpha = 0.72 * (1.0 - 0.66 * orb_reveal)
+            if sp["key"] == "Gaia BH4":
+                obs_alpha = 0.0
+
+            spike = sp["spike"]
+            hdr_b = sp["hdr_boost"]
+            if sp["key"] == "Gaia DR4 5853 (Oviraptor)":
+                ovi_r, ovi_v = r_au, v_kms
+                peri_flare = math.exp(-((r_au - 0.24) / 1.15) ** 2) * orb_reveal
+                wake_boost *= (1.0 + 1.10 * peri_flare)
+                spike *= (1.0 + 0.55 * peri_flare)
+                hdr_b *= (1.0 + 0.35 * peri_flare)
+
+            star_records.append({
+                "pos": pos,
+                "radius_au": r_star,
+                "temp_k": sp["temp_k"],
+                "hdr_boost": hdr_b,
+                "spike_strength": spike,
+                "orbit_alpha": orbit_alpha,
+                "wake_boost": wake_boost,
+                "obs_alpha": obs_alpha,
+                "finder_alpha": 0.62 * finder_fade,
+                "finder_dotted": sp["dotted_finder"],
+                "is_dashed_orbit": sp["dashed"],
+                "trail_color": sp["trail_rgb"],
+                "orbit_pts": sp["orbit_pts"],
+                "wake_pts": wake_pts,
+                "obs_pts": obs_pts,
+            })
+
+            proj = project_pt(cam_tuple, pos)
+            if proj is not None:
+                star_screen_info.append({
+                    "key": sp["key"],
+                    "short_id": sp["short_id"],
+                    "label_p2": sp["label_p2"],
+                    "sx": proj[0], "sy": proj[1], "depth": proj[2],
+                    "color": sp["hud_rgb"],
+                    "is_bh4": (sp["key"] == "Gaia BH4"),
+                })
+
+        ref_labels = []
+        if ref_reveal > 0.04:
+            for R_au, txt, ang_offset in [
+                (1.000, "Earth 1 AU",     math.radians(145.0)),
+                (5.204, "Jupiter 5.2 AU", math.radians(136.0)),
+                (9.537, "Saturn 9.5 AU",  math.radians(124.0)),
+            ]:
+                ang = az_rad + ang_offset
+                p_ref = np.array([R_au * math.cos(ang), 0.0, R_au * math.sin(ang)], dtype=np.float64)
+                pr = project_pt(cam_tuple, p_ref)
+                if pr is not None:
+                    ref_labels.append({"txt": txt, "sx": pr[0], "sy": pr[1], "alpha": ref_reveal})
+
+        bh_proj = project_pt(cam_tuple, cam_target)
+        sb_au, sb_lbl = choose_scale_bar(fov_au)
+        sb_px = (sb_au / (cam_dist * tan_half)) * (0.5 * H)
+
+        frame_records.append({
+            "width": W, "height": H, "time_sec": t_sec, "fov_deg": fov_deg,
+            "cam_pos": cam_pos, "cam_target": cam_target, "cam_up": cam_up,
+            "bh_pos": cam_target,
+            "bh_shadow_r": bh_shadow_r,
+            "bh_einstein_r": bh_einstein_r,
+            "bh_reveal": bh_reveal,
+            "ref_ring_alpha": ref_reveal,
+            "stars": star_records,
+        })
+
+        frames_meta.append({
+            "t_sec": t_sec,
+            "epoch_yr": epoch_yr,
+            "in_phase2": in_phase2,
+            "orb_reveal": orb_reveal,
+            "bh_reveal": bh_reveal,
+            "az_rel_deg": az_rel_deg,
+            "fov_au": fov_au,
+            "ovi_r": ovi_r,
+            "ovi_v": ovi_v,
+            "sb_px": sb_px,
+            "sb_lbl": sb_lbl,
+            "bh_sx": bh_proj[0] if bh_proj else W * 0.5,
+            "bh_sy": bh_proj[1] if bh_proj else H * 0.5,
+            "stars": star_screen_info,
+            "ref_labels": ref_labels,
+        })
+
+    return frame_records, frames_meta
+
+
+def write_frames_file(path, frame_records):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{len(frame_records)}\n")
+        for r in frame_records:
+            f.write(f"{r['width']} {r['height']} {r['time_sec']:.5f} {r['fov_deg']:.3f}\n")
+            cp, ct, cu = r["cam_pos"], r["cam_target"], r["cam_up"]
+            f.write(f"{cp[0]:.6f} {cp[1]:.6f} {cp[2]:.6f}\n")
+            f.write(f"{ct[0]:.6f} {ct[1]:.6f} {ct[2]:.6f}\n")
+            f.write(f"{cu[0]:.6f} {cu[1]:.6f} {cu[2]:.6f}\n")
+            bp = r["bh_pos"]
+            f.write(f"{bp[0]:.6f} {bp[1]:.6f} {bp[2]:.6f} {r['bh_shadow_r']:.6f} {r['bh_einstein_r']:.6f} "
+                    f"{r['bh_reveal']:.4f} {r['ref_ring_alpha']:.4f}\n")
+            f.write(f"{len(r['stars'])}\n")
+            for sb in r["stars"]:
+                p = sb["pos"]
+                tc = sb["trail_color"]
+                f.write(f"{p[0]:.6f} {p[1]:.6f} {p[2]:.6f} {sb['radius_au']:.5f} {sb['temp_k']:.1f} "
+                        f"{sb['hdr_boost']:.3f} {sb['spike_strength']:.3f} {sb['orbit_alpha']:.3f} "
+                        f"{sb['wake_boost']:.3f} {sb['obs_alpha']:.3f} {sb['finder_alpha']:.3f} "
+                        f"{sb['finder_dotted']} {sb['is_dashed_orbit']} "
+                        f"{tc[0]:.4f} {tc[1]:.4f} {tc[2]:.4f}\n")
+                f.write(f"{len(sb['orbit_pts'])}\n")
+                for op in sb["orbit_pts"]:
+                    f.write(f"{op[0]:.5f} {op[1]:.5f} {op[2]:.5f}\n")
+                f.write(f"{len(sb['wake_pts'])}\n")
+                for wp, a in sb["wake_pts"]:
+                    f.write(f"{wp[0]:.5f} {wp[1]:.5f} {wp[2]:.5f} {a:.4f}\n")
+                f.write(f"{len(sb['obs_pts'])}\n")
+                for op in sb["obs_pts"]:
+                    f.write(f"{op[0]:.5f} {op[1]:.5f} {op[2]:.5f}\n")
+
+
+# ---------------------------------------------------------------------------
+# Omega Centauri-Matched 4-Pill Dark-Glass HUD (Ultra-Clean Phase 1 Sky Photo!)
+# ---------------------------------------------------------------------------
+class OmegaPhotographicHUD:
+    def __init__(self):
+        self.f_title = ImageFont.truetype(FONT_BOLD, 20)
+        self.f_sub = ImageFont.truetype(FONT_REG, 11)
+        self.f_clock = ImageFont.truetype(FONT_MONO_BOLD, 21)
+        self.f_phase = ImageFont.truetype(FONT_BOLD, 11)
+        self.f_scale = ImageFont.truetype(FONT_MONO, 11)
+        self.f_tiny = ImageFont.truetype(FONT_REG, 10)
+        self.f_lbl = ImageFont.truetype(FONT_BOLD, 11)
+        self.f_ref = ImageFont.truetype(FONT_REG, 10)
+        self.prev_label_xy = {}
+
+    @staticmethod
+    def _pill(draw, rect, radius=9):
+        draw.rounded_rectangle(rect, radius=radius, fill=(10, 14, 24, 194), outline=(92, 128, 178, 72), width=1)
+
+    @staticmethod
+    def _shadow_text(draw, xy, text, font, fill):
+        x, y = xy
+        sa = int(fill[3] * 0.85)
+        draw.text((x + 1.2, y + 1.2), text, font=font, fill=(0, 0, 0, sa))
+        draw.text((x, y), text, font=font, fill=fill)
+
+    def _layout_labels(self, draw, meta):
+        bh_sx, bh_sy = meta["bh_sx"], meta["bh_sy"]
+        in_p2 = meta["in_phase2"]
+        items = []
+
+        obstacles = [
+            (0, 0, 505, 86),
+            (W - 435, 0, W, 86),
+            (0, SAFE_BOTTOM_Y - 58, W, H),
+        ]
+
+        star_pts = []
+        if meta["bh_reveal"] > 0.15:
+            star_pts.append((bh_sx, bh_sy, 40.0 if meta["fov_au"] < 6.0 else 28.0))
+        for st in meta["stars"]:
+            if -20 < st["sx"] < W + 20 and -20 < st["sy"] < H + 20:
+                star_pts.append((st["sx"], st["sy"], 18.0 if not in_p2 else 28.0))
+
+        # Dormant BH Focus label appears ONLY in Phase 2 (completely hidden during Phase 1 sky photo!)
+        if meta["bh_reveal"] > 0.08:
+            bh_lbl = "Dormant BH Focus · 1:1 Scale"
+            bb_bh = draw.textbbox((0, 0), bh_lbl, font=self.f_ref)
+            bh_off_y = 62.0 if meta["fov_au"] < 5.0 else 48.0
+            items.append({
+                "id": "_bh_focus",
+                "txt": bh_lbl,
+                "font": self.f_ref,
+                "color": (196, 170, 122, int(220 * meta["bh_reveal"])),
+                "fade": meta["bh_reveal"],
+                "ax": bh_sx, "ay": bh_sy,
+                "x": bh_sx - (bb_bh[2] - bb_bh[0]) - 60,
+                "y": bh_sy + bh_off_y,
+                "w": bb_bh[2] - bb_bh[0] + 6,
+                "h": bb_bh[3] - bb_bh[1] + 4,
+                "force_leader": True,
+            })
+
+        for st in meta["stars"]:
+            sx, sy = st["sx"], st["sy"]
+            fx = min(smoothstep_py(12.0, 70.0, sx), smoothstep_py(W - 12.0, W - 70.0, sx))
+            fy = min(smoothstep_py(24.0, 90.0, sy), smoothstep_py(SAFE_BOTTOM_Y - 46.0, SAFE_BOTTOM_Y - 102.0, sy))
+            fade = fx * fy
+            if fade < 0.04:
+                continue
+
+            # In Phase 1: ultra-clean minimal IDs in crisp photographic white/silver (just like Omega Cen A-G!)
+            # In Phase 2: rich color-coded labels revealing masses & parameters!
+            txt = st["short_id"] if meta["orb_reveal"] < 0.35 else st["label_p2"]
+            bb = draw.textbbox((0, 0), txt, font=self.f_lbl)
+            lw = bb[2] - bb[0] + 6
+            lh = bb[3] - bb[1] + 4
+            dx, dy = sx - bh_sx, sy - bh_sy
+            d = math.hypot(dx, dy)
+
+            if not in_p2:
+                # Subtle close photographic offset right beside each 9-px finder ring (no leader lines unless forced!)
+                ux, uy = (dx / d, dy / d) if d > 6.0 else (0.7, -0.7)
+                if st["is_bh4"]:
+                    lx, ly = sx + 18, sy - 22
+                elif st["key"] == "Gaia BH1":
+                    lx, ly = sx + 16, sy + 12
+                elif st["key"] == "Gaia BH21":
+                    lx, ly = sx - lw - 14, sy - 14
+                else:
+                    lx = sx + ux * 15.0 - (lw if ux < -0.15 else 0.0)
+                    ly = sy + uy * 13.0 - 0.5 * lh
+                force_l = False
+                col_out = (232, 236, 244, int(225 * fade))
+            else:
+                if st["is_bh4"]:
+                    lx, ly = bh_sx + 82, bh_sy - 72
+                    force_l = True
+                elif st["key"] == "Gaia BH21" and d < 120.0:
+                    lx, ly = sx + 56, sy - 40
+                    force_l = True
+                elif st["key"] == "Gaia BH1" and d < 120.0:
+                    lx, ly = sx + 52, sy + 30
+                    force_l = True
+                elif st["key"] == "Gaia DR4 5853 (Oviraptor)" and d < 110.0:
+                    lx, ly = sx + 48, sy + 52
+                    force_l = True
+                else:
+                    ux, uy = (dx / d, dy / d) if d > 1e-3 else (0.7, -0.7)
+                    lx = sx + ux * 20.0 - (lw if ux < -0.15 else 0.0)
+                    ly = sy + uy * 16.0 - 0.5 * lh
+                    force_l = False
+                c = st["color"]
+                col_out = (c[0], c[1], c[2], int(c[3] * fade))
+
+            items.append({
+                "id": st["key"],
+                "txt": txt,
+                "font": self.f_lbl,
+                "color": col_out,
+                "fade": fade,
+                "ax": sx, "ay": sy,
+                "x": lx, "y": ly,
+                "w": lw, "h": lh,
+                "force_leader": force_l,
+            })
+
+        pad = 10.0
+        for _ in range(32):
+            for i in range(len(items)):
+                a = items[i]
+                a["x"] = max(20.0, min(W - 20.0 - a["w"], a["x"]))
+                a["y"] = max(24.0, min(SAFE_BOTTOM_Y - 62.0 - a["h"], a["y"]))
+                for ox0, oy0, ox1, oy1 in obstacles:
+                    if a["x"] < ox1 and a["x"] + a["w"] > ox0 and a["y"] < oy1 and a["y"] + a["h"] > oy0:
+                        if oy0 > H * 0.5:
+                            a["y"] = oy0 - a["h"] - 4.0
+                        else:
+                            a["y"] = oy1 + 4.0
+                cx = a["x"] + 0.5 * a["w"]
+                cy = a["y"] + 0.5 * a["h"]
+                for px, py, rad in star_pts:
+                    nx = max(a["x"], min(a["x"] + a["w"], px))
+                    ny = max(a["y"], min(a["y"] + a["h"], py))
+                    dist = math.hypot(nx - px, ny - py)
+                    if dist < rad:
+                        ux, uy = cx - px, cy - py
+                        ul = max(1e-3, math.hypot(ux, uy))
+                        push = (rad - dist) * 0.50
+                        a["x"] += (ux / ul) * push
+                        a["y"] += (uy / ul) * push
+                for j in range(i + 1, len(items)):
+                    b = items[j]
+                    ox = min(a["x"] + a["w"] + pad, b["x"] + b["w"] + pad) - max(a["x"], b["x"])
+                    oy = min(a["y"] + a["h"] + pad, b["y"] + b["h"] + pad) - max(a["y"], b["y"])
+                    if ox > 0 and oy > 0:
+                        if oy < ox:
+                            push = 0.55 * oy
+                            if a["y"] <= b["y"]:
+                                a["y"] -= push; b["y"] += push
+                            else:
+                                a["y"] += push; b["y"] -= push
+                        else:
+                            push = 0.55 * ox
+                            if a["x"] <= b["x"]:
+                                a["x"] -= push; b["x"] += push
+                            else:
+                                a["x"] += push; b["x"] -= push
+
+        for it in items:
+            key = it["id"]
+            if key in self.prev_label_xy:
+                px, py = self.prev_label_xy[key]
+                if math.hypot(it["x"] - px, it["y"] - py) < 55.0:
+                    it["x"] = 0.70 * px + 0.30 * it["x"]
+                    it["y"] = 0.70 * py + 0.30 * it["y"]
+            self.prev_label_xy[key] = (it["x"], it["y"])
+
+        return items
+
+    def apply(self, img_rgb: Image.Image, meta: dict) -> Image.Image:
+        base = img_rgb.convert("RGBA")
+        ov = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+
+        # 1. Faint Solar System Reference Ring Labels (ONLY in Phase 2!)
+        for rl in meta["ref_labels"]:
+            rx, ry = rl["sx"], rl["sy"]
+            fx = min(smoothstep_py(26.0, 90.0, rx), smoothstep_py(W - 85.0, W - 150.0, rx))
+            fy = min(smoothstep_py(90.0, 140.0, ry), smoothstep_py(SAFE_BOTTOM_Y - 64.0, SAFE_BOTTOM_Y - 110.0, ry))
+            rf = fx * fy * rl["alpha"]
+            if rf > 0.05:
+                self._shadow_text(d, (rx, ry), rl["txt"], self.f_ref, (146, 178, 218, int(160 * rf)))
+
+        # 2. Collision-Free Moving Star Labels (minimal in Phase 1, rich in Phase 2)
+        labels = self._layout_labels(d, meta)
+        for it in labels:
+            cx = it["x"] + 0.5 * it["w"]
+            cy = it["y"] + 0.5 * it["h"]
+            dist = math.hypot(cx - it["ax"], cy - it["ay"])
+            # In Phase 1, keep pure photographic aesthetic (only draw leader if far > 38 px)
+            thr = 38.0 if not meta["in_phase2"] else 26.0
+            if it["force_leader"] or dist > thr:
+                lx = max(it["x"], min(it["x"] + it["w"], it["ax"]))
+                ly = max(it["y"], min(it["y"] + it["h"], it["ay"]))
+                c = it["color"]
+                d.line([(it["ax"], it["ay"]), (lx, ly)], fill=(c[0], c[1], c[2], int(105 * it["fade"])), width=1)
+            self._shadow_text(d, (it["x"], it["y"]), it["txt"], it["font"], it["color"])
+
+        # 3. TOP-LEFT DARK-GLASS ROUNDED PILL (Matching Omega Centauri)
+        tl_title = "GAIA DR4 DORMANT BLACK HOLE ZOO"
+        tl_sub = "9 Iconic Binaries at 1:1 Scale (AU)  •  ESA Gaia DR4 (2026)  •  Shared BH Focus"
+        w_t = d.textbbox((0, 0), tl_title, font=self.f_title)[2]
+        w_s = d.textbbox((0, 0), tl_sub, font=self.f_sub)[2]
+        tl_w = max(w_t, w_s) + 32
+        self._pill(d, (18, 16, 18 + tl_w, 72), radius=9)
+        d.text((34, 24), tl_title, font=self.f_title, fill=(244, 248, 255, 248))
+        d.text((34, 50), tl_sub, font=self.f_sub, fill=(176, 194, 220, 225))
+
+        # 4. TOP-RIGHT DARK-GLASS ROUNDED PILL (Live Epoch Clock + Phase Dot)
+        if not meta["in_phase2"]:
+            clk_txt = f"{meta['epoch_yr']:6.1f} CE"
+            dot_col = (255, 96, 178, 248)
+            ph_txt = "REAL GAIA DR4 SKY-PLANE ORBITS  •  EARTH 2D VIEW"
+        else:
+            plus_yr = meta["epoch_yr"] - EPOCH_PHASE1_END
+            clk_txt = f"{meta['epoch_yr']:6.1f} CE   (+{plus_yr:3.1f} yr)"
+            dot_col = (112, 232, 255, 248)
+            ph_txt = f"3D CAMPBELL ORBITS  •  SHARED BH FOCUS  •  AZ {meta['az_rel_deg']:3.0f}°"
+
+        w_clk = d.textbbox((0, 0), clk_txt, font=self.f_clock)[2]
+        w_ph = d.textbbox((0, 0), ph_txt, font=self.f_phase)[2]
+        tr_w = max(w_clk, w_ph + 16) + 34
+        tr_x0 = W - 18 - tr_w
+        self._pill(d, (tr_x0, 16, W - 18, 72), radius=9)
+        d.text((W - 34 - w_clk, 22), clk_txt, font=self.f_clock, fill=(244, 248, 255, 248))
+        ph_x = W - 34 - w_ph
+        d.ellipse((ph_x - 13, 52, ph_x - 5, 60), fill=dot_col)
+        d.text((ph_x, 50), ph_txt, font=self.f_phase, fill=dot_col)
+
+        # 5. BOTTOM-LEFT DARK-GLASS SCALE BAR PILL (Strictly y <= 646)
+        bar_len = float(np.clip(meta["sb_px"], 64.0, 220.0))
+        sb_header = f"{meta['sb_lbl']}  •  FOV {meta['fov_au']:4.1f} AU  •  1:1 Scale"
+        w_sbh = d.textbbox((0, 0), sb_header, font=self.f_scale)[2]
+        bl_w = max(int(bar_len), w_sbh) + 32
+        bl_y1 = SAFE_BOTTOM_Y
+        bl_y0 = bl_y1 - 42
+        self._pill(d, (18, bl_y0, 18 + bl_w, bl_y1), radius=8)
+        d.text((34, bl_y0 + 7), sb_header, font=self.f_scale, fill=(214, 228, 246, 232))
+        bx0 = 34
+        bx1 = bx0 + bar_len
+        by = bl_y1 - 11
+        d.line([(bx0, by), (bx1, by)], fill=(238, 245, 255, 235), width=2)
+        d.line([(bx0, by - 4), (bx0, by + 4)], fill=(238, 245, 255, 235), width=2)
+        d.line([(bx1, by - 4), (bx1, by + 4)], fill=(238, 245, 255, 235), width=2)
+
+        # 6. BOTTOM-RIGHT DARK-GLASS CAPTION / LEGEND PILL (Strictly y <= 646)
+        br_y1 = SAFE_BOTTOM_Y
+        if meta["orb_reveal"] < 0.25:
+            # Phase 1: ultra-clean single-line Omega-style caption!
+            cap = "Magenta rings/slivers: Real Gaia DR4 motion (0.24 yr/s)  •  Dotted: *Oviraptor preprint (arXiv:2612.29369)"
+            w_c = d.textbbox((0, 0), cap, font=self.f_tiny)[2]
+            br_w = w_c + 28
+            br_y0 = br_y1 - 32
+            self._pill(d, (W - 18 - br_w, br_y0, W - 18, br_y1), radius=8)
+            d.text((W - 18 - br_w + 14, br_y0 + 10), cap, font=self.f_tiny, fill=(198, 212, 232, 224))
+        else:
+            ovi_r = meta["ovi_r"]
+            ovi_str = f"Oviraptor* r={ovi_r:.2f} AU ({meta['ovi_v']:.0f} km/s)"
+            foot_txt = "*Gaia DR4 5853 preprint (arXiv:2612.29369) · Orbits 1:1 AU · BH shadow magnified"
+            legend_items = [
+                ((255, 146, 98, 240), "Giant"),
+                ((255, 216, 128, 240), "MS"),
+                ((118, 236, 255, 240), "WD"),
+                ((148, 178, 255, 240), "sdB"),
+                ((255, 118, 214, 245), ovi_str),
+            ]
+            row1_w = sum(11 + d.textbbox((0, 0), txt, font=self.f_tiny)[2] + 14 for _, txt in legend_items) - 14
+            row2_w = d.textbbox((0, 0), foot_txt, font=self.f_tiny)[2]
+            br_w = max(row1_w, row2_w) + 30
+            br_x0 = W - 18 - br_w
+            br_y0 = br_y1 - 42
+            self._pill(d, (br_x0, br_y0, W - 18, br_y1), radius=8)
+            cx = br_x0 + 15
+            for col, txt in legend_items:
+                d.ellipse((cx, br_y0 + 10, cx + 6, br_y0 + 16), fill=col)
+                txt_col = col if txt.startswith("Oviraptor") and ovi_r < 2.0 else (216, 228, 246, 232)
+                d.text((cx + 10, br_y0 + 7), txt, font=self.f_tiny, fill=txt_col)
+                cx += 10 + d.textbbox((0, 0), txt, font=self.f_tiny)[2] + 14
+            d.text((br_x0 + 15, br_y0 + 24), foot_txt, font=self.f_tiny, fill=(156, 176, 204, 210))
+
+        return Image.alpha_composite(base, ov).convert("RGB")
+
+
+# ---------------------------------------------------------------------------
+# Main Pipeline
+# ---------------------------------------------------------------------------
+def main():
+    with open(DATASET_PATH, "r", encoding="utf-8") as f:
+        dataset = json.load(f)
+
+    if not CPP_BIN.exists() or CPP_SRC.stat().st_mtime > CPP_BIN.stat().st_mtime:
+        print("[render_cinema.py] Compiling v5 photographic render_cinema.cpp...", flush=True)
+        subprocess.run(
+            ["g++", "-O3", "-fopenmp", "-march=native", "-std=c++17", str(CPP_SRC), "-o", str(CPP_BIN)],
+            check=True,
+        )
+
+    frame_records, frames_meta = build_v5_frames(dataset)
+    print(f"[render_cinema.py] Built {len(frame_records)} v5 photographic two-beat frames (18.0 s @ 30 fps).", flush=True)
+
+    with tempfile.TemporaryDirectory(prefix="gaia_zoo_v5_") as tmpdir:
+        tmp = Path(tmpdir)
+        frames_txt = tmp / "frames.txt"
+        raw_bin = tmp / "frames.raw"
+        write_frames_file(frames_txt, frame_records)
+
+        subprocess.run([str(CPP_BIN), str(frames_txt), str(raw_bin)], check=True)
+
+        ffmpeg_bin = shutil.which("ffmpeg")
+        if not ffmpeg_bin:
+            raise RuntimeError("ffmpeg not found on PATH")
+
+        cmd = [
+            ffmpeg_bin, "-y",
+            "-f", "rawvideo",
+            "-vcodec", "rawvideo",
+            "-pix_fmt", "rgb24",
+            "-s", f"{W}x{H}",
+            "-r", str(FPS),
+            "-i", "-",
+            "-c:v", "libx264",
+            "-pix_fmt", "yuv420p",
+            "-crf", "17",
+            "-preset", "medium",
+            "-movflags", "+faststart",
+            str(VIDEO_OUT),
+        ]
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+        hud = OmegaPhotographicHUD()
+        frame_bytes = W * H * 3
+
+        idx_t2 = int(2.5 * FPS)        # frame 75  (t = 2.5 s pure photographic Phase 1!)
+        idx_t10 = int(10.0 * FPS)      # frame 300 (t = 10.0 s slow 3D orbital reveal!)
+        idx_hero = int(14.0 * FPS)     # frame 420 (t = 14.0 s Oviraptor periastron slingshot!)
+        idx_t16 = int(16.5 * FPS)      # frame 495 (t = 16.5 s dark lensed BH close-up!)
+
+        with open(raw_bin, "rb") as fin:
+            for idx in range(N_FRAMES):
+                buf = fin.read(frame_bytes)
+                img = Image.frombytes("RGB", (W, H), buf)
+                out_im = hud.apply(img, frames_meta[idx])
+                proc.stdin.write(out_im.tobytes())
+
+                if idx == idx_t2:
+                    out_im.save(STILL_T2, optimize=True)
+                if idx == idx_t10:
+                    out_im.save(STILL_T10, optimize=True)
+                if idx == idx_hero:
+                    out_im.save(PREVIEW_OUT, optimize=True)
+                if idx == idx_t16:
+                    out_im.save(STILL_T16, optimize=True)
+
+        proc.stdin.close()
+        stderr_out = proc.stderr.read().decode("utf-8", errors="ignore")
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"ffmpeg failed ({ret}): {stderr_out}")
+
+    print(f"[render_cinema.py] Saved {VIDEO_OUT} ({VIDEO_OUT.stat().st_size / 1e6:.2f} MB)", flush=True)
+    for p in (PREVIEW_OUT, STILL_T2, STILL_T10, STILL_T16):
+        print(f"[render_cinema.py] Saved {p} ({p.stat().st_size / 1e3:.1f} KB)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

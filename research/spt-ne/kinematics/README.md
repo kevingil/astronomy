@@ -1,12 +1,12 @@
 # Trial 226 in the SPT northeast field
 
-[One-page comparison](trial226.pdf) · [Earlier detection](../../ab/muse/) · [Initial protocol](protocol.md) · [Offline checks](check226.py)
+[One-page comparison](trial226.pdf) · [Earlier detection](../../surveys/ab/muse/) · [Initial protocol](protocol.md) · [Offline checks](check226.py)
 
 **The gas has a reliable spectroscopic redshift near 0.4097. A separate galaxy is unproven.** The projected emission sits on the edge of a foreground spiral arm. We found no independent optical center. A nearby ultraviolet catalog source and the structure of the neighboring gas complicate any claim of a new object.
 
 ## What the spectrum measures
 
-The original [four-block fits](../../ab/muse/ne-knots.csv) placed [O III] 5007 and Hα about 163–170 km/s above bright trial 224. We followed up at the [circular oxygen center](shape.csv), ICRS 62.814358°, −48.317349°, about 0.05″ from the original position. This coordinate precision identifies the extraction. It is finer than the registration accuracy.
+The original [four-block fits](../../surveys/ab/muse/ne-knots.csv) placed [O III] 5007 and Hα about 163–170 km/s above bright trial 224. We followed up at the [circular oxygen center](shape.csv), ICRS 62.814358°, −48.317349°, about 0.05″ from the original position. This coordinate precision identifies the extraction. It is finer than the registration accuracy.
 
 | Line | Mean fitted flux | Scatter between four blocks | Median fitted redshift |
 |---|---:|---:|---:|

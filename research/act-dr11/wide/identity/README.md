@@ -1,6 +1,6 @@
 # ACT 192 in optical and infrared light
 
-[Image and spectrum comparison](act192.pdf) · [Earlier imaging](../README.md) · [Prior identification search](../../../ab/catalog/ACT.md) · [Local checks](check.py)
+[Image and spectrum comparison](act192.pdf) · [Earlier imaging](../README.md) · [Prior identification search](../../../surveys/ab/catalog/ACT.md) · [Local checks](check.py)
 
 **17 December 2026. A real optical source has supporting near-infrared light. The leading interpretation is [O II] at z ≈ 1.14654. Its distance, intrinsic shape and novelty remain unconfirmed.** The adopted optical center is ICRS 63.5537346°, −46.2073575°. This is wide trial 17, previously called ACT 192. The parent cluster is a known lens. No lens model has established the magnification or a multiple-image association at this position.
 

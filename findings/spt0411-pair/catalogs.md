@@ -1,6 +1,6 @@
 # What was already in the catalogs?
 
-[Watch the video and check the distance calculation](README.md) · [Prior-work search and its limits](../../research/assessment/spt0411-pair/)
+[Watch the video and check the distance calculation](README.md) · [Prior-work search and its limits](../../research/surveys/assessment/spt0411-pair/)
 
 **Euclid had already recorded two spots of light.** They are 0.777″ apart on the sky. A galaxy can have two bright regions, and two distant galaxies can appear side by side. We used spectra to ask which explanation fits the light.
 
@@ -26,8 +26,8 @@ The gold outline marks the [Euclid DR1 deep merged entry](../../research/spt-ne/
 | [Euclid VIS visible-light catalogs](../../research/spt-ne/perimeter/priority/field/epochs/) | Two of three Q1 frames and all 12 DR1 stacks checked list separate detections. The third Q1 frame lists one near the brighter spot. |
 | [Euclid merged catalogs](../../research/spt-ne/perimeter/priority/field/labels.csv) | The two coordinates fall inside the same segment in every one of 13 Q1 and DR1 maps. Some reuse exposures. The [deep redshift estimates](../../research/spt-ne/perimeter/priority/phot-deep_survey.csv) near 0.340 and 0.421 are alternative fits to one record. Neither is assigned to a particular spot. |
 | [DES, NOIRLab Source Catalog, Legacy Surveys and CatWISE](../../research/spt-ne/perimeter/catalog-distances.csv) | Nearby entries include DES `1461198709`, NSC `171821_236`, Legacy `0626m482-17572` and CatWISE `J041112.80-481900.6`. Proximity alone cannot assign these IDs to individual galaxies. The offsets in this table use our earlier fitted positions. |
-| [SPT-GMOS, SIMBAD, NED and VizieR](../../research/assessment/spt0411-pair/#what-earlier-catalogs-recorded) | A published spectrum at z = 0.433097 belongs to a different source 6.805″ from the faint spot. The cluster redshift also cannot identify either spot. |
-| [Euclid NISP spectra and other coverage](../../research/assessment/spt0411-pair/independent/) | Both infrared spectra target merged light near the bright spot. Neither independently verifies the faint galaxy's redshift. The other coverage checks found no usable independent spectrum isolating it. |
+| [SPT-GMOS, SIMBAD, NED and VizieR](../../research/surveys/assessment/spt0411-pair/#what-earlier-catalogs-recorded) | A published spectrum at z = 0.433097 belongs to a different source 6.805″ from the faint spot. The cluster redshift also cannot identify either spot. |
+| [Euclid NISP spectra and other coverage](../../research/surveys/assessment/spt0411-pair/independent/) | Both infrared spectra target merged light near the bright spot. Neither independently verifies the faint galaxy's redshift. The other coverage checks found no usable independent spectrum isolating it. |
 
 ## What our analysis adds
 
