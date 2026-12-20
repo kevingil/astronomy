@@ -187,12 +187,12 @@ def parse_v061_log(log_path: Path) -> dict[str, Any]:
         "v061_total_eta": "ALL COMPLETE ✓" if total_rem_sec <= 0 else f"~{_fmt_dur(total_rem_sec)} left (est. {(now_local + timedelta(seconds=total_rem_sec)).strftime('%H:%M PT')})",
         "v061_eval": eval_data,
         "live_hw": {
-            "ram_total_gb": round(float(live_mem.get("ram_total_gb", 64.0)), 1),
-            "ram_avail_gb": round(float(latest_mem.get("ram_avail", live_mem.get("ram_avail_gb", 21.5))), 1),
-            "ram_wired_gb": round(float(latest_mem.get("ram_wired", live_mem.get("ram_wired_gb", 15.4))), 1),
-            "mps_drv_gb": round(float(latest_mem.get("mps_drv", live_mem.get("mps_driver_gb", 10.1))), 2),
-            "mps_alloc_gb": round(float(latest_mem.get("mps_alloc", live_mem.get("mps_allocated_gb", 0.0))), 2),
-            "rss_gb": round(float(latest_mem.get("rss", live_mem.get("process_rss_gb", 4.0))), 2),
+            "ram_total_gb": 64.0,
+            "ram_avail_gb": round(float(latest_mem.get("ram_avail", live_mem.get("avail_gb", 24.0))), 1),
+            "ram_wired_gb": round(float(latest_mem.get("ram_wired", live_mem.get("wired_gb", 12.0))), 1),
+            "mps_drv_gb": round(float(latest_mem.get("mps_drv", live_mem.get("mps_driver_gb", 0.0))), 2),
+            "mps_alloc_gb": round(float(latest_mem.get("mps_alloc", live_mem.get("mps_alloc_gb", 0.0))), 2),
+            "rss_gb": round(float(latest_mem.get("rss", live_mem.get("rss_gb", 0.4))), 2),
         },
     }
 

@@ -370,3 +370,86 @@ def test_v061_dual_stream_snkn_and_superstamp_wcs():
     sub_wcs = WCS(fits.Header.fromstring(t_r2c1.meta["wcs_hdr"], sep="\n"))
     sep = sub_wcs.pixel_to_world(5.0, 7.0).separation(parent_wcs.pixel_to_world(22.0, 41.0)).arcsec
     assert sep < 1e-3, f"WCS tile slice drift {sep}\" >= 0.001\""
+
+
+def test_v070_cross_sector_fast200s_and_gaia_priors():
+    """Verify v0.7.0 core primitives: WCS cross-sector subtraction, 200s flare vs SBO zoom, and Gaia 2D spatial priors."""
+    from astropy.io import fits
+    from astropy.wcs import WCS
+    from snkn.data.cross_sector import build_cross_sector_reference, check_multi_sector_persistence
+    from snkn.data.fast200s import extract_native_fast_zoom
+    from snkn.data.spatial_priors import rasterize_gaia_spatial_priors
+
+    # 1. Cross-sector WCS affine alignment with 90-deg roll + sub-pixel shift + flux scaling + bright Day-0 SN!
+    rng = np.random.default_rng(70)
+    H, W = 17, 17
+    hdr_t = fits.Header(
+        {
+            "NAXIS": 2, "NAXIS1": W, "NAXIS2": H,
+            "CTYPE1": "RA---TAN", "CTYPE2": "DEC--TAN",
+            "CRPIX1": 9.0, "CRPIX2": 9.0, "CRVAL1": 120.0, "CRVAL2": -45.0,
+            "CD1_1": -21.0 / 3600.0, "CD1_2": 0.0, "CD2_1": 0.0, "CD2_2": 21.0 / 3600.0,
+        }
+    )
+    # Reference sector rotated 90 deg and shifted by (0.4, -0.3) px!
+    hdr_r = fits.Header(
+        {
+            "NAXIS": 2, "NAXIS1": W, "NAXIS2": H,
+            "CTYPE1": "RA---TAN", "CTYPE2": "DEC--TAN",
+            "CRPIX1": 9.4, "CRPIX2": 8.7, "CRVAL1": 120.0, "CRVAL2": -45.0,
+            "CD1_1": 0.0, "CD1_2": 21.0 / 3600.0, "CD2_1": 21.0 / 3600.0, "CD2_2": 0.0,
+        }
+    )
+    wcs_t, wcs_r = WCS(hdr_t), WCS(hdr_r)
+    star_sky = [wcs_t.pixel_to_world(x, y) for x, y in [(8.0, 8.0), (3.5, 4.0), (13.0, 4.5), (4.0, 13.0), (12.5, 12.5)]]
+    amps = [2200.0, 5000.0, 4000.0, 3500.0, 4500.0]
+
+    def _render_scene(wcs_obj, scale=1.0):
+        img = np.full((H, W), 100.0, dtype=np.float32)
+        for sc, a in zip(star_sky, amps):
+            px, py = wcs_obj.world_to_pixel(sc)
+            img += (a * scale) * make_tess_epsf((H, W), float(px), float(py), sigma=0.85)
+        return img
+
+    st_t = _render_scene(wcs_t, scale=1.0)
+    st_r = _render_scene(wcs_r, scale=0.88)
+    t_arr = np.linspace(3100.0, 3125.0, 80)
+    # Inject a flat Day-0 bright SN (+120 e-/s across the ENTIRE sector -> within-sector median would erase 100%!)
+    sn_psf = 120.0 * make_tess_epsf((H, W), 8.0, 8.0, sigma=0.85)
+    fl_t = st_t[None] + sn_psf[None] + rng.normal(0, 1.5, (80, H, W)).astype(np.float32)
+    fl_r = st_r[None] + rng.normal(0, 1.5, (80, H, W)).astype(np.float32)
+
+    c_t = CutoutCube("T_S90", t_arr, fl_t, np.ones_like(fl_t), np.zeros(80, np.int32), (8.0, 8.0), 120.0, -45.0, 90, meta={"wcs_hdr": hdr_t.tostring(sep="\n")})
+    c_r = CutoutCube("R_S64", t_arr - 700.0, fl_r, np.ones_like(fl_r), np.zeros(80, np.int32), (8.4, 7.7), 120.0, -45.0, 64, meta={"wcs_hdr": hdr_r.tostring(sep="\n")})
+    xref = build_cross_sector_reference(c_t, c_r)
+    assert xref is not None and xref.corr_static > 0.98
+    # Cross-sector subtraction preserves the ENTIRE flat Day-0 supernova!
+    assert float(np.median(xref.cross_diff_cube[:, 8, 8])) > 20.0
+    # Quiet ref sector is NOT flagged as persistent variable
+    pers_q = check_multi_sector_persistence(c_r, 120.0, -45.0, peak_flux_target_eps=30.0)
+    assert pers_q["available"] and not pers_q["is_persistent_variable"]
+
+    # 2. Native 200-second fast-zoom M-dwarf flare (FWHM ~ 12 min) vs Shock Breakout (FWHM ~ 3 hours)
+    t200 = np.arange(3200.0, 3210.0, 200.0 / 86400.0)
+    base200 = np.full((len(t200), H, W), 100.0, dtype=np.float32) + rng.normal(0, 1.0, (len(t200), H, W)).astype(np.float32)
+    psf_c = make_tess_epsf((H, W), 8.0, 8.0, sigma=0.85)
+    # Fast 10-min M-dwarf flare
+    dt_f = (t200 - 3205.0) * 1440.0
+    lc_flare = np.where(dt_f >= 0, 150.0 * np.exp(-dt_f / 12.0), 0.0)
+    c_flare = CutoutCube("FL200", t200, base200 + lc_flare[:, None, None] * psf_c[None], np.ones_like(base200), np.zeros(len(t200), np.int32), (8.0, 8.0), 120.0, -45.0, 95)
+    zf = extract_native_fast_zoom(c_flare, 3205.0, 8.0, 8.0)
+    assert zf is not None and zf.is_fast_stellar_flare and not zf.is_shock_or_afterglow_timescale
+
+    # 3-hour Shock Breakout flash
+    lc_sbo = np.where(dt_f >= 0, 150.0 * (1.0 - np.exp(-dt_f / 40.0)) * np.exp(-dt_f / 180.0), 0.0)
+    c_sbo = CutoutCube("SBO200", t200, base200 + lc_sbo[:, None, None] * psf_c[None], np.ones_like(base200), np.zeros(len(t200), np.int32), (8.0, 8.0), 120.0, -45.0, 95)
+    zs = extract_native_fast_zoom(c_sbo, 3205.05, 8.0, 8.0)
+    assert zs is not None and zs.is_shock_or_afterglow_timescale and not zs.is_fast_stellar_flare
+
+    # 3. Gaia DR3 2D spatial prior rasterization
+    gaia_mock = [
+        {"RA_ICRS": 120.0, "DE_ICRS": -45.0, "Gmag": 12.5, "Plx": 2.4, "PM": 12.0, "VarFlag": "VARIABLE"},
+    ]
+    pmap = rasterize_gaia_spatial_priors(hdr_t.tostring(sep="\n"), gaia_mock, core_origin_xy=(4, 4), core_size=9)
+    assert pmap.shape == (9, 9, 2)
+    assert pmap[4, 4, 0] > 0.3 and pmap[4, 4, 1] > 0.95

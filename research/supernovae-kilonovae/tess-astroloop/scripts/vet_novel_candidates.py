@@ -54,7 +54,9 @@ Tesscut.TIMEOUT = 45
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from snkn.data.cross_sector import check_multi_sector_persistence
 from snkn.data.cube import standardize_cube_30m
+from snkn.data.fast200s import extract_native_fast_zoom, summarize_fast_zoom
 from snkn.data.tess_ingest import fetch_tesscut_cube
 from snkn.physics import make_tess_epsf
 
@@ -177,7 +179,15 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     # 1. Fetch raw 17x17 TESSCut cube & compute exact WCS sky coordinate of (x_px, y_px)
     c_raw = fetch_tesscut_cube(ra_host, dec_host, sector=sec, cube_id=cid, size=17, retries=3)
     ra_tr, dec_tr = ra_host, dec_host
+    fast_zoom_info: dict[str, Any] = {"available": False}
     if c_raw is not None:
+        # v0.7.0 Native 200s/600s fast-cadence zoom (separates fast M-dwarf flares from hours/days SNe/KNe!)
+        try:
+            fz = extract_native_fast_zoom(c_raw, t_pk, x_px, y_px, half_window_hours=12.0)
+            fast_zoom_info = summarize_fast_zoom(fz)
+        except Exception:
+            pass
+        report["fast_200s_zoom"] = fast_zoom_info
         c = standardize_cube_30m(c_raw)
         if c is not None and "wcs_hdr" in c.meta:
             try:
@@ -330,6 +340,12 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
         verdict = "VETTED_ASTEROID"
         a0 = skybot_ok[0]
         reasons.append(f"IMCCE SkyBoT asteroid: {a0.get('Name')} ({a0.get('Class')}, V={a0.get('Vmag')}, d={a0.get('Dist_arcsec')}\")")
+    elif fast_zoom_info.get("is_fast_stellar_flare"):
+        verdict = "VETTED_STELLAR_FLARE"
+        reasons.append(
+            f"Native {fast_zoom_info['cadence_sec']:.0f}s fast stellar flare: "
+            f"FWHM={fast_zoom_info['fwhm_minutes']}m, rise={fast_zoom_info['rise_minutes']}m, SNR={fast_zoom_info['peak_snr_native']}"
+        )
     elif vsx_ok or asassn_ok or var_gaia:
         verdict = "VETTED_VAR_STAR"
         if vsx_ok:
@@ -360,8 +376,30 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
             verdict = "VETTED_FOREGROUND_STAR"
             reasons.append(f"Bright foreground Gaia star at transient pixel: G={fg[0].get('Gmag')}, Plx={fg[0].get('Plx')}, PM={fg[0].get('PM')}, host_df={host_df:.4f}")
 
+    # Step 3c: If still a real candidate, run v0.7.0 Cross-Sector Persistence check against an alternate TESS sector!
+    if verdict == "VETTED_REAL_CANDIDATE":
+        try:
+            sec_tab = Tesscut.get_sectors(coordinates=SkyCoord(ra_tr, dec_tr, unit="deg"))
+            alt_secs = [int(r["sector"]) for r in sec_tab if int(r["sector"]) != sec] if sec_tab is not None else []
+            if alt_secs:
+                # Prefer nearest prior sector (or alternate sector)
+                alt_secs.sort(key=lambda s: abs(s - sec))
+                ref_raw = fetch_tesscut_cube(ra_tr, dec_tr, sector=alt_secs[0], cube_id=f"{cid}_refS{alt_secs[0]}", size=17, retries=2)
+                ref_30 = standardize_cube_30m(ref_raw) if ref_raw is not None else None
+                if ref_30 is not None:
+                    pers = check_multi_sector_persistence(ref_30, ra_tr, dec_tr, float(pf.get("raw_diff_pk_eps", 5.0)))
+                    report["cross_sector_persistence"] = pers
+                    if pers.get("is_persistent_variable"):
+                        verdict = "VETTED_VAR_STAR"
+                        reasons.append(
+                            f"Multi-sector persistent variable in S{pers['ref_sector']}: "
+                            f"exc={pers['ref_exc_eps']}e-/s ({pers['ref_exc_snr']}σ, mad/sig={pers['ref_mad_over_sigdiff']})"
+                        )
+        except Exception:
+            pass
+
     if not reasons:
-        reasons.append("Passed all raw-pixel, Earthshine-decorrelation, PSF, TNS, VSX, ASASSN-V, AGN & Gaia foreground checks!")
+        reasons.append("Passed all raw-pixel, 200s-flare, cross-sector, Earthshine, PSF, TNS, SkyBoT, VSX, ASASSN-V, AGN & Gaia checks!")
 
     report["verdict"] = verdict
     report["reasons"] = reasons

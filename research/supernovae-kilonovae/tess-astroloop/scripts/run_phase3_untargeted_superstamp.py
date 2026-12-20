@@ -440,13 +440,13 @@ def main() -> None:
                 gc.collect()
                 check_memory_guard(min_avail_gb=7.5, hard_abort_gb=5.0, tag=f"phase3_st{stamps_done}")
 
-                if stamps_done % 3 == 0 or stamps_done == len(todo):
+                if stamps_done % 2 == 0 or stamps_done == len(todo):
                     dt = max(time.time() - t_start, 1e-3)
                     rate = tiles_scored / dt
                     st_mem = get_memory_stats()
                     hub.record_telemetry(
-                        ram_avail_gb=float(st_mem["ram_avail_gb"]),
-                        mps_drv_gb=float(st_mem["mps_driver_gb"]),
+                        ram_avail_gb=float(st_mem.get("avail_gb", 0.0)),
+                        mps_drv_gb=float(st_mem.get("mps_driver_gb", 0.0)),
                         gal_per_sec=rate,
                     )
                     render_dashboard(args.db, DEFAULT_DASH_HTML)
