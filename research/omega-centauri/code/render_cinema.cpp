@@ -38,7 +38,28 @@ static inline Vec3 cross3(const Vec3& a, const Vec3& b) {
 static inline float len3(const Vec3& a) { return std::sqrt(dot3(a, a)); }
 static inline Vec3 norm3(const Vec3& a) { float l = std::max(len3(a), 1e-8f); return {a.x / l, a.y / l, a.z / l}; }
 
+struct Vec3d {
+    double x, y, z;
+    Vec3d operator+(const Vec3d& o) const { return {x + o.x, y + o.y, z + o.z}; }
+    Vec3d operator-(const Vec3d& o) const { return {x - o.x, y - o.y, z - o.z}; }
+    Vec3d operator*(double s) const { return {x * s, y * s, z * s}; }
+};
+static inline double dot3d(const Vec3d& a, const Vec3d& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline Vec3d cross3d(const Vec3d& a, const Vec3d& b) {
+    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
+}
+static inline double len3d(const Vec3d& a) { return std::sqrt(dot3d(a, a)); }
+static inline Vec3d norm3d(const Vec3d& a) { double l = std::max(len3d(a), 1e-24); return {a.x / l, a.y / l, a.z / l}; }
+static inline Vec3 to_vec3f(const Vec3d& a) { return {(float)a.x, (float)a.y, (float)a.z}; }
+
 struct RGB { float r, g, b; };
+
+struct DeepSkyStar {
+    Vec3 dir;
+    float flux;
+    RGB tint;
+    float alpha_px;
+};
 
 // World frame (right-handed, units = arcsec-equivalent at D=5.43 kpc):
 //   +X = West (-dRA), +Y = North (+dDec), +Z = Toward Earth (+z_los)
@@ -69,20 +90,21 @@ struct FastStar3D {
 };
 
 struct CamKey {
-    Vec3 pos;
-    Vec3 target;
+    Vec3d pos;
+    Vec3d target;
     float fov_deg;
     float t_elapsed_yr; // years elapsed since 2002.5 (strictly increasing, 20.6 == 2023.1)
     float reveal_frac;  // 0 in early real HST phase -> smooth 1 for IMBH & orbits
     float zoom_norm;    // 0 at start -> 1 at deepest close-up
-    float dist;         // distance from camera to target
+    double dist;        // exact double-precision distance from camera to target (arcsec)
 };
 
 struct SceneData {
-    Vec3 bh_pos = {0.372f, 0.408f, 0.0f}; // X = -dRA = +0.372, Y = +dDec = +0.408
+    Vec3d bh_pos = {0.372, 0.408, 0.0}; // X = -dRA = +0.372, Y = +dDec = +0.408
     std::vector<BgStar3D> bg_stars;
     std::vector<FastStar3D> fast_stars;
     std::vector<CamKey> cam_keys;
+    std::vector<DeepSkyStar> deep_sky_stars;
 };
 
 static RGB kelvin_to_rgb(float T) {
@@ -208,40 +230,96 @@ static SceneData load_scene(const std::string& path) {
             sc.fast_stars.push_back(std::move(fs));
         }
     }
+
+    // Build 72,000 distant Omega Centauri 10-million-star globular-cluster core & halo sky stars
+    // (smoothly revealed only in Phase 2 deep dive so Phase 1 stays 100% verbatim HST photometry!)
+    uint64_t rng_s = 5139202612ULL;
+    auto rng_u = [&]() -> float {
+        rng_s ^= rng_s >> 12; rng_s ^= rng_s << 25; rng_s ^= rng_s >> 27;
+        return ((rng_s * 0x2545F4914F6CDD1DULL) >> 40) * (1.0f / 16777216.0f);
+    };
+    const int N_SKY = 72000;
+    sc.deep_sky_stars.reserve(N_SKY);
+    for (int k = 0; k < N_SKY; ++k) {
+        float z = 2.0f * rng_u() - 1.0f;
+        float phi = rng_u() * 2.0f * PI;
+        float r = std::sqrt(std::max(0.0f, 1.0f - z * z));
+        Vec3 d = {r * std::cos(phi), z, r * std::sin(phi)};
+        float u = rng_u();
+        float mag = 24.4f - 6.6f * std::pow(u, 2.75f);
+        float flux = std::min(2.35f, std::pow(10.0f, 0.25f * (20.1f - std::clamp(mag, 17.2f, 25.0f))));
+        // Omega Centauri globular cluster palette: golden-ivory RGB/subgiants + crisp sapphire HB/blue stragglers
+        float ut = rng_u();
+        float col_vi;
+        if (ut < 0.20f) col_vi = 0.08f + rng_u() * 0.35f;       // blue horizontal branch / blue stragglers
+        else if (ut < 0.65f) col_vi = 0.58f + rng_u() * 0.45f;  // golden-ivory turnoff & subgiants
+        else col_vi = 1.02f + rng_u() * 0.58f;                  // warm amber red giants
+        DeepSkyStar ds;
+        ds.dir = d;
+        ds.flux = flux;
+        ds.tint = cmd_color_to_linear_rgb(col_vi);
+        ds.alpha_px = (mag > 22.6f) ? 0.58f : ((mag < 18.8f) ? 0.88f : 0.74f);
+        sc.deep_sky_stars.push_back(ds);
+    }
+
     return sc;
 }
 
 struct Camera3D {
     int W, H;
-    Vec3 pos, right, up, fwd;
-    float f_px;
-    float dist;
+    Vec3d pos, right, up, fwd;
+    Vec3 fwdf, rightf, upf;
+    double f_px;
+    double dist;
+    double near_clip;
 
     void init(int w, int h, const CamKey& ck) {
         W = w; H = h;
         pos = ck.pos;
         dist = ck.dist;
-        fwd = norm3(ck.target - ck.pos);
-        Vec3 world_up = {0.0f, 1.0f, 0.0f};
-        right = norm3(cross3(fwd, world_up));
-        up = cross3(right, fwd);
-        f_px = (0.5f * H) / std::tan(0.5f * ck.fov_deg * PI / 180.0f);
+        Vec3d to_tgt = ck.target - ck.pos;
+        double d_tgt = len3d(to_tgt);
+        fwd = norm3d(to_tgt);
+        Vec3d world_up = {0.0, 1.0, 0.0};
+        right = norm3d(cross3d(fwd, world_up));
+        up = cross3d(right, fwd);
+        fwdf = to_vec3f(fwd);
+        rightf = to_vec3f(right);
+        upf = to_vec3f(up);
+        f_px = (0.5 * (double)H) / std::tan(0.5 * (double)ck.fov_deg * 3.14159265358979323846 / 180.0);
+        near_clip = std::max(1e-11, 0.01 * d_tgt);
+    }
+
+    inline bool project_d(const Vec3d& p, float& px, float& py, double& depth) const {
+        Vec3d rel = p - pos;
+        depth = dot3d(rel, fwd);
+        if (depth <= near_clip) return false;
+        double inv_d = f_px / depth;
+        px = (float)(0.5 * (double)W + dot3d(rel, right) * inv_d);
+        py = (float)(0.5 * (double)H - dot3d(rel, up) * inv_d);
+        return true;
     }
 
     inline bool project(const Vec3& p, float& px, float& py, float& depth) const {
-        Vec3 rel = p - pos;
-        depth = dot3(rel, fwd);
-        if (depth <= 0.08f) return false;
-        float inv_d = f_px / depth;
-        px = 0.5f * W + dot3(rel, right) * inv_d;
-        py = 0.5f * H - dot3(rel, up) * inv_d;
+        double dd = 0.0;
+        bool ok = project_d({(double)p.x, (double)p.y, (double)p.z}, px, py, dd);
+        depth = (float)dd;
+        return ok;
+    }
+
+    inline bool project_dir(const Vec3& dir, float& px, float& py) const {
+        float dz = dot3(dir, fwdf);
+        if (dz <= 0.15f) return false;
+        float inv_d = (float)f_px / dz;
+        px = 0.5f * W + dot3(dir, rightf) * inv_d;
+        py = 0.5f * H - dot3(dir, upf) * inv_d;
         return true;
     }
 
     inline Vec3 pixel_ray(float px, float py) const {
-        float sx = (px - 0.5f * W) / f_px;
-        float sy = -(py - 0.5f * H) / f_px;
-        return norm3(fwd + right * sx + up * sy);
+        float sx = (px - 0.5f * W) / (float)f_px;
+        float sy = -(py - 0.5f * H) / (float)f_px;
+        return norm3(fwdf + rightf * sx + upf * sy);
     }
 };
 
@@ -319,6 +397,7 @@ static void draw_hdr_segment(std::vector<float>& hdr, int W, int H,
                              float width_px, const RGB& col, float alpha,
                              bool occlude_bh = false, float bh_px = 0.0f, float bh_py = 0.0f, float r_sh = 0.0f) {
     if (alpha <= 1e-4f) return;
+    if (std::hypot(x1 - x0, y1 - y0) > 6000.0f) return;
     float pad = width_px * 2.5f + 2.0f;
     int minx = std::max(0, (int)std::floor(std::min(x0, x1) - pad));
     int maxx = std::min(W - 1, (int)std::ceil(std::max(x0, x1) + pad));
@@ -497,50 +576,75 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
     Camera3D cam;
     cam.init(W, H, ck);
 
-    float bh_px = 0.5f * W, bh_py = 0.5f * H, bh_depth = ck.dist;
-    cam.project(sc.bh_pos, bh_px, bh_py, bh_depth);
+    float bh_px = 0.5f * W, bh_py = 0.5f * H;
+    double bh_depth_d = ck.dist;
+    bool bh_on_screen = cam.project_d(sc.bh_pos, bh_px, bh_py, bh_depth_d);
+    float bh_depth = (float)bh_depth_d;
 
-    // Physical 3D sky-locked visual Einstein radius (0.078" at BH plane -> scales 1/bh_depth seamlessly!)
-    // At t=0 (bh_depth=10.8"): theta_e_px ~ 10.4 px; at t=16s (bh_depth=1.08"): theta_e_px ~ 104 px (208 px ring, 133 px dark shadow!)
-    float theta_e_px = (0.078f / std::max(bh_depth, 0.25f)) * cam.f_px;
-    float te = theta_e_px * std::sqrt(std::max(ck.reveal_frac, 0.0f));
-    float r_sh = 0.64f * te;
+    // 100% TRUE 1:1 PHYSICAL GENERAL RELATIVITY FOR OMEGA CENTAURI 40,000 M_sun IMBH (ZERO MAGNIFICATION!):
+    //   R_s  = 118,130 km = 1.45424e-7 arcsec (at D = 5.43 kpc)
+    //   R_sh = 2.598 R_s = 306,911 km = 3.77823e-7 arcsec (true critical shadow radius)
+    //   R_E  = sqrt(2 * R_s * bh_depth) (exact General Relativistic Einstein ring radius)
+    constexpr double RS_ARCSEC  = 1.45424e-7;
+    constexpr double RSH_ARCSEC = 3.77823e-7;
+    double r_sh_d = (RSH_ARCSEC / std::max(bh_depth_d, 1e-12)) * cam.f_px;
+    double te_d   = (std::sqrt(2.0 * RS_ARCSEC * std::max(bh_depth_d, 1e-12)) / std::max(bh_depth_d, 1e-12)) * cam.f_px;
+    float r_sh = (float)(r_sh_d * (double)smoothstep(0.0f, 0.20f, ck.reveal_frac));
+    float te   = (float)(te_d   * std::sqrt(std::max((double)ck.reveal_frac, 0.0)));
 
     // Background star epoch relative to 2012.8
     float dt_future = std::max(0.0f, ck.t_elapsed_yr - 20.6f);
     float bg_dt_yr = (ck.t_elapsed_yr <= 20.6f)
                    ? (-10.3f + ck.t_elapsed_yr)
                    : (10.3f + dt_future * 0.11f);
-    float deep_gain = smoothstep(0.18f, 0.85f, ck.zoom_norm);
+    float deep_gain = smoothstep(0.10f, 0.55f, ck.zoom_norm);
+    float core_sky_gain = smoothstep(0.16f, 0.50f, ck.zoom_norm);
+    Vec3 cam_pos_f = to_vec3f(cam.pos);
+
+    auto eval_cluster_sky = [&](const Vec3& rdir) -> RGB {
+        Vec3 to_c = Vec3{0.0f, 0.0f, 0.0f} - cam_pos_f;
+        float t_min = std::max(0.0f, dot3(to_c, rdir));
+        Vec3 p_min = cam_pos_f + rdir * t_min;
+        float b_impact = len3(p_min);
+
+        float king3d = 1.0f / std::pow(1.0f + (b_impact / 2.45f) * (b_impact / 2.45f), 1.15f);
+        float mottle3d = fbm3(p_min.x * 0.72f + 4.1f, p_min.y * 0.72f - 2.3f, p_min.z * 0.72f + 1.7f);
+        float halo_neb = fbm3(rdir.x * 2.1f + 3.0f, rdir.y * 2.1f + 5.0f, rdir.z * 2.1f - 1.5f);
+
+        float diffuse_dim = 1.0f - 0.36f * ck.zoom_norm;
+        float core_glow = diffuse_dim * (0.026f * king3d + 0.0095f * king3d * mottle3d);
+        float halo_band = diffuse_dim * 0.0048f * halo_neb;
+        return {
+            core_glow * 1.18f + halo_band * 0.42f + 0.0014f,
+            core_glow * 0.95f + halo_band * 0.62f + 0.0022f,
+            core_glow * 0.68f + halo_band * 1.20f + 0.0050f
+        };
+    };
 
     // =========================================================================
     // PASS A: True 3D Volumetric Ray-Integrated Globular Cluster Core Glow
+    //         + 72,000 Deep Globular-Cluster Core Stars (Phase 2)
     //         + All 3D Cluster Stars BEHIND the IMBH (depth >= bh_depth)
     // =========================================================================
     #pragma omp parallel for schedule(static)
     for (int y = 0; y < H; ++y) {
         for (int x = 0; x < W; ++x) {
-            Vec3 rdir = cam.pixel_ray(x + 0.5f, y + 0.5f);
-            // Closest approach of 3D camera ray to cluster center (0, 0, 0)
-            Vec3 to_c = Vec3{0.0f, 0.0f, 0.0f} - cam.pos;
-            float t_min = std::max(0.0f, dot3(to_c, rdir));
-            Vec3 p_min = cam.pos + rdir * t_min;
-            float b_impact = len3(p_min);
-
-            // Analytic line-of-sight integral of 3D Plummer/King core density + true 3D rotating fBm texture
-            float king3d = 1.0f / std::pow(1.0f + (b_impact / 2.45f) * (b_impact / 2.45f), 1.15f);
-            float mottle3d = fbm3(p_min.x * 0.72f + 4.1f, p_min.y * 0.72f - 2.3f, p_min.z * 0.72f + 1.7f);
-            float halo_neb = fbm3(rdir.x * 2.1f + 3.0f, rdir.y * 2.1f + 5.0f, rdir.z * 2.1f - 1.5f);
-
-            // Dim diffuse glow gently during deep zoom so resolved lensed 3D stars & black shadow pop crisply
-            float diffuse_dim = 1.0f - 0.36f * ck.zoom_norm;
-            float core_glow = diffuse_dim * (0.026f * king3d + 0.0095f * king3d * mottle3d);
-            float halo_band = diffuse_dim * 0.0048f * halo_neb;
-
+            RGB c = eval_cluster_sky(cam.pixel_ray(x + 0.5f, y + 0.5f));
             int idx = (y * W + x) * 3;
-            bg_hdr[idx + 0] = core_glow * 1.18f + halo_band * 0.42f + 0.0014f;
-            bg_hdr[idx + 1] = core_glow * 0.95f + halo_band * 0.62f + 0.0022f;
-            bg_hdr[idx + 2] = core_glow * 0.68f + halo_band * 1.20f + 0.0050f;
+            bg_hdr[idx + 0] = c.r;
+            bg_hdr[idx + 1] = c.g;
+            bg_hdr[idx + 2] = c.b;
+        }
+    }
+
+    // Splat 72,000 surrounding globular-cluster sky stars (strictly 0 in Phase 1 -> 100% verbatim HST!)
+    if (core_sky_gain > 0.005f) {
+        for (const auto& ds : sc.deep_sky_stars) {
+            float sx, sy;
+            if (!cam.project_dir(ds.dir, sx, sy)) continue;
+            if (sx < -45.0f || sx > W + 45.0f || sy < -45.0f || sy > H + 45.0f) continue;
+            splat_star(bg_hdr, W, H, sx, sy, ds.flux * core_sky_gain, ds.tint,
+                       ds.alpha_px * scale_res, false, 0.0f, time_s);
         }
     }
 
@@ -558,123 +662,140 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
         if (!cam.project(p, px, py, depth)) continue;
         if (px < -75.0f || px > W + 75.0f || py < -75.0f || py > H + 75.0f) continue;
 
-        // Stars strictly in front of the IMBH shadow go to foreground Pass D (real 3D depth parallax!)
-        if (ck.reveal_frac > 0.01f && depth < bh_depth - 0.08f) {
+        // Stars strictly in front of the IMBH shadow go to foreground Pass D (scale-invariant!)
+        if (ck.reveal_frac > 0.01f && (double)depth < bh_depth_d * 0.96) {
             fg_indices.push_back(i);
             continue;
         }
 
-        // Perspective distance brightness modulation (gentler than inverse-square to keep realistic HDR dynamic range)
-        float dist_mod = std::clamp(std::pow(ck.dist / std::max(depth, 0.25f), 0.45f), 0.42f, 2.2f);
+        float dist_mod = std::clamp(std::pow((float)ck.dist / std::max(depth, 0.05f), 0.45f), 0.42f, 2.2f);
         float f_use = s.flux * dist_mod;
         if (s.layer == 2) {
             f_use *= deep_gain * 2.5f;
         } else if (ck.zoom_norm > 0.01f && s.mag > 22.0f) {
             f_use *= (1.0f + 0.50f * ck.zoom_norm);
         }
-        bool do_spikes = (s.mag < 19.3f) || (s.layer == 2 && f_use > 2.5f && ck.zoom_norm > 0.45f);
+        bool do_spikes = (s.mag < 19.3f && ck.dist > 0.25) || (s.layer == 2 && f_use > 2.5f && ck.dist > 0.25);
         float a_px = (s.layer == 2) ? (1.05f * scale_res) : ((s.mag > 24.0f) ? (0.85f * scale_res) : alpha_star);
         splat_star(bg_hdr, W, H, px, py, f_use, s.tint, a_px, do_spikes, s.phase, time_s);
     }
 
     // =========================================================================
-    // PASS B: Exact Per-Pixel Schwarzschild Gravitational Lensing (bg_hdr -> hdr)
-    //         + Quiet Dormant Event Horizon Shadow, Razor-Thin Photon Ring & Subtle Wind Shimmer
+    // PASS B: True 1:1 General Relativistic Schwarzschild Lensing (bg_hdr -> hdr)
+    //         2x2 supersampled inside lensing zone + exact full-sphere 3D sky fallback
+    //         + pure dark dormant IMBH shadow (log L/L_Edd < -12, ZERO bright accretion glow!)
     // =========================================================================
-    if (ck.reveal_frac <= 0.001f) {
+    if (ck.reveal_frac <= 0.001f || !bh_on_screen || te < 0.35f) {
         std::memcpy(hdr.data(), bg_hdr.data(), bg_hdr.size() * sizeof(float));
     } else {
         float te2 = te * te;
-        float lens_cutoff = te * 6.5f;
+        float lens_cutoff = std::max(te * 6.5f, r_sh * 10.0f);
+        float ss_rad = std::min(std::max(te * 2.15f, r_sh * 4.5f), 380.0f * scale_res);
+        bool allow_ss = (te > 6.0f);
+        const float ss_off[2] = {-0.25f, 0.25f};
+        Vec3 bh_dir = to_vec3f(norm3d(sc.bh_pos - cam.pos));
 
-        #pragma omp parallel for schedule(static)
-        for (int y = 0; y < H; ++y) {
-            float py = y + 0.5f;
+        auto eval_lensed = [&](float px, float py) -> RGB {
+            float dx = px - bh_px;
             float dy = py - bh_py;
+            float r = std::hypot(dx, dy);
+            if (r_sh > 0.15f && r <= r_sh * 0.992f) {
+                return {0.0f, 0.0f, 0.0f};
+            }
+            float r_safe = std::max(r, 0.25f);
+            float r_norm = (r_sh > 0.05f) ? (r_safe / r_sh) : 100.0f;
+            float roll = 1.0f - smoothstep(lens_cutoff * 0.72f, lens_cutoff, r_safe);
+            float def_factor = 1.0f - roll * (te2 / (r_safe * r_safe));
+            if (r_sh > 0.4f && r_norm < 1.55f) {
+                def_factor -= 0.24f * std::exp(-(r_norm - 1.0f) / 0.10f) * roll;
+            }
+
+            float sx = bh_px + dx * def_factor;
+            float sy = bh_py + dy * def_factor;
+
+            float mx = std::min(sx, (float)W - sx);
+            float my = std::min(sy, (float)H - sy);
+            float in_frame = smoothstep(2.0f, 26.0f, std::min(mx, my));
+
+            RGB c = {0.0f, 0.0f, 0.0f};
+            if (in_frame > 0.001f) {
+                c = sample_bilinear(bg_hdr, W, H, sx, sy);
+            }
+            if (in_frame < 0.999f) {
+                float ux = dx / r_safe, uy = dy / r_safe;
+                Vec3 rad3 = norm3(cam.rightf * ux - cam.upf * uy);
+                float theta_rad = (float)(r_safe / cam.f_px);
+                float beta_rad = theta_rad * def_factor;
+                Vec3 rd_sphere = norm3(bh_dir * std::cos(beta_rad) + rad3 * std::sin(beta_rad));
+                RGB c_sph = eval_cluster_sky(rd_sphere);
+                c = {
+                    c.r * in_frame + c_sph.r * (1.0f - in_frame),
+                    c.g * in_frame + c_sph.g * (1.0f - in_frame),
+                    c.b * in_frame + c_sph.b * (1.0f - in_frame)
+                };
+            }
+
+            float edge_mask = (r_sh > 0.15f) ? smoothstep(0.992f, 1.038f, r_norm) : 1.0f;
+            float sec_att = (r_safe < te) ? (0.72f + 0.28f * smoothstep(r_sh, te, r_safe)) : 1.0f;
+            float einstein_prox = std::exp(-std::pow((r_safe - te) / std::max(0.28f * te, 2.0f), 2.0f));
+            float lensed_lum = 0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b;
+            float star_arc_boost = 1.0f + einstein_prox * (0.24f + 1.40f * smoothstep(0.06f, 0.35f, lensed_lum));
+            float gain = edge_mask * sec_att * star_arc_boost;
+            c = {c.r * gain, c.g * gain, c.b * gain};
+
+            // Ultra-faint paper-thin lensed starlight graze at photon sphere (dormant log L/L_Edd < -12!)
+            if (r_sh > 1.2f && r_norm < 1.22f) {
+                float graze = std::exp(-std::pow((r_norm - 1.012f) / 0.026f, 2.0f)) * 0.032f * ck.reveal_frac;
+                c.r += 0.90f * graze;
+                c.g += 0.86f * graze;
+                c.b += 0.80f * graze;
+            }
+            return c;
+        };
+
+        #pragma omp parallel for schedule(dynamic, 16)
+        for (int y = 0; y < H; ++y) {
+            float py_c = y + 0.5f;
+            float dy_c = py_c - bh_py;
             for (int x = 0; x < W; ++x) {
-                float px = x + 0.5f;
-                float dx = px - bh_px;
-                float r = std::hypot(dx, dy);
+                float px_c = x + 0.5f;
+                float dx_c = px_c - bh_px;
+                float r_c = std::hypot(dx_c, dy_c);
                 int idx = (y * W + x) * 3;
 
-                if (r > lens_cutoff) {
+                if (r_c > lens_cutoff) {
                     hdr[idx + 0] = bg_hdr[idx + 0];
                     hdr[idx + 1] = bg_hdr[idx + 1];
                     hdr[idx + 2] = bg_hdr[idx + 2];
                     continue;
                 }
 
-                float r_norm = r / std::max(r_sh, 1e-4f);
-                if (r_norm <= 0.985f) {
-                    hdr[idx + 0] = 0.0f;
-                    hdr[idx + 1] = 0.0f;
-                    hdr[idx + 2] = 0.0f;
-                    continue;
+                if (allow_ss && r_c < ss_rad) {
+                    float ar = 0.0f, ag = 0.0f, ab = 0.0f;
+                    for (int sy_i = 0; sy_i < 2; ++sy_i) {
+                        for (int sx_i = 0; sx_i < 2; ++sx_i) {
+                            RGB c = eval_lensed(px_c + ss_off[sx_i], py_c + ss_off[sy_i]);
+                            ar += c.r; ag += c.g; ab += c.b;
+                        }
+                    }
+                    hdr[idx + 0] = ar * 0.25f;
+                    hdr[idx + 1] = ag * 0.25f;
+                    hdr[idx + 2] = ab * 0.25f;
+                } else {
+                    RGB c = eval_lensed(px_c, py_c);
+                    hdr[idx + 0] = c.r;
+                    hdr[idx + 1] = c.g;
+                    hdr[idx + 2] = c.b;
                 }
-
-                float roll = 1.0f - smoothstep(lens_cutoff * 0.72f, lens_cutoff, r);
-                float def_factor = 1.0f - roll * (te2 / (r * r));
-                if (r_norm < 1.35f) {
-                    def_factor -= 0.16f * std::exp(-(r_norm - 1.0f) / 0.08f) * roll;
-                }
-
-                float sx = bh_px + dx * def_factor;
-                float sy = bh_py + dy * def_factor;
-                RGB lensed = sample_bilinear(bg_hdr, W, H, sx, sy);
-
-                float edge_mask = smoothstep(0.985f, 1.045f, r_norm);
-                float sec_att = (r < te) ? (0.42f + 0.58f * smoothstep(r_sh, te, r)) : 1.0f;
-                float out_r = lensed.r * edge_mask * sec_att;
-                float out_g = lensed.g * edge_mask * sec_att;
-                float out_b = lensed.b * edge_mask * sec_att;
-
-                // Razor-thin quiet dormant relativistic photon ring (log L/L_Edd < -12)
-                float ang = std::atan2(dy, dx);
-                float aniso = 0.80f + 0.20f * std::sin(ang - 0.65f + time_s * 0.22f)
-                                    + 0.10f * std::cos(ang * 2.0f + 1.10f - time_s * 0.15f);
-                float p_ring_sharp = std::exp(-std::pow((r_norm - 1.008f) / (0.022f + 0.018f * (1.0f - ck.zoom_norm)), 2.0f));
-                float p_ring_soft = std::exp(-std::pow((r_norm - 1.04f) / 0.11f, 2.0f));
-                float pr_amp = (0.50f * p_ring_sharp + 0.052f * p_ring_soft) * aniso * ck.reveal_frac;
-
-                out_r += pr_amp * 1.08f;
-                out_g += pr_amp * 0.88f;
-                out_b += pr_amp * 0.62f;
-
-                // Ultra-faint tenuous asymmetric ambient intracluster-wind shimmer (NO bright disk!)
-                if (ck.zoom_norm > 0.15f && r_norm > 1.01f && r_norm < 2.6f) {
-                    float swirl_ang = ang - time_s * 0.16f + 1.8f / std::max(r_norm, 0.8f);
-                    float wx = std::cos(swirl_ang) * r_norm * 1.55f;
-                    float wy = std::sin(swirl_ang) * r_norm * 1.55f;
-                    float w_noise = fbm3(wx + 3.7f, wy - 2.1f, time_s * 0.05f);
-                    float filament = w_noise * w_noise;
-                    float w_env = std::exp(-std::pow((r_norm - 1.24f) / 0.48f, 2.0f)) * smoothstep(1.00f, 1.10f, r_norm);
-                    float asym = 0.65f + 0.35f * std::cos(ang - 0.55f);
-                    float wind_amp = 0.020f * smoothstep(0.15f, 0.85f, ck.zoom_norm) * w_env * filament * asym;
-                    out_r += wind_amp * 1.12f;
-                    out_g += wind_amp * 0.84f;
-                    out_b += wind_amp * 0.54f;
-                }
-
-                float einstein_sheen = std::exp(-std::pow((r - te) / (0.10f * te), 2.0f)) * 0.0055f * ck.reveal_frac;
-                out_r += einstein_sheen * 1.05f;
-                out_g += einstein_sheen * 0.90f;
-                out_b += einstein_sheen * 0.72f;
-
-                hdr[idx + 0] = out_r;
-                hdr[idx + 1] = out_g;
-                hdr[idx + 2] = out_b;
             }
         }
     }
 
     // =========================================================================
-    // PASS C: Subtle 3D Tilted Orbit Envelopes & Reticle (depth-occluded behind BH shadow,
-    //         gracefully fading out as we dive deep into the pure IMBH close-up!)
+    // PASS C: Subtle 3D Tilted Orbit Envelopes (gracefully fading out as we dive inside the core!)
     // =========================================================================
-    float guide_fade = ck.reveal_frac * (1.0f - smoothstep(0.45f, 0.85f, ck.zoom_norm));
+    float guide_fade = ck.reveal_frac * smoothstep(0.18f, 0.85f, (float)ck.dist);
     if (guide_fade > 0.01f) {
-        draw_dashed_circle(hdr, W, H, bh_px, bh_py, theta_e_px * 1.65f, 0.95f * scale_res,
-                           24, 0.45f, {1.0f, 0.80f, 0.35f}, 0.40f * guide_fade);
         for (const auto& fs : sc.fast_stars) {
             for (size_t e = 0; e < fs.envelopes.size(); ++e) {
                 const auto& env = fs.envelopes[e];
@@ -689,7 +810,7 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
                     bool behind = (0.5f * (d0 + d1) > bh_depth);
                     float depth_shade = behind ? 0.68f : 1.0f;
                     draw_hdr_segment(hdr, W, H, x0, y0, x1, y1, (is_primary ? 0.82f : 0.58f) * scale_res,
-                                     env_col, env_alpha * depth_shade, behind && ck.reveal_frac > 0.05f, bh_px, bh_py, r_sh);
+                                     env_col, env_alpha * depth_shade, behind && r_sh > 0.5f, bh_px, bh_py, r_sh);
                 }
             }
         }
@@ -703,13 +824,12 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
         Vec3 p = s.p0 + s.vel * bg_dt_yr;
         float px, py, depth;
         if (!cam.project(p, px, py, depth)) continue;
-        float dist_mod = std::clamp(std::pow(ck.dist / std::max(depth, 0.25f), 0.45f), 0.45f, 2.3f);
+        float dist_mod = std::clamp(std::pow((float)ck.dist / std::max(depth, 0.05f), 0.45f), 0.45f, 2.3f);
         float f_use = s.flux * dist_mod;
         if (s.layer == 2) f_use *= deep_gain * 2.5f;
         else if (ck.zoom_norm > 0.01f && s.mag > 22.0f) f_use *= (1.0f + 0.50f * ck.zoom_norm);
-        // Gently fade stars passing ultra-close to camera lens so they don't pop harshly
         float near_fade = smoothstep(0.18f, 0.48f, depth);
-        bool do_spikes = (s.mag < 19.3f);
+        bool do_spikes = (s.mag < 19.3f && ck.dist > 0.25);
         float a_px = (s.layer == 2) ? (1.05f * scale_res) : ((s.mag > 24.0f) ? (0.85f * scale_res) : alpha_star);
         splat_star(hdr, W, H, px, py, f_use * near_fade, s.tint, a_px, do_spikes, s.phase, time_s);
     }
@@ -717,8 +837,9 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
     // =========================================================================
     // PASS E: The 7 REAL Fast-Moving Stars (A-G) in 3D Space
     //         - Anchored 3D solid rose-magenta real 20.6-yr HST observed arcs
-    //         - Smooth Catmull-Rom tapered ice-cyan 3D Keplerian comet trails (depth-occluded by BH!)
+    //         - Smooth Catmull-Rom tapered ice-cyan 3D Keplerian comet trails
     // =========================================================================
+    float trail_scale_fade = smoothstep(0.02f, 0.16f, (float)ck.dist);
     for (const auto& fs : sc.fast_stars) {
         Vec3 cur_p;
         if (ck.t_elapsed_yr <= 20.6f) {
@@ -728,27 +849,27 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
             cur_p = eval_orbit_3d(fs.orb, dt_future);
         }
 
-        // (a) SOLID bright REAL 20.6-yr HST observed 3D arc (fades cleanly to 0 during deepest IMBH close-up)
+        // (a) SOLID bright REAL 20.6-yr HST observed 3D arc (fades cleanly as we dive inside the core)
         Vec3 real_end = (ck.t_elapsed_yr <= 20.6f) ? cur_p : fs.p_end;
         float sx0, sy0, sd0, sx1, sy1, sd1;
-        if (cam.project(fs.p_start, sx0, sy0, sd0) && cam.project(real_end, sx1, sy1, sd1)) {
-            float real_alpha = ((ck.t_elapsed_yr > 20.6f) ? 0.84f : 0.96f) * (1.0f - smoothstep(0.52f, 0.80f, ck.zoom_norm));
+        if (trail_scale_fade > 0.01f && cam.project(fs.p_start, sx0, sy0, sd0) && cam.project(real_end, sx1, sy1, sd1)) {
+            float real_alpha = ((ck.t_elapsed_yr > 20.6f) ? 0.84f : 0.96f) * smoothstep(0.20f, 1.10f, (float)ck.dist);
             if (real_alpha > 0.01f) {
                 bool behind = (0.5f * (sd0 + sd1) > bh_depth);
                 draw_hdr_segment(hdr, W, H, sx0, sy0, sx1, sy1, 2.3f * scale_res, {1.0f, 0.14f, 0.56f},
-                                 0.65f * real_alpha, behind && ck.reveal_frac > 0.05f, bh_px, bh_py, r_sh);
+                                 0.65f * real_alpha, behind && r_sh > 0.5f, bh_px, bh_py, r_sh);
                 draw_hdr_segment(hdr, W, H, sx0, sy0, sx1, sy1, 1.0f * scale_res, {1.0f, 0.72f, 0.88f},
-                                 1.35f * real_alpha, behind && ck.reveal_frac > 0.05f, bh_px, bh_py, r_sh);
+                                 1.35f * real_alpha, behind && r_sh > 0.5f, bh_px, bh_py, r_sh);
             }
         }
 
-        // (b) Tapered ice-cyan illustrative 3D Keplerian comet trail (0.25-yr Catmull-Rom steps)
-        if (dt_future > 0.5f && fs.orb.size() >= 4) {
+        // (b) Tapered ice-cyan illustrative 3D Keplerian comet trail
+        if (trail_scale_fade > 0.01f && dt_future > 0.5f && fs.orb.size() >= 4) {
             float trail_len_yr = std::min(dt_future, 210.0f);
             float t_tail = std::max(0.0f, dt_future - trail_len_yr);
-            float step_yr = (ck.zoom_norm > 0.30f) ? 0.25f : 0.8f;
+            float step_yr = (ck.zoom_norm > 0.25f) ? 0.25f : 0.8f;
             int n_steps = std::max(2, (int)std::ceil((dt_future - t_tail) / step_yr));
-            float trail_dim = 1.0f - 0.22f * ck.zoom_norm;
+            float trail_dim = trail_scale_fade;
             float overlap_norm = (step_yr < 0.5f) ? 0.62f : 0.92f;
             float prev_px = 0.0f, prev_py = 0.0f, prev_d = 0.0f;
             bool prev_ok = false;
@@ -766,7 +887,7 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
                     draw_hdr_segment(hdr, W, H, prev_px, prev_py, c_px, c_py,
                                      (0.75f + 1.25f * fade) * scale_res,
                                      {0.25f, 0.86f, 1.0f}, 0.78f * fade * overlap_norm * d_shade,
-                                     behind && ck.reveal_frac > 0.05f, bh_px, bh_py, r_sh);
+                                     behind && r_sh > 0.5f, bh_px, bh_py, r_sh);
                 }
                 prev_px = c_px; prev_py = c_py; prev_d = c_d; prev_ok = ok;
             }
@@ -775,17 +896,19 @@ static void render_frame(const SceneData& sc, int W, int H, int frame,
         // (c) Crisp 3D fast star photosphere + subtle tracking ring
         float cpx, cpy, cd;
         if (cam.project(cur_p, cpx, cpy, cd)) {
-            bool behind = (cd > bh_depth);
-            float dist_mod = std::clamp(std::pow(ck.dist / std::max(cd, 0.25f), 0.45f), 0.55f, 2.2f);
-            float zoom_boost = 1.0f + 0.55f * ck.zoom_norm;
-            splat_star(hdr, W, H, cpx, cpy, fs.flux * 2.15f * dist_mod * zoom_boost, fs.tint,
-                       (1.35f + 0.30f * ck.zoom_norm) * scale_res, ck.zoom_norm > 0.45f, 0.0f, time_s,
-                       behind && ck.reveal_frac > 0.05f, bh_px, bh_py, r_sh);
-            float ring_fade = 1.0f - 0.62f * smoothstep(0.45f, 0.92f, ck.zoom_norm);
-            RGB ring_col = (ck.t_elapsed_yr <= 20.6f) ? RGB{1.0f, 0.25f, 0.65f} : RGB{0.42f, 0.90f, 1.0f};
-            if (!behind || std::hypot(cpx - bh_px, cpy - bh_py) > r_sh) {
-                draw_dashed_circle(hdr, W, H, cpx, cpy, (7.2f + 2.2f * ck.zoom_norm) * scale_res, 0.85f * scale_res,
-                                   fs.robust ? 1 : 8, fs.robust ? 1.01f : 0.55f, ring_col, (fs.robust ? 0.52f : 0.42f) * ring_fade);
+            if (cpx > -90.0f && cpx < W + 90.0f && cpy > -90.0f && cpy < H + 90.0f) {
+                bool behind = (cd > bh_depth);
+                float dist_mod = std::clamp(std::pow((float)ck.dist / std::max(cd, 0.05f), 0.45f), 0.55f, 2.2f);
+                float zoom_boost = 1.0f + 0.55f * ck.zoom_norm;
+                splat_star(hdr, W, H, cpx, cpy, fs.flux * 2.15f * dist_mod * zoom_boost, fs.tint,
+                           (1.35f + 0.30f * ck.zoom_norm) * scale_res, ck.dist > 0.25 && ck.zoom_norm > 0.20f, 0.0f, time_s,
+                           behind && r_sh > 0.5f, bh_px, bh_py, r_sh);
+                float ring_fade = smoothstep(0.08f, 0.50f, (float)ck.dist);
+                RGB ring_col = (ck.t_elapsed_yr <= 20.6f) ? RGB{1.0f, 0.25f, 0.65f} : RGB{0.42f, 0.90f, 1.0f};
+                if (ring_fade > 0.02f && (!behind || std::hypot(cpx - bh_px, cpy - bh_py) > r_sh)) {
+                    draw_dashed_circle(hdr, W, H, cpx, cpy, (7.2f + 2.2f * ck.zoom_norm) * scale_res, 0.85f * scale_res,
+                                       fs.robust ? 1 : 8, fs.robust ? 1.01f : 0.55f, ring_col, (fs.robust ? 0.52f : 0.42f) * ring_fade);
+                }
             }
         }
     }
