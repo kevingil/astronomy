@@ -478,9 +478,9 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
                 float b = length(perp);
                 if (t_ca > 0.0f && b < fd.bh_shadow_r) {
                     float r_norm = b / fd.bh_shadow_r;
-                    float inner_lip = smoothstep(0.92f, 1.0f, r_norm) * 0.16f;
-                    Vec3 sh_col = Vec3(0.95f, 0.80f, 0.58f) * inner_lip;
-                    // Smooth fade into pure dark BH shadow
+                    float inner_lip = smoothstep(0.95f, 1.0f, r_norm) * 0.02f;
+                    Vec3 sh_col = Vec3(0.75f, 0.72f, 0.68f) * inner_lip;
+                    // Smooth fade into pure dark dormant BH shadow (no accretion glow!)
                     hdr[y * W + x] = sh_col * fd.bh_reveal;
                     if (fd.bh_reveal > 0.25f) {
                         zbuf[y * W + x] = dot(rd * t_ca, cam.fwd);
@@ -488,12 +488,12 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
                     }
                     continue;
                 } else if (t_ca > 0.0f && b < fd.bh_einstein_r * 6.5f) {
-                    float alpha_def = (fd.bh_einstein_r * fd.bh_einstein_r * fd.bh_reveal) / (b * b + 0.0001f);
+                    float alpha_def = (fd.bh_einstein_r * fd.bh_einstein_r * fd.bh_reveal) / (b * b + 0.00002f);
                     alpha_def = std::min(alpha_def, 0.72f);
                     rd_sky = normalize(rd - normalize(perp) * (alpha_def * (b / std::max(d_bh, 0.2f))));
                     if (b < fd.bh_einstein_r * 3.0f) {
-                        float pr_x = (b - fd.bh_shadow_r * 1.04f) / (fd.bh_shadow_r * 0.070f);
-                        pr_glow = std::exp(-0.5f * pr_x * pr_x) * 0.68f * fd.bh_reveal;
+                        float pr_x = (b - fd.bh_shadow_r * 1.08f) / (fd.bh_shadow_r * 0.14f);
+                        pr_glow = std::exp(-0.5f * pr_x * pr_x) * 0.05f * fd.bh_reveal;
                     }
                 }
             }
@@ -607,19 +607,7 @@ void render_frame(const StarCatalog& cat, const FrameDesc& fd, std::vector<uint8
         }
     }
 
-    // 4. Whisper-Thin Golden Dashed Lensing Reticle around Dormant BH (ONLY in Phase 2!)
-    if (fd.bh_reveal > 0.01f && bh_on_screen) {
-        float r_px = clampf(theta_E_px * 1.12f, 15.0f, 110.0f);
-        const int N_DASH = 36;
-        Vec3 rcol = Vec3(0.92f, 0.78f, 0.52f) * (0.24f * fd.bh_reveal);
-        for (int k = 0; k < N_DASH; ++k) {
-            float a0 = (k + 0.22f) * TWO_PI / N_DASH;
-            float a1 = (k + 0.56f) * TWO_PI / N_DASH;
-            float x0 = bh_sx + r_px * std::cos(a0), y0 = bh_sy + r_px * std::sin(a0);
-            float x1 = bh_sx + r_px * std::cos(a1), y1 = bh_sy + r_px * std::sin(a1);
-            draw_aa_segment(hdr, zbuf, W, H, x0, y0, bh_z * 0.99f, x1, y1, bh_z * 0.99f, rcol, 0.56f, d_bh);
-        }
-    }
+    // 4. Dormant BH remains clean and uncluttered (no artificial circular halo that mimics an accretion disk).
 
     // 5. Whisper-Thin 3D Campbell Orbital Curves & Tapered Comet Wakes (ONLY in Phase 2!)
     for (const auto& sb : fd.stars) {

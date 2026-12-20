@@ -413,8 +413,8 @@ def build_v6_frames(dataset):
         {
             "key": "Gaia BH4", "short_id": "BH4", "label_p2": "BH4 · 45h (0.064 AU)",
             "peri_epoch": 2017.5,
-            "temp_k": 5750.0, "flux_p1": 1.4, "flux_p2": 2.9, "spikes_p2": 0,
-            "orbit_alpha": 0.30, "wake_frac": 0.65, "wake_boost": 0.95, "dashed": 0, "dotted_finder": 0,
+            "temp_k": 5750.0, "flux_p1": 1.4, "flux_p2": 3.8, "spikes_p2": 0,
+            "orbit_alpha": 0.11, "wake_frac": 0.32, "wake_boost": 0.40, "dashed": 0, "dotted_finder": 0,
             "trail_rgb": (0.98, 0.82, 0.44), "hud_rgb": (252, 224, 136, 238),
         },
     ]
@@ -425,7 +425,7 @@ def build_v6_frames(dataset):
         Pv, Qv = campbell_world_basis(s["inclination_deg"], s["omega_deg"], s["Omega_deg"])
         sp["P_vec"] = Pv
         sp["Q_vec"] = Qv
-        n_pts = 480 if s["eccentricity"] > 0.7 else (180 if s["period_days"] < 5 else 300)
+        n_pts = 480 if s["eccentricity"] > 0.7 else (64 if s["period_days"] < 5 else 300)
         sp["orbit_pts"] = sample_closed_orbit(s, Pv, Qv, n_pts=n_pts)
 
     frame_records = []
@@ -464,8 +464,9 @@ def build_v6_frames(dataset):
         cam_up = np.array([0.0, 1.0, 0.0], dtype=np.float64)
         cam_tuple = build_camera(cam_pos, cam_target, cam_up, FOV_DEG)
 
-        bh_shadow_r = 0.036 * ((fov_au / FOV_END) ** 0.45)
-        bh_einstein_r = bh_shadow_r * 3.85
+        # Keep central dormant BH compact & well inside BH4's 0.064 AU orbit (8x smaller than BH4!)
+        bh_shadow_r = 0.008 * ((fov_au / FOV_END) ** 0.35)
+        bh_einstein_r = bh_shadow_r * 3.60
         bh_proj = project_pt(cam_tuple, cam_target)
         bh_sx = bh_proj[0] if bh_proj else W * 0.5
         bh_sy = bh_proj[1] if bh_proj else H * 0.5
@@ -490,7 +491,7 @@ def build_v6_frames(dataset):
                 t_p2 = max(0.0, t_sec - T_SPLIT)
                 m_bh4 = 0.65 + 2.0 * math.pi * (1.45 * max(0.0, t_p2 - 1.5) * smoothstep_py(0.0, 4.0, t_p2))
                 pos, r_au, v_kms = relative_state_3d(s, sp["P_vec"], sp["Q_vec"], dt_days, override_M=m_bh4)
-                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, 0.0, n_pts=96,
+                wake_pts = sample_wake(s, sp["P_vec"], sp["Q_vec"], dt_days, 0.0, n_pts=28,
                                        override_M=m_bh4, span_rad=sp["wake_frac"] * 2.0 * math.pi)
                 obs_3d = []
                 obs_dots_3d = []
