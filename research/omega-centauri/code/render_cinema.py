@@ -44,10 +44,14 @@ PREVIEW_OUT = HERE / "cinema_preview.png"
 STILL_T2 = HERE / "_v4_t2_obs2d.png"
 STILL_T8 = HERE / "_v4_t8_circle3d.png"
 STILL_T14 = HERE / "_v4_t14_imbh.png"
+STILL_T20 = HERE / "_v5_t20_lens.png"
 
 G_PC = 4.30091727e-3
 D_KPC = 5.43
+AU_KM = 149597870.7
 ARCSEC_TO_PC = D_KPC * 1000.0 / 206264.806247
+ARCSEC_TO_AU = D_KPC * 1000.0
+ARCSEC_TO_KM = ARCSEC_TO_AU * AU_KM
 MAS_YR_TO_KMS = 4.74047 * D_KPC
 KMS_YR_TO_PC = 31557600.0 / 3.0856775814913673e13
 M_CLUSTER = 3.55e6
@@ -55,11 +59,19 @@ V_ESC_CL = 62.0
 A_PLUMMER_PC = 2.0 * G_PC * M_CLUSTER / (V_ESC_CL ** 2)
 M_BH_MODEL = 40000.0
 
-N_FRAMES = 480     # 16.0 s @ 30 fps
+# Exact General Relativity constants for 40,000 M_sun IMBH at D = 5.43 kpc (ZERO MAGNIFICATION!):
+RS_IMBH_KM = 2.95325 * M_BH_MODEL                           # 118,130 km Schwarzschild radius
+RSH_IMBH_KM = (math.sqrt(27.0) / 2.0) * RS_IMBH_KM          # 306,911 km critical shadow radius (2.598 R_s)
+RS_IMBH_ARCSEC = RS_IMBH_KM / ARCSEC_TO_KM                  # 1.45424e-7 arcsec
+RSH_IMBH_ARCSEC = RSH_IMBH_KM / ARCSEC_TO_KM                # 3.77823e-7 arcsec
+
+N_FRAMES = 840     # 28.0 s @ 30 fps
 F_SPLIT = 126      # t = 4.2 s (exact end of real 20.6-yr HST observed data)
 FOV_DEG = 28.0
-D_START = 10.80    # vertical span ~ 5.40" in locked 2D Earth/HST view
-D_END = 1.08       # vertical span ~ 0.54" at t=16.0 s (10.0x smooth continuous zoom)
+TAN_HALF_FOV = math.tan(math.radians(0.5 * FOV_DEG))
+D_START = 10.80    # vertical span ~ 5.40" (29,320 AU = 0.142 pc) in locked 2D Earth/HST view
+FOV_END_KM = 7_500_000.0  # True 1:1 scale finale (59 px real shadow, 362 px real Einstein ring!)
+D_END = (0.5 * FOV_END_KM / TAN_HALF_FOV) / ARCSEC_TO_KM    # 1.8515e-5 arcsec
 
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -76,18 +88,19 @@ def smoothstep(e0: float, e1: float, x: float) -> float:
 
 
 def build_camera_timeline(bh_world):
-    """V4 Choreography (16.0 s, 480 frames @ 30 fps):
+    """V5 Choreography (28.0 s, 840 frames @ 30 fps) — 100% True 1:1 Scale Powers-of-Ten Dive:
     - Phase 1 (0.0 -> 4.2 s, frames 0..126): 100% LOCKED 2D Earth/HST sky view (az=0, el=0,
       d=10.80", target=(0,0,0), reveal=0), showing exact 2002.5 -> 2023.1 CE real HST motions.
-    - Phase 2 (4.2 -> 16.0 s, frames 126..479): Silky C^2/C^inf ease-in from zero velocity into
-      slow, majestic 3D circling (az: 0 -> 165 deg, el: 0 -> ~27 -> 21 deg) + single unimodal
-      strictly monotonic log-distance zoom (10.80" -> 1.08") with ZERO stop-and-go!
+    - Phase 2 (4.2 -> 28.0 s, frames 126..839): Silky C^2 ease-in from zero velocity into
+      continuous 3D circling (az: 0 -> 305 deg, ending at steady ~8.6 deg/s live lensing glide)
+      + single unimodal strictly monotonic log-distance dive (10.80" -> 1.85e-5", 583,000x!)
+      straight down to the true 1:1 306,911 km Schwarzschild shadow (zero BH magnification!).
     """
-    n_p2 = N_FRAMES - F_SPLIT  # 354 frames covering 4.2 -> 16.0 s
+    n_p2 = N_FRAMES - F_SPLIT  # 714 frames covering 4.2 -> 28.0 s
     u = np.linspace(0.0, 1.0, n_p2)
 
-    # Phase 2 single unimodal C^2/C^inf zoom velocity bell in log(cam_dist)
-    w_zoom = (np.sin(np.pi * u) ** 1.60) * (0.30 + 0.70 * (u ** 0.60))
+    # Single unbroken unimodal bell in log(cam_dist) across 5.8 orders of magnitude
+    w_zoom = (np.sin(np.pi * u) ** 1.38) * (0.26 + 0.74 * (u ** 0.45))
     P_zoom_p2 = np.cumsum(w_zoom)
     P_zoom_p2 = (P_zoom_p2 - P_zoom_p2[0]) / (P_zoom_p2[-1] - P_zoom_p2[0])
 
@@ -95,27 +108,25 @@ def build_camera_timeline(bh_world):
     P_zoom[F_SPLIT:] = P_zoom_p2
     cam_dist = D_START * ((D_END / D_START) ** P_zoom)
 
-    # Phase 2 slow, majestic 3D circling azimuth (0 -> 165 deg) & smooth elevation (0 -> ~27 -> 21 deg)
-    w_az = (np.sin(np.pi * u) ** 1.65) * (0.22 + 0.78 * (u ** 0.75))
+    # C2-smooth unimodal circling azimuth (0 -> 305 deg, steady ~8.6 deg/s glide through finale!)
+    w_az = (1.0 - np.exp(-((u / 0.14) ** 2.6))) * (0.42 + 0.58 * np.exp(-((u - 0.42) / 0.34) ** 2))
     P_az_p2 = np.cumsum(w_az)
     P_az_p2 = (P_az_p2 - P_az_p2[0]) / (P_az_p2[-1] - P_az_p2[0])
     az_deg = np.zeros(N_FRAMES)
-    az_deg[F_SPLIT:] = 165.0 * P_az_p2
+    az_deg[F_SPLIT:] = 305.0 * P_az_p2
 
     # Smooth C^2 elevation peel-off starting right at u=0 (0 deg -> ~27.5 deg -> 21 deg)
-    u_el = np.array([smoothstep(0.0, 0.72, float(x)) for x in u])
+    u_el = np.array([smoothstep(0.0, 0.65, float(x)) for x in u])
     el_p2 = 21.0 * u_el + 11.5 * (np.sin(np.pi * u) ** 1.8)
     el_deg = np.zeros(N_FRAMES)
     el_deg[F_SPLIT:] = el_p2
 
     # Continuous C^1 star orbital time (zero freeze at 2023.1!)
-    # Phase 1: exact constant rate 20.6 yr / 4.2 s = 4.90476 yr/s (2002.5 -> 2023.1 CE)
-    # Phase 2: smoothly accelerates from exact 4.90476 yr/s to ~74 yr/s -> +760 yr by 16.0 s
     v0_yr_s = 20.6 / (F_SPLIT / 30.0)
     t_elapsed = np.zeros(N_FRAMES)
     for i in range(1, F_SPLIT + 1):
         t_elapsed[i] = 20.6 * (i / float(F_SPLIT))
-    acc_p2 = np.array([v0_yr_s + 69.0 * smoothstep(0.0, 0.34, float(x)) for x in u])
+    acc_p2 = np.array([v0_yr_s + 58.0 * smoothstep(0.0, 0.25, float(x)) for x in u])
     dt_p2 = np.cumsum(acc_p2) / 30.0
     dt_p2 = dt_p2 - dt_p2[0]
     t_elapsed[F_SPLIT:] = 20.6 + dt_p2
@@ -133,25 +144,24 @@ def build_camera_timeline(bh_world):
     assert bool((daz_p2[2:-2] > 0.0).all()), "Phase 2 azimuth circling must be strictly monotonic!"
     assert bool((np.diff(t_elapsed) > 0.0).all()), "Star time must be strictly increasing with zero freeze!"
 
-    print(f"   [Verified V4] Phase 1 (0.0-4.2s): 100% locked 2D Earth/HST (az=0, el=0, d={D_START}\")")
-    print(f"   [Verified V4] Phase 2 (4.2-16.0s): d(log d)/dt in [{dlogd_p2[2:-2].min():.4f}, {dlogd_p2[2:-2].max():.4f}]/s, single peak at t={(F_SPLIT+peaks[0])/30.0:.2f}s")
-    print(f"   [Verified V4] Azimuth at t=[4.2, 6.0, 8.0, 11.0, 14.5, 16.0]s: {[round(float(az_deg[min(479, int(round(t*30)))]), 1) for t in [4.2, 6.0, 8.0, 11.0, 14.5, 16.0]]}")
-    print(f"   [Verified V4] Star time: 2002.5 -> 2023.1 at t=4.20s (frame {F_SPLIT}) -> +{t_elapsed[-1]-20.6:.1f} yr ({2002.5+t_elapsed[-1]:.0f} CE)")
+    print(f"   [Verified V5] Phase 1 (0.0-4.2s): 100% locked 2D Earth/HST (az=0, el=0, d={D_START}\")")
+    print(f"   [Verified V5] Phase 2 (4.2-28.0s): d(log d)/dt in [{dlogd_p2[2:-2].min():.4f}, {dlogd_p2[2:-2].max():.4f}]/s, single peak at t={(F_SPLIT+peaks[0])/30.0:.2f}s (10.8\" -> {FOV_END_KM:,.0f} km FOV)")
+    print(f"   [Verified V5] Azimuth: 0 -> 305 deg (end glide {daz_p2[-1]:.2f} deg/s); star time -> +{t_elapsed[-1]-20.6:.1f} yr ({2002.5+t_elapsed[-1]:.0f} CE)")
 
-    # Target eases smoothly from AvdM10 (0,0,0) -> IMBH center ONLY during Phase 2
+    # Target eases smoothly from AvdM10 (0,0,0) -> IMBH center early in Phase 2 so camera locks dead-on well before deep dive!
     t_blend = np.zeros(N_FRAMES)
-    t_blend[F_SPLIT:] = np.array([smoothstep(0.0, 0.65, float(x)) for x in u])
+    t_blend[F_SPLIT:] = np.array([smoothstep(0.0, 0.28, float(x)) for x in u])
 
     # Model reveal: strictly 0 during Phase 1 observed data, smooth 0 -> 1 over first 1.0 s of Phase 2
     reveal = np.zeros(N_FRAMES)
-    reveal[F_SPLIT:] = np.array([smoothstep(0.0, 0.09, float(x)) for x in u])
+    reveal[F_SPLIT:] = np.array([smoothstep(0.0, 0.045, float(x)) for x in u])
 
     keys = []
     bx, by, bz = bh_world
     for i in range(N_FRAMES):
-        tx = bx * t_blend[i]
-        ty = by * t_blend[i]
-        tz = bz * t_blend[i]
+        tx = bx * float(t_blend[i])
+        ty = by * float(t_blend[i])
+        tz = bz * float(t_blend[i])
         az = math.radians(float(az_deg[i]))
         el = math.radians(float(el_deg[i]))
         d = float(cam_dist[i])
@@ -172,7 +182,7 @@ def build_camera_timeline(bh_world):
     return keys
 
 
-def integrate_3d_orbit(p_2023_world, v_world_kms, bh_world, t_back_yr=0.0, t_fwd_yr=860.0):
+def integrate_3d_orbit(p_2023_world, v_world_kms, bh_world, t_back_yr=0.0, t_fwd_yr=1600.0):
     """Integrate 3D orbit in right-handed world frame (+X=West, +Y=North, +Z=Toward Earth)."""
     r0_pc = (np.array(p_2023_world, dtype=float) - np.array(bh_world, dtype=float)) * ARCSEC_TO_PC
     v0_kms = np.array(v_world_kms, dtype=float)
@@ -219,13 +229,13 @@ def build_scene_file(data, scene_path: Path):
     real_cols = np.array([s["color_f606w_f814w"] for s in bg_real])
     sigma_pm = 20.8 / MAS_YR_TO_KMS / 1000.0  # arcsec/yr (~0.808 mas/yr)
 
-    lines = [f"BH {bh_world[0]:.6f} {bh_world[1]:.6f} {bh_world[2]:.6f}"]
+    lines = [f"BH {bh_world[0]:.12e} {bh_world[1]:.12e} {bh_world[2]:.12e}"]
     for ck in cam_keys:
         px, py, pz = ck["pos"]
         tx, ty, tz = ck["target"]
         lines.append(
-            f"CAM {px:.6f} {py:.6f} {pz:.6f} {tx:.6f} {ty:.6f} {tz:.6f} "
-            f"{ck['fov_deg']:.3f} {ck['t_elapsed_yr']:.4f} {ck['reveal_frac']:.5f} {ck['zoom_norm']:.5f} {ck['dist']:.5f}"
+            f"CAM {px:.12e} {py:.12e} {pz:.12e} {tx:.12e} {ty:.12e} {tz:.12e} "
+            f"{ck['fov_deg']:.3f} {ck['t_elapsed_yr']:.4f} {ck['reveal_frac']:.5f} {ck['zoom_norm']:.5f} {ck['dist']:.12e}"
         )
 
     # Layer 1: ALL 370 REAL oMEGACat II core stars (exact HST sky projection at t=0 + realistic 3D Plummer z depth!)
@@ -320,8 +330,8 @@ def build_scene_file(data, scene_path: Path):
                         st["pm_dec_mas_yr"] * MAS_YR_TO_KMS,
                         vz_world_kms)
 
-        # Integrate 860 yr forward + closed envelope loop (backward half-period + forward half-period)
-        pts_fwd, _ = integrate_3d_orbit(p_end, v_world_kms, bh_world, t_back_yr=0.0, t_fwd_yr=860.0)
+        # Integrate 1,600 yr forward + closed envelope loop (backward half-period + forward half-period)
+        pts_fwd, _ = integrate_3d_orbit(p_end, v_world_kms, bh_world, t_back_yr=0.0, t_fwd_yr=1600.0)
         # Estimate period for clean closed envelope sampling
         r0_pc = (np.array(p_end) - np.array(bh_world)) * ARCSEC_TO_PC
         mu = G_PC * M_BH_MODEL
@@ -371,15 +381,17 @@ def build_scene_file(data, scene_path: Path):
 def project_3d_py(pt, ck, W, H):
     pos = np.array(ck["pos"], dtype=float)
     tgt = np.array(ck["target"], dtype=float)
-    fwd = tgt - pos
-    fwd /= np.linalg.norm(fwd)
+    to_tgt = tgt - pos
+    d_tgt = float(np.linalg.norm(to_tgt))
+    fwd = to_tgt / max(d_tgt, 1e-24)
     right = np.cross(fwd, np.array([0.0, 1.0, 0.0]))
     right /= np.linalg.norm(right)
     up = np.cross(right, fwd)
     f_px = (0.5 * H) / math.tan(0.5 * math.radians(ck["fov_deg"]))
     rel = np.array(pt, dtype=float) - pos
     depth = float(np.dot(rel, fwd))
-    if depth <= 0.08:
+    near_clip = max(1e-11, 0.01 * d_tgt)
+    if depth <= near_clip:
         return None
     px = 0.5 * W + float(np.dot(rel, right)) * (f_px / depth)
     py = 0.5 * H - float(np.dot(rel, up)) * (f_px / depth)
@@ -411,62 +423,87 @@ class CinemaHUD3D:
         dt_fut = max(0.0, t_el - 20.6)
         reveal = ck["reveal_frac"]
         zn = ck["zoom_norm"]
+        d_arc = ck["dist"]
 
         # Bottom safe zone: bottom edge of all pills = by + 10*s = 646 in 720p (74 px clear!)
         by = self.H - int(round(84 * s))
 
         bh_proj = project_3d_py(bh_world, ck, self.W, self.H)
-        bh_px, bh_py, bh_depth, f_px = bh_proj
-        te_px = (0.078 / max(bh_depth, 0.25)) * f_px
-        r_sh = 0.64 * te_px * math.sqrt(max(reveal, 0.0))
+        if bh_proj is not None:
+            bh_px, bh_py, bh_depth, f_px = bh_proj
+        else:
+            f_px = (0.5 * self.H) / math.tan(0.5 * math.radians(ck["fov_deg"]))
+            bh_px, bh_py, bh_depth = 0.5 * self.W, 0.5 * self.H, max(d_arc, 1e-12)
 
-        # 1. Floating 3D star labels (occluded cleanly if star is behind the BH shadow)
-        label_nudges = {
-            "A": (16, 12), "B": (-17, 12), "C": (17, -14),
-            "D": (-18, -14), "E": (-18, 12), "F": (-17, -12), "G": (17, 13),
-        }
-        for fm in fast_meta:
-            lbl = fm["label"]
-            if t_el <= 20.6:
-                cur_p = fm["p_start"] + (fm["p_end"] - fm["p_start"]) * (t_el / 20.6)
-            else:
-                fidx = min(dt_fut, len(fm["orb"]) - 1.001)
-                i0 = int(math.floor(fidx))
-                fr = fidx - i0
-                cur_p = fm["orb"][i0] + fr * (fm["orb"][i0 + 1] - fm["orb"][i0])
+        # Exact TRUE 1:1 General Relativity shadow & Einstein ring radii (ZERO magnification!)
+        r_sh = (RSH_IMBH_ARCSEC / max(bh_depth, 1e-12)) * f_px * smoothstep(0.0, 0.20, reveal)
+        te_px = (math.sqrt(2.0 * RS_IMBH_ARCSEC * max(bh_depth, 1e-12)) / max(bh_depth, 1e-12)) * f_px * math.sqrt(max(reveal, 0.0))
 
-            pr = project_3d_py(cur_p, ck, self.W, self.H)
-            if pr is None:
-                continue
-            px, py, depth, _ = pr
-            if depth > bh_depth and math.hypot(px - bh_px, py - bh_py) < r_sh * 1.05:
-                continue
-            if not (38 * s < px < self.W - 38 * s and 78 * s < py < by - 30 * s):
-                continue
+        # 1. Floating 3D star labels (cleanly hidden once fast stars exit during deep km-scale dive)
+        if d_arc > 0.08:
+            label_nudges = {
+                "A": (16, 12), "B": (-17, 12), "C": (17, -14),
+                "D": (-18, -14), "E": (-18, 12), "F": (-17, -12), "G": (17, 13),
+            }
+            for fm in fast_meta:
+                lbl = fm["label"]
+                if t_el <= 20.6:
+                    cur_p = fm["p_start"] + (fm["p_end"] - fm["p_start"]) * (t_el / 20.6)
+                else:
+                    fidx = min(dt_fut, len(fm["orb"]) - 1.001)
+                    i0 = int(math.floor(fidx))
+                    fr = fidx - i0
+                    cur_p = fm["orb"][i0] + fr * (fm["orb"][i0 + 1] - fm["orb"][i0])
 
-            nx, ny = label_nudges[lbl]
-            lx, ly = px + nx * s, py + ny * s
-            col_txt = (255, 224, 240, 235) if t_el <= 20.6 else (205, 246, 255, 235)
-            draw.text((lx + 1, ly + 1), lbl, font=self.f_star, fill=(0, 0, 0, 200), anchor="mm")
-            draw.text((lx, ly), lbl, font=self.f_star, fill=col_txt, anchor="mm")
-            if show_vel_tags:
-                v_str = f"{fm['v3d']:.0f} km/s" if fm["v3d"] is not None else f"{fm['v2d']:.0f} km/s"
-                draw.text((lx + 1, ly + 13 * s + 1), v_str, font=self.f_star_sub, fill=(0, 0, 0, 190), anchor="mm")
-                draw.text((lx, ly + 13 * s), v_str, font=self.f_star_sub, fill=(190, 215, 235, 210), anchor="mm")
+                pr = project_3d_py(cur_p, ck, self.W, self.H)
+                if pr is None:
+                    continue
+                px, py, depth, _ = pr
+                if depth > bh_depth and math.hypot(px - bh_px, py - bh_py) < r_sh * 1.05:
+                    continue
+                if not (38 * s < px < self.W - 38 * s and 78 * s < py < by - 30 * s):
+                    continue
 
-        # Subtle IMBH candidate micro-label beneath lensing ring
+                nx, ny = label_nudges[lbl]
+                lx, ly = px + nx * s, py + ny * s
+                col_txt = (255, 224, 240, 235) if t_el <= 20.6 else (205, 246, 255, 235)
+                draw.text((lx + 1, ly + 1), lbl, font=self.f_star, fill=(0, 0, 0, 200), anchor="mm")
+                draw.text((lx, ly), lbl, font=self.f_star, fill=col_txt, anchor="mm")
+                if show_vel_tags:
+                    v_str = f"{fm['v3d']:.0f} km/s" if fm["v3d"] is not None else f"{fm['v2d']:.0f} km/s"
+                    draw.text((lx + 1, ly + 13 * s + 1), v_str, font=self.f_star_sub, fill=(0, 0, 0, 190), anchor="mm")
+                    draw.text((lx, ly + 13 * s), v_str, font=self.f_star_sub, fill=(190, 215, 235, 210), anchor="mm")
+
+        # 1b. Delicate 4-Tick Sub-Pixel IMBH Crosshair (fades away cleanly as true 306,911 km shadow resolves!)
+        cross_fade = reveal * (1.0 - smoothstep(1.2 * s, 4.5 * s, r_sh))
+        if cross_fade > 0.03:
+            cc = (255, 218, 136, int(round(185 * cross_fade)))
+            g0, g1 = 5.5 * s, 12.0 * s
+            draw.line([(bh_px - g1, bh_py), (bh_px - g0, bh_py)], fill=cc, width=max(1, int(round(s))))
+            draw.line([(bh_px + g0, bh_py), (bh_px + g1, bh_py)], fill=cc, width=max(1, int(round(s))))
+            draw.line([(bh_px, bh_py - g1), (bh_px, bh_py - g0)], fill=cc, width=max(1, int(round(s))))
+            draw.line([(bh_px, bh_py + g0), (bh_px, bh_py + g1)], fill=cc, width=max(1, int(round(s))))
+
+        # Subtle honest IMBH candidate micro-label cleanly below crosshair / Einstein ring
         if reveal > 0.35:
-            y_off = max(29.0 * s, te_px * 1.15 + 18.0 * s)
-            a_bh = int(round(215 * smoothstep(0.35, 1.0, reveal)))
-            bh_tag = "IMBH candidate (≥16,600 M☉ · dormant, log L/L_Edd < −12)" if zn > 0.60 else "IMBH candidate"
-            if bh_py + y_off < by - 26 * s:
+            a_bh = int(round(220 * smoothstep(0.35, 1.0, reveal)))
+            if r_sh >= 1.5 * s:
+                bh_tag = "40,000 M☉ IMBH  •  True 1:1 Shadow (306,911 km · R_s = 118,130 km · dormant)"
+                y_off = min(by - bh_py - 28 * s, max(54.0 * s, te_px * 1.06 + 18.0 * s))
+            elif te_px >= 6.0 * s:
+                bh_tag = "40,000 M☉ IMBH  •  Real GR Einstein Lens (Shadow Still Sub-Pixel)"
+                y_off = min(by - bh_py - 28 * s, max(34.0 * s, te_px * 1.15 + 16.0 * s))
+            else:
+                bh_tag = "IMBH candidate (40,000 M☉ · R_s = 118,130 km · sub-pixel)"
+                y_off = 28.0 * s
+            if bh_py + y_off < by - 24 * s:
                 draw.text((bh_px + 1, bh_py + y_off + 1), bh_tag, font=self.f_star_sub, fill=(0, 0, 0, a_bh), anchor="mm")
                 draw.text((bh_px, bh_py + y_off), bh_tag, font=self.f_star_sub, fill=(255, 218, 136, a_bh), anchor="mm")
 
         # 2. Top-left sleek corner title
         pad_x, pad_y = int(28 * s), int(22 * s)
         title_str = "OMEGA CENTAURI  (NGC 5139)"
-        sub_str = "HST oMEGACat II (370+7 core stars)  •  JWST/NIRSpec (2026)  •  D = 5.43 kpc"
+        sub_str = "HST oMEGACat II (370+7 core stars)  •  JWST/NIRSpec (2026)  •  D = 5.43 kpc  •  1:1 Scale"
         box_w = max(draw.textbbox((0, 0), title_str, font=self.f_title)[2],
                     draw.textbbox((0, 0), sub_str, font=self.f_sub)[2]) + 24 * s
         draw.rounded_rectangle([pad_x - 12 * s, pad_y - 7 * s, pad_x - 12 * s + box_w, pad_y + 44 * s],
@@ -474,7 +511,7 @@ class CinemaHUD3D:
         draw.text((pad_x, pad_y), title_str, font=self.f_title, fill=(242, 246, 252, 242))
         draw.text((pad_x, pad_y + 23 * s), sub_str, font=self.f_sub, fill=(176, 192, 214, 222))
 
-        # 3. Top-right live continuous epoch clock + honest 2D->3D phase badge
+        # 3. Top-right live continuous epoch clock + honest 2D->3D->True-1:1-GR phase badge
         rx = self.W - int(28 * s)
         if frame <= F_SPLIT:
             yr = 2002.5 + t_el
@@ -482,16 +519,16 @@ class CinemaHUD3D:
             pill_str = "● REAL 20.6-YR HST OBSERVATIONS  •  EARTH 2D VIEW"
             clock_col = (255, 236, 246, 245)
             pill_col = (255, 115, 185, 235)
-        elif zn < 0.62:
+        elif d_arc > 0.08:
             yr = 2002.5 + t_el
-            clock_str = f"{yr:6.0f} CE  (+{dt_fut:3.0f} yr)"
+            clock_str = f"{yr:6.0f} CE  (+{dt_fut:4.0f} yr)"
             pill_str = f"◌ ILLUSTRATIVE 3D BOUND ORBITS (40,000 M☉)  •  AZ {ck['az_deg']:3.0f}°"
             clock_col = (210, 246, 255, 245)
             pill_col = (86, 212, 255, 235)
         else:
             yr = 2002.5 + t_el
-            clock_str = f"{yr:6.0f} CE  (+{dt_fut:3.0f} yr)"
-            pill_str = f"◌ 3D CORE ORBIT  •  DORMANT IMBH LENSING  •  AZ {ck['az_deg']:3.0f}°"
+            clock_str = f"{yr:6.0f} CE  (+{dt_fut:4.0f} yr)"
+            pill_str = f"◌ TRUE 1:1 EVENT HORIZON DIVE  •  40,000 M☉ IMBH  •  AZ {ck['az_deg']:3.0f}°"
             clock_col = (255, 238, 200, 245)
             pill_col = (251, 191, 36, 238)
 
@@ -502,20 +539,34 @@ class CinemaHUD3D:
         draw.text((rx, pad_y), clock_str, font=self.f_clock, fill=clock_col, anchor="ra")
         draw.text((rx, pad_y + 28 * s), pill_str, font=self.f_pill, fill=pill_col, anchor="ra")
 
-        # 4. Bottom-left dynamic 3D scale bar at target plane (strictly above 64 px bottom safe zone!)
-        ppa_target = f_px / ck["dist"]
-        rungs = [
-            (0.05,  "0.05 pc  •  1.90″  •  10,300 AU"),
-            (0.02,  "0.02 pc  •  0.76″  •  4,130 AU"),
-            (0.005, "0.005 pc  •  0.19″  •  1,030 AU"),
+        # 4. Bottom-left dynamic 3D scale bar spanning 5.8 orders of magnitude (pc -> AU -> km!)
+        ppa_target = f_px / max(d_arc, 1e-12)
+        fov_arc = 2.0 * d_arc * TAN_HALF_FOV
+        fov_au = fov_arc * ARCSEC_TO_AU
+        fov_km = fov_arc * ARCSEC_TO_KM
+        rungs_arcsec = [
+            (0.05 / ARCSEC_TO_PC,          "0.05 pc  •  1.90″  •  10,300 AU"),
+            (0.02 / ARCSEC_TO_PC,          "0.02 pc  •  0.76″  •  4,130 AU"),
+            (0.005 / ARCSEC_TO_PC,         "0.005 pc  •  0.19″  •  1,030 AU"),
+            (200.0 / ARCSEC_TO_AU,         "200 AU  •  1:1 Scale"),
+            (50.0 / ARCSEC_TO_AU,          "50 AU  •  1:1 Scale"),
+            (10.0 / ARCSEC_TO_AU,          "10 AU  •  1:1 Scale"),
+            (2.0 / ARCSEC_TO_AU,           "2 AU  •  1:1 Scale"),
+            (100_000_000.0 / ARCSEC_TO_KM, "100,000,000 km  •  1:1 Scale"),
+            (20_000_000.0 / ARCSEC_TO_KM,  "20,000,000 km  •  1:1 Scale"),
+            (5_000_000.0 / ARCSEC_TO_KM,   "5,000,000 km  •  1:1 Scale"),
+            (2_000_000.0 / ARCSEC_TO_KM,   "2,000,000 km  •  1:1 Scale"),
         ]
-        chosen_pc, chosen_lbl = rungs[-1]
-        for pc_val, lbl_str in rungs:
-            bar_px = (pc_val / ARCSEC_TO_PC) * ppa_target
-            if bar_px <= 330.0 * s:
-                chosen_pc, chosen_lbl = pc_val, lbl_str
+        chosen_arc, chosen_lbl = rungs_arcsec[-1]
+        for arc_val, lbl_str in rungs_arcsec:
+            bar_px = arc_val * ppa_target
+            if bar_px <= 290.0 * s:
+                chosen_arc, chosen_lbl = arc_val, lbl_str
                 break
-        sb_px = (chosen_pc / ARCSEC_TO_PC) * ppa_target
+        sb_px = max(46.0 * s, min(290.0 * s, chosen_arc * ppa_target))
+        if d_arc < 0.08:
+            fov_tag = f"FOV {fov_au:,.1f} AU" if fov_au >= 0.5 else f"FOV {fov_km:,.0f} km"
+            chosen_lbl = f"{chosen_lbl.split('  •')[0]}  •  {fov_tag}  •  1:1 Scale"
         lbl_w = draw.textbbox((0, 0), chosen_lbl, font=self.f_micro)[2]
         box_sb_w = max(sb_px, lbl_w) + 22 * s
         draw.rounded_rectangle([pad_x - 10 * s, by - 24 * s, pad_x - 10 * s + box_sb_w, by + 10 * s],
@@ -527,10 +578,10 @@ class CinemaHUD3D:
         draw.text((pad_x, by - 16 * s), chosen_lbl, font=self.f_micro, fill=(225, 234, 245, 228), anchor="lm")
 
         # 5. Bottom-right minimal honest footnote (strictly above 64 px bottom safe zone!)
-        if zn < 0.45:
-            key_txt = "Solid magenta: Real 20.6-yr HST arcs (A–G)  •  Cyan: Illustrative 3D bound orbits (z sampled)"
+        if d_arc > 0.08:
+            key_txt = "Solid magenta: Real 20.6-yr HST arcs (A–G)  •  Cyan: 3D orbits (40k M☉)  •  BH sub-pixel at 1:1 scale"
         else:
-            key_txt = "IMBH candidate (16.6k–40k M☉) · Horizon & lensing magnified for visibility · 3D volumetric core"
+            key_txt = "100% True 1:1 Scale (Zero Magnification)  •  40,000 M☉ IMBH: R_s = 118,130 km, Shadow = 306,911 km (log L/L_Edd < −12)"
         kw = draw.textbbox((0, 0), key_txt, font=self.f_micro)[2]
         draw.rounded_rectangle([rx - kw - 14 * s, by - 15 * s, rx + 10 * s, by + 10 * s],
                                radius=6 * s, fill=(5, 8, 16, 145))
@@ -543,22 +594,22 @@ def main():
     with open(DATASET_PATH) as f:
         data = json.load(f)
 
-    with tempfile.TemporaryDirectory(prefix="omega_cen_cinema_v4_") as tmpdir:
+    with tempfile.TemporaryDirectory(prefix="omega_cen_cinema_v5_") as tmpdir:
         tmp = Path(tmpdir)
         scene_path = tmp / "scene.txt"
         bin_path = tmp / "render_cinema"
 
-        print("1. Building V4 3D volumetric globular cluster + locked-2D->slow-3D camera...")
+        print("1. Building V5 3D volumetric globular cluster + 100% true 1:1 scale GR dive...")
         fast_meta, cam_keys, bh_world = build_scene_file(data, scene_path)
 
-        print("2. Compiling C++17 + OpenMP V4 3D volumetric HDR lensing engine...")
+        print("2. Compiling C++17 + OpenMP V5 double-precision HDR GR lensing engine...")
         subprocess.run(
             ["g++", "-O3", "-fopenmp", "-march=native", "-std=c++17",
              str(CPP_PATH), "-o", str(bin_path), "-lm"],
             check=True,
         )
 
-        # 3. Render 3 V4 QA stills + 1920x1080 hero cinema_preview.png
+        # 3. Render V5 QA stills across all 4 scale regimes + 1080p hero cinema_preview.png
         hud_720 = CinemaHUD3D(1280, 720)
         hud_hd = CinemaHUD3D(1920, 1080)
 
@@ -571,17 +622,18 @@ def main():
             im.save(out_path, optimize=True)
             print(f"   Saved {out_path} ({out_path.stat().st_size / 1024:.1f} KB)")
 
-        print("3. Rendering V4 QA stills (t=2.1s locked 2D obs, t=8.0s slow 3D circle, t=14.5s IMBH) + 1080p hero...")
+        print("3. Rendering V5 QA stills (t=2.1s locked 2D, t=9.0s 3D sub-pixel BH, t=20.5s emerging lens, t=27.2s true 1:1 shadow)...")
         save_still(63,  1280, 720, STILL_T2,  show_vel=False)    # t = 2.1 s locked 2D HST observed data
-        save_still(240, 1280, 720, STILL_T8,  show_vel=False)    # t = 8.0 s slow 3D rotation
-        save_still(435, 1280, 720, STILL_T14, show_vel=False)    # t = 14.5 s dormant IMBH close-up
-        save_still(288, 1920, 1080, PREVIEW_OUT, show_vel=True)  # 1080p hero oblique 3D circling still (t=9.6s)
+        save_still(270, 1280, 720, STILL_T8,  show_vel=False)    # t = 9.0 s 3D core with honest sub-pixel IMBH
+        save_still(615, 1280, 720, STILL_T20, show_vel=False)    # t = 20.5 s emerging GR Einstein lens
+        save_still(816, 1280, 720, STILL_T14, show_vel=False)    # t = 27.2 s true 1:1 306,911 km IMBH shadow + 362 px Einstein ring!
+        save_still(816, 1920, 1080, PREVIEW_OUT, show_vel=False) # 1080p hero true 1:1 GR lensing finale
 
         if "--still-only" in sys.argv:
             return
 
-        # 4. Stream all 480 frames (1280x720 @ 30 fps = 16.0 s) to cinema.mp4
-        print(f"4. Rendering {N_FRAMES} frames (1280x720, 30 fps, 16.0 s) to cinema.mp4...")
+        # 4. Stream all 840 frames (1280x720 @ 30 fps = 28.0 s) to cinema.mp4
+        print(f"4. Rendering {N_FRAMES} frames (1280x720, 30 fps, 28.0 s) to cinema.mp4...")
         W, H = 1280, 720
         frame_bytes = W * H * 3
 
@@ -609,7 +661,7 @@ def main():
             im = Image.frombytes("RGB", (W, H), raw)
             im = hud_720.composite(im, fidx, cam_keys, fast_meta, bh_world, show_vel_tags=False)
             ff_proc.stdin.write(im.tobytes())
-            if (fidx + 1) % 80 == 0:
+            if (fidx + 1) % 120 == 0:
                 print(f"   Frame {fidx + 1}/{N_FRAMES} encoded...")
 
         ff_proc.stdin.close()
