@@ -33,6 +33,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from torch.utils.checkpoint import checkpoint as _grad_ckpt
+
 from .blocks import ContinuousRoPE1D, RMSNorm, SpatialRoPE2D, SwiGLU
 from .loop_cube import SpatiotemporalLoopBlock
 
@@ -54,6 +56,7 @@ class AstroJEPAConfig:
     dropout: float = 0.05
     use_diff_attn: bool = True
     use_ema_target: bool = True  # EMA teacher + SIGReg (set False for pure single-encoder LeJEPA)
+    grad_checkpoint: bool = True  # Cuts Apple Silicon MPS activation VRAM ~4x!
     sigreg_slices: int = 64
     sigreg_n_t: int = 17
     sigreg_t_max: float = 3.0
@@ -247,7 +250,10 @@ class AstroJEPAEncoder(nn.Module):
 
         h_mid = None
         for i, blk in enumerate(self.blocks):
-            h = blk(h, t_rope=(t_cos, t_sin), s_rope=(s_cos, s_sin), t_attn_mask=t_attn_mask)
+            if self.cfg.grad_checkpoint and self.training and h.requires_grad:
+                h = _grad_ckpt(blk, h, (t_cos, t_sin), (s_cos, s_sin), t_attn_mask, use_reentrant=False)
+            else:
+                h = blk(h, t_rope=(t_cos, t_sin), s_rope=(s_cos, s_sin), t_attn_mask=t_attn_mask)
             if i == self.mid_idx:
                 h_mid = h
 
@@ -399,7 +405,10 @@ class AstroJEPA(nn.Module):
         t_attn_mask = key_ok.unsqueeze(1).expand(B, S, L).reshape(B * S, 1, 1, L)
 
         for blk in self.pred_blocks:
-            p = blk(p, actions, t_rope=(t_cos, t_sin), s_rope=(s_cos, s_sin), t_attn_mask=t_attn_mask)
+            if self.cfg.grad_checkpoint and self.training and p.requires_grad:
+                p = _grad_ckpt(blk, p, actions, (t_cos, t_sin), (s_cos, s_sin), t_attn_mask, use_reentrant=False)
+            else:
+                p = blk(p, actions, t_rope=(t_cos, t_sin), s_rope=(s_cos, s_sin), t_attn_mask=t_attn_mask)
         z_pred = self.pred_head(self.pred_norm(p))
 
         # 5. V-JEPA 2.1 Dense Predictive Loss (both masked target blocks + visible context tokens!)
