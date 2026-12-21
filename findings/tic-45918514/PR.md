@@ -1,13 +1,12 @@
-# Draft SkyDex PR — `tic-45918514`
+# Draft SkyDex PR — `tic-45918514` (`CD-40 5673` / `Hen 3-349`)
 
 **Draft PR:** https://github.com/macrogrants/skydex/pull/2870 (Live preview: https://skydex.org/pr/2870)
 **Fork branch:** `kevingil:finding/tic-45918514` → `macrogrants/skydex:main`
 
 ## Title
-`Add TIC 45918514 (TYC 7698-1777-1): 31.11-day composite ellipsoidal giant binary candidate`
+`CD-40 5673 (Hen 3-349 / TIC 45918514): 31.11-day interacting emission-line binary candidate hiding in Gaia DR4 & TESS`
 
 ## Summary
-- Blindly detected in NASA TESS Sector 111 Full-Frame Images and independently verified across 6 official MIT QLP sectors (`51,928` cadences, `1,787.6 d`) + 7 TESSCut sectors through Dec 2026 (`2,102.8 d`) + independent Gaia DR3 chromatic photometry (`603` transits).
-- `P_orb = 31.1103 ± 0.0103 d` (`P/2 = 15.5552 d`, `10.54%` peak-to-peak in QLP `SAP_FLUX`, `86.6%` erased by QLP spline detrending), with unequal minima (`-3.90%` vs `-2.90%`, `ΔBIC = +33.1`), `0/1,000` shuffled nulls exceeding `0.0363` vs `LS = 0.8487`, and `0.0025 rad` phase lock over ~57 orbits.
-- Red-rising Gaia DR3 photometric RMS (`BP 1.47% → G 2.21% → RP 2.69%`, control neighbor `16.3"` SW flat at `0.35%`) + composite SED (`B−V = +0.28`, `V−K = +2.18`, `d ≈ 1.82 kpc`) favor a tidally distorted cool giant with a hotter luminous companion.
-- Validated cleanly with `scripts/check_finding.py`.
+- Bright (`G = 11.14`, `d ≈ 1.85 kpc`) unstudied Hα emission-line star (`CD-40 5673` / `Hen 3-349` / `WRAY 15-480`; 2 historical SIMBAD refs, 0 OpenAlex works) hiding as a candidate interacting binary behind conflicting Gaia DR4 ML labels (`53.5% ELL` vs `84.4% Be/γ Cas`; zero Gaia orbits due to `57.8%` RVS emission lines) and `86.6%` TESS MIT QLP spline-detrending erasure.
+- Joint 11.50-year (`4,201.4 d`, ~135 orbits) Gaia DR4 (`132` transits, `2014–2020`) + MIT QLP TESS (`51,928` cadences, `2021–2025`) photometry locks `P_orb = 31.1089 ± 0.0041 d` (`Δφ₂ = 0.0133 rad`), proves unequal alternating minima (`−3.90%` vs `−2.90%`, `ΔBIC = +32.3`), and shows a `1.89×` red-rising ellipsoidal amplitude (`Gaia BP 2.04% → G 3.02% → RP 3.86%`, `TESS 3.73%`) on a `16,465 K` B star while the `16.3"` SW neighbor is flat at `0.35%`.
+- Validated cleanly with `scripts/check_finding.py` (all hard checks CLEAR, 10 reproducible files attached including Gaia DR4 epoch photometry).

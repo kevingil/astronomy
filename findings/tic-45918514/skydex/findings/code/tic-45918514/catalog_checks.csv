@@ -26,5 +26,7 @@ date_utc,service,catalog,radius_arcsec,status,n_rows,note
 2026-12-21,J/AJ/164/135,TESS_Periodic_JAJ164_135,20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
 2026-12-21,exofop.ipac.caltech.edu,ExoFOP-TESS (TIC 45918514),20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
 2026-12-21,macrogrants/skydex,SkyDex GitHub & hunts.txt,20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
-2026-12-21,"simbad.{cfa,idia,cds}",SIMBAD TAP,30.0,unavailable,-1,CfA/IDIA timeouts & CDS 404 on 2026-12-21; web search returned 0 indexed hits across all aliases
-2026-12-21,gea.esac.esa.int / AIP / ARI,Gaia DR4 TAP,30.0,unavailable,-1,HTTP 503 / timeout on 2026-12-21; ESA Datalink DR4 epoch photometry returned 0 bytes
+2026-12-21,CDS Sesame (SIMBAD),SIMBAD_Sesame,5.0,ok_hit,1,"Main ID CD-40 5673 (otype=Em*; aliases Hen 3-349, WRAY 15-480; 2 historical refs, 0 binary/variability refs)"
+2026-12-21,ESA Gaia DR4 TAP (gaiadr4.gaia_source),GaiaDR4_Source_Vari,10.0,ok_hit,1,"DR4 ID 5418810982964885632 (changed from DR3): VARIABLE, Multiclass ELL 53.5% vs Ovr BE_GCAS 84.4%, ls_freq=0.064284 d^-1 (P/2=15.556 d), Teff=16465K, Halpha EW=-2.85A, 57.8% RVS emission"
+2026-12-21,ESA Gaia DR4 TAP (nss/rvs/vcc/eb),GaiaDR4_Orbits_VCC_EB,15.0,ok_empty,0,"0 rows in nss_two_body_orbit, nss_acceleration_astro, nss_non_linear_spectro, rvs_two_body_orbit, rv_combined_orbital_solutions, vari_compact_companion, vari_eclipsing_binary"
+2026-12-21,OpenAlex API,OpenAlex_All_Aliases,0.0,ok_empty,0,"0 works for Hen 3-349, He 3-349, WRAY 15-480, CD-40 5673, TIC 45918514"

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Generate publication-grade 4-panel vector SVG diagnostic figure (<= 50 KB) for TIC 45918514."""
+"""Generate 4-panel vector SVG diagnostic figure (<= 100 KB) for CD-40 5673 / TIC 45918514 (11.5-yr Gaia DR4 + TESS)."""
 
 from __future__ import annotations
 
 import csv
 import json
-import math
 from pathlib import Path
 
 import numpy as np
@@ -16,155 +15,164 @@ ASSET_DIR = HERE.parents[1] / "assets" / "tic-45918514"
 ASSET_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def _polyline(xs, ys, x0, y0, w, h, xmin, xmax, ymin, ymax, color, width=1.6, dash="", opacity=1.0) -> str:
-    pts = []
-    for xv, yv in zip(xs, ys):
-        px = x0 + (xv - xmin) / (xmax - xmin) * w
-        py = y0 + h - (yv - ymin) / (ymax - ymin) * h
-        pts.append(f"{px:.1f},{py:.1f}")
+def _poly(xs, ys, x0, y0, w, h, xmin, xmax, ymin, ymax, color, width=1.8, dash="", op=1.0) -> str:
+    pts = [f"{x0 + (xv - xmin)/(xmax - xmin)*w:.1f},{y0 + h - (yv - ymin)/(ymax - ymin)*h:.1f}" for xv, yv in zip(xs, ys)]
     da = f' stroke-dasharray="{dash}"' if dash else ""
-    return f'<polyline fill="none" stroke="{color}" stroke-width="{width}" stroke-opacity="{opacity}"{da} points="{" ".join(pts)}"/>'
+    return f'<polyline fill="none" stroke="{color}" stroke-width="{width}" stroke-opacity="{op}"{da} points="{" ".join(pts)}"/>'
 
 
-def _circle(xv, yv, x0, y0, w, h, xmin, xmax, ymin, ymax, r, color, opacity=0.85) -> str:
+def _dot(xv, yv, x0, y0, w, h, xmin, xmax, ymin, ymax, r, color, op=0.85) -> str:
     px = x0 + (xv - xmin) / (xmax - xmin) * w
     py = y0 + h - (yv - ymin) / (ymax - ymin) * h
-    return f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{color}" fill-opacity="{opacity}"/>'
+    return f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{color}" fill-opacity="{op}"/>'
 
 
-def _panel_frame(x0, y0, w, h, title, xlabel, ylabel, xmin, xmax, ymin, ymax, xticks, yticks) -> list[str]:
+def _frame(x0, y0, w, h, title, xlabel, ylabel, xmin, xmax, ymin, ymax, xticks, yticks) -> list[str]:
     els = [
         f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="4" fill="#111827" stroke="#334155" stroke-width="1"/>',
-        f'<text x="{x0 + 6}" y="{y0 - 8}" fill="#f1f5f9" font-size="12" font-weight="600">{title}</text>',
-        f'<text x="{x0 + w / 2:.1f}" y="{y0 + h + 30}" text-anchor="middle" fill="#cbd5e1" font-size="11">{xlabel}</text>',
-        f'<text x="{x0 - 38}" y="{y0 + h / 2:.1f}" text-anchor="middle" fill="#cbd5e1" font-size="11" transform="rotate(-90 {x0 - 38} {y0 + h / 2:.1f})">{ylabel}</text>',
+        f'<text x="{x0 + 6}" y="{y0 - 8}" fill="#f1f5f9" font-size="11.5" font-weight="600">{title}</text>',
+        f'<text x="{x0 + w / 2:.1f}" y="{y0 + h + 29}" text-anchor="middle" fill="#cbd5e1" font-size="10.5">{xlabel}</text>',
+        f'<text x="{x0 - 38}" y="{y0 + h / 2:.1f}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" transform="rotate(-90 {x0 - 38} {y0 + h / 2:.1f})">{ylabel}</text>',
     ]
     for xt, xlbl in xticks:
         px = x0 + (xt - xmin) / (xmax - xmin) * w
         els.append(f'<line x1="{px:.1f}" y1="{y0}" x2="{px:.1f}" y2="{y0 + h}" stroke="#1e293b" stroke-width="0.8"/>')
-        els.append(f'<text x="{px:.1f}" y="{y0 + h + 15}" text-anchor="middle" fill="#94a3b8" font-size="10">{xlbl}</text>')
+        els.append(f'<text x="{px:.1f}" y="{y0 + h + 14}" text-anchor="middle" fill="#94a3b8" font-size="9.5">{xlbl}</text>')
     for yt, ylbl in yticks:
         py = y0 + h - (yt - ymin) / (ymax - ymin) * h
         els.append(f'<line x1="{x0}" y1="{py:.1f}" x2="{x0 + w}" y2="{py:.1f}" stroke="#1e293b" stroke-width="0.8"/>')
-        els.append(f'<text x="{x0 - 6}" y="{py + 3.5:.1f}" text-anchor="end" fill="#94a3b8" font-size="10">{ylbl}</text>')
+        els.append(f'<text x="{x0 - 6}" y="{py + 3.5:.1f}" text-anchor="end" fill="#94a3b8" font-size="9.5">{ylbl}</text>')
     return els
 
 
 def main() -> None:
     s = json.loads((HERE / "summary.json").read_text())
     with (HERE / "qlp_binned_lc.csv").open() as f:
-        rows = list(csv.DictReader(f))
-    t = np.array([float(r["btjd"]) for r in rows])
-    y = np.array([float(r["sap_rel_pct"]) for r in rows])
-    yd = np.array([float(r["det_rel_pct"]) for r in rows])
+        qrows = list(csv.DictReader(f))
+    qt = np.array([float(r["btjd"]) for r in qrows])
+    qy = np.array([float(r["sap_rel_pct"]) for r in qrows])
+    qd = np.array([float(r["det_rel_pct"]) for r in qrows])
+
+    rp_t, rp_f = [], []
+    with (HERE / "gaia_dr4_epoch_phot.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["rp_btjd"] and r["rp_flux"]:
+                rp_t.append(float(r["rp_btjd"])); rp_f.append(float(r["rp_flux"]))
+    rp_t = np.array(rp_t)
+    rp_y = (np.array(rp_f) / np.median(rp_f) - 1.0) * 100.0
+
     porb = float(s["P_orb_days"])
     t0 = float(s["T0_primary_min_btjd"])
-    ph = ((t - t0) / porb) % 1.0
+    qph = ((qt - t0) / porb) % 1.0
+    rph = ((rp_t - t0) / porb) % 1.0
 
     W, H = 1040, 700
     els = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;">',
         f'<rect width="{W}" height="{H}" fill="#0b101b"/>',
-        f'<text x="{W/2:.0f}" y="28" text-anchor="middle" fill="#f8fafc" font-size="15.5" font-weight="700">TIC 45918514 (TYC 7698-1777-1) · P_orb = {porb:.4f} d Composite Ellipsoidal Binary Candidate</text>',
-        f'<text x="{W/2:.0f}" y="46" text-anchor="middle" fill="#94a3b8" font-size="11">6-Sector MIT QLP SAP ({s["qlp_n_raw_cadences"]:,} cadences, {s["qlp_baseline_days"]:.0f} d) + Independent Gaia DR3 Chromatic RMS &amp; 2-PSF Deblending</text>',
+        f'<text x="{W/2:.0f}" y="27" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">CD-40 5673 (Hen 3-349 / TIC 45918514) · P_orb = {porb:.4f} d Interacting Binary Candidate</text>',
+        f'<text x="{W/2:.0f}" y="45" text-anchor="middle" fill="#94a3b8" font-size="11">11.5-Year Phase Lock ({s["joint_baseline_days"]:.0f} d, ~{s["n_orbits_11yr"]:.0f} orbits): Gaia DR4 (2014–2020) + MIT QLP TESS (2021–2025)</text>',
     ]
-
     pw, ph_box = 435, 245
 
-    # Panel A: Phase-folded QLP SAP vs Spline-erased Detrended
+    # Panel A: Joint 11.5-yr Phase Fold (TESS QLP SAP + Gaia DR4 RP + Spline-Erased QLP)
     x0, y0 = 68, 82
-    els.extend(_panel_frame(
+    els.extend(_frame(
         x0, y0, pw, ph_box,
-        f"A. MIT QLP Phase Fold (ΔBIC = +{s['delta_bic_2P_vs_1P']:.0f} for 2P vs P)",
-        "Orbital Phase φ (0 = deeper minimum)", "Relative TESS Flux (%)",
-        0.0, 1.0, -5.5, 6.0,
-        [(0.0, "0.0"), (0.25, "0.25"), (0.5, "0.50"), (0.75, "0.75"), (1.0, "1.0")],
+        f"A. 11.5-yr Joint Phase Fold (ΔBIC = +{s['delta_bic_2P_vs_1P']:.1f} for 2P vs P)",
+        "Orbital Phase φ (0 = deeper minimum)", "Relative Flux (%)",
+        0.0, 1.0, -5.8, 6.2,
+        [(0, "0.0"), (0.25, "0.25"), (0.5, "0.50"), (0.75, "0.75"), (1.0, "1.0")],
         [(-4, "-4"), (-2, "-2"), (0, "0"), (2, "+2"), (4, "+4")],
     ))
-    y_zero = y0 + ph_box - (0.0 - (-5.5)) / 11.5 * ph_box
-    els.append(f'<line x1="{x0}" y1="{y_zero:.1f}" x2="{x0 + pw}" y2="{y_zero:.1f}" stroke="#475569" stroke-width="0.9" stroke-dasharray="4,3"/>')
-    # Subsample raw 4-hr bins lightly for compact SVG size
-    for i in range(0, len(ph), 2):
-        els.append(_circle(ph[i], yd[i], x0, y0, pw, ph_box, 0, 1, -5.5, 6.0, 1.6, "#64748b", 0.35))
-        els.append(_circle(ph[i], y[i], x0, y0, pw, ph_box, 0, 1, -5.5, 6.0, 2.0, "#38bdf8", 0.45))
-    ba = np.array(s["phase_folded_bins_2P"])
-    els.append(_polyline(ba[:, 0], ba[:, 1], x0, y0, pw, ph_box, 0, 1, -5.5, 6.0, "#facc15", 2.2))
-    for xv, yv, _ in ba:
-        els.append(_circle(xv, yv, x0, y0, pw, ph_box, 0, 1, -5.5, 6.0, 3.0, "#facc15", 0.95))
-    els.append(f'<text x="{x0 + 10}" y="{y0 + 18}" fill="#facc15" font-size="10">● QLP SAP median (Min1 {s["min1_pct"]:.2f}% vs Min2 {s["min2_pct"]:.2f}%)</text>')
-    els.append(f'<text x="{x0 + 10}" y="{y0 + 32}" fill="#94a3b8" font-size="10">● QLP Detrended (spline erased {s["spline_erasure_pct"]}% of wave)</text>')
+    yz = y0 + ph_box - (0.0 - (-5.8)) / 12.0 * ph_box
+    els.append(f'<line x1="{x0}" y1="{yz:.1f}" x2="{x0 + pw}" y2="{yz:.1f}" stroke="#475569" stroke-width="0.9" stroke-dasharray="4,3"/>')
+    for i in range(0, len(qph), 3):
+        els.append(_dot(qph[i], qd[i], x0, y0, pw, ph_box, 0, 1, -5.8, 6.2, 1.4, "#64748b", 0.30))
+        els.append(_dot(qph[i], qy[i], x0, y0, pw, ph_box, 0, 1, -5.8, 6.2, 1.8, "#38bdf8", 0.40))
+    for xv, yv in zip(rph, rp_y):
+        els.append(_dot(xv, yv, x0, y0, pw, ph_box, 0, 1, -5.8, 6.2, 2.3, "#fb7185", 0.65))
+    bt = np.array(s["phase_bins_tess"])
+    els.append(_poly(bt[:, 0], bt[:, 1], x0, y0, pw, ph_box, 0, 1, -5.8, 6.2, "#facc15", 2.2))
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 16}" fill="#facc15" font-size="9.5">━ TESS QLP SAP 2021–25 (Min1 {s["min1_pct"]:.2f}% vs Min2 {s["min2_pct"]:.2f}%)</text>')
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 29}" fill="#fb7185" font-size="9.5">● Gaia DR4 RP 2014–20 (Δφ₂={s["dphi2_gaia_rp_vs_tess_rad"]:.3f} rad over 11.5 yr)</text>')
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 42}" fill="#94a3b8" font-size="9.5">● QLP Detrended (spline erased {s["spline_erasure_pct"]}% of wave)</text>')
 
-    # Panel B: Split-Half Phase Coherence (2021-2023 vs 2025)
+    # Panel B: Chromatic Gaia DR4 Orbital Wave (BP vs G vs RP — 1.89x Red-Rising!)
     x0, y0 = 578, 82
-    els.extend(_panel_frame(
+    els.extend(_frame(
         x0, y0, pw, ph_box,
-        "B. Split-Half Coherence Across 1,788 Days (~57 Orbits)",
-        "Orbital Phase φ (shared ephemeris)", "Relative TESS Flux (%)",
-        0.0, 1.0, -5.0, 5.8,
-        [(0.0, "0.0"), (0.25, "0.25"), (0.5, "0.50"), (0.75, "0.75"), (1.0, "1.0")],
+        f"B. Gaia DR4 Chromatic Wave (A₂ rises {s['chromatic_A2_ratio_RP_over_BP']:.2f}× BP→RP!)",
+        "Orbital Phase φ (shared 31.1089 d ephemeris)", "Relative Gaia Flux (%)",
+        0.0, 1.0, -5.2, 5.8,
+        [(0, "0.0"), (0.25, "0.25"), (0.5, "0.50"), (0.75, "0.75"), (1.0, "1.0")],
         [(-4, "-4"), (-2, "-2"), (0, "0"), (2, "+2"), (4, "+4")],
     ))
-    y_zero = y0 + ph_box - (0.0 - (-5.0)) / 10.8 * ph_box
-    els.append(f'<line x1="{x0}" y1="{y_zero:.1f}" x2="{x0 + pw}" y2="{y_zero:.1f}" stroke="#475569" stroke-width="0.9" stroke-dasharray="4,3"/>')
-    be = np.array(s["phase_folded_early_2P"])
-    bl = np.array(s["phase_folded_late_2P"])
-    els.append(_polyline(be[:, 0], be[:, 1], x0, y0, pw, ph_box, 0, 1, -5.0, 5.8, "#60a5fa", 2.1))
-    els.append(_polyline(bl[:, 0], bl[:, 1], x0, y0, pw, ph_box, 0, 1, -5.0, 5.8, "#f97316", 2.1))
-    for xv, yv, _ in be:
-        els.append(_circle(xv, yv, x0, y0, pw, ph_box, 0, 1, -5.0, 5.8, 3.0, "#60a5fa", 0.95))
-    for xv, yv, _ in bl:
-        els.append(_circle(xv, yv, x0, y0, pw, ph_box, 0, 1, -5.0, 5.8, 3.0, "#f97316", 0.95))
-    els.append(f'<text x="{x0 + 10}" y="{y0 + 18}" fill="#60a5fa" font-size="10">● Early 2021–2023 (S36, S62, S63; A2={s["split_half"]["early_2021_2023"]["A2_pct"]:.2f}%)</text>')
-    els.append(f'<text x="{x0 + 10}" y="{y0 + 32}" fill="#f97316" font-size="10">● Late 2025 (S89, S90, S99; A2={s["split_half"]["late_2025"]["A2_pct"]:.2f}%)</text>')
+    yz = y0 + ph_box - (0.0 - (-5.2)) / 11.0 * ph_box
+    els.append(f'<line x1="{x0}" y1="{yz:.1f}" x2="{x0 + pw}" y2="{yz:.1f}" stroke="#475569" stroke-width="0.9" stroke-dasharray="4,3"/>')
+    for key, col, lbl in [
+        ("phase_bins_gaia_bp", "#60a5fa", f"Gaia BP (0.50 μm): A₂ = {s['chromatic_harmonics']['Gaia_BP']['A2_pct']:.2f}%"),
+        ("phase_bins_gaia_g", "#34d399", f"Gaia G  (0.62 μm): A₂ = {s['chromatic_harmonics']['Gaia_G']['A2_pct']:.2f}%"),
+        ("phase_bins_gaia_rp", "#f43f5e", f"Gaia RP (0.77 μm): A₂ = {s['chromatic_harmonics']['Gaia_RP']['A2_pct']:.2f}%"),
+    ]:
+        arr = np.array(s[key])
+        els.append(_poly(arr[:, 0], arr[:, 1], x0, y0, pw, ph_box, 0, 1, -5.2, 5.8, col, 2.2))
+        for xv, yv, _ in arr:
+            els.append(_dot(xv, yv, x0, y0, pw, ph_box, 0, 1, -5.2, 5.8, 2.8, col, 0.95))
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 16}" fill="#f43f5e" font-size="9.5">● Gaia RP (0.77 μm): A₂ = {s["chromatic_harmonics"]["Gaia_RP"]["A2_pct"]:.2f}% (cool donor dominates)</text>')
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 29}" fill="#34d399" font-size="9.5">● Gaia G  (0.62 μm): A₂ = {s["chromatic_harmonics"]["Gaia_G"]["A2_pct"]:.2f}%</text>')
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 42}" fill="#60a5fa" font-size="9.5">● Gaia BP (0.50 μm): A₂ = {s["chromatic_harmonics"]["Gaia_BP"]["A2_pct"]:.2f}% (16.5kK B star dilutes)</text>')
 
-    # Panel C: Independent Gaia DR3 Chromatic RMS vs Control Star 1B
+    # Panel C: Chromatic A2 Scaling vs Flat Control Star 1B + Split-Half
     x0, y0 = 68, 402
-    els.extend(_panel_frame(
+    els.extend(_frame(
         x0, y0, pw, ph_box,
-        "C. Independent Gaia DR3 Chromatic RMS (Red > Blue)",
-        "Effective Wavelength (μm)", "Photometric RMS (%)",
-        0.44, 0.86, 0.0, 3.6,
+        "C. Wavelength Scaling & Neighbor Control (Star 1B = 0.35%)",
+        "Effective Wavelength (μm)", "Ellipsoidal A₂ / Photometric RMS (%)",
+        0.44, 0.86, 0.0, 4.4,
         [(0.50, "0.50"), (0.60, "0.60"), (0.70, "0.70"), (0.80, "0.80")],
-        [(0, "0"), (1, "1"), (2, "2"), (3, "3")],
+        [(0, "0"), (1, "1"), (2, "2"), (3, "3"), (4, "4")],
     ))
     w1a = [0.504, 0.622, 0.773, 0.786]
-    r1a = [1.47, 2.21, 2.69, 2.86]
+    a2_1a = [s["chromatic_harmonics"]["Gaia_BP"]["A2_pct"], s["chromatic_harmonics"]["Gaia_G"]["A2_pct"], s["chromatic_harmonics"]["Gaia_RP"]["A2_pct"], s["chromatic_harmonics"]["TESS_QLP"]["A2_pct"]]
     w1b = [0.504, 0.622, 0.773]
     r1b = [0.49, 0.35, 0.37]
-    els.append(_polyline(w1a, r1a, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 3.6, "#f43f5e", 2.4))
-    els.append(_polyline(w1b, r1b, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 3.6, "#94a3b8", 1.8, dash="5,3"))
-    for xv, yv, lbl in zip(w1a, r1a, ["BP 1.47%", "G 2.21%", "RP 2.69%", "TESS 2.86%"]):
-        els.append(_circle(xv, yv, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 3.6, 4.5, "#f43f5e", 1.0))
+    els.append(_poly(w1a, a2_1a, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 4.4, "#f43f5e", 2.4))
+    els.append(_poly(w1b, r1b, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 4.4, "#94a3b8", 1.8, dash="5,3"))
+    for xv, yv, lbl in zip(w1a, a2_1a, ["BP", "G", "RP", "TESS"]):
+        els.append(_dot(xv, yv, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 4.4, 4.5, "#f43f5e", 1.0))
         px = x0 + (xv - 0.44) / 0.42 * pw
-        py = y0 + ph_box - yv / 3.6 * ph_box
-        dy_t = -10 if lbl != "TESS 2.86%" else 16
-        els.append(f'<text x="{px:.1f}" y="{py + dy_t:.1f}" text-anchor="middle" fill="#fecdd3" font-size="9.5">{lbl}</text>')
+        py = y0 + ph_box - yv / 4.4 * ph_box
+        dy_t = -10 if lbl != "TESS" else 16
+        els.append(f'<text x="{px:.1f}" y="{py + dy_t:.1f}" text-anchor="middle" fill="#fecdd3" font-size="9.5">{lbl} {yv:.2f}%</text>')
     for xv, yv in zip(w1b, r1b):
-        els.append(_circle(xv, yv, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 3.6, 3.8, "#94a3b8", 1.0))
-    els.append(f'<text x="{x0 + 10}" y="{y0 + 18}" fill="#f43f5e" font-size="10">● TIC 45918514 (B−V=+0.28, V−K=+2.18; 603 Gaia obs)</text>')
-    els.append(f'<text x="{x0 + 10}" y="{y0 + 32}" fill="#94a3b8" font-size="10">● Control Star 1B (16.3″ SW; 609 Gaia obs, flat 0.35%)</text>')
+        els.append(_dot(xv, yv, x0, y0, pw, ph_box, 0.44, 0.86, 0.0, 4.4, 3.8, "#94a3b8", 1.0))
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 18}" fill="#f43f5e" font-size="9.5">● CD-40 5673 (16.5kK B + Hα −2.85 Å; 2-PSF R²={s["deblend_median_R2_S62_S111"]["Star1A"]:.3f})</text>')
+    els.append(f'<text x="{x0 + 8}" y="{y0 + 32}" fill="#94a3b8" font-size="9.5">● Control Star 1B (16.3″ SW; 609 Gaia obs, flat 0.35%)</text>')
 
-    # Panel D: Lomb-Scargle Periodogram vs 1,000-Trial Phase-Shuffle Null
+    # Panel D: Joint 11.5-yr Lomb-Scargle Periodogram vs 1,000x Shuffled Null
     x0, y0 = 578, 402
-    els.extend(_panel_frame(
+    els.extend(_frame(
         x0, y0, pw, ph_box,
-        "D. Lomb-Scargle Periodogram & 1,000× Shuffled Null",
+        "D. Joint 11.5-yr Lomb-Scargle & 1,000× Shuffled Null",
         "Period (days)", "Lomb-Scargle Power",
         2.0, 45.0, 0.0, 1.02,
         [(5, "5"), (10, "10"), (15, "15"), (20, "20"), (30, "30"), (40, "40")],
-        [(0.0, "0.0"), (0.25, "0.25"), (0.50, "0.50"), (0.75, "0.75"), (1.0, "1.0")],
+        [(0, "0.0"), (0.25, "0.25"), (0.5, "0.50"), (0.75, "0.75"), (1.0, "1.0")],
     ))
+    T_j = np.concatenate([rp_t, qt])
+    Y_j = np.concatenate([rp_y / np.std(rp_y), qy / np.std(qy)])
     f_plot = np.linspace(1.0 / 45.0, 1.0 / 2.0, 900)
     p_plot = 1.0 / f_plot
-    pw_plot = LombScargle(t, y).power(f_plot)
-    els.append(_polyline(p_plot[::-1], pw_plot[::-1], x0, y0, pw, ph_box, 2.0, 45.0, 0.0, 1.02, "#34d399", 1.6))
-    y_null = y0 + ph_box - s["null_1000_max_LS"] / 1.02 * ph_box
-    els.append(f'<line x1="{x0}" y1="{y_null:.1f}" x2="{x0 + pw}" y2="{y_null:.1f}" stroke="#f43f5e" stroke-width="1.3" stroke-dasharray="5,3"/>')
-    x_orb = x0 + (13.7 - 2.0) / 43.0 * pw
-    els.append(f'<line x1="{x_orb:.1f}" y1="{y0}" x2="{x_orb:.1f}" y2="{y0 + ph_box}" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="2,3"/>')
-    els.append(f'<text x="{x0 + 175}" y="{y0 + 18}" fill="#34d399" font-size="10">Peak: P/2 = {s["P_half_days"]:.4f} d (pow={s["LS_power_binned"]:.3f})</text>')
-    els.append(f'<text x="{x0 + 175}" y="{y0 + 32}" fill="#f43f5e" font-size="10">1,000× shuffled null max = {s["null_1000_max_LS"]:.3f} (0/1000 exceed)</text>')
-    els.append(f'<text x="{x0 + 175}" y="{y0 + 46}" fill="#94a3b8" font-size="10">2-PSF diff R² (S62–S111): 1A={s["deblend_median_R2_S62_S111"]["Star1A"]:.3f} vs 1B={s["deblend_median_R2_S62_S111"]["Star1B"]:.3f}</text>')
+    pw_plot = LombScargle(T_j, Y_j).power(f_plot)
+    els.append(_poly(p_plot[::-1], pw_plot[::-1], x0, y0, pw, ph_box, 2.0, 45.0, 0.0, 1.02, "#34d399", 1.6))
+    yn = y0 + ph_box - s["null_1000_max_LS"] / 1.02 * ph_box
+    els.append(f'<line x1="{x0}" y1="{yn:.1f}" x2="{x0 + pw}" y2="{yn:.1f}" stroke="#f43f5e" stroke-width="1.3" stroke-dasharray="5,3"/>')
+    xo = x0 + (13.7 - 2.0) / 43.0 * pw
+    els.append(f'<line x1="{xo:.1f}" y1="{y0}" x2="{xo:.1f}" y2="{y0 + ph_box}" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="2,3"/>')
+    els.append(f'<text x="{x0 + 165}" y="{y0 + 18}" fill="#34d399" font-size="9.5">Joint peak: P/2 = {s["P_half_days"]:.4f} d (LS={s["joint_LS_power"]:.3f})</text>')
+    els.append(f'<text x="{x0 + 165}" y="{y0 + 32}" fill="#f43f5e" font-size="9.5">1,000× shuffled null max = {s["null_1000_max_LS"]:.3f} (0/1000)</text>')
+    els.append(f'<text x="{x0 + 165}" y="{y0 + 46}" fill="#94a3b8" font-size="9.5">TESS 13.7 d orbit (dashed) excluded</text>')
 
     els.append("</svg>")
     out_svg = ASSET_DIR / "figure.svg"

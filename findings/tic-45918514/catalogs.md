@@ -1,16 +1,14 @@
-# Catalog & Literature Closure Log — TIC 45918514 (`TYC 7698-1777-1`)
+# Catalog, SIMBAD & Gaia DR4 Closure Log — CD-40 5673 (`Hen 3-349` / `TIC 45918514`)
 
-Checked on `2026-12-21 UTC` around `RA = 149.86167°, Dec = -41.15370°` (`20"–30"` cones, zero silent error swallowing). Full machine-readable ledger: [catalog_checks.csv](skydex/findings/code/tic-45918514/catalog_checks.csv).
+Checked on `2026-12-21 UTC` around `RA = 149.86167°, Dec = -41.15370°`. Full machine-readable ledger: [catalog_checks.csv](skydex/findings/code/tic-45918514/catalog_checks.csv).
+
+## Prior Identifications (Explicitly Credited)
+- **SIMBAD (via CDS Sesame):** Main ID **`CD-40 5673`** (`otype = Em*`; aliases **`Hen 3-349`**, **`WRAY 15-480`**, `GSC 07698-01777`, `TYC 7698-1777-1`, `TIC 45918514`; only 2 historical references: Wray 1966 PhD thesis + Henize 1976; `0` OpenAlex/arXiv works across all aliases).
+- **Gaia DR4 (`2026-12-03` release, reassigned `source_id = 5418810982964885632` from DR3 `5418810982955369856`):**
+  - `gaiadr4.gaia_source` & `vari_classifier_result`: `phot_variable_flag = VARIABLE`, `phot_variable_score = 0.99998`, conflicting automated classes (`Multiclass prob_ell = 0.535` vs `Ovr prob_be_gcas = 0.844`, `Ovr prob_ell = 0.0085`).
+  - `gaiadr4.vari_classifier_feature`: `ls_frequency = 0.06428388 d⁻¹` (`P/2 = 15.5560 d`, `LS_G = 0.9196`, `log10(FAP) = −58.5`).
+  - `gaiadr4.ap_xp` & `all_source_rvs`: `spectraltype_espels = B`, `ew_espels_halpha = −0.285 ± 0.025 nm` (`prob = 0.941`), `teff_gspphot = 16,465 K`, `logg = 3.683`, `A₀ = 1.889 mag`, `d = 1,853 pc`, `fraction_emission_lines = 0.578` (`rv_nb_transits = 0`, invalidating RVS RVs).
+  - **Zero orbital solutions in Gaia DR4:** `0` rows in `nss_two_body_orbit`, `nss_acceleration_astro`, `nss_non_linear_spectro`, `nss_two_body_orbit_supp`, `rvs_two_body_orbit`, `rv_combined_orbital_solutions`, `vari_compact_companion`, `vari_eclipsing_binary`, `bh_two_body_orbit`.
 
 ## Clean Empty Variability / Binary / Exoplanet Checks (28 / 28 = 0 matches)
-- **General variability:** AAVSO VSX (`B/vsx/vsx`), GCVS (`B/gcvs/gcvs_cat`), NSV (`II/219`) — `ok_empty`
-- **Southern all-sky surveys:** ASAS-SN V (`II/366/catv2021`), ASAS-SN g Christy+2023 (`J/MNRAS/519/5271`), ASAS-SN Bright (`J/MNRAS/477/3145`), ASAS-3 ACVS (`II/264/asas3`), CRTS SSS (`J/MNRAS/469/3688`), KELT (`J/AJ/155/39`), WISE Var (`J/ApJS/237/28`) — `ok_empty`
-- **Gaia DR3 variability & binaries:** All `I/358/*` tables, Gaia DR3 A&A 674 variability papers (`A14–A25`), Gaia DR3 Non-Single Stars (`I/357/*`) — `ok_empty` (`VarFlag = NOT_AVAILABLE`, `NSS = 0`)
-- **TESS variability & EB catalogs:** Kostov+2025 TESS 10k EBs (`J/ApJS/279/50`), IJspeert+2024 OBAF EBs (`J/A+A/691/A242`), Prša+2022 (`J/ApJS/258/16`), Fetherolf+2023 (`J/ApJS/268/4`), Green+2023 (`J/MNRAS/486/1907`), `J/ApJS/259/62`, `J/AJ/164/135` — `ok_empty`
-- **Transients, exoplanets & SkyDex:** TNS (`J/other/TNS/`), ExoFOP-TESS (`TIC 45918514`: 0 TOIs, 0 CTOIs, 0 TCEs, 0 notes), `macrogrants/skydex` GitHub issues/PRs & `hunts.txt` — `ok_empty`
-- **Web / arXiv / ADS searches:** 0 matches across `TIC 45918514`, `TYC 7698-1777-1`, `CPD-40 4086`, `2MASS J09592680-4109133`, `UCAC4 245-041701`, and `Gaia DR3 5418810982955369856`.
-
-## Unavailable Services on 2026-12-21 (Explicitly Recorded)
-- **SIMBAD TAP** (`simbad.cfa.harvard.edu`, `simbad.idia.ac.za`, `simbad.cds.unistra.fr`): timeouts / HTTP 404 on 2026-12-21.
-- **Gaia DR4 TAP** (`gea.esac.esa.int`, `gaia.aip.de`, `gaia.ari.uni-heidelberg.de`): HTTP 503 / read timeouts; ESA DR4 Datalink `EPOCH_PHOTOMETRY` returned 0 bytes.
-- Re-checking SIMBAD and Gaia DR4 once mirrors recover is recommended as a follow-up check before claiming formal spectroscopic confirmation.
+- VSX, GCVS, NSV, ASAS-SN V, ASAS-SN g (Christy+2023), ASAS-SN Bright, ASAS-3 ACVS, Gaia DR3 (`I/358`, A&A 674, `I/357` NSS), Kostov+2025, IJspeert+2024, Prša+2022, Fetherolf+2023, Green+2023, WISE Var, KELT, CRTS SSS, Symbiotic catalogs (Merc+19, Akras+19), TNS, ExoFOP-TESS, OpenAlex (all aliases), and `macrogrants/skydex`.
