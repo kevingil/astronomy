@@ -116,6 +116,7 @@ def main() -> None:
                     "size_px": 85,
                     "n_galaxies_in_stamp": n_gal,
                     "gal_b_deg": gal_b,
+                    "abs_b": round(abs(gal_b), 1),
                 }
             )
             break
