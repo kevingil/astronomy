@@ -219,10 +219,26 @@ def run_independent_dia_verification(
     pk_snr = pk_flux_eps / q_mad
     t_mag = float(TESS_FFI_ZP - 2.5 * math.log10(max(pk_flux_eps, 0.1))) if pk_flux_eps > 0.1 else 25.0
 
-    # Symmetry check (reject symmetric oscillations / sinusoidal thermal ripples!)
+    # Symmetry & cross-sector DC-offset checks (reject symmetric oscillations AND flat cross-sector flux-scale floors!)
     ok_z = lc_psf_zeroed[frame_ok & np.isfinite(lc_psf_zeroed)]
-    neg_depth_eps = float(-np.nanpercentile(ok_z, 5)) if len(ok_z) >= 12 else 0.0
+    p05_eps = float(np.nanpercentile(ok_z, 5)) if len(ok_z) >= 12 else 0.0
+    neg_depth_eps = float(-p05_eps)
     neg_over_pos = float(neg_depth_eps / max(pk_flux_eps, 1e-4))
+    in_sector_rise_eps = float(pk_flux_eps - p05_eps)
+
+    # CCD column-strap correlation check on diff_cube
+    col_rows = [r for r in (0, 1, h - 2, h - 1) if abs(r - ty) >= 3]
+    if col_rows:
+        col_tb = np.nanmean(diff_cube[:, col_rows, tx], axis=1)
+        ok_col = frame_ok & np.isfinite(lc_pix_eps) & np.isfinite(col_tb)
+        if ok_col.sum() >= 12 and float(np.std(col_tb[ok_col])) > 1e-4 and float(np.std(lc_pix_eps[ok_col])) > 1e-4:
+            r_col_strap = float(np.corrcoef(lc_pix_eps[ok_col], col_tb[ok_col])[0, 1])
+            if not np.isfinite(r_col_strap):
+                r_col_strap = 0.0
+        else:
+            r_col_strap = 0.0
+    else:
+        r_col_strap = 0.0
 
     # Outer comparison-star correlation check (reject global camera thermal-focus breathing!)
     outer_mask = np.ones((h, w), dtype=bool)
@@ -306,10 +322,22 @@ def run_independent_dia_verification(
         flags.append(f"compstar_thermal_breathing(r_comp={r_comp:.2f})")
     if neg_over_pos >= 0.72 and neg_depth_eps >= 3.0 * q_mad:
         flags.append(f"symmetric_ripple(neg/pos={neg_over_pos:.2f})")
+    if used_cross_sector and p05_eps > 0.50 * pk_flux_eps and in_sector_rise_eps < 5.0:
+        flags.append(f"cross_sector_dc_offset_mismatch(p05={p05_eps:.1f},pk={pk_flux_eps:.1f})")
+    if abs(r_col_strap) >= 0.72 and pk_pix_eps < 15.0:
+        flags.append(f"ccd_column_strap(r_col={r_col_strap:.2f})")
 
     if not flags:
         dia_verdict = "DIA_CONFIRMED"
-    elif pk_snr >= 3.5 and psf_corr >= 0.35 and pk_flux_eps >= 1.2 and r_comp < 0.72 and neg_over_pos < 0.72:
+    elif (
+        pk_snr >= 3.5
+        and psf_corr >= 0.35
+        and pk_flux_eps >= 1.2
+        and r_comp < 0.72
+        and neg_over_pos < 0.72
+        and abs(r_col_strap) < 0.72
+        and not (used_cross_sector and p05_eps > 0.50 * pk_flux_eps and in_sector_rise_eps < 5.0)
+    ):
         dia_verdict = "DIA_MARGINAL"
     else:
         dia_verdict = "DIA_REJECTED"
@@ -332,6 +360,7 @@ def run_independent_dia_verification(
         "centroid_offset_arcsec": round(cent_off_arcsec, 1),
         "r_sky": round(r_sky, 3),
         "r_comp": round(r_comp, 3),
+        "r_col_strap": round(r_col_strap, 3),
         "neg_over_pos": round(neg_over_pos, 3),
         "dia_verdict": dia_verdict,
         "flags": flags,

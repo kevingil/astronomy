@@ -203,6 +203,29 @@ def check_multi_sector_persistence(
     exc_snr = exc_eps / sig_diff
     mad_ratio = mad / sig_diff
 
+    # v0.7.2 Strap / bright-neighbor wing guard:
+    # Distinguish a genuine isolated variable star centered at (ix, iy) from a repeating CCD column strap
+    # (empty sky med <= 15 e-/s or |r_col_strap| >= 0.65) or an unrelated bright neighbor star 2-3 px away!
+    fsub = fl - sky[:, None, None]
+    col_rows = [r for r in (0, 1, H - 2, H - 1) if abs(r - iy) >= 3]
+    if col_rows:
+        col_tb = np.nanmean(fsub[:, col_rows, ix], axis=1)
+        col_tb = col_tb - np.nanmedian(col_tb)
+        pix_c = pix - med
+        m_c = np.isfinite(pix_c) & np.isfinite(col_tb)
+        r_col = float(np.corrcoef(pix_c[m_c], col_tb[m_c])[0, 1]) if m_c.sum() > 15 and np.std(col_tb[m_c]) > 1e-6 and np.std(pix_c[m_c]) > 1e-6 else 0.0
+        if not np.isfinite(r_col):
+            r_col = 0.0
+    else:
+        r_col = 0.0
+
+    y0_b, y1_b = max(0, iy - 3), min(H, iy + 4)
+    x0_b, x1_b = max(0, ix - 3), min(W, ix + 4)
+    std_box = np.nanstd(fsub[:, y0_b:y1_b, x0_b:x1_b], axis=0)
+    by, bx = np.unravel_index(int(np.nanargmax(std_box)), std_box.shape)
+    var_pk_dist = float(np.hypot((x0_b + bx) - ix, (y0_b + by) - iy))
+    is_strap_or_wing = bool(abs(r_col) >= 0.65 or med <= 15.0 or var_pk_dist > 1.8)
+
     # Persistent variable if ref sector shows >= 35% of target's peak amplitude at >= 6 sigma OR strong periodic excess
     is_persistent = bool(
         (exc_snr >= 6.5 and exc_eps >= 0.35 * max(peak_flux_target_eps, 1.0))
@@ -212,8 +235,12 @@ def check_multi_sector_persistence(
         "available": True,
         "ref_sector": int(ref_cube.sector),
         "ref_px": [ix, iy],
+        "ref_static_eps": round(med, 1),
         "ref_exc_eps": round(exc_eps, 2),
         "ref_exc_snr": round(exc_snr, 2),
         "ref_mad_over_sigdiff": round(mad_ratio, 2),
+        "ref_r_col_strap": round(r_col, 3),
+        "ref_var_pk_dist_px": round(var_pk_dist, 2),
+        "is_strap_or_wing": is_strap_or_wing,
         "is_persistent_variable": is_persistent,
     }

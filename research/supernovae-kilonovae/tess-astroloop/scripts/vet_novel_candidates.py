@@ -327,6 +327,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
 
     # 2. Multi-catalog cross-match at exact transient sky coordinate (ra_tr, dec_tr)
     gaia = _query_vizier_radius(ra_tr, dec_tr, "I/355/gaiadr3", 22.0, ["Source", "RA_ICRS", "DE_ICRS", "Gmag", "BP-RP", "Plx", "PM", "RUWE", "VarFlag"])
+    gaia_vclass = _query_vizier_radius(ra_tr, dec_tr, "I/358/vclassre", 30.0, ["Source", "Class", "BestClassScore"])
     vsx = _query_vizier_radius(ra_tr, dec_tr, "B/vsx/vsx", 30.0, ["Name", "Type", "max", "min", "Period"])
     asassn_v = _query_vizier_radius(ra_tr, dec_tr, "II/366/catv2021", 30.0, ["Name", "Type", "Vmag", "Amp", "Per"])
     agn = _query_vizier_radius(ra_tr, dec_tr, "VII/294/catalog", 30.0, ["Name", "Type", "z", "Rmag"])
@@ -342,6 +343,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
             net_errors.append(f"{cname}_net_err")
 
     gaia_ok = [g for g in gaia if "_error" not in g]
+    gaia_vc_ok = [g for g in gaia_vclass if "_error" not in g]
     vsx_ok = [x for x in vsx if "_error" not in x]
     asassn_ok = [x for x in asassn_v if "_error" not in x]
     agn_ok = [x for x in agn if "_error" not in x]
@@ -358,6 +360,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
         "skybot_asteroids": skybot_ok[:3],
         "vsx": vsx_ok[:3],
         "asassn_var": asassn_ok[:3],
+        "gaia_var_class": gaia_vc_ok[:3],
         "milliquas_agn": agn_ok[:3],
         "gaia_bright_le17": bright_gaia[:4],
         "gaia_variable": var_gaia[:3],
@@ -409,12 +412,14 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     elif fast_nn_info.get("available") and fast_nn_info.get("pred_class") == "artifact_gap_glint" and float(fast_nn_info.get("pred_prob", 0.0)) >= 0.92:
         verdict = "VETTED_INSTRUMENTAL"
         reasons.append(f"AstroFast200sNet v0.7.1: post-gap/glint artifact (p={fast_nn_info['pred_prob']})")
-    elif vsx_ok or asassn_ok or var_gaia:
-        verdict = "VETTED_VAR_STAR"
+    elif vsx_ok or asassn_ok or var_gaia or gaia_vc_ok:
+        verdict = "KNOWN_VAR_CATALOGED"
         if vsx_ok:
             reasons.append(f"VSX: {vsx_ok[0].get('Name')} ({vsx_ok[0].get('Type')}, P={vsx_ok[0].get('Period')})")
         if asassn_ok:
             reasons.append(f"ASASSN-V: {asassn_ok[0].get('Name')} ({asassn_ok[0].get('Type')})")
+        if gaia_vc_ok:
+            reasons.append(f"Gaia DR3 I/358: {gaia_vc_ok[0].get('Source')} ({gaia_vc_ok[0].get('Class')})")
         if var_gaia:
             reasons.append(f"Gaia DR3 VARIABLE G={var_gaia[0].get('Gmag')}")
     elif agn_ok and off_arcsec < 25.0:
@@ -454,11 +459,18 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
                     pers = check_multi_sector_persistence(ref_30, ra_tr, dec_tr, float(pf.get("raw_diff_pk_eps", 5.0)))
                     report["cross_sector_persistence"] = pers
                     if pers.get("is_persistent_variable"):
-                        verdict = "VETTED_VAR_STAR"
-                        reasons.append(
-                            f"Multi-sector persistent variable in S{pers['ref_sector']}: "
-                            f"exc={pers['ref_exc_eps']}e-/s ({pers['ref_exc_snr']}σ, mad/sig={pers['ref_mad_over_sigdiff']})"
-                        )
+                        if pers.get("is_strap_or_wing"):
+                            verdict = "VETTED_INSTRUMENTAL"
+                            reasons.append(
+                                f"Repeating CCD strap/wing artifact in S{pers['ref_sector']}: "
+                                f"static={pers.get('ref_static_eps')}e-/s, r_col={pers.get('ref_r_col_strap')}, var_pk_dist={pers.get('ref_var_pk_dist_px')}px"
+                            )
+                        else:
+                            verdict = "VETTED_VAR_STAR"
+                            reasons.append(
+                                f"Isolated multi-sector persistent variable in S{pers['ref_sector']}: "
+                                f"static={pers.get('ref_static_eps')}e-/s, exc={pers['ref_exc_eps']}e-/s ({pers['ref_exc_snr']}σ, r_col={pers.get('ref_r_col_strap')})"
+                            )
         except Exception:
             pass
 
