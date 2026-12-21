@@ -228,9 +228,13 @@ def fetch_superstamp_polite(
                 if c is None:
                     break
                 c30 = standardize_cube_30m(c)
+                del c
                 if c30 is None:
+                    gc.collect()
                     return stamp, [], "bad_cadence_or_too_short"
                 tiles = slice_superstamp_to_tiles(c30, cur_gn, sid)
+                del c30
+                gc.collect()
                 return stamp, tiles, ""
             except Exception as exc:
                 msg = str(exc)
@@ -319,7 +323,7 @@ def main() -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         futs = {}
         it = iter(todo)
-        for _ in range(min(args.workers * 2, len(todo))):
+        for _ in range(min(args.workers + 1, len(todo))):
             st = next(it, None)
             if st is not None:
                 futs[pool.submit(fetch_superstamp_polite, st, mast_limiter)] = st

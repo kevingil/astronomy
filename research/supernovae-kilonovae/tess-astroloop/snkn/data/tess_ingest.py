@@ -79,11 +79,16 @@ def fetch_tesscut_cube(
     hdr0 = hdul[0].header
     hdr2 = hdul[2].header
 
-    t = np.asarray(tab["TIME"], dtype=np.float64)
-    flux = np.asarray(tab["FLUX"], dtype=np.float32)
-    flux_err = np.asarray(tab["FLUX_ERR"], dtype=np.float32)
-    quality = np.asarray(tab["QUALITY"], dtype=np.int32)
-    hdul.close()
+    t = np.array(tab["TIME"], dtype=np.float64, copy=True)
+    flux = np.array(tab["FLUX"], dtype=np.float32, copy=True)
+    flux_err = np.array(tab["FLUX_ERR"], dtype=np.float32, copy=True)
+    quality = np.array(tab["QUALITY"], dtype=np.int32, copy=True)
+    for _h in hduls:
+        try:
+            _h.close()
+        except Exception:
+            pass
+    del tab, hdul, hduls
 
     valid_t = np.isfinite(t)
     t, flux, flux_err, quality = t[valid_t], flux[valid_t], flux_err[valid_t], quality[valid_t]
@@ -177,11 +182,16 @@ def fetch_superstamp_tiles(
     tab = hdul[1].data
     hdr0 = hdul[0].header
     hdr2 = hdul[2].header
-    t = np.asarray(tab["TIME"], dtype=np.float64)
-    flux = np.asarray(tab["FLUX"], dtype=np.float32)
-    flux_err = np.asarray(tab["FLUX_ERR"], dtype=np.float32)
-    quality = np.asarray(tab["QUALITY"], dtype=np.int32)
-    hdul.close()
+    t = np.array(tab["TIME"], dtype=np.float64, copy=True)
+    flux = np.array(tab["FLUX"], dtype=np.float32, copy=True)
+    flux_err = np.array(tab["FLUX_ERR"], dtype=np.float32, copy=True)
+    quality = np.array(tab["QUALITY"], dtype=np.int32, copy=True)
+    for _h in hduls:
+        try:
+            _h.close()
+        except Exception:
+            pass
+    del tab, hdul, hduls
 
     valid_t = np.isfinite(t)
     t, flux, flux_err, quality = t[valid_t], flux[valid_t], flux_err[valid_t], quality[valid_t]
