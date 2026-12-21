@@ -226,10 +226,12 @@ def check_multi_sector_persistence(
     var_pk_dist = float(np.hypot((x0_b + bx) - ix, (y0_b + by) - iy))
     is_strap_or_wing = bool(abs(r_col) >= 0.65 or med <= 15.0 or var_pk_dist > 1.8)
 
-    # Persistent variable if ref sector shows >= 35% of target's peak amplitude at >= 6 sigma OR strong periodic excess
+    # Persistent variable / repeating ramp if ref sector shows >= 35% of target's peak at >= 6.5σ,
+    # OR strong multi-sector repeating variability/ramp (>= 10σ AND mad/sig >= 4.0, catches C076-style 26σ bright-wing ramps!)
     is_persistent = bool(
         (exc_snr >= 6.5 and exc_eps >= 0.35 * max(peak_flux_target_eps, 1.0))
         or (mad_ratio >= 3.2 and (p98 - p02) >= 0.50 * max(peak_flux_target_eps, 1.0))
+        or (exc_snr >= 10.0 and mad_ratio >= 4.0)
     )
     return {
         "available": True,

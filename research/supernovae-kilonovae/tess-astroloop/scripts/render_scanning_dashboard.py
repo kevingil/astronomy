@@ -53,6 +53,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <!-- Top KPI Strip -->
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="kpi-grid"></section>
 
+    <!-- Phase 6 Full-FFI Sky-Volume & Live Known-SN Completeness Banner -->
+    <section id="ffi-banner" class="hidden rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2"></section>
+
     <!-- 4-Tier Progress Cards -->
     <section class="space-y-2.5">
       <div class="flex items-center justify-between">
@@ -462,7 +465,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById("filter-q").addEventListener("input", renderCandidates);
     document.getElementById("filter-ref-status").addEventListener("change", renderReflections);
 
+    function renderFFIBanner() {
+      const f = DATA.ffi_phase6;
+      const el = document.getElementById("ffi-banner");
+      if (!f || !f.ccds_done) return;
+      el.classList.remove("hidden");
+      const tot = f.known_sn_total || 0;
+      const pct = (n) => tot > 0 ? `${Math.round(100*n/tot)}%` : "—";
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-[var(--background)] border border-[var(--card-border)] text-[var(--success)]">PHASE 6 FULL-FFI ACTIVE</span>
+            <h2 class="text-sm font-semibold">AWS S3 Bulk Full-CCD Two-Stage Engine (144 deg&sup2;/CCD &middot; 16-Core CPU DIA + MPS v0.7.2)</h2>
+          </div>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">Latest CCD: ${esc(f.last_ccd || "—")} &middot; Harvested missed SNe: ${f.harvested_missed || 0}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-mono">
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5"><div class="text-[var(--muted-foreground)]">Full-FFI Sky Area</div><div class="text-base font-semibold text-[var(--primary)]">${Number(f.area_deg2 || 0).toLocaleString()} deg&sup2;-sec</div><div class="text-[var(--muted-foreground)]">${f.ccds_done} CCDs done</div></div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5"><div class="text-[var(--muted-foreground)]">Live Throughput</div><div class="text-base font-semibold text-[var(--success)]">${Number(f.deg2_per_hour || 0).toLocaleString()} deg&sup2;/hr</div><div class="text-[var(--muted-foreground)]">~${f.deg2_per_hour > 0 ? Math.round(2304/f.deg2_per_hour*60) : '—'}m / full sector</div></div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5"><div class="text-[var(--muted-foreground)]">Known SN Stage-1 DIA</div><div class="text-base font-semibold">${f.known_sn_s1 || 0}/${tot} (${pct(f.known_sn_s1||0)})</div><div class="text-[var(--muted-foreground)]">16-core physics filter</div></div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5"><div class="text-[var(--muted-foreground)]">Known SN v0.7.2 + E2E</div><div class="text-base font-semibold text-[var(--warning)]">S2 ${f.known_sn_s2 || 0}/${tot} &middot; E2E ${f.known_sn_e2e || 0}/${tot}</div><div class="text-[var(--muted-foreground)]">Target: ~95–100%</div></div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-2.5"><div class="text-[var(--muted-foreground)]">Full-FFI Novel Triggers</div><div class="text-base font-semibold text-[var(--error)]">${f.novels || 0}</div><div class="text-[var(--muted-foreground)]">Hardened vetter live</div></div>
+        </div>
+      `;
+    }
+
     renderKPIs();
+    renderFFIBanner();
     renderTiers();
     renderSkyMap();
     renderTelemetry();
@@ -478,6 +507,45 @@ def render_dashboard(db_path: Path, out_html: Path) -> Path:
     hub = DiscoveryHub(db_path)
     summary = hub.get_summary()
     hub.close()
+    # Attach Phase 6 Full-FFI live state & cumulative Known-SN Completeness metrics if present
+    ffi_info: dict = {}
+    ffi_db = ROOT / "runs" / "ffi_coordinator.db"
+    if ffi_db.exists():
+        try:
+            import sqlite3
+            c = sqlite3.connect(str(ffi_db), timeout=5.0)
+            row = c.execute(
+                "SELECT COUNT(*), COALESCE(SUM(novels),0), COALESCE(SUM(known_sn_total),0), "
+                "COALESCE(SUM(known_sn_s1),0), COALESCE(SUM(known_sn_s2),0), COALESCE(SUM(known_sn_e2e),0) "
+                "FROM ccd_jobs WHERE status='done'"
+            ).fetchone()
+            last_r = c.execute("SELECT job_id FROM ccd_jobs WHERE status='done' ORDER BY updated_utc DESC LIMIT 1").fetchone()
+            c.close()
+            if row and row[0] > 0:
+                ffi_info = {
+                    "ccds_done": int(row[0]),
+                    "area_deg2": round(float(row[0]) * 144.0, 1),
+                    "novels": int(row[1]),
+                    "known_sn_total": int(row[2]),
+                    "known_sn_s1": int(row[3]),
+                    "known_sn_s2": int(row[4]),
+                    "known_sn_e2e": int(row[5]),
+                    "last_ccd": str(last_r[0]) if last_r else "",
+                }
+        except Exception:
+            pass
+    st_p = ROOT / "runs" / "ffi_worker_state.json"
+    if st_p.exists():
+        try:
+            st_j = json.loads(st_p.read_text())
+            ffi_info["deg2_per_hour"] = float(st_j.get("deg2_per_hour", 0.0))
+        except Exception:
+            pass
+    harv_dir = ROOT / "data" / "auto_harvest_missed_sne"
+    if harv_dir.exists():
+        ffi_info["harvested_missed"] = len(list(harv_dir.glob("*.npz")))
+    if ffi_info:
+        summary["ffi_phase6"] = ffi_info
     payload = json.dumps(summary, separators=(",", ":"))
     html = HTML_TEMPLATE.replace("__DATA_JSON__", payload)
     out_html.parent.mkdir(parents=True, exist_ok=True)
