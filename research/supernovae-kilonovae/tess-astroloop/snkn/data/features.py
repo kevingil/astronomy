@@ -625,7 +625,7 @@ def extract_spatiotemporal_cube(
         lc = np.einsum("thw,hw->t", clean.raw_diff, s_psf) / s_norm
         outer_flux[:, k], _ = _robust_standardize(lc, clip_sigma=cfg.clip_sigma)
         outer_st[k] = np.log1p(max(s_val, 0.0)) / 10.0
-        outer_coords[k] = [sx - clean.tx, sy - clean.ty]
+        outer_coords[k] = [float(sx - cx_i), float(sy - cy_i)]
         sr = np.hypot(xx - sx, yy - sy)
         m_ring = (sr >= 1.3) & (sr <= 2.6)
         if np.any(m_ring):
@@ -648,7 +648,9 @@ def extract_spatiotemporal_cube(
     st_all = np.concatenate([core_log_st.reshape(S_core), outer_st], axis=0).astype(np.float32)
 
     cy_grid, cx_grid = np.mgrid[y0 : y0 + cs, x0 : x0 + cs].astype(np.float32)
-    core_coords = np.stack([(cx_grid - clean.tx).reshape(-1), (cy_grid - clean.ty).reshape(-1)], axis=1)
+    # Strictly integer lattice coords {-4..+4} so SpatialRoPE2D can NEVER memorize
+    # downloader-specific sub-pixel target_xy fractions (fetch_tesscut vs super-stamp slicer)!
+    core_coords = np.stack([(cx_grid - float(cx_i)).reshape(-1), (cy_grid - float(cy_i)).reshape(-1)], axis=1)
     coords = np.concatenate([core_coords, outer_coords], axis=0).astype(np.float32)
     is_outer = np.zeros(S, dtype=bool)
     is_outer[S_core:] = True

@@ -237,24 +237,42 @@ def vet_candidate_upgraded(
     local_sky_exc = float(np.max(sky_exc[win_sky])) if np.any(win_sky) else 0.0
     post_earthshine = bool(local_sky_exc >= 150.0)
 
-    m_dur = np.abs(t - tp) <= max(1.2, 0.5 * float(row["duration_days"]))
-    m_bg = (t < tp - 3.0) | (t > tp + 5.0)
+    # v0.7.2 Disjoint peak vs baseline windows (fixes m_dur/m_bg overlap when duration_days=16d for slow SNe!)
+    dur_half = min(2.2, max(1.2, 0.25 * float(row["duration_days"])))
+    m_dur = np.abs(t - tp) <= dur_half
+    m_bg = (t < tp - 4.0) | (t > tp + 6.0)
+    if np.sum(m_bg) < 10:
+        m_bg = (t < tp - 2.5) | (t > tp + 3.5)
     if np.sum(m_dur) < 3 or np.sum(m_bg) < 10:
         return {"disposition": "REJECTED:insufficient_bda", "is_novel": 0, "near_edge": near_edge}
 
     img_dur = np.median(clean.diff[m_dur], axis=0) - np.median(clean.diff[m_bg], axis=0)
+    des_cube = clean.deshifted if clean.deshifted is not None else clean.raw_diff
+    des_img = np.median(des_cube[m_dur], axis=0) - np.median(des_cube[m_bg], axis=0)
+    # Slow-SN quietest-20% baseline image (prevents 15-27d SNe from self-subtracting in m_bg!)
+    des_q20 = np.median(des_cube[m_dur], axis=0) - np.percentile(des_cube, 20, axis=0)
+
     iy_c = int(np.clip(round(cy), 2, 14))
     ix_c = int(np.clip(round(cx), 2, 14))
+    # Refine peak on img_dur; if local max sits on the 5x5 boundary (e.g. off-center SN near edge of patch), step once!
     patch5 = img_dur[iy_c - 2 : iy_c + 3, ix_c - 2 : ix_c + 3]
     dy_pk, dx_pk = np.unravel_index(int(np.argmax(patch5)), patch5.shape)
     py, px = int(np.clip(iy_c - 2 + dy_pk, 2, 14)), int(np.clip(ix_c - 2 + dx_pk, 2, 14))
+    if dx_pk in (0, 4) or dy_pk in (0, 4):
+        p5_step = des_q20[py - 2 : py + 3, px - 2 : px + 3]
+        dy2, dx2 = np.unravel_index(int(np.argmax(p5_step)), p5_step.shape)
+        py2, px2 = int(np.clip(py - 2 + dy2, 3, 13)), int(np.clip(px - 2 + dx2, 3, 13))
+        if float(des_q20[py2, px2]) > 1.35 * max(float(des_q20[py, px]), 0.1):
+            py, px = py2, px2
     p5_cen = img_dur[py - 2 : py + 3, px - 2 : px + 3]
+    p3_cen = img_dur[py - 1 : py + 2, px - 1 : px + 2]
 
     pk_pos = float(img_dur[py, px])
-    pk_neg = float(np.min(p5_cen))
+    # Genuine pointing dipoles place their negative lobe immediately adjacent (3x3), NOT 2.8 px away on unrelated stars!
+    pk_neg = float(np.min(p3_cen))
     bg_mad = float(np.median(np.abs(img_dur - np.median(img_dur)))) * 1.4826 + 1e-3
     img_snr = pk_pos / bg_mad
-    dipole_ratio = abs(pk_neg) / max(pk_pos, 1e-3)
+    dipole_ratio = abs(min(pk_neg, 0.0)) / max(pk_pos, 1e-3)
 
     # v0.5.2 2D TESS ePSF spatial shape check (kills 1-px CCD RTS traps & broad stray-light bands!)
     nbr4 = float(img_dur[py - 1, px] + img_dur[py + 1, px] + img_dur[py, px - 1] + img_dur[py, px + 1])
@@ -277,22 +295,40 @@ def vet_candidate_upgraded(
             if float(np.max(rp5)) > 8.0 and float(np.min(rp5)) < -8.0 and abs(float(np.min(rp5))) / max(float(np.max(rp5)), 1.0) > 0.55:
                 raw_aberr_dipole = True
 
-    # Raw comparison-star thermal focus breathing check
-    raw_img = np.median(clean.raw_diff[m_dur], axis=0) - np.median(clean.raw_diff[m_bg], axis=0)
+    # Deshifted comparison-star thermal focus breathing check
+    # (uses des_img so normal pointing jitter doesn't fake focus breathing; excludes 2.5-px radius around transient (px, py)!)
     st = clean.static_img
     yy, xx = np.mgrid[0:17, 0:17]
-    comp_m = (np.hypot(xx - 8, yy - 8) >= 4.0) & (st > 200.0)
-    comp_df = float(np.median(np.abs(raw_img[comp_m]) / np.maximum(st[comp_m], 1.0))) if np.any(comp_m) else 0.0
-    host_df = float(pk_pos / max(st[py, px], 20.0))
+    comp_m = (np.hypot(xx - 8, yy - 8) >= 4.0) & (np.hypot(xx - px, yy - py) >= 2.5) & (st > 200.0)
+    comp_df = float(np.median(np.abs(des_img[comp_m]) / np.maximum(st[comp_m], 1.0))) if np.any(comp_m) else 0.0
+    host_df = float(max(pk_pos, float(des_img[py, px]), 0.5 * float(des_q20[py, px])) / max(st[py, px], 20.0))
 
-    # v0.5.3 Raw pixel Earthshine sky-oversubtraction check (kills T2S_G1151620_S67-style r_sky=-0.915 artifacts!)
-    raw_pk_eps = float(raw_img[py, px])
-    pix_raw_ts = clean.raw_diff[:, py, px]
+    # v0.7.2 Deshifted (zero-CPM-subtraction) PSF & 3x3 dipole check:
+    # Prevents SVD CPM outer-ring self-subtraction from creating fake dipole/non-PSF vetoes on bright off-center SNe!
+    des_p5 = des_img[py - 2 : py + 3, px - 2 : px + 3]
+    des_p3 = des_img[py - 1 : py + 2, px - 1 : px + 2]
+    des_pk_eps = float(des_img[py, px])
+    des_q20_pk = float(des_q20[py, px])
+    des_neg_eps = float(np.min(des_p3))
+    des_dipole_ratio = abs(min(des_neg_eps, 0.0)) / max(des_pk_eps, 1e-3)
+    dp5_flat = des_p5.ravel().astype(np.float64)
+    dp5_z = dp5_flat - np.mean(dp5_flat)
+    des_psf_corr = float(np.dot(dp5_z, e5_z) / (np.linalg.norm(dp5_z) * np.linalg.norm(e5_z) + 1e-9))
+    q20_p5 = des_q20[py - 2 : py + 3, px - 2 : px + 3].ravel().astype(np.float64)
+    q20_z = q20_p5 - np.mean(q20_p5)
+    q20_psf_corr = float(np.dot(q20_z, e5_z) / (np.linalg.norm(q20_z) * np.linalg.norm(e5_z) + 1e-9))
+    clean_deshifted_psf = (
+        (des_pk_eps >= 0.9 and des_psf_corr >= 0.55 and des_dipole_ratio < 0.50)
+        or (des_q20_pk >= 1.5 and q20_psf_corr >= 0.60 and des_pk_eps >= 0.40 and des_dipole_ratio < 0.55)
+    )
+
+    # v0.5.3/v0.7.2 Deshifted pixel Earthshine sky-oversubtraction check (pointing drift won't mask real SNe!)
+    pix_raw_ts = des_cube[:, py, px]
     m_fin_sky = np.isfinite(pix_raw_ts) & np.isfinite(clean.sky_abs)
     r_sky_raw = float(np.corrcoef(pix_raw_ts[m_fin_sky], clean.sky_abs[m_fin_sky])[0, 1]) if np.sum(m_fin_sky) > 20 else 0.0
     if not np.isfinite(r_sky_raw):
         r_sky_raw = 0.0
-    earthshine_oversub = bool((abs(r_sky_raw) >= 0.65 and raw_pk_eps < 5.0) or (local_sky_exc >= 200.0 and raw_pk_eps <= 0.5))
+    earthshine_oversub = bool((abs(r_sky_raw) >= 0.68 and des_pk_eps < 2.0) or (local_sky_exc >= 200.0 and des_pk_eps <= 0.4))
 
     # v0.5.2 Exact transient-pixel WCS coordinates (falls back to host RA/Dec if WCS unavailable)
     sc_host = SkyCoord(float(row["ra"]), float(row["dec"]), unit="deg")
@@ -305,10 +341,13 @@ def vet_candidate_upgraded(
     all_matches: list[str] = []
 
     viz_limiter.acquire()
-    # 1. Known AGN / Seyfert / QSO at host (VeronAGN + Milliquas, 45")
+    is_untargeted = str(row.get("tier", "")) == "tier5_untargeted_superstamp"
+    # 1. Known AGN / Seyfert / QSO (at exact transient pixel for untargeted tiles, else at host nucleus)
+    sc_agn_q = sc_tr if is_untargeted else sc_host
+    agn_rad = 30 * u.arcsec if is_untargeted else 45 * u.arcsec
     for cname, cid in [("VeronAGN", "VII/258/vv10"), ("Milliquas", "VII/294/catalog")]:
         try:
-            tabs = vizier.query_region(sc_host, radius=45 * u.arcsec, catalog=cid)
+            tabs = vizier.query_region(sc_agn_q, radius=agn_rad, catalog=cid)
             if tabs and len(tabs[0]) > 0:
                 r0 = tabs[0][0]
                 nm = str(r0["Name"]) if "Name" in r0.colnames else str(r0[0])
@@ -319,10 +358,10 @@ def vet_candidate_upgraded(
         except Exception:
             pass
 
-    # 2. Exact-epoch Supernovae (AsiagoSN + Fausnaugh23, 75")
+    # 2. Exact-epoch Supernovae at exact transient pixel (AsiagoSN + Fausnaugh23, 75")
     for cname, cid in [("AsiagoSN", "B/sn/sncat"), ("Fausnaugh23", "J/ApJ/956/108")]:
         try:
-            tabs = vizier.query_region(sc_host, radius=75 * u.arcsec, catalog=cid)
+            tabs = vizier.query_region(sc_tr, radius=75 * u.arcsec, catalog=cid)
             if tabs and len(tabs[0]) > 0:
                 for r0 in tabs[0][:5]:
                     nm = str(r0["SN"]) if "SN" in r0.colnames else (str(r0["Name"]) if "Name" in r0.colnames else str(r0[0]))
@@ -411,8 +450,11 @@ def vet_candidate_upgraded(
     elif s3_scaled > s1 and float(row["inv_3d"]) >= 0.75 * max(float(row["score_3d"]), 1e-3):
         reasons.append("high_inv_null_3d")
         reason_cats.append("high_inv_null")
-    # v0.7.1: Never kill bright real SNe (pk_pos >= 8 e-/s with clean PSF & quiet comp stars!) on edge/orbit guards!
-    clean_bright_psf = (pk_pos >= 8.0 and psf_corr >= 0.60 and comp_df < 0.025 and dipole_ratio < 0.45)
+    # v0.7.2: Never kill bright real SNe (clean CPM or clean deshifted PSF!) on edge/orbit guards!
+    clean_bright_psf = (
+        (pk_pos >= 8.0 and psf_corr >= 0.60 and comp_df < 0.025 and dipole_ratio < 0.45)
+        or (des_pk_eps >= 4.0 and des_psf_corr >= 0.60 and comp_df < 0.03 and des_dipole_ratio < 0.45)
+    )
     if near_edge and not clean_bright_psf and (img_snr < 12.0 or host_df < 0.015):
         reasons.append("sector_edge_ramp")
         reason_cats.append("sector_edge_ramp")
@@ -423,18 +465,18 @@ def vet_candidate_upgraded(
         reasons.append(f"post_earthshine({local_sky_exc:.0f})")
         reason_cats.append("post_earthshine")
     if earthshine_oversub:
-        reasons.append(f"earthshine_sky_oversub(r_sky={r_sky_raw:.2f},raw_pk={raw_pk_eps:.1f})")
+        reasons.append(f"earthshine_sky_oversub(r_sky={r_sky_raw:.2f},des_pk={des_pk_eps:.1f})")
         reason_cats.append("post_earthshine")
-    if dipole_ratio >= 0.60 or raw_aberr_dipole:
+    if (dipole_ratio >= 0.60 and not clean_deshifted_psf) or raw_aberr_dipole:
         reasons.append(f"pointing_dipole({dipole_ratio:.2f}{'_raw54d' if raw_aberr_dipole else ''})")
         reason_cats.append("pointing_dipole")
     if img_snr < 4.5:
         reasons.append(f"weak_bda_snr({img_snr:.1f})")
-    if raw_pk_eps < 0.8:
-        reasons.append(f"sub_threshold_raw_flux({raw_pk_eps:.2f})")
-    if nbr4_ratio < 0.30 and img_snr >= 4.5:
+    if des_pk_eps < 0.45 and not (des_q20_pk >= 0.90 and img_snr >= 10.0 and psf_corr >= 0.65 and dipole_ratio < 0.30):
+        reasons.append(f"sub_threshold_deshifted_flux({des_pk_eps:.2f})")
+    if nbr4_ratio < 0.30 and img_snr >= 4.5 and not clean_deshifted_psf:
         reasons.append(f"single_pixel_ccd_trap(4nbr={nbr4_ratio:.2f})")
-    if psf_corr < 0.45 and img_snr >= 4.5:
+    if psf_corr < 0.45 and img_snr >= 4.5 and not clean_deshifted_psf:
         reasons.append(f"non_psf_shape(r={psf_corr:.2f})")
     if comp_df > 0.04 and comp_df > 0.45 * abs(host_df):
         reasons.append(f"compstar_focus({comp_df:.3f})")
@@ -447,7 +489,7 @@ def vet_candidate_upgraded(
         disp = "REJECTED:" + ",".join(reasons)
     elif sn_matches:
         disp = "KNOWN_SN:" + ";".join(sn_matches)
-    elif agn_matches and float(row["offset_arcsec"]) < 25.0:
+    elif agn_matches and (is_untargeted or float(row["offset_arcsec"]) < 25.0):
         disp = "KNOWN_AGN:" + ";".join(agn_matches)
     elif var_matches:
         disp = "KNOWN_VAR:" + ";".join(var_matches)

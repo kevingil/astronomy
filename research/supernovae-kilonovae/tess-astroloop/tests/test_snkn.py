@@ -363,8 +363,10 @@ def test_v061_dual_stream_snkn_and_superstamp_wcs():
         sector=90,
         meta={"wcs_hdr": hdr.tostring(sep="\n")},
     )
-    tiles = slice_superstamp_to_tiles(super_cube, grid_n=3, base_id="P3_TEST")
+    tiles = slice_superstamp_to_tiles(super_cube, grid_n=3, base_id="P3_TEST", stride=17)
     assert len(tiles) == 9
+    tiles_seamless = slice_superstamp_to_tiles(super_cube, grid_n=3, base_id="P3_SEAM", stride=9)
+    assert len(tiles_seamless) == 25  # Seamless 100% 9x9 core coverage with zero dead zones!
     # Check tile r=2, c=1 pixel (5, 7) matches parent pixel (1*17 + 5, 2*17 + 7) to < 0.001 arcsec!
     t_r2c1 = [t for t, _, _ in tiles if t.cube_id == "P3_TEST_r2c1"][0]
     sub_wcs = WCS(fits.Header.fromstring(t_r2c1.meta["wcs_hdr"], sep="\n"))

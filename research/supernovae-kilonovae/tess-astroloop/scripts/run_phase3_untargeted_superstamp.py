@@ -70,8 +70,20 @@ def _superstamp_grid_for_sector(sector: int) -> int:
     return 3  # 51x51 -> 9 tiles (200s cadence)
 
 
-def slice_superstamp_to_tiles(super_cube: CutoutCube, grid_n: int, base_id: str) -> list[tuple[CutoutCube, float, float]]:
-    """Slice an (grid_n*17) x (grid_n*17) standardized super-stamp into exact-WCS 17x17 CutoutCubes."""
+def slice_superstamp_to_tiles(
+    super_cube: CutoutCube,
+    grid_n: int,
+    base_id: str,
+    stride: int = 9,
+) -> list[tuple[CutoutCube, float, float]]:
+    """Slice an (grid_n*17) x (grid_n*17) standardized super-stamp into exact-WCS 17x17 CutoutCubes.
+
+    CRITICAL GEOMETRY FIX (Phase 5):
+      AstroLoopCube searches the central 9x9 core (+-4.5 px = +-94.5\") of each 17x17 tile, using the
+      outer 4-px ring for comparison stars. Non-overlapping stride=17 left 72% of every super-stamp in
+      an unsearched dead border! Using seamless stride=9 guarantees 100.0% core coverage of the entire
+      interior (H-8)x(W-8) field with zero dead zones and zero extra MAST network calls!
+    """
     H, W = super_cube.flux.shape[1], super_cube.flux.shape[2]
     wcs_str = super_cube.meta.get("wcs_hdr") if isinstance(super_cube.meta, dict) else None
     base_hdr = None
@@ -83,13 +95,21 @@ def slice_superstamp_to_tiles(super_cube: CutoutCube, grid_n: int, base_id: str)
         except Exception:
             base_hdr, base_wcs = None, None
 
+    step = max(1, int(stride))
+    ys = list(range(0, max(1, H - 17 + 1), step))
+    xs = list(range(0, max(1, W - 17 + 1), step))
+    if H >= 17 and ys[-1] != H - 17:
+        ys.append(H - 17)
+    if W >= 17 and xs[-1] != W - 17:
+        xs.append(W - 17)
+
     tiles: list[tuple[CutoutCube, float, float]] = []
-    for r in range(grid_n):
-        y0, y1 = r * 17, (r + 1) * 17
+    for r, y0 in enumerate(ys):
+        y1 = y0 + 17
         if y1 > H:
             continue
-        for c in range(grid_n):
-            x0, x1 = c * 17, (c + 1) * 17
+        for c, x0 in enumerate(xs):
+            x1 = x0 + 17
             if x1 > W:
                 continue
             sub_fl = super_cube.flux[:, y0:y1, x0:x1].copy()
@@ -124,6 +144,9 @@ def slice_superstamp_to_tiles(super_cube: CutoutCube, grid_n: int, base_id: str)
                 ra=ra_t,
                 dec=dec_t,
                 sector=super_cube.sector,
+                camera=super_cube.camera,
+                ccd=super_cube.ccd,
+                cadence_sec=super_cube.cadence_sec,
                 time=super_cube.time,
                 flux=sub_fl,
                 flux_err=sub_err,
@@ -207,6 +230,7 @@ def build_southern_superstamp_plan(
 def fetch_superstamp_polite(
     stamp: dict[str, Any],
     limiter: TokenBucketRateLimiter,
+    stride: int = 8,
 ) -> tuple[dict[str, Any], list[tuple[CutoutCube, float, float]], str]:
     sid = stamp["stamp_id"]
     ra, dec, sec = float(stamp["ra"]), float(stamp["dec"]), int(stamp["sector"])
@@ -232,7 +256,7 @@ def fetch_superstamp_polite(
                 if c30 is None:
                     gc.collect()
                     return stamp, [], "bad_cadence_or_too_short"
-                tiles = slice_superstamp_to_tiles(c30, cur_gn, sid)
+                tiles = slice_superstamp_to_tiles(c30, cur_gn, sid, stride=stride)
                 del c30
                 gc.collect()
                 return stamp, tiles, ""
@@ -259,6 +283,8 @@ def main() -> None:
     ap.add_argument("--max-stamps", type=int, default=0)
     ap.add_argument("--cube-only", action="store_true", help="Score primary 3D Cube on all tiles & run 1D only on triggered tiles (~2x faster!)")
     ap.add_argument("--use-v070-ensemble", action="store_true", help="Use verified v0.6.1+v0.7.0 3D Ensemble (84.1% Off-KN, 83.0% Off-SN, 100% Ast Rej, 8-class typing!)")
+    ap.add_argument("--use-v072", action="store_true", help="Use Phase 5 AstroLoop-SNKN-Cube v0.7.2 Translation-Equivariant 3D Hunter (fixes center-pixel bias across full 9x9 core!)")
+    ap.add_argument("--stride", type=int, default=6, help="Super-stamp tile stride in pixels (6 = 100% seamless CPM-safe 9x9 core coverage, zero dead zones!)")
     args = ap.parse_args()
 
     # 1. Load or build super-stamp sky plan
@@ -298,7 +324,17 @@ def main() -> None:
     mcube = load_v071_cube(args.ckpt_cube, device)
     det_1d = AstroLoopSNKN1DDetector(m1d, device=device, sign_contrast=0.35)
     det_cube = AstroLoopSNKNCubeDetector(mcube, device=device, sign_contrast=0.35)
-    if args.use_v070_ensemble:
+    if args.use_v072:
+        from scripts.train_v070_snkn import AstroLoopSNKNCubeV070Detector, V070SidecarStore, load_v070_cube
+
+        m72 = load_v070_cube(ROOT / "checkpoints" / "astroloop_snkn_cube_v072.pt", device)
+        det_cube = AstroLoopSNKNCubeV070Detector(m72, sidecars=V070SidecarStore(), device=device, sign_contrast=0.35)
+        eval72 = ROOT / "runs" / "v072_lockbox_and_shift_eval.json"
+        th_cube = float(json.loads(eval72.read_text())["lockbox_v072"]["thresh_far01"]) if eval72.exists() else 2.60
+        live_th_cube = th_cube * 1.02
+        cscale = round(th_1d / max(th_cube, 0.5), 3)
+        print(f"Phase 5 AstroLoop-SNKN-Cube v0.7.2 TRANSLATION-EQUIVARIANT ACTIVE: th_1%={th_cube:.3f} (live>={live_th_cube:.3f}, stride={args.stride}px 100% seamless!)", flush=True)
+    elif args.use_v070_ensemble:
         from scripts.eval_v070_ensemble import V070EnsembleDetector
         from scripts.train_v070_snkn import AstroLoopSNKNCubeV070Detector, V070SidecarStore, load_v070_cube
 
@@ -339,7 +375,7 @@ def main() -> None:
         for _ in range(min(args.workers + 1, len(todo))):
             st = next(it, None)
             if st is not None:
-                futs[pool.submit(fetch_superstamp_polite, st, mast_limiter)] = st
+                futs[pool.submit(fetch_superstamp_polite, st, mast_limiter, args.stride)] = st
 
         while futs:
             done_set, _ = concurrent.futures.wait(futs.keys(), return_when=concurrent.futures.FIRST_COMPLETED)
@@ -347,7 +383,7 @@ def main() -> None:
                 st = futs.pop(fut)
                 nxt = next(it, None)
                 if nxt is not None:
-                    futs[pool.submit(fetch_superstamp_polite, nxt, mast_limiter)] = nxt
+                    futs[pool.submit(fetch_superstamp_polite, nxt, mast_limiter, args.stride)] = nxt
 
                 stamp, tiles, err = fut.result()
                 stamps_done += 1
@@ -419,7 +455,11 @@ def main() -> None:
                                 "offset_arcsec": off_as,
                                 "x_px": float(win.x_px),
                                 "y_px": float(win.y_px),
-                                "track": "v061_1d" if s1 >= s3_sc else "v061_cube",
+                                "track": (
+                                    "v072_cube"
+                                    if args.use_v072
+                                    else ("v070_ens" if args.use_v070_ensemble else ("v061_1d" if s1 >= s3_sc else "v061_cube"))
+                                ),
                             }
                             vet = vet_candidate_upgraded(tc, row, vizier, viz_limiter, hub=hub)
                             disp = vet.get("disposition", "REJECTED:vet_err")
@@ -436,7 +476,7 @@ def main() -> None:
                                     **row,
                                     "disposition": disp,
                                     "is_novel": is_nov,
-                                    "bda_snr": float(vet.get("img_snr", 0.0)),
+                                    "bda_snr": float(vet.get("bda_snr", vet.get("img_snr", 0.0))),
                                     "dipole_ratio": float(vet.get("dipole_ratio", 0.0)),
                                     "host_df": float(vet.get("host_df", 0.0)),
                                     "comp_df": float(vet.get("comp_df", 0.0)),
