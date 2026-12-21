@@ -166,6 +166,70 @@ def _query_tns_cone(ra: float, dec: float, radius_arcsec: float = 60.0) -> list[
         return [{"_error": f"{type(e).__name__}: {e}"}]
 
 
+def _query_gaiadr4_cone(ra: float, dec: float, radius_arcsec: float = 25.0) -> list[dict[str, Any]]:
+    """Query Gaia DR4 via spatial cone (never trusting DR3 source_id!) for variability class & astrophysical params."""
+    import csv
+    import io
+    import urllib.parse
+
+    rad_deg = radius_arcsec / 3600.0
+    adql = (
+        "SELECT TOP 5 source_id, ra, dec, phot_g_mean_mag, bp_rp, parallax, ruwe, "
+        "phot_variable_flag, phot_variable_score, phot_variable_best_class, teff, logg, ebpminrp "
+        "FROM gaiadr4.gaia_source "
+        f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {rad_deg:.6f})) "
+        "ORDER BY phot_g_mean_mag ASC"
+    )
+    body = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql}).encode("utf-8")
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(
+                "https://gea.esac.esa.int/tap-server/tap/sync",
+                data=body,
+                headers={"User-Agent": "tess-astroloop/0.7.2", "Content-Type": "application/x-www-form-urlencoded"},
+            )
+            with urllib.request.urlopen(req, timeout=18) as resp:
+                txt = resp.read().decode("utf-8", errors="replace")
+            if txt and not txt.lstrip().startswith("<") and "source_id" in txt.splitlines()[0].lower():
+                return [dict(r) for r in csv.DictReader(io.StringIO(txt))]
+            time.sleep(1.5 * (attempt + 1))
+        except Exception as e:
+            if attempt == 2:
+                return [{"_error": f"{type(e).__name__}: {e}"}]
+            time.sleep(1.5 * (attempt + 1))
+    return [{"_error": "gaiadr4_unavailable"}]
+
+
+def _query_sesame_simbad(ident: str) -> dict[str, Any]:
+    """Query CDS Sesame (works even when SIMBAD TAP is down) for Main ID, object type, aliases, and bib count."""
+    import urllib.parse
+
+    if not ident:
+        return {}
+    url = f"https://cdsweb.u-strasbg.fr/cgi-bin/nph-sesame/-oI/SNV?{urllib.parse.quote(ident)}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "tess-astroloop/0.7.2"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            txt = resp.read().decode("utf-8", errors="replace")
+        otype, main_id, n_bib = "", "", 0
+        aliases = []
+        for line in txt.splitlines():
+            if line.startswith("%C.0 "):
+                otype = line[5:].strip()
+            elif line.startswith("%I.0 "):
+                main_id = line[5:].strip()
+            elif line.startswith("%I "):
+                aliases.append(line[3:].strip())
+            elif line.startswith("#B "):
+                try:
+                    n_bib = int(line[3:].strip())
+                except Exception:
+                    pass
+        return {"main_id": main_id, "otype": otype, "n_bib": n_bib, "aliases": aliases[:15]} if (main_id or otype) else {}
+    except Exception as e:
+        return {"_error": f"{type(e).__name__}: {e}"}
+
+
 def _query_skybot_cone(ra: float, dec: float, t_peak_btjd: float, radius_arcsec: float = 90.0) -> list[dict[str, Any]]:
     """Query IMCCE SkyBoT via astroquery for known Solar System asteroids/comets near (ra, dec) at BTJD epoch."""
     if not np.isfinite(t_peak_btjd) or t_peak_btjd < 1000.0:
@@ -328,6 +392,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     # 2. Multi-catalog cross-match at exact transient sky coordinate (ra_tr, dec_tr)
     gaia = _query_vizier_radius(ra_tr, dec_tr, "I/355/gaiadr3", 22.0, ["Source", "RA_ICRS", "DE_ICRS", "Gmag", "BP-RP", "Plx", "PM", "RUWE", "VarFlag"])
     gaia_vclass = _query_vizier_radius(ra_tr, dec_tr, "I/358/vclassre", 30.0, ["Source", "Class", "BestClassScore"])
+    gaia_dr4 = _query_gaiadr4_cone(ra_tr, dec_tr, radius_arcsec=25.0)
     vsx = _query_vizier_radius(ra_tr, dec_tr, "B/vsx/vsx", 30.0, ["Name", "Type", "max", "min", "Period"])
     asassn_v = _query_vizier_radius(ra_tr, dec_tr, "II/366/catv2021", 30.0, ["Name", "Type", "Vmag", "Amp", "Per"])
     agn = _query_vizier_radius(ra_tr, dec_tr, "VII/294/catalog", 30.0, ["Name", "Type", "z", "Rmag"])
@@ -344,6 +409,9 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
 
     gaia_ok = [g for g in gaia if "_error" not in g]
     gaia_vc_ok = [g for g in gaia_vclass if "_error" not in g]
+    gaia_dr4_ok = [g for g in gaia_dr4 if "_error" not in g]
+    var_dr4 = [g for g in gaia_dr4_ok if str(g.get("phot_variable_flag", "")).upper() == "VARIABLE"]
+    sesame_info = _query_sesame_simbad(f"Gaia DR3 {gaia_ok[0]['Source']}") if gaia_ok and gaia_ok[0].get("Source") else {}
     vsx_ok = [x for x in vsx if "_error" not in x]
     asassn_ok = [x for x in asassn_v if "_error" not in x]
     agn_ok = [x for x in agn if "_error" not in x]
@@ -361,6 +429,8 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
         "vsx": vsx_ok[:3],
         "asassn_var": asassn_ok[:3],
         "gaia_var_class": gaia_vc_ok[:3],
+        "gaia_dr4_variable": var_dr4[:3],
+        "sesame_simbad": sesame_info,
         "milliquas_agn": agn_ok[:3],
         "gaia_bright_le17": bright_gaia[:4],
         "gaia_variable": var_gaia[:3],
@@ -412,12 +482,16 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     elif fast_nn_info.get("available") and fast_nn_info.get("pred_class") == "artifact_gap_glint" and float(fast_nn_info.get("pred_prob", 0.0)) >= 0.92:
         verdict = "VETTED_INSTRUMENTAL"
         reasons.append(f"AstroFast200sNet v0.7.1: post-gap/glint artifact (p={fast_nn_info['pred_prob']})")
-    elif vsx_ok or asassn_ok or var_gaia or gaia_vc_ok:
+    elif vsx_ok or asassn_ok or var_gaia or gaia_vc_ok or var_dr4:
         verdict = "KNOWN_VAR_CATALOGED"
         if vsx_ok:
             reasons.append(f"VSX: {vsx_ok[0].get('Name')} ({vsx_ok[0].get('Type')}, P={vsx_ok[0].get('Period')})")
         if asassn_ok:
             reasons.append(f"ASASSN-V: {asassn_ok[0].get('Name')} ({asassn_ok[0].get('Type')})")
+        if var_dr4:
+            reasons.append(
+                f"Gaia DR4: {var_dr4[0].get('source_id')} ({var_dr4[0].get('phot_variable_best_class')}, score={var_dr4[0].get('phot_variable_score')})"
+            )
         if gaia_vc_ok:
             reasons.append(f"Gaia DR3 I/358: {gaia_vc_ok[0].get('Source')} ({gaia_vc_ok[0].get('Class')})")
         if var_gaia:

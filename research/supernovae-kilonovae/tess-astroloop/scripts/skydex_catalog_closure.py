@@ -40,6 +40,67 @@ def http_get_json(url: str, timeout: int = 20, headers: dict | None = None) -> t
         return -1, f"ERR: {e}"
 
 
+def query_sesame_simbad(ident: str) -> dict:
+    """Query CDS Sesame (works in ~2s even when SIMBAD TAP times out) for Main ID, otype, aliases, and #B refs."""
+    if not ident:
+        return {"status": "empty_ident"}
+    url = f"https://cdsweb.u-strasbg.fr/cgi-bin/nph-sesame/-oI/SNV?{urllib.parse.quote(ident)}"
+    code, body = http_get_json(url, timeout=20)
+    if code == 200 and isinstance(body, str):
+        otype, main_id, n_bib = "", "", 0
+        aliases = []
+        for line in body.splitlines():
+            if line.startswith("%C.0 "):
+                otype = line[5:].strip()
+            elif line.startswith("%I.0 "):
+                main_id = line[5:].strip()
+            elif line.startswith("%I "):
+                aliases.append(line[3:].strip())
+            elif line.startswith("#B "):
+                try:
+                    n_bib = int(line[3:].strip())
+                except Exception:
+                    pass
+        if main_id or otype:
+            return {"status": "ok", "main_id": main_id, "otype": otype, "n_bib": n_bib, "aliases": aliases}
+        return {"status": "ok_empty", "aliases": []}
+    return {"status": f"http_{code}", "detail": str(body)[:200]}
+
+
+def query_gaiadr4_cone(ra: float, dec: float, radius_arcsec: float = 20.0) -> dict:
+    """Spatial cone search on ESA Gaia DR4 TAP (never assumes DR3 source_id == DR4 source_id!)."""
+    import csv
+    import io
+    import time
+
+    rad_deg = radius_arcsec / 3600.0
+    adql = (
+        "SELECT TOP 5 source_id, ra, dec, phot_g_mean_mag, bp_rp, parallax, ruwe, "
+        "phot_variable_flag, phot_variable_score, phot_variable_best_class, teff, logg, ebpminrp "
+        "FROM gaiadr4.gaia_source "
+        f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.6f}, {dec:.6f}, {rad_deg:.6f})) "
+        "ORDER BY phot_g_mean_mag ASC"
+    )
+    body = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql}).encode("utf-8")
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(
+                "https://gea.esac.esa.int/tap-server/tap/sync",
+                data=body,
+                headers={"User-Agent": "tess-astroloop/0.7.2", "Content-Type": "application/x-www-form-urlencoded"},
+            )
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                txt = resp.read().decode("utf-8", errors="replace")
+            if txt and not txt.lstrip().startswith("<") and "source_id" in txt.splitlines()[0].lower():
+                rows = [dict(r) for r in csv.DictReader(io.StringIO(txt))]
+                return {"status": "ok", "n_rows": len(rows), "rows": rows}
+        except Exception as e:
+            if attempt == 3:
+                return {"status": f"err_{type(e).__name__}", "detail": str(e)[:200]}
+        time.sleep(1.5 * (attempt + 1))
+    return {"status": "unavailable"}
+
+
 def query_simbad_tap(ra: float, dec: float, radius_arcsec: float = 30.0) -> dict:
     """Query SIMBAD TAP via CfA mirror first, then IDIA mirror, returning main_id, otype, sp_type, ids, bibcodes."""
     rad_deg = radius_arcsec / 3600.0
@@ -174,7 +235,17 @@ def audit_target(name: str, ra: float, dec: float, radius_arcsec: float = 30.0) 
     }
     sim = query_simbad_tap(ra, dec, radius_arcsec=radius_arcsec)
     rec["simbad"] = sim
-    print(f"  [SIMBAD] status={sim['status']} n={sim['n_rows']}", flush=True)
+    print(f"  [SIMBAD TAP] status={sim['status']} n={sim['n_rows']}", flush=True)
+    dr4 = query_gaiadr4_cone(ra, dec, radius_arcsec=min(radius_arcsec, 25.0))
+    rec["gaiadr4"] = dr4
+    print(f"  [Gaia DR4 Cone] status={dr4['status']} n={dr4.get('n_rows', 0)}", flush=True)
+    if dr4.get("rows"):
+        r0 = dr4["rows"][0]
+        print(
+            f"    DR4 id={r0.get('source_id')} G={r0.get('phot_g_mean_mag')} var={r0.get('phot_variable_flag')} "
+            f"class={r0.get('phot_variable_best_class')} score={r0.get('phot_variable_score')} Teff={r0.get('teff')}",
+            flush=True,
+        )
     for r in sim.get("rows", [])[:3]:
         print(
             f"    main_id={r.get('main_id')} sep={float(r.get('sep_arcsec', 0)):.2f}\" otype={r.get('otype')} "
@@ -201,6 +272,9 @@ def audit_target(name: str, ra: float, dec: float, radius_arcsec: float = 30.0) 
     rec["vizier"] = cats
 
     if tic_id:
+        ses = query_sesame_simbad(f"TIC {tic_id}")
+        rec["sesame_simbad"] = ses
+        print(f"  [CDS Sesame TIC {tic_id}] status={ses.get('status')} main_id={ses.get('main_id')} otype={ses.get('otype')} n_bib={ses.get('n_bib')} aliases={ses.get('aliases', [])[:8]}", flush=True)
         exo = query_exofop_tic(tic_id)
         rec["exofop"] = {"tic": tic_id, **exo}
         print(f"  [ExoFOP TIC {tic_id}] status={exo.get('status')} tois={len(exo.get('toi', []))} ctois={len(exo.get('ctoi', []))} tces={len(exo.get('tce', []))}", flush=True)
