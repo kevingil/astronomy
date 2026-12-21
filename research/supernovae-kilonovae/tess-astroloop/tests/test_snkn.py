@@ -531,3 +531,31 @@ def test_v071_fast200s_tensor_and_neural_branch():
     loss = out.sbo_event_logit.pow(2).mean() + out.class_logits.pow(2).mean() + out.morph_pred.pow(2).mean()
     loss.backward()
     assert any(p.grad is not None and torch.isfinite(p.grad).all() for p in net.parameters())
+
+
+def test_gaiadr4_epoch_rv_companion_analysis():
+    """Verify Gaia DR4 epoch-RV companion check separates true orbital RV signals from flat noise."""
+    import sys
+    from pathlib import Path
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from skydex_catalog_closure import analyze_epoch_rvs
+
+    rng = np.random.default_rng(7)
+    t = 2457000.0 + np.sort(rng.uniform(0.0, 1800.0, size=40))
+    err = np.full(40, 2.5)
+    p_orb, t0 = 23.75, 2457005.0
+    # Circular orbit with RV max at phase 0.75 (transit quadrature): -sin(2*pi*(t-t0)/P)
+    rv_sig = -12.0 - 9.0 * np.sin(2.0 * np.pi * (t - t0) / p_orb) + rng.normal(0.0, 2.5, size=40)
+    res_sig = analyze_epoch_rvs(t, rv_sig, err, period_days=p_orb, t0_bjd=t0, n_perm=400, seed=1)
+    assert res_sig["rv_variable_3sigma"] is True
+    assert 6.5 < res_sig["orbit_fold"]["K_kms"] < 11.5
+    assert abs(res_sig["orbit_fold"]["phase_rv_max"] - 0.75) < 0.08
+    assert res_sig["orbit_fold"]["p_perm"] < 0.01
+
+    rv_flat = -12.0 + rng.normal(0.0, 2.5, size=40)
+    res_flat = analyze_epoch_rvs(t, rv_flat, err, period_days=p_orb, t0_bjd=t0, n_perm=400, seed=2)
+    assert res_flat["rv_variable_3sigma"] is False
+    assert res_flat["orbit_fold"]["p_perm"] > 0.05

@@ -576,6 +576,29 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
         except Exception as e:
             report["independent_dia"] = {"error": str(e)}
 
+    # Step 3e: Gaia DR4 DataLink EPOCH_PARAMETERS_RVS_SINGLE check for surviving real/variable candidates
+    # Uncovers hidden spectroscopic binary / low-mass companion RV motion even when Gaia DR4 NSS tables are empty!
+    if verdict in ("VETTED_REAL_CANDIDATE", "VETTED_VAR_STAR") and gaia_dr4 and not gaia_dr4[0].get("_error"):
+        dr4_sid = str(gaia_dr4[0].get("source_id", "")).strip()
+        if dr4_sid.isdigit():
+            try:
+                from scripts.skydex_catalog_closure import query_gaiadr4_epoch_rvs
+
+                rvs = query_gaiadr4_epoch_rvs(dr4_sid, n_perm=500)
+                report["gaiadr4_epoch_rvs"] = rvs
+                if rvs.get("rv_variable_3sigma") or int(rvs.get("n_sb2_flagged", 0)) > 0:
+                    reasons.append(
+                        f"Gaia DR4 epoch-RV companion signal (DR4 {dr4_sid}: n={rvs.get('n_valid')}, "
+                        f"rms={rvs.get('rv_rms_kms')} km/s, ptp={rvs.get('rv_ptp_kms')} km/s, "
+                        f"p_const={rvs.get('p_const', 1.0):.2e}, sb2={rvs.get('n_sb2_flagged', 0)})"
+                    )
+                elif int(rvs.get("n_emission_lines", 0)) >= 3:
+                    reasons.append(
+                        f"Gaia DR4 RVS emission lines ({rvs.get('n_emission_lines')}/{rvs.get('n_total')} transits)"
+                    )
+            except Exception as e:
+                report["gaiadr4_epoch_rvs"] = {"error": str(e)}
+
     if not reasons:
         reasons.append("Passed all raw-pixel, 200s-flare, cross-sector, independent-DIA, Earthshine, PSF, TNS, SkyBoT, VSX, ASASSN-V, AGN & Gaia checks!")
 

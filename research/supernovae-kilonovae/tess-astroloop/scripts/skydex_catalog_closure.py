@@ -101,6 +101,176 @@ def query_gaiadr4_cone(ra: float, dec: float, radius_arcsec: float = 20.0) -> di
     return {"status": "unavailable"}
 
 
+def analyze_epoch_rvs(
+    t_bjd: list[float] | "np.ndarray",
+    rv_kms: list[float] | "np.ndarray",
+    rv_err_kms: list[float] | "np.ndarray",
+    period_days: float | None = None,
+    t0_bjd: float | None = None,
+    n_perm: int = 2000,
+    seed: int = 42,
+) -> dict:
+    """Test epoch radial velocities for constant-RV rejection and (if period given) circular orbit K + permutation p-value."""
+    import numpy as np
+    from scipy.stats import chi2 as chi2_dist
+
+    t = np.asarray(t_bjd, dtype=float)
+    y = np.asarray(rv_kms, dtype=float)
+    e = np.asarray(rv_err_kms, dtype=float)
+    m = np.isfinite(t) & np.isfinite(y) & np.isfinite(e) & (e > 0)
+    t, y, e = t[m], y[m], e[m]
+    n = int(len(t))
+    if n < 3:
+        return {"n_valid": n, "status": "too_few_epochs"}
+
+    w = 1.0 / (e * e)
+    y_mean = float(np.sum(w * y) / np.sum(w))
+    chi2_const = float(np.sum(w * (y - y_mean) ** 2))
+    dof_const = max(1, n - 1)
+    p_const = float(chi2_dist.sf(chi2_const, dof_const))
+    res = {
+        "status": "ok",
+        "n_valid": n,
+        "span_days": round(float(np.max(t) - np.min(t)), 2),
+        "rv_mean_kms": round(y_mean, 3),
+        "rv_rms_kms": round(float(np.std(y, ddof=1)), 3),
+        "rv_ptp_kms": round(float(np.max(y) - np.min(y)), 3),
+        "median_err_kms": round(float(np.median(e)), 3),
+        "chi2_const": round(chi2_const, 2),
+        "dof_const": dof_const,
+        "p_const": p_const,
+        "rv_variable_3sigma": bool(p_const < 0.0027),
+    }
+
+    if period_days is not None and period_days > 0 and n >= 5:
+        t0 = float(t0_bjd) if t0_bjd is not None else float(t[0])
+        phi = 2.0 * np.pi * ((t - t0) / float(period_days))
+        X = np.column_stack([np.ones(n), np.cos(phi), np.sin(phi)])
+        W = w[:, None]
+        XtW = (X * W).T
+        cov = np.linalg.pinv(XtW @ X)
+        beta = cov @ (XtW @ y)
+        yhat = X @ beta
+        chi2_orb = float(np.sum(w * (y - yhat) ** 2))
+        dchi2 = float(chi2_const - chi2_orb)
+        a, b = float(beta[1]), float(beta[2])
+        k_amp = float(np.hypot(a, b))
+        # Delta-method uncertainty on K = sqrt(a^2 + b^2)
+        if k_amp > 1e-9:
+            g = np.array([a / k_amp, b / k_amp])
+            k_err = float(np.sqrt(max(0.0, g @ cov[1:3, 1:3] @ g)))
+        else:
+            k_err = float(np.sqrt(max(0.0, 0.5 * (cov[1, 1] + cov[2, 2]))))
+        # Phase of RV maximum (0..1, where 0.75 corresponds to quadrature after transit T0 for circular orbit)
+        phase_max = float((np.arctan2(b, a) / (2.0 * np.pi)) % 1.0)
+        # Permutation test keeping (t, w) fixed and shuffling y (and paired errors)
+        rng = np.random.default_rng(seed)
+        n_ge = 0
+        for _ in range(int(n_perm)):
+            idx = rng.permutation(n)
+            yp, ep = y[idx], e[idx]
+            wp = 1.0 / (ep * ep)
+            yp_mean = np.sum(wp * yp) / np.sum(wp)
+            c0 = float(np.sum(wp * (yp - yp_mean) ** 2))
+            XtWp = (X * wp[:, None]).T
+            bp = np.linalg.pinv(XtWp @ X) @ (XtWp @ yp)
+            c1 = float(np.sum(wp * (yp - X @ bp) ** 2))
+            if (c0 - c1) >= dchi2:
+                n_ge += 1
+        p_perm = float((n_ge + 1) / (int(n_perm) + 1))
+        res["orbit_fold"] = {
+            "period_days": float(period_days),
+            "t0_bjd": round(t0, 5),
+            "gamma_kms": round(float(beta[0]), 3),
+            "K_kms": round(k_amp, 3),
+            "K_err_kms": round(k_err, 3),
+            "phase_rv_max": round(phase_max, 4),
+            "chi2_orb": round(chi2_orb, 2),
+            "delta_chi2": round(dchi2, 2),
+            "p_perm": p_perm,
+            "n_perm": int(n_perm),
+        }
+    return res
+
+
+def query_gaiadr4_epoch_rvs(
+    source_id: str,
+    period_days: float | None = None,
+    t0_bjd: float | None = None,
+    n_perm: int = 2000,
+) -> dict:
+    """Fetch Gaia DR4 DataLink EPOCH_PARAMETERS_RVS_SINGLE and test for hidden orbital RV motion."""
+    import io
+    import time
+    from astropy.io.votable import parse_single_table
+
+    sid = str(source_id).strip()
+    if not sid or not sid.isdigit():
+        return {"status": "invalid_source_id", "source_id": sid}
+    url = (
+        f"https://gea.esac.esa.int/data-server/data?"
+        f"ID=Gaia+DR4+{sid}&RETRIEVAL_TYPE=EPOCH_PARAMETERS_RVS_SINGLE&RELEASE=Gaia+DR4&FORMAT=votable"
+    )
+    raw = None
+    last_err = ""
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "tess-astroloop/0.7.2"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = resp.read()
+            break
+        except urllib.error.HTTPError as e:
+            if int(e.code) in (400, 404):
+                return {"status": "no_rvs_epochs", "source_id": sid, "http": int(e.code)}
+            last_err = f"HTTPError {e.code}"
+        except Exception as e:
+            last_err = f"{type(e).__name__}: {e}"
+        time.sleep(1.5 * (attempt + 1))
+
+    if not raw:
+        return {"status": "unavailable", "source_id": sid, "detail": last_err[:200]}
+
+    try:
+        tab = parse_single_table(io.BytesIO(raw)).to_table()
+    except Exception as e:
+        return {"status": "parse_error", "source_id": sid, "detail": str(e)[:200]}
+
+    n_total = len(tab)
+    if n_total == 0:
+        return {"status": "no_rvs_epochs", "source_id": sid, "n_total": 0}
+
+    t_list, rv_list, err_list = [], [], []
+    n_em, n_sb2 = 0, 0
+    for row in tab:
+        if "emission_lines" in tab.colnames and bool(row["emission_lines"]):
+            n_em += 1
+        if "rv_assumed_sb2" in tab.colnames and bool(row["rv_assumed_sb2"]):
+            n_sb2 += 1
+        valid = bool(row["rv_validity_flag"]) if "rv_validity_flag" in tab.colnames else True
+        if not valid:
+            continue
+        try:
+            # Gaia DR4 obs_time_rv is BJD - 2455197.5
+            t_bjd = float(row["obs_time_rv"]) + 2455197.5
+            rv = float(row["radial_velocity"])
+            err = float(row["radial_velocity_error"])
+            if err > 0:
+                t_list.append(t_bjd)
+                rv_list.append(rv)
+                err_list.append(err)
+        except Exception:
+            continue
+
+    summary = analyze_epoch_rvs(t_list, rv_list, err_list, period_days=period_days, t0_bjd=t0_bjd, n_perm=n_perm)
+    summary.update({
+        "source_id": sid,
+        "n_total": int(n_total),
+        "n_emission_lines": int(n_em),
+        "n_sb2_flagged": int(n_sb2),
+    })
+    return summary
+
+
 def query_simbad_tap(ra: float, dec: float, radius_arcsec: float = 30.0) -> dict:
     """Query SIMBAD TAP via CfA mirror first, then IDIA mirror, returning main_id, otype, sp_type, ids, bibcodes."""
     rad_deg = radius_arcsec / 3600.0
@@ -223,7 +393,14 @@ CATALOG_LIST = [
 ]
 
 
-def audit_target(name: str, ra: float, dec: float, radius_arcsec: float = 30.0) -> dict:
+def audit_target(
+    name: str,
+    ra: float,
+    dec: float,
+    radius_arcsec: float = 30.0,
+    period_days: float | None = None,
+    t0_bjd: float | None = None,
+) -> dict:
     print(f"\n==================== EXHAUSTIVE CLOSURE: {name} ({ra:.5f}, {dec:.5f}) ====================", flush=True)
     sc = SkyCoord(ra, dec, unit="deg")
     rec = {
@@ -241,11 +418,28 @@ def audit_target(name: str, ra: float, dec: float, radius_arcsec: float = 30.0) 
     print(f"  [Gaia DR4 Cone] status={dr4['status']} n={dr4.get('n_rows', 0)}", flush=True)
     if dr4.get("rows"):
         r0 = dr4["rows"][0]
+        dr4_sid = str(r0.get("source_id", "")).strip()
         print(
-            f"    DR4 id={r0.get('source_id')} G={r0.get('phot_g_mean_mag')} var={r0.get('phot_variable_flag')} "
+            f"    DR4 id={dr4_sid} G={r0.get('phot_g_mean_mag')} var={r0.get('phot_variable_flag')} "
             f"class={r0.get('phot_variable_best_class')} score={r0.get('phot_variable_score')} Teff={r0.get('teff')}",
             flush=True,
         )
+        if dr4_sid:
+            rvs = query_gaiadr4_epoch_rvs(dr4_sid, period_days=period_days, t0_bjd=t0_bjd)
+            rec["gaiadr4_epoch_rvs"] = rvs
+            orb = rvs.get("orbit_fold")
+            orb_str = (
+                f" | fold(P={orb['period_days']:.4f}d): K={orb['K_kms']}±{orb['K_err_kms']} km/s "
+                f"phi_max={orb['phase_rv_max']} p_perm={orb['p_perm']:.4g}"
+                if orb
+                else ""
+            )
+            print(
+                f"  [Gaia DR4 Epoch RVs] status={rvs.get('status')} valid={rvs.get('n_valid', 0)}/{rvs.get('n_total', 0)} "
+                f"em={rvs.get('n_emission_lines', 0)} sb2={rvs.get('n_sb2_flagged', 0)} "
+                f"rms={rvs.get('rv_rms_kms', '-')} km/s p_const={rvs.get('p_const', '-')}{orb_str}",
+                flush=True,
+            )
     for r in sim.get("rows", [])[:3]:
         print(
             f"    main_id={r.get('main_id')} sep={float(r.get('sep_arcsec', 0)):.2f}\" otype={r.get('otype')} "
