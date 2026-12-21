@@ -433,6 +433,10 @@ def run_vet_pass(db_path: Path, dry_run: bool = False) -> list[dict[str, Any]]:
             con = sqlite3.connect(str(db_path), timeout=30.0)
             try:
                 old_vet = json.loads(row.get("vet_json") or "{}")
+                if isinstance(old_vet, str):
+                    old_vet = json.loads(old_vet)
+                if not isinstance(old_vet, dict):
+                    old_vet = {}
             except Exception:
                 old_vet = {}
             old_vet["forensic_v060"] = rep
