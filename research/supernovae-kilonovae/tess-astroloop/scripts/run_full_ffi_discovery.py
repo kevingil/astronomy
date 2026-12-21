@@ -306,20 +306,19 @@ def _stage1_scan_subtile(
     tile_sky_c = tile_sky_ts - float(np.median(tile_sky_ts))
     tile_sky_std = float(np.std(tile_sky_c)) + 1e-6
 
-    # First-difference noise map per pixel (immune to real transients inflating their own sigma!)
+    # First-difference noise map per pixel (immune to real slow transients inflating their own sigma!)
     dd = np.diff(mf, axis=0)
     sig_diff = (np.median(np.abs(dd - np.median(dd, axis=0, keepdims=True)), axis=0) * 1.4826 / math.sqrt(2.0)).astype(np.float32)
-    # Also guard against slow residual red noise with 0.35 * MAD of mf
     med_mf = np.median(mf, axis=0)
-    q20_mf = np.percentile(mf, 20, axis=0).astype(np.float32)
-    mad_mf = (np.median(np.abs(mf - med_mf[None]), axis=0) * 1.4826).astype(np.float32)
-    noise_fast = np.maximum(sig_diff, 1.5)
-    noise_slow = np.maximum(np.maximum(sig_diff, 0.35 * mad_mf), 2.0)
+    q15_mf = np.percentile(mf, 15, axis=0).astype(np.float32)
+    # v6.8 Remove 0.35*mad_mf (which inflated noise on bright slow SNe like SN2018fub!) & lower 2.0 floor -> 0.50!
+    noise_fast = np.maximum(sig_diff, 0.75)
+    noise_slow = np.maximum(sig_diff, 0.50)
 
-    # 4. Multi-timescale temporal matched filter via O(1) prefix sums (1.5d, 4d on med; 10d, 18d on q20!)
+    # 4. Multi-timescale temporal matched filter via O(1) prefix sums (1.5d, 4d on med; 10d, 18d on q15!)
     dt_med = max(float(np.median(np.diff(t_good))), 0.02)
     mf_med = mf - med_mf[None]
-    mf_q20 = mf - q20_mf[None]
+    mf_q20 = mf - q15_mf[None]
 
     best_snr = np.zeros((H, W), dtype=np.float32)
     best_tidx = np.zeros((H, W), dtype=np.int32)
@@ -366,30 +365,48 @@ def _stage1_scan_subtile(
     py_all, px_all = np.where(loc_max)
     if len(py_all) == 0:
         return []
-    # v6.7 Single-event transient coherence & periodic-oscillator killer:
-    # Rapid periodic variable stars (P < 8d) cross their midpoint 5-40 times per sector, whereas SNe/KNe cross 1-3 times!
-    # Also log-compress SNR so 60-sigma stars never crush 9-12 sigma extragalactic supernovae 6:1!
+    # v6.8 Hysteresis-band single-event transient coherence & periodic-oscillator killer:
+    # Uses a +/-22% deadband around the midpoint so noisy slow SN ramps (SN2026aedz/acvp) have n_hyst=1-2
+    # instead of 5-11 jitter crossings, while genuine periodic variables still swing across the band 5-40 times!
+    # Also prevents bright slow SNe (bright >50% of sector like SN2018fub) from being penalized by p_med asymmetry!
     st_5_cand = np.maximum(st_5x5_map[py_all, px_all], 35.0)
     des_cand = des[:, py_all, px_all]
     mf_cand = mf[:, py_all, px_all]
     p97_c = np.percentile(des_cand, 97, axis=0)
     p50_c = np.median(des_cand, axis=0)
-    p20_c = np.percentile(des_cand, 20, axis=0)
+    p15_c = np.percentile(des_cand, 15, axis=0)
     p03_c = np.percentile(des_cand, 3, axis=0)
-    pk_approx = np.maximum(p97_c - p20_c, 0.0)
-    pos_asym = np.clip((p97_c - p50_c) / np.maximum(p50_c - p03_c, 1.0), 0.4, 4.0)
+    pk_approx = np.maximum(p97_c - p15_c, 0.0)
+    pos_asym_raw = np.clip((p97_c - p50_c) / np.maximum(p50_c - p03_c, 1.0), 0.4, 4.0)
 
-    # Fast 5-frame boxcar smoothed midpoint crossings (O(T) via cumsum)
-    k_sm = min(5, max(3, T // 15))
+    # Fast 7-frame boxcar smoothed hysteresis-band transitions (O(T) via cumsum)
+    k_sm = min(7, max(3, T // 12))
     cs_m = np.concatenate([np.zeros((1, mf_cand.shape[1]), dtype=np.float32), np.cumsum(mf_cand, axis=0)], axis=0)
     sm_c = (cs_m[k_sm:] - cs_m[:-k_sm]) / float(k_sm)
-    mid_c = 0.5 * (np.percentile(sm_c, 90, axis=0) + np.percentile(sm_c, 10, axis=0))
-    above_c = sm_c >= mid_c[None, :]
-    n_cross = np.sum(above_c[1:] != above_c[:-1], axis=0)
-    trans_boost = np.where(n_cross <= 3, 3.0, np.where(n_cross <= 4, 1.0, 0.06)).astype(np.float32)
+    hi_c = np.percentile(sm_c, 92, axis=0)
+    lo_c = np.percentile(sm_c, 10, axis=0)
+    mid_c = 0.5 * (hi_c + lo_c)
+    band_c = 0.22 * np.maximum(hi_c - lo_c, 1e-3)
+    # Vectorized 2-state Schmitt trigger (+1 above mid+band, -1 below mid-band)
+    n_sm, n_cand = sm_c.shape
+    state = np.zeros(n_cand, dtype=np.int8)
+    n_cross = np.zeros(n_cand, dtype=np.int32)
+    hi_th = mid_c + band_c
+    lo_th = mid_c - band_c
+    for ti_s in range(n_sm):
+        v_s = sm_c[ti_s]
+        go_hi = (v_s >= hi_th) & (state != 1)
+        go_lo = (v_s <= lo_th) & (state != -1)
+        n_cross += ((state != 0) & (go_hi | go_lo)).astype(np.int32)
+        state = np.where(go_hi, 1, np.where(go_lo, -1, state))
+    trans_boost = np.where(n_cross <= 2, 3.5, np.where(n_cross <= 4, 1.0, 0.05)).astype(np.float32)
+    # If n_cross <= 2 (single rise/decay/hump) and not a brief negative eclipse dip, never penalize bright-plateau asymmetry!
+    frac_hi = np.mean(sm_c >= mid_c[None, :], axis=0)
+    is_slow_single = (n_cross <= 2) & (frac_hi >= 0.15) & (frac_hi <= 0.85)
+    pos_asym = np.where(is_slow_single, np.maximum(pos_asym_raw, 2.2), pos_asym_raw).astype(np.float32)
 
     pre_rank = np.log1p(np.maximum(best_snr[py_all, px_all], 0.0)) * np.log1p(25.0 * pk_approx / st_5_cand) * pos_asym * trans_boost
-    order = np.argsort(pre_rank)[::-1][:420]
+    order = np.argsort(pre_rank)[::-1][:480]
 
     e5_flat = psf5.ravel().astype(np.float64)
     e5_z = e5_flat - np.mean(e5_flat)
@@ -465,8 +482,8 @@ def _stage1_scan_subtile(
         if psf_r < 0.32 or dip3 >= 0.60:
             continue
 
-        # v6.7 Single-event transient priority score: log-SNR + periodic-oscillator penalty + clean PSF + positive contrast
-        asym_v = float(np.clip(p_pos / max(p_neg, 1.0), 0.4, 4.0))
+        # v6.8 Single-event transient priority score: hysteresis-band coherence + clean PSF + slow-SN-safe asymmetry
+        asym_v = float(pos_asym[idx])
         nc_v = int(n_cross[idx])
         tb_v = float(trans_boost[idx])
         rank_score = math.log1p(max(snr_v, 0.0)) * math.log1p(25.0 * frac_amp) * asym_v * max(psf_r, 0.35) * tb_v
@@ -699,6 +716,7 @@ def main() -> None:
     ap.add_argument("--cpu-workers", type=int, default=16, help="Parallel CPU threads for Stage-1 full-CCD DIA")
     ap.add_argument("--max-cands-per-ccd", type=int, default=500, help="Max Stage-1 PSF candidates sent to MPS v0.7.2 per CCD")
     ap.add_argument("--mps-frac", type=float, default=0.68, help="MPS memory fraction cap (safe <=0.72)")
+    ap.add_argument("--device", type=str, default="auto", choices=["auto", "mps", "cpu"], help="Torch device for Stage-2 scoring (use cpu when training on MPS!)")
     ap.add_argument("--vet-workers", type=int, default=8, help="Parallel CPU/network threads for Stage-2 candidate vetting")
     ap.add_argument("--min-abs-b", type=float, default=12.0, help="Skip dense Galactic midplane CCDs with |b_center| < min-abs-b (deg)")
     ap.add_argument("--max-ccds", type=int, default=0, help="Optional limit on number of CCDs to run (0=all)")
@@ -733,8 +751,11 @@ def main() -> None:
         print("All queued CCDs already complete!", flush=True)
         return
 
-    # Load dedicated M5 Max MPS AstroLoop-SNKN-Cube v0.7.2
-    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    # Load AstroLoop-SNKN-Cube v0.7.2 (supports --device cpu so searching continues cleanly during MPS training!)
+    if args.device == "auto":
+        device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    else:
+        device = torch.device(args.device)
     if device.type == "mps":
         configure_mps_memory_cap(min(max(args.mps_frac, 0.30), 0.72))
     m72 = load_v070_cube(ROOT / "checkpoints" / "astroloop_snkn_cube_v072.pt", device)

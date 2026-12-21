@@ -308,6 +308,26 @@ def run_independent_dia_verification(
     else:
         r_sky = 0.0
 
+    # 5b. 2D-axis PSF wing check (kills 1-pixel and 2-pixel vertical cosmic-ray RTS hot-pixel steps!)
+    # A real TESS optical PSF (sigma~0.85 px) deposits flux along BOTH horizontal and vertical axes (>=14% of peak);
+    # a single-pixel or 2-pixel vertical cosmic-ray hot-pixel jump has ~0% flux in horizontal neighbors!
+    p5_chk = pk_diff_img[max(0, ty - 2) : min(h, ty + 3), max(0, tx - 2) : min(w, tx + 3)]
+    ring_bg = float(np.nanmedian(pk_diff_img[y0:y1, x0:x1][ring_mask])) if np.any(ring_mask) else 0.0
+    if p5_chk.shape == (5, 5):
+        p5_sub = np.nan_to_num(p5_chk - ring_bg, nan=0.0)
+        # Anchor on brightest pixel in central 3x3
+        iy_p, ix_p = np.unravel_index(int(np.argmax(p5_sub[1:4, 1:4])), (3, 3))
+        cy_p, cx_p = 1 + iy_p, 1 + ix_p
+        pk_c = float(p5_sub[cy_p, cx_p])
+        if pk_c > 0.5:
+            horiz_r = 0.5 * (float(p5_sub[cy_p, cx_p - 1]) + float(p5_sub[cy_p, cx_p + 1])) / pk_c
+            vert_r = 0.5 * (float(p5_sub[cy_p - 1, cx_p]) + float(p5_sub[cy_p + 1, cx_p])) / pk_c
+            axis_min_ratio = float(min(horiz_r, vert_r))
+        else:
+            axis_min_ratio = 0.0
+    else:
+        axis_min_ratio = 0.5
+
     # 6. Physical DIA Verdict
     flags = []
     if pk_flux_eps < 2.0:
@@ -316,6 +336,8 @@ def run_independent_dia_verification(
         flags.append(f"low_dia_snr({pk_snr:.2f})")
     if psf_corr < 0.45:
         flags.append(f"poor_dia_psf(r={psf_corr:.2f})")
+    if axis_min_ratio < 0.14:
+        flags.append(f"cosmic_ray_rts_hot_pixel(axis_min={axis_min_ratio:.2f})")
     if (abs(r_sky) > 0.65 and pk_flux_eps < 20.0) or abs(r_sky) > 0.85:
         flags.append(f"sky_correlated(r_sky={r_sky:.2f})")
     if r_comp >= 0.72:
@@ -332,6 +354,7 @@ def run_independent_dia_verification(
     elif (
         pk_snr >= 3.5
         and psf_corr >= 0.35
+        and axis_min_ratio >= 0.14
         and pk_flux_eps >= 1.2
         and r_comp < 0.72
         and neg_over_pos < 0.72
