@@ -91,8 +91,8 @@ def test_astro_jepa_forward_backward_and_ema_update():
         ref_valid=ref_valid,
     )
     assert torch.isfinite(out.loss)
-    assert out.z_pred.shape == (2, 24, 89, 64)
-    assert out.energy_map.shape == (2, 24, 89)
+    assert out.z_pred.shape == (2, 12, 17, 64)  # 3x3x2 PSF-tubelets: L/2=12, 9 core + 8 outer = 17!
+    assert out.energy_map.shape == (2, 12, 17)
     assert float(out.energy_map.min().item()) >= 0.0
 
     out.loss.backward()
@@ -130,7 +130,7 @@ def test_astro_jepa_sign_asymmetric_energy_and_transient_head():
     tok, times, coords, is_outer, valid = _dummy_batch(B=2, L=20, S=89, F=10, seed=55)
     out = head(tok_a=tok, times=times, coords=coords, is_outer=is_outer, valid=valid)
     assert out["event_logit"].shape == (2,)
-    assert out["st_logits"].shape == (2, 20, 81)
+    assert out["st_logits"].shape == (2, 10, 9)  # 3x3x2 PSF-tubelets: L/2=10, 9 core PSF patches
     assert out["type_logits"].shape == (2, 8)
     assert out["phys_params"].shape == (2, 3)
     assert float(out["event_logit"].detach().abs().max().item()) <= 8.0

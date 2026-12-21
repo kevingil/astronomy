@@ -294,15 +294,20 @@ def main() -> None:
             # Periodic sign-asymmetric contrastive tail calibration (on micro-slice to keep MPS RAM low!)
             asym_val = 0.0
             if args.asym_weight > 0 and ((bi + 1) % (4 * accum) == 0):
-                k_a = min(tok.shape[0], 4)
+                k_a = min(tok.shape[0], 8)
                 with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
                     tok_a = tok[:k_a]
                     t_a, c_a, o_a, v_a = times[:k_a], coords[:k_a], is_outer[:k_a], valid[:k_a]
                     tok_inj, pulse_mask = inject_synthetic_psf_batch(tok_a, t_a, c_a, v_a)
+                    # Pool pulse_mask (B, L, 81) onto the 3x3x2 PSF-tubelet grid (B, L/2, 9)
+                    emb = model.context_encoder.embed
+                    L_p = tok_a.shape[1] // emb.t_stride
+                    gp = emb.core_size // emb.patch_size
+                    pm_p = pulse_mask[:, : L_p * emb.t_stride].reshape(k_a, L_p, emb.t_stride, gp, emb.patch_size, gp, emb.patch_size).amax(dim=(2, 4, 6)).reshape(k_a, L_p, gp * gp)
                     asym_q = model.compute_sign_asymmetric_energy(tok_a, t_a, c_a, o_a, v_a)
                     asym_p = model.compute_sign_asymmetric_energy(tok_inj, t_a, c_a, o_a, v_a)
                     q_pen = asym_q["delta_energy"].float().pow(2).mean()
-                    p_peak = (asym_p["delta_energy"].float() * pulse_mask).sum(dim=(1, 2)) / pulse_mask.sum(dim=(1, 2)).clamp(min=1.0)
+                    p_peak = (asym_p["delta_energy"].float() * pm_p).sum(dim=(1, 2)) / pm_p.sum(dim=(1, 2)).clamp(min=1.0)
                     p_margin = F.softplus(0.5 - p_peak).mean()
                     l_asym = q_pen + p_margin
                     loss = loss + args.asym_weight * l_asym
@@ -324,12 +329,39 @@ def main() -> None:
                 opt.zero_grad(set_to_none=True)
                 ema_m = 0.994 + 0.005 * min(1.0, step / max(1, total_steps))
                 model.update_ema(momentum=ema_m)
-                if step % 50 == 0:
+                if step % 25 == 0 or step == 5:
+                    elapsed = time.time() - t_start
+                    sps = step / max(elapsed, 1e-3)
+                    eta_min = (total_steps - step) / max(sps, 1e-6) / 60.0
+                    prog_rec = {
+                        "utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                        "status": "training",
+                        "epoch": ep,
+                        "total_epochs": args.epochs,
+                        "step": step,
+                        "total_steps": total_steps,
+                        "pct": round(100.0 * step / max(total_steps, 1), 1),
+                        "n_train_cubes": len(ds_train),
+                        "n_params_m": round(n_params / 1e6, 2),
+                        "steps_per_sec": round(sps, 2),
+                        "eta_min": round(eta_min, 1),
+                        "loss": round(float(loss.detach()), 4),
+                        "pred_masked": round(float(out.pred_loss_masked), 4),
+                        "pred_visible": round(float(out.pred_loss_visible), 4),
+                        "sigreg_global": round(float(out.sigreg_global), 4),
+                        "sigreg_temporal": round(float(out.sigreg_temporal), 4),
+                        "lr": round(lr_now, 6),
+                        "mem": format_memory_status(),
+                    }
+                    (out_dir / "live_progress.json").write_text(json.dumps(prog_rec, indent=2))
                     print(
-                        f"  [Ep {ep:02d} step {step}/{total_steps}] loss={float(loss.detach()):.4f} "
-                        f"mask={float(out.pred_loss_masked):.4f} sigG={float(out.sigreg_global):.4f} | {format_memory_status()}",
+                        f"  [Ep {ep:02d} step {step}/{total_steps} ({prog_rec['pct']}% | ETA {eta_min:.1f}m | {sps:.2f} st/s)] "
+                        f"loss={prog_rec['loss']:.4f} mask={prog_rec['pred_masked']:.4f} sigG={prog_rec['sigreg_global']:.4f} | {prog_rec['mem']}",
                         flush=True,
                     )
+                    if step % 100 == 0 or step == 5:
+                        import subprocess
+                        subprocess.run([sys.executable, str(ROOT / "scripts" / "render_training_dashboard.py")], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
             ep_loss.append(float(loss.detach().item()))
             ep_pm.append(float(out.pred_loss_masked.item()))

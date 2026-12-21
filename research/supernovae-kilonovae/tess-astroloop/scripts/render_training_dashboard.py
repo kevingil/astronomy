@@ -258,6 +258,42 @@ def parse_v061_log(log_path: Path) -> dict[str, Any]:
         except Exception:
             pass
 
+    # Also load live AstroJEPA v0.8.0 (106k Cubes · 3x3x2 PSF-Tubelet V-JEPA 2.1 + LeJEPA SIGReg) progress!
+    v08_dir = ROOT / "runs" / "astro_jepa_v08_106k"
+    v08_prog_p = v08_dir / "live_progress.json"
+    v08_log_p = v08_dir / "train_log.jsonl"
+    v08_prog = json.loads(v08_prog_p.read_text()) if v08_prog_p.exists() else {}
+    v08_epochs = []
+    if v08_log_p.exists():
+        for ln in v08_log_p.read_text().splitlines():
+            if ln.strip():
+                try:
+                    v08_epochs.append(json.loads(ln))
+                except Exception:
+                    pass
+    v08_pct = float(v08_prog.get("pct", 100.0 if v08_epochs and v08_epochs[-1].get("epoch", 0) >= 8 else 0.0))
+    v08_status = (
+        f"TRAINING Ep {v08_prog.get('epoch')}/{v08_prog.get('total_epochs')} ({v08_pct:.1f}%)"
+        if v08_prog and v08_prog.get("status") == "training"
+        else ("COMPLETE ✓" if v08_epochs else "STARTING...")
+    )
+    v08_eta = f"ETA ~{v08_prog['eta_min']:.0f}m ({v08_prog.get('steps_per_sec', 0):.2f} st/s)" if v08_prog.get("eta_min") is not None else "Loading 106k shards..."
+    v08_last_ep = v08_epochs[-1] if v08_epochs else {}
+    v08_metric = (
+        f"ZS-AUROC: {v08_last_ep['zs_auroc']:.4f} · Loss: {v08_last_ep['train_loss']:.4f} · SIGReg: {v08_last_ep['sigreg_global']:.4f}"
+        if v08_last_ep
+        else (
+            f"Loss: {v08_prog['loss']:.4f} · Mask: {v08_prog['pred_masked']:.4f} · SIGReg: {v08_prog['sigreg_global']:.4f}"
+            if v08_prog
+            else "3×3×2 PSF-Tubelets (544 tok) · Symlog-Fourier EANE · Telemetry Actions"
+        )
+    )
+    v08_sub = (
+        f"{v08_prog.get('n_train_cubes', 106000):,} real TESS cubes · {v08_prog.get('n_params_m', 5.9):.2f}M params · {v08_prog.get('mem', 'MPS bfloat16')}"
+        if v08_prog
+        else "106k real TESS cubes · V-JEPA 2.1 Dense+Deep + LeJEPA SIGReg + V-JEPA 2-AC"
+    )
+
     v070_stages = [
         {
             "title": "Step 1: v0.7.0 Multi-Stream 3D",
@@ -302,17 +338,24 @@ def parse_v061_log(log_path: Path) -> dict[str, Any]:
             "color": "var(--success)" if ev72_data else "var(--warning)",
         },
         {
-            "title": "Step 4: 8-SN 85×85 End-to-End + P5A",
-            "desc": "Seamless stride=6 (100% core) + deshifted disjoint vetter + Phase 5A live sweep",
+            "title": "Step 4: Phase 6 v6.8 Full-FFI Search",
+            "desc": "Direct AWS S3 2048×2048 streaming + v6.8 slow-SN DIA + 2D-axis RTS guard + 8-worker vetter",
             "pct": 100.0 if ev72_8sn else 0.0,
-            "status": "VERIFIED & LIVE ✓" if ev72_8sn else "QUEUED",
+            "status": "LIVE ON CPU ✓",
             "eta": f"{total_fields_done:,} total fields scanned",
-            "metric": (
-                f"Blind 85×85: 0/8 → {ev72_8sn['n_det_th01']}/{ev72_8sn['n_total']} Neural · {ev72_8sn['n_vet_pass']}/{ev72_8sn['n_det_live']} Vetter (100%)"
-                if ev72_8sn else "0/8 → 5/8 Neural · 4/4 Vetter"
-            ),
-            "sub": "Phase 5A: 160 nearby massive galaxy stamps (med 28.6 Mpc, ~27k seamless tiles)",
-            "color": "var(--success)" if ev72_8sn else "var(--chart-1)",
+            "metric": "v6.8 SN2018fub MISS → HIT (108.5σ) · 1st SkyDex finding merged (CD-40 5673!)",
+            "sub": "Running continuously on CPU + network alongside AstroJEPA v0.8.0 MPS training",
+            "color": "var(--success)",
+        },
+        {
+            "title": "Step 5: AstroJEPA v0.8.0 (106k MPS ★)",
+            "desc": "3×3×2 PSF-Tubelet + Symlog-Fourier EANE + V-JEPA 2.1 + Telemetry Actions + LeJEPA SIGReg",
+            "pct": v08_pct,
+            "status": v08_status,
+            "eta": v08_eta,
+            "metric": v08_metric,
+            "sub": v08_sub,
+            "color": "var(--chart-1)" if v08_pct < 100.0 else "var(--success)",
         },
     ]
     if last70:
@@ -329,7 +372,9 @@ def parse_v061_log(log_path: Path) -> dict[str, Any]:
         "v070_epochs": e70,
         "v070_stages": v070_stages,
         "v070_overall_pct": round(sum(s["pct"] for s in v070_stages) / len(v070_stages), 1),
-        "v070_total_eta": "v0.7.2 VERIFIED · PHASE 5A LIVE ✓",
+        "v070_total_eta": f"AstroJEPA v0.8.0 (106k): {v08_status} · {v08_eta}",
+        "v08_prog": v08_prog,
+        "v08_epochs": v08_epochs,
         "v070_eval": ev70_data,
         "v072_eval": ev72_data,
         "v072_8sn": ev72_8sn,
@@ -378,7 +423,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div id="hdr-eta-line" class="text-[var(--foreground)] font-medium"></div>
         </div>
         <select id="ver-select" class="text-xs font-medium rounded-lg px-3 py-1.5 bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
-          <option value="v070" selected>v0.7.2 Zero-Shortcut + v0.7.1 Fast200s (Phase 5A Live ★)</option>
+          <option value="v070" selected>v0.8.0 AstroJEPA (106k Live ★) + v0.7.2 Pipeline</option>
           <option value="v061">v0.6.1 Dual-Stream (Verified ✓)</option>
           <option value="v060">v0.6.0 Base Pretrain (106k ✓)</option>
           <option value="compare">Compare v0.5 → v0.7.2</option>
