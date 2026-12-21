@@ -62,9 +62,9 @@ TIER_NAME = "tier5_untargeted_superstamp"
 
 
 def _superstamp_grid_for_sector(sector: int) -> int:
-    """Adaptive N x N grid of 17x17 tiles keeping MAST FITS payloads safely < 250 MB."""
+    """Adaptive N x N grid of 17x17 tiles staying within MAST TESSCut <=100px & <250MB limits."""
     if sector <= 26:
-        return 7  # 119x119 -> 49 tiles (30m cadence)
+        return 5  # 85x85 -> 25 tiles (30m cadence, safely <=100px MAST cap!)
     if sector <= 55:
         return 4  # 68x68 -> 16 tiles (10m cadence)
     return 3  # 51x51 -> 9 tiles (200s cadence)
