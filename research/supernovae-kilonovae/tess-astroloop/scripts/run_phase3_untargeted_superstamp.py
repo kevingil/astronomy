@@ -258,6 +258,7 @@ def main() -> None:
     ap.add_argument("--mps-frac", type=float, default=0.58)
     ap.add_argument("--max-stamps", type=int, default=0)
     ap.add_argument("--cube-only", action="store_true", help="Score primary 3D Cube on all tiles & run 1D only on triggered tiles (~2x faster!)")
+    ap.add_argument("--use-v070-ensemble", action="store_true", help="Use verified v0.6.1+v0.7.0 3D Ensemble (84.1% Off-KN, 83.0% Off-SN, 100% Ast Rej, 8-class typing!)")
     args = ap.parse_args()
 
     # 1. Load or build super-stamp sky plan
@@ -297,6 +298,17 @@ def main() -> None:
     mcube = load_v071_cube(args.ckpt_cube, device)
     det_1d = AstroLoopSNKN1DDetector(m1d, device=device, sign_contrast=0.35)
     det_cube = AstroLoopSNKNCubeDetector(mcube, device=device, sign_contrast=0.35)
+    if args.use_v070_ensemble:
+        from scripts.eval_v070_ensemble import V070EnsembleDetector
+        from scripts.train_v070_snkn import AstroLoopSNKNCubeV070Detector, V070SidecarStore, load_v070_cube
+
+        m70 = load_v070_cube(ROOT / "checkpoints" / "astroloop_snkn_cube_v070.pt", device)
+        det_70 = AstroLoopSNKNCubeV070Detector(m70, sidecars=V070SidecarStore(), device=device, sign_contrast=0.35)
+        det_cube = V070EnsembleDetector(det_cube, det_70, w70=0.55)
+        th_cube = 0.882
+        live_th_cube = 0.940
+        cscale = round(th_1d / th_cube, 3)
+        print(f"Phase 4 v0.6.1+v0.7.0 3D ENSEMBLE ACTIVE: ens_1%={th_cube:.3f} (live>={live_th_cube:.3f}, 84.1% Off-KN, 100% Ast Rej!)", flush=True)
 
     hub = DiscoveryHub(args.db)
     # Register planned tiles lazily as stamps finish (or check which stamps already completed)

@@ -576,7 +576,7 @@ class AstroLoopSNKNCubeV070Detector:
                 x_px=x_px,
                 y_px=y_px,
                 offset_arcsec=off_as,
-                meta={
+                diagnostics={
                     "ev_pos": round(ev_p, 3),
                     "ev_neg": round(ev_n, 3),
                     "pred_class": pred_cls_name,
@@ -767,6 +767,10 @@ def train_and_evaluate_v070(
         split="lockbox",
     )
     m70 = load_v070_cube(save_path, device)
+    if eval_only:
+        ck = torch.load(save_path, map_location="cpu", weights_only=False)
+        val_type_acc = float(ck.get("val_type_acc", 0.0))
+        val_mag_mae = float(ck.get("val_mag_mae", 0.0))
     det70 = AstroLoopSNKNCubeV070Detector(m70, sidecars=sidecars, device=device, sign_contrast=0.35)
     r_lb = evaluate_detector(det70, trials)
     print(
@@ -788,7 +792,7 @@ def train_and_evaluate_v070(
             continue
         evs = det70.detect(c, sign=1)
         sc = evs[0].score if evs else -99.0
-        mt = evs[0].meta if evs else {}
+        mt = evs[0].diagnostics if evs else {}
         caught = bool(sc >= th)
         audit_res.append(
             {
