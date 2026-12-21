@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from snkn.memory import configure_mps_memory_cap, format_memory_status
 from snkn.models.astro_jepa import (
     AstroJEPA,
     AstroJEPAConfig,
@@ -202,7 +203,9 @@ def main() -> None:
     ap.add_argument("--out-dir", type=str, default="runs/astro_jepa_v08")
     ap.add_argument("--max-cubes", type=int, default=50000, help="0 = all shards (~106k cubes)")
     ap.add_argument("--epochs", type=int, default=12)
-    ap.add_argument("--batch-size", type=int, default=32)
+    ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--grad-accum", type=int, default=4, help="Gradient accumulation micro-steps (keeps MPS RAM <10 GB)")
+    ap.add_argument("--mps-frac", type=float, default=0.58, help="Strict MPS memory cap fraction")
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--weight-decay", type=float, default=0.05)
     ap.add_argument("--d-model", type=int, default=192)
@@ -225,6 +228,9 @@ def main() -> None:
         device = torch.device("mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu")
     else:
         device = torch.device(args.device)
+    if device.type == "mps":
+        configure_mps_memory_cap(min(max(args.mps_frac, 0.30), 0.65))
+    use_bf16 = device.type in ("mps", "cuda")
 
     shard_roots = [ROOT / d for d in args.data_dirs]
     shards = discover_cube_shards(shard_roots)
@@ -259,7 +265,8 @@ def main() -> None:
     val_loader = DataLoader(ds_val, batch_size=args.batch_size, shuffle=False)
 
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr, weight_decay=args.weight_decay, betas=(0.9, 0.95))
-    total_steps = max(1, args.epochs * (4 if args.smoke else len(train_loader)))
+    accum = max(1, int(args.grad_accum))
+    total_steps = max(1, (args.epochs * (4 if args.smoke else len(train_loader))) // accum)
     warmup = max(1, int(0.08 * total_steps))
     step = 0
     best_auroc = -1.0
@@ -267,19 +274,11 @@ def main() -> None:
 
     for ep in range(1, args.epochs + 1):
         model.train()
+        opt.zero_grad(set_to_none=True)
         ep_loss, ep_pm, ep_pv, ep_sg, ep_st, ep_asym = [], [], [], [], [], []
         for bi, batch in enumerate(train_loader):
             if args.smoke and bi >= 4:
                 break
-            step += 1
-            # Cosine LR with linear warmup
-            if step <= warmup:
-                lr_now = args.lr * (step / warmup)
-            else:
-                prog = (step - warmup) / max(1, total_steps - warmup)
-                lr_now = args.lr * (0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * prog)))
-            for pg in opt.param_groups:
-                pg["lr"] = lr_now
 
             tok = batch["tok_full"].to(device)
             times = batch["times"].to(device)
@@ -288,31 +287,49 @@ def main() -> None:
             valid = batch["valid"].to(device)
             pm = make_transient_scale_block_mask(times, valid, S=tok.shape[2], min_days=3.0, max_days=15.0)
 
-            opt.zero_grad(set_to_none=True)
-            out = model(tok, times, coords, is_outer, valid, pm)
-            loss = out.loss
+            with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
+                out = model(tok, times, coords, is_outer, valid, pm)
+                loss = out.loss
 
-            # Periodic sign-asymmetric contrastive tail calibration (every 4th step)
+            # Periodic sign-asymmetric contrastive tail calibration (on micro-slice to keep MPS RAM low!)
             asym_val = 0.0
-            if args.asym_weight > 0 and (step % 4 == 0):
-                tok_inj, pulse_mask = inject_synthetic_psf_batch(tok, times, coords, valid)
-                asym_q = model.compute_sign_asymmetric_energy(tok, times, coords, is_outer, valid)
-                asym_p = model.compute_sign_asymmetric_energy(tok_inj, times, coords, is_outer, valid)
-                # Quiet cube delta_energy should stay near 0; injected transient pulse should exceed margin +0.5
-                q_pen = asym_q["delta_energy"].pow(2).mean()
-                p_peak = (asym_p["delta_energy"] * pulse_mask).sum(dim=(1, 2)) / pulse_mask.sum(dim=(1, 2)).clamp(min=1.0)
-                p_margin = F.softplus(0.5 - p_peak).mean()
-                l_asym = q_pen + p_margin
-                loss = loss + args.asym_weight * l_asym
+            if args.asym_weight > 0 and ((bi + 1) % (4 * accum) == 0):
+                k_a = min(tok.shape[0], 4)
+                with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
+                    tok_a = tok[:k_a]
+                    t_a, c_a, o_a, v_a = times[:k_a], coords[:k_a], is_outer[:k_a], valid[:k_a]
+                    tok_inj, pulse_mask = inject_synthetic_psf_batch(tok_a, t_a, c_a, v_a)
+                    asym_q = model.compute_sign_asymmetric_energy(tok_a, t_a, c_a, o_a, v_a)
+                    asym_p = model.compute_sign_asymmetric_energy(tok_inj, t_a, c_a, o_a, v_a)
+                    q_pen = asym_q["delta_energy"].float().pow(2).mean()
+                    p_peak = (asym_p["delta_energy"].float() * pulse_mask).sum(dim=(1, 2)) / pulse_mask.sum(dim=(1, 2)).clamp(min=1.0)
+                    p_margin = F.softplus(0.5 - p_peak).mean()
+                    l_asym = q_pen + p_margin
+                    loss = loss + args.asym_weight * l_asym
                 asym_val = float(l_asym.detach().item())
 
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-            opt.step()
+            (loss / float(accum)).backward()
 
-            # Cosine EMA momentum 0.994 -> 0.999
-            ema_m = 0.994 + 0.005 * (step / total_steps)
-            model.update_ema(momentum=ema_m)
+            if ((bi + 1) % accum == 0) or (bi + 1 == len(train_loader)):
+                step += 1
+                if step <= warmup:
+                    lr_now = args.lr * (step / warmup)
+                else:
+                    prog = (step - warmup) / max(1, total_steps - warmup)
+                    lr_now = args.lr * (0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * prog)))
+                for pg in opt.param_groups:
+                    pg["lr"] = lr_now
+                torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
+                opt.step()
+                opt.zero_grad(set_to_none=True)
+                ema_m = 0.994 + 0.005 * min(1.0, step / max(1, total_steps))
+                model.update_ema(momentum=ema_m)
+                if step % 50 == 0:
+                    print(
+                        f"  [Ep {ep:02d} step {step}/{total_steps}] loss={float(loss.detach()):.4f} "
+                        f"mask={float(out.pred_loss_masked):.4f} sigG={float(out.sigreg_global):.4f} | {format_memory_status()}",
+                        flush=True,
+                    )
 
             ep_loss.append(float(loss.detach().item()))
             ep_pm.append(float(out.pred_loss_masked.item()))
@@ -322,7 +339,12 @@ def main() -> None:
             if asym_val > 0:
                 ep_asym.append(asym_val)
 
-        val_metrics = evaluate_zero_shot_auroc(model, val_loader, device, max_batches=2 if args.smoke else 10)
+        if device.type == "mps":
+            torch.mps.empty_cache()
+        with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
+            val_metrics = evaluate_zero_shot_auroc(model, val_loader, device, max_batches=2 if args.smoke else 12)
+        if device.type == "mps":
+            torch.mps.empty_cache()
         rec = {
             "utc": dt.datetime.now(dt.timezone.utc).isoformat(),
             "epoch": ep,
