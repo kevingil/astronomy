@@ -325,11 +325,12 @@ def _stage1_scan_subtile(
     best_tidx = np.zeros((H, W), dtype=np.int32)
     best_dur = np.zeros((H, W), dtype=np.float32)
 
+    # v6.7 Favor genuine 4-18d KN/SN peaks over 1.5d Earthshine/cosmic glitches (fixes dur=1.5 overwriting slow SNe!)
     for dur_d, arr_src, n_map, min_snr_scale in [
-        (1.5, mf_med, noise_fast, 1.00),
-        (4.0, mf_med, noise_fast, 1.05),
-        (10.0, mf_q20, noise_slow, 1.15),
-        (18.0, mf_q20, noise_slow, 1.25),
+        (1.5, mf_med, noise_fast, 1.35),
+        (4.0, mf_med, noise_fast, 1.10),
+        (10.0, mf_q20, noise_slow, 1.00),
+        (18.0, mf_q20, noise_slow, 1.05),
     ]:
         w_n = int(max(3, min(T - 4, round(dur_d / dt_med))))
         if w_n >= T - 2:
@@ -365,19 +366,30 @@ def _stage1_scan_subtile(
     py_all, px_all = np.where(loc_max)
     if len(py_all) == 0:
         return []
-    # v6.6 Local-5x5-star-normalized fractional brightening + positive-asymmetry pre-ranking:
-    # Divides by maximum static flux within 5x5 (kills bright-star wing pointing jitters) and boosts faint/extragalactic
-    # one-sided positive transients over bright symmetric periodic stars!
+    # v6.7 Single-event transient coherence & periodic-oscillator killer:
+    # Rapid periodic variable stars (P < 8d) cross their midpoint 5-40 times per sector, whereas SNe/KNe cross 1-3 times!
+    # Also log-compress SNR so 60-sigma stars never crush 9-12 sigma extragalactic supernovae 6:1!
     st_5_cand = np.maximum(st_5x5_map[py_all, px_all], 35.0)
     des_cand = des[:, py_all, px_all]
+    mf_cand = mf[:, py_all, px_all]
     p97_c = np.percentile(des_cand, 97, axis=0)
     p50_c = np.median(des_cand, axis=0)
     p20_c = np.percentile(des_cand, 20, axis=0)
     p03_c = np.percentile(des_cand, 3, axis=0)
     pk_approx = np.maximum(p97_c - p20_c, 0.0)
     pos_asym = np.clip((p97_c - p50_c) / np.maximum(p50_c - p03_c, 1.0), 0.4, 4.0)
-    pre_rank = np.minimum(best_snr[py_all, px_all], 60.0) * np.log1p(25.0 * pk_approx / st_5_cand) * pos_asym
-    order = np.argsort(pre_rank)[::-1][:280]
+
+    # Fast 5-frame boxcar smoothed midpoint crossings (O(T) via cumsum)
+    k_sm = min(5, max(3, T // 15))
+    cs_m = np.concatenate([np.zeros((1, mf_cand.shape[1]), dtype=np.float32), np.cumsum(mf_cand, axis=0)], axis=0)
+    sm_c = (cs_m[k_sm:] - cs_m[:-k_sm]) / float(k_sm)
+    mid_c = 0.5 * (np.percentile(sm_c, 90, axis=0) + np.percentile(sm_c, 10, axis=0))
+    above_c = sm_c >= mid_c[None, :]
+    n_cross = np.sum(above_c[1:] != above_c[:-1], axis=0)
+    trans_boost = np.where(n_cross <= 3, 3.0, np.where(n_cross <= 4, 1.0, 0.06)).astype(np.float32)
+
+    pre_rank = np.log1p(np.maximum(best_snr[py_all, px_all], 0.0)) * np.log1p(25.0 * pk_approx / st_5_cand) * pos_asym * trans_boost
+    order = np.argsort(pre_rank)[::-1][:420]
 
     e5_flat = psf5.ravel().astype(np.float64)
     e5_z = e5_flat - np.mean(e5_flat)
@@ -453,9 +465,11 @@ def _stage1_scan_subtile(
         if psf_r < 0.32 or dip3 >= 0.60:
             continue
 
-        # Transient priority score: rewards clean PSF + one-sided positive brightening + real fractional contrast
+        # v6.7 Single-event transient priority score: log-SNR + periodic-oscillator penalty + clean PSF + positive contrast
         asym_v = float(np.clip(p_pos / max(p_neg, 1.0), 0.4, 4.0))
-        rank_score = min(snr_v, 60.0) * math.log1p(25.0 * frac_amp) * asym_v * max(psf_r, 0.35)
+        nc_v = int(n_cross[idx])
+        tb_v = float(trans_boost[idx])
+        rank_score = math.log1p(max(snr_v, 0.0)) * math.log1p(25.0 * frac_amp) * asym_v * max(psf_r, 0.35) * tb_v
         cands.append(
             {
                 "col": float(x0 + px),
@@ -469,11 +483,12 @@ def _stage1_scan_subtile(
                 "s1_psf_r": round(psf_r, 3),
                 "s1_dip3": round(dip3, 3),
                 "s1_r_col": round(r_col, 3),
+                "s1_ncross": nc_v,
                 "static_eps": round(st_val, 1),
                 "st5_eps": round(st5_val, 1),
             }
         )
-        if len(cands) >= 36:
+        if len(cands) >= 64:
             break
     return cands
 
@@ -519,13 +534,12 @@ def stage1_ccd_dia_scan(
             except Exception:
                 pass
 
-    # v6.6 Dual-budget deduplication: reserve 65% of max_cands for FAINT / GALAXY-HOSTED candidates
-    # (st5_eps < 1000 e-/s, T > 12.9 where ~95% of extragalactic SNe/KNe live!) and 35% for bright-star/host candidates,
-    # so bright G=10-13 variable stars NEVER crowd out faint 17.5-18.6 mag supernovae!
+    # v6.7 Dual-budget deduplication: reserve 75% of max_cands for FAINT / GALAXY-HOSTED single-event candidates
+    # (st5_eps < 1000 e-/s, T > 12.9 where ~95% of extragalactic SNe/KNe live!) and 25% for bright-host candidates
     raw_cands.sort(key=lambda c: c.get("s1_rank", c["s1_snr"]), reverse=True)
     faint_pool = [c for c in raw_cands if float(c.get("st5_eps", c.get("static_eps", 0.0))) < 1000.0]
     bright_pool = [c for c in raw_cands if float(c.get("st5_eps", c.get("static_eps", 0.0))) >= 1000.0]
-    faint_cap = int(round(max_cands * 0.65))
+    faint_cap = int(round(max_cands * 0.75))
     bright_cap = max_cands - faint_cap
 
     dedup: list[dict[str, Any]] = []
