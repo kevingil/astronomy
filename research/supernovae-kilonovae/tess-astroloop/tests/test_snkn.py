@@ -453,3 +453,23 @@ def test_v070_cross_sector_fast200s_and_gaia_priors():
     pmap = rasterize_gaia_spatial_priors(hdr_t.tostring(sep="\n"), gaia_mock, core_origin_xy=(4, 4), core_size=9)
     assert pmap.shape == (9, 9, 2)
     assert pmap[4, 4, 0] > 0.3 and pmap[4, 4, 1] > 0.95
+
+    # 4. AstroLoopSNKNCubeV070 forward pass (with Stream C cross-sector + Gaia spatial priors + 8-class + physics heads)
+    from snkn.models.v070_cube import AstroLoopSNKNCubeV070
+
+    bbc = AstroLoopCube(AstroLoopCubeConfig(token_features=10, d_model=64, n_heads=4, n_prelude=1, n_core=1, n_coda=1, default_loops=1, t_bptt=1))
+    m70 = AstroLoopSNKNCubeV070(bbc, d_head=64, n_heads=4, n_layers=1)
+    out70 = m70(
+        torch.randn(2, 24, 89, 10),
+        torch.randn(2, 24, 81, 3),
+        torch.linspace(0, 27, 24).unsqueeze(0).expand(2, -1),
+        torch.randn(2, 89, 2),
+        torch.cat([torch.zeros(2, 81, dtype=torch.bool), torch.ones(2, 8, dtype=torch.bool)], dim=1),
+        torch.ones(2, 24),
+        tok_c_core=torch.randn(2, 24, 81, 3),
+        gaia_prior_core=torch.from_numpy(pmap.reshape(81, 2)).unsqueeze(0).expand(2, -1, -1),
+    )
+    assert out70.event_logit.shape == (2,) and float(out70.event_logit.detach().abs().max().item()) <= 8.0
+    assert out70.st_logits.shape == (2, 24, 81)
+    assert out70.type_logits.shape == (2, 8)
+    assert out70.phys_params.shape == (2, 3)
