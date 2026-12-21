@@ -142,18 +142,48 @@ def _fetch_one_ffi_hdu1(key: str) -> tuple[float, int, np.ndarray, str] | None:
     return None
 
 
+def _fetch_one_ffi_header_abs_b(key: str) -> tuple[float, float, float] | None:
+    """Download ONLY HDU0+HDU1 FITS header (~28 KB, <0.3s) to check Galactic latitude |b_ctr| before streaming 120 frames!"""
+    url = f"{S3_BASE}/{key}"
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"Range": "bytes=0-34560", "User-Agent": "AstroLoop-FullFFI/6.6"},
+        )
+        raw = urllib.request.urlopen(req, timeout=15).read()
+        with astro_fits.open(io.BytesIO(raw), ignore_missing_end=True) as hdul:
+            if len(hdul) < 2:
+                return None
+            h1 = hdul[1].header.copy()
+            if "CRPIX1" in h1:
+                h1["CRPIX1"] = float(h1["CRPIX1"]) - float(ACTIVE_X0)
+            if "CRPIX2" in h1:
+                h1["CRPIX2"] = float(h1["CRPIX2"]) - float(ACTIVE_Y0)
+            wcs = WCS(h1)
+            sc = wcs.pixel_to_world(1024.0, 1024.0)
+            return abs(float(sc.galactic.b.deg)), float(sc.ra.deg), float(sc.dec.deg)
+    except Exception:
+        return None
+
+
 def fetch_ccd_ffi_cube(
     sector: int,
     camera: int,
     ccd: int,
     n_epochs: int = 120,
     download_workers: int = 24,
+    min_abs_b: float = 0.0,
 ) -> dict[str, Any] | None:
     """Stream n_epochs evenly-spaced full 2048x2048 science frames for one TESS CCD into RAM."""
     t0 = time.time()
     all_keys = list_ccd_ffi_keys(sector, camera, ccd)
     if len(all_keys) < 25:
         return None
+    # v6.6 1-Header Galactic-Plane Pre-Skip (<0.3s vs 180s wasted S3 download!)
+    if min_abs_b > 0.0:
+        b_info = _fetch_one_ffi_header_abs_b(all_keys[len(all_keys) // 2])
+        if b_info is not None and b_info[0] < min_abs_b:
+            return {"_skip_galplane": True, "abs_b": b_info[0], "ra": b_info[1], "dec": b_info[2]}
     if len(all_keys) > n_epochs:
         idx = np.linspace(0, len(all_keys) - 1, n_epochs, dtype=int)
         sel_keys = [all_keys[i] for i in idx]
@@ -322,7 +352,11 @@ def _stage1_scan_subtile(
     bleed_cols = np.any(static_img > 120000.0, axis=0)
     sat_mask |= ndimage.binary_dilation(bleed_cols[None, :], structure=np.ones((1, 7)))
 
-    loc_max = (best_snr == ndimage.maximum_filter(best_snr, size=3)) & (best_snr >= 7.0) & (~sat_mask)
+    # v6.6 Dual-threshold local max: lower floor (5.2 vs 7.0) on faint/galaxy-hosted pixels (<800 e-/s)
+    # so faint 17.5-18.6 mag SNe (e.g. SN2026airg/aifu/akcc) aren't dropped before AstroLoop-SNKN v0.7.2!
+    st_5x5_map = ndimage.maximum_filter(np.maximum(static_img, 0.0), size=5)
+    snr_floor = np.where(st_5x5_map < 800.0, 5.2, 7.0)
+    loc_max = (best_snr == ndimage.maximum_filter(best_snr, size=3)) & (best_snr >= snr_floor) & (~sat_mask)
     loc_max[:inner_margin, :] = False
     loc_max[H - inner_margin :, :] = False
     loc_max[:, :inner_margin] = False
@@ -331,11 +365,10 @@ def _stage1_scan_subtile(
     py_all, px_all = np.where(loc_max)
     if len(py_all) == 0:
         return []
-    # v6.4 Local-5x5-star-normalized fractional brightening + positive-asymmetry pre-ranking:
-    # Divides by maximum static flux within 5x5 (kills 100% of bright-star wing pointing jitters that had small single-pixel st!)
-    # and boosts one-sided positive transients (p97 / |p03|) over symmetric periodic stars!
-    st_5x5_map = ndimage.maximum_filter(np.maximum(static_img, 0.0), size=5)
-    st_5_cand = np.maximum(st_5x5_map[py_all, px_all], 50.0)
+    # v6.6 Local-5x5-star-normalized fractional brightening + positive-asymmetry pre-ranking:
+    # Divides by maximum static flux within 5x5 (kills bright-star wing pointing jitters) and boosts faint/extragalactic
+    # one-sided positive transients over bright symmetric periodic stars!
+    st_5_cand = np.maximum(st_5x5_map[py_all, px_all], 35.0)
     des_cand = des[:, py_all, px_all]
     p97_c = np.percentile(des_cand, 97, axis=0)
     p50_c = np.median(des_cand, axis=0)
@@ -344,7 +377,7 @@ def _stage1_scan_subtile(
     pk_approx = np.maximum(p97_c - p20_c, 0.0)
     pos_asym = np.clip((p97_c - p50_c) / np.maximum(p50_c - p03_c, 1.0), 0.4, 4.0)
     pre_rank = np.minimum(best_snr[py_all, px_all], 60.0) * np.log1p(25.0 * pk_approx / st_5_cand) * pos_asym
-    order = np.argsort(pre_rank)[::-1][:220]
+    order = np.argsort(pre_rank)[::-1][:280]
 
     e5_flat = psf5.ravel().astype(np.float64)
     e5_z = e5_flat - np.mean(e5_flat)
@@ -365,7 +398,7 @@ def _stage1_scan_subtile(
         p_med = float(np.median(pix_lc))
         p_pos = float(np.percentile(pix_lc, 97) - p_med)
         p_neg = float(p_med - np.percentile(pix_lc, 3))
-        if p_pos < 0.7:
+        if p_pos < 0.50:
             continue
         # Relaxed Stage-1 asymmetry cut (1.25x instead of 0.72x) so SNe on bright hosts with Day-0 drift (SN2018fpm!) pass into v0.7.2!
         if dur <= 5.0 and p_neg > 1.25 * p_pos and st_val < 300.0:
@@ -400,7 +433,7 @@ def _stage1_scan_subtile(
         p5 = d_img[py - 2 : py + 3, px - 2 : px + 3].astype(np.float64)
         p3 = d_img[py - 1 : py + 2, px - 1 : px + 2].astype(np.float64)
         pk_eps = float(d_img[py, px])
-        if pk_eps < 0.8:
+        if pk_eps < 0.55:
             continue
 
         # v6.4 Local-5x5 fractional amplitude & Day-0 thermal-ramp guard:
@@ -437,9 +470,10 @@ def _stage1_scan_subtile(
                 "s1_dip3": round(dip3, 3),
                 "s1_r_col": round(r_col, 3),
                 "static_eps": round(st_val, 1),
+                "st5_eps": round(st5_val, 1),
             }
         )
-        if len(cands) >= 24:
+        if len(cands) >= 36:
             break
     return cands
 
@@ -485,15 +519,32 @@ def stage1_ccd_dia_scan(
             except Exception:
                 pass
 
-    # Deduplicate overlapping peaks within 4.5 px (keep highest fractional-brightening rank_score!)
+    # v6.6 Dual-budget deduplication: reserve 65% of max_cands for FAINT / GALAXY-HOSTED candidates
+    # (st5_eps < 1000 e-/s, T > 12.9 where ~95% of extragalactic SNe/KNe live!) and 35% for bright-star/host candidates,
+    # so bright G=10-13 variable stars NEVER crowd out faint 17.5-18.6 mag supernovae!
     raw_cands.sort(key=lambda c: c.get("s1_rank", c["s1_snr"]), reverse=True)
+    faint_pool = [c for c in raw_cands if float(c.get("st5_eps", c.get("static_eps", 0.0))) < 1000.0]
+    bright_pool = [c for c in raw_cands if float(c.get("st5_eps", c.get("static_eps", 0.0))) >= 1000.0]
+    faint_cap = int(round(max_cands * 0.65))
+    bright_cap = max_cands - faint_cap
+
     dedup: list[dict[str, Any]] = []
-    for c in raw_cands:
-        if any(math.hypot(c["col"] - d["col"], c["row"] - d["row"]) <= 4.5 for d in dedup):
-            continue
-        dedup.append(c)
-        if len(dedup) >= max_cands:
-            break
+
+    def _fill(pool: list[dict[str, Any]], cap: int) -> None:
+        added = 0
+        for c in pool:
+            if added >= cap or len(dedup) >= max_cands:
+                break
+            if any(math.hypot(c["col"] - d["col"], c["row"] - d["row"]) <= 4.5 for d in dedup):
+                continue
+            dedup.append(c)
+            added += 1
+
+    _fill(faint_pool, faint_cap)
+    _fill(bright_pool, bright_cap)
+    # Fill any remaining budget from either pool
+    if len(dedup) < max_cands:
+        _fill(raw_cands, max_cands - len(dedup))
     return dedup, good, round(time.time() - t0, 1)
 
 
@@ -709,7 +760,14 @@ def main() -> None:
                 if float(st.get("avail_gb", 30.0)) >= 13.0:
                     break
                 time.sleep(3.0)
-            ffi_data = fetch_ccd_ffi_cube(sec, cam, ccd, n_epochs=args.n_epochs, download_workers=args.dl_workers)
+            ffi_data = fetch_ccd_ffi_cube(
+                sec,
+                cam,
+                ccd,
+                n_epochs=args.n_epochs,
+                download_workers=args.dl_workers,
+                min_abs_b=args.min_abs_b,
+            )
             prefetch_q.put((job, ffi_data))
         prefetch_q.put((("DONE", 0, 0, 0), None))
 
@@ -734,6 +792,14 @@ def main() -> None:
             if ffi is None:
                 print(f"  [FFI {jid}] SKIP: insufficient S3 frames", flush=True)
                 ffi_db.execute("INSERT OR REPLACE INTO ccd_jobs (job_id, sector, camera, ccd, status) VALUES (?,?,?,?,?)", (jid, sec, cam, ccd, "skip_no_data"))
+                ffi_db.commit()
+                continue
+            if ffi.get("_skip_galplane"):
+                print(
+                    f"  [FFI {jid}] FAST-SKIP Galactic midplane in 0.3s (|b_ctr|={ffi['abs_b']:.1f}° < {args.min_abs_b:.1f}°; RA={ffi['ra']:.1f}, Dec={ffi['dec']:.1f})",
+                    flush=True,
+                )
+                ffi_db.execute("INSERT OR REPLACE INTO ccd_jobs (job_id, sector, camera, ccd, status) VALUES (?,?,?,?,?)", (jid, sec, cam, ccd, "skip_galplane"))
                 ffi_db.commit()
                 continue
 

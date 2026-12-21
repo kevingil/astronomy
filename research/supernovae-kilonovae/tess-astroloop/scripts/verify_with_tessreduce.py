@@ -316,7 +316,7 @@ def run_independent_dia_verification(
         flags.append(f"low_dia_snr({pk_snr:.2f})")
     if psf_corr < 0.45:
         flags.append(f"poor_dia_psf(r={psf_corr:.2f})")
-    if abs(r_sky) > 0.65 and pk_flux_eps < 20.0:
+    if (abs(r_sky) > 0.65 and pk_flux_eps < 20.0) or abs(r_sky) > 0.85:
         flags.append(f"sky_correlated(r_sky={r_sky:.2f})")
     if r_comp >= 0.72:
         flags.append(f"compstar_thermal_breathing(r_comp={r_comp:.2f})")

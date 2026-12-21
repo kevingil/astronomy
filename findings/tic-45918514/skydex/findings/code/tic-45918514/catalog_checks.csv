@@ -1,0 +1,30 @@
+date_utc,service,catalog,radius_arcsec,status,n_rows,note
+2026-12-21,VizieR CfA (IV/39/tic82),TIC_v82,25.0,ok_hit,5,Counterpart photometry/ID
+2026-12-21,VizieR CfA (B/vsx/vsx),VSX,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (B/gcvs/gcvs_cat),GCVS,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (II/219),NSV,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (II/366/catv2021),ASASSN_V,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/MNRAS/519/5271),ASASSN_g_Christy23,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (II/264/asas3),ASAS3_ACVS,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (I/358),GaiaDR3_VarAll,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (I/357),GaiaDR3_NSS,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/ApJS/279/50),Kostov25_TESS10kEB,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/A+A/691/A242),IJspeert24_OBAF_EB,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/ApJS/258/16),Prsa22_TESS_EB,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/ApJS/268/4),Fetherolf23_TESS2m,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/ApJS/237/28),WISE_Var_Chen18,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/AJ/155/39),KELT_Var_Oelkers18,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (J/MNRAS/469/3688),CRTS_SSS_Drake17,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,VizieR CfA (I/239),Hipparcos_Tycho,25.0,ok_hit,1,Counterpart photometry/ID
+2026-12-21,VizieR CfA (I/259/tyc2),Tycho2,25.0,ok_hit,1,Counterpart photometry/ID
+2026-12-21,VizieR CfA (II/246/out),2MASS,25.0,ok_hit,3,Counterpart photometry/ID
+2026-12-21,VizieR CfA (J/other/TNS/),TNS_All,25.0,ok_empty,0,0 variability/binary matches
+2026-12-21,J/A+A/674/A14..A25,GaiaDR3_Var_A14..A25 (10 tables),20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
+2026-12-21,J/MNRAS/477/3145,ASASSN_Bright_Var,20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
+2026-12-21,J/MNRAS/486/1907,Green23_TESS_Ellipsoidal,20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
+2026-12-21,J/ApJS/259/62,TESS_Periodic_JApJS259_62,20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
+2026-12-21,J/AJ/164/135,TESS_Periodic_JAJ164_135,20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
+2026-12-21,exofop.ipac.caltech.edu,ExoFOP-TESS (TIC 45918514),20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
+2026-12-21,macrogrants/skydex,SkyDex GitHub & hunts.txt,20.0,ok_empty,0,0 TOIs/CTOIs/TCEs/variability matches
+2026-12-21,"simbad.{cfa,idia,cds}",SIMBAD TAP,30.0,unavailable,-1,CfA/IDIA timeouts & CDS 404 on 2026-12-21; web search returned 0 indexed hits across all aliases
+2026-12-21,gea.esac.esa.int / AIP / ARI,Gaia DR4 TAP,30.0,unavailable,-1,HTTP 503 / timeout on 2026-12-21; ESA Datalink DR4 epoch photometry returned 0 bytes

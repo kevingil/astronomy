@@ -320,6 +320,9 @@ def vet_candidate_upgraded(
     q20_p5 = des_q20[py - 2 : py + 3, px - 2 : px + 3].ravel().astype(np.float64)
     q20_z = q20_p5 - np.mean(q20_p5)
     q20_psf_corr = float(np.dot(q20_z, e5_z) / (np.linalg.norm(q20_z) * np.linalg.norm(e5_z) + 1e-9))
+    des_q20_mad = float(np.median(np.abs(des_q20 - np.median(des_q20)))) * 1.4826 + 1e-3
+    des_q20_snr = des_q20_pk / des_q20_mad
+    eff_bda_snr = max(img_snr, 0.85 * des_q20_snr)
     clean_deshifted_psf = (
         (des_pk_eps >= 0.9 and des_psf_corr >= 0.55 and des_dipole_ratio < 0.50)
         or (des_q20_pk >= 1.5 and q20_psf_corr >= 0.60 and des_pk_eps >= 0.40 and des_dipole_ratio < 0.55)
@@ -453,18 +456,26 @@ def vet_candidate_upgraded(
     elif s3_scaled > s1 and float(row["inv_3d"]) >= 0.75 * max(float(row["score_3d"]), 1e-3):
         reasons.append("high_inv_null_3d")
         reason_cats.append("high_inv_null")
-    # v0.7.2: Never kill bright real SNe (clean CPM or clean deshifted PSF!) on edge/orbit guards!
+    # v0.7.2 / v6.6: Never kill bright real SNe OR clean high-confidence faint neural SNe (17.8-18.6m like SN2026airg/aifu/akcc)!
     clean_bright_psf = (
         (pk_pos >= 8.0 and psf_corr >= 0.60 and comp_df < 0.025 and dipole_ratio < 0.45)
         or (des_pk_eps >= 4.0 and des_psf_corr >= 0.60 and comp_df < 0.03 and des_dipole_ratio < 0.45)
     )
-    if near_edge and not clean_bright_psf and (img_snr < 12.0 or host_df < 0.015):
+    clean_faint_neural_psf = (
+        float(row["score_3d"]) >= 2.20
+        and max(psf_corr, des_psf_corr, q20_psf_corr) >= 0.55
+        and min(dipole_ratio, des_dipole_ratio) < 0.45
+        and comp_df < 0.025
+        and des_q20_pk >= 1.1
+        and eff_bda_snr >= 2.5
+    )
+    if near_edge and not clean_bright_psf and (eff_bda_snr < 12.0 or host_df < 0.015):
         reasons.append("sector_edge_ramp")
         reason_cats.append("sector_edge_ramp")
-    if near_orbit_gap and not clean_bright_psf and host_df < 0.025:
+    if near_orbit_gap and not clean_bright_psf and not (clean_faint_neural_psf and float(row["score_3d"]) >= 2.50) and host_df < 0.025:
         reasons.append(f"post_orbit_gap_settling({min_gap_dist:.2f}d)")
         reason_cats.append("post_orbit_gap_settling")
-    if post_earthshine and img_snr < 12.0:
+    if post_earthshine and eff_bda_snr < 12.0:
         reasons.append(f"post_earthshine({local_sky_exc:.0f})")
         reason_cats.append("post_earthshine")
     if earthshine_oversub:
@@ -473,8 +484,8 @@ def vet_candidate_upgraded(
     if (dipole_ratio >= 0.60 and not clean_deshifted_psf) or raw_aberr_dipole:
         reasons.append(f"pointing_dipole({dipole_ratio:.2f}{'_raw54d' if raw_aberr_dipole else ''})")
         reason_cats.append("pointing_dipole")
-    if img_snr < 4.5:
-        reasons.append(f"weak_bda_snr({img_snr:.1f})")
+    if eff_bda_snr < 4.5 and not clean_faint_neural_psf:
+        reasons.append(f"weak_bda_snr({eff_bda_snr:.1f})")
     if des_pk_eps < 0.45 and not (des_q20_pk >= 0.90 and img_snr >= 10.0 and psf_corr >= 0.65 and dipole_ratio < 0.30):
         reasons.append(f"sub_threshold_deshifted_flux({des_pk_eps:.2f})")
     if nbr4_ratio < 0.30 and img_snr >= 4.5 and not clean_deshifted_psf:
