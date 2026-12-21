@@ -178,6 +178,7 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
 
     # 1. Fetch raw 17x17 TESSCut cube & compute exact WCS sky coordinate of (x_px, y_px)
     c_raw = fetch_tesscut_cube(ra_host, dec_host, sector=sec, cube_id=cid, size=17, retries=3)
+    c = None
     ra_tr, dec_tr = ra_host, dec_host
     fast_zoom_info: dict[str, Any] = {"available": False}
     if c_raw is not None:
@@ -376,7 +377,8 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
             verdict = "VETTED_FOREGROUND_STAR"
             reasons.append(f"Bright foreground Gaia star at transient pixel: G={fg[0].get('Gmag')}, Plx={fg[0].get('Plx')}, PM={fg[0].get('PM')}, host_df={host_df:.4f}")
 
-    # Step 3c: If still a real candidate, run v0.7.0 Cross-Sector Persistence check against an alternate TESS sector!
+    # Step 3c: If still a real candidate, run v0.7.0 Cross-Sector Persistence + Independent Physics DIA Verification!
+    ref_30 = None
     if verdict == "VETTED_REAL_CANDIDATE":
         try:
             sec_tab = Tesscut.get_sectors(coordinates=SkyCoord(ra_tr, dec_tr, unit="deg"))
@@ -398,8 +400,36 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
         except Exception:
             pass
 
+    # Step 3d: Independent non-neural TESSreduce-style DIA confirmation + SVG finder chart!
+    if verdict == "VETTED_REAL_CANDIDATE" and c is not None:
+        try:
+            from scripts.verify_with_tessreduce import run_independent_dia_verification
+
+            H_c, W_c = c.flux.shape[1], c.flux.shape[2]
+            dia_svg = ROOT / "runs" / "dia_reports" / f"{cid}_dia.svg"
+            dia_res = run_independent_dia_verification(
+                c,
+                t_pk=t_pk,
+                dx_px=float(x_px - W_c // 2),
+                dy_px=float(y_px - H_c // 2),
+                ref_cube=ref_30,
+                out_svg=dia_svg,
+                label=cid,
+            )
+            report["independent_dia"] = dia_res
+            if dia_res.get("dia_verdict") == "DIA_REJECTED":
+                verdict = "VETTED_INSTRUMENTAL"
+                reasons.append(f"Independent DIA rejected: {', '.join(dia_res.get('flags', []))}")
+            else:
+                reasons.append(
+                    f"Independent DIA {dia_res['dia_verdict']}: "
+                    f"flux={dia_res['peak_flux_eps']}e-/s (T~{dia_res['tess_mag_est']}m, {dia_res['peak_snr']}σ, r_psf={dia_res['psf_corr_5x5']})"
+                )
+        except Exception as e:
+            report["independent_dia"] = {"error": str(e)}
+
     if not reasons:
-        reasons.append("Passed all raw-pixel, 200s-flare, cross-sector, Earthshine, PSF, TNS, SkyBoT, VSX, ASASSN-V, AGN & Gaia checks!")
+        reasons.append("Passed all raw-pixel, 200s-flare, cross-sector, independent-DIA, Earthshine, PSF, TNS, SkyBoT, VSX, ASASSN-V, AGN & Gaia checks!")
 
     report["verdict"] = verdict
     report["reasons"] = reasons

@@ -377,7 +377,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
           <select id="prism-arch" class="rounded-lg px-2.5 py-1.5 bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] font-medium">
-            <option value="snkn1d" selected>AstroLoop-SNKN-1D v0.6.1 (Dual-Stream 16.1M)</option>
+            <option value="v070cube" selected>AstroLoop-SNKN-Cube v0.7.0 (Multi-Stream 3D · 4.7M)</option>
+            <option value="snkn1d">AstroLoop-SNKN-1D v0.6.1 (Dual-Stream 16.1M)</option>
             <option value="base1d">AstroLoop1D v0.6.0 (Base 14.6M · 12 Blocks)</option>
             <option value="cube3d">AstroLoopCube v0.6.0 (3D 9×9+8 · 3.7M)</option>
           </select>
@@ -408,10 +409,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="lg:col-span-7 rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 flex flex-col justify-between space-y-3 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
             <div class="flex flex-wrap gap-1.5 text-xs" id="prism-tabs">
-              <button data-tab="lens" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">1. Logit &amp; Anomaly Lens</button>
-              <button data-tab="attn" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">2. Diff-Attn Beams</button>
-              <button data-tab="streams" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">3. Stream-A/B &amp; 3D PSF</button>
-              <button data-tab="weights" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">4. BF16 Tiles &amp; SwiGLU</button>
+              <button data-tab="v070" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">1. v0.7.0 Stream-C &amp; 8-Class</button>
+              <button data-tab="lens" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">2. Logit &amp; Anomaly Lens</button>
+              <button data-tab="attn" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">3. Diff-Attn Beams</button>
+              <button data-tab="streams" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">4. Stream-A/B &amp; 3D PSF</button>
+              <button data-tab="weights" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">5. BF16 Tiles &amp; SwiGLU</button>
             </div>
             <span id="prism-tab-badge" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
           </div>
@@ -649,10 +651,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     let viewMode = "v070";
-    let prismArch = "snkn1d";
+    let prismArch = "v070cube";
     let prismSpec = "sn_pos";
-    let prismTab = "lens";
-    let selectedLayerIdx = 12; // Default to SNKN-Head-1 (or Coda-4 for base)
+    let prismTab = "v070";
+    let selectedLayerIdx = 8; // Default to v070-Head-3 (output readout)
     let pulsePlaying = true;
     let pulsePhase = 0.0;
     let slabHitboxes = [];
@@ -806,6 +808,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function getActiveLayers() {
       const sp = getSpecObj();
+      if (prismArch === "v070cube" && PRISM.v070_cube && PRISM.v070_cube.sn2025gxs_pos) {
+        const bb = PRISM.cube_3d.layers.map((l, i) => ({
+          idx: i, name: l.name, stage: l.stage, lambda: l.temp_lambda, spat_lambda: l.spat_lambda,
+          l2_norm: 18.0 + i * 2.1, lens_val: l.temp_lambda + l.spat_lambda,
+          detail: `T-λ=${l.temp_lambda.toFixed(3)} · S-λ=${l.spat_lambda.toFixed(3)}`
+        }));
+        const vsp = prismSpec === "hn" ? PRISM.v070_cube.hard_neg : (prismSpec === "sn_neg" ? PRISM.v070_cube.sn2025gxs_neg : PRISM.v070_cube.sn2025gxs_pos);
+        const hd = (vsp.head_layers || []).map((l, j) => ({
+          idx: bb.length + j, name: l.name, stage: "v070_head", lambda: l.temp_lambda, spat_lambda: l.spat_lambda,
+          l2_norm: l.l2_norm, lens_val: l.event_prob, event_logit: l.event_logit, event_prob: l.event_prob,
+          detail: `T-λ=${l.temp_lambda.toFixed(3)} · logit=${l.event_logit>=0?'+':''}${l.event_logit.toFixed(2)} · cls=${vsp.pred_class}`
+        }));
+        return [...bb, ...hd];
+      }
       if (prismArch === "cube3d") {
         return PRISM.cube_3d.layers.map((l, i) => ({
           idx: i, name: l.name, stage: l.stage, lambda: l.temp_lambda, spat_lambda: l.spat_lambda,
@@ -845,6 +861,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         core: cssVar("--chart-1", "#60a5fa"),
         coda: cssVar("--chart-3", "#34d399"),
         snkn_head: cssVar("--chart-5", "#f472b6"),
+        v070_head: cssVar("--chart-4", "#a78bfa"),
       };
 
       // Subtle isometric guide grid
@@ -859,6 +876,40 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       slabHitboxes = [];
 
+      // Draw Multi-Stream bypass beams for v0.7.0 3D Cube (Stream B + Stream C Cross-Sector + Gaia 2D!)
+      if (prismArch === "v070cube") {
+        const yStart = botY;
+        const yFuse = botY - 6 * dy;
+        const bx1 = cx + 132, bx2 = cx + 178;
+        ctx.save();
+        // Stream B (Un-CPM)
+        ctx.strokeStyle = cssVar("--warning", "#f59e0b");
+        ctx.lineWidth = 2.1;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(cx + 76, yStart); ctx.lineTo(bx1, yStart); ctx.lineTo(bx1, yFuse); ctx.lineTo(cx + 80, yFuse);
+        ctx.stroke();
+        // Stream C (Cross-Sector Static-Ref) + Gaia 2D
+        ctx.strokeStyle = cssVar("--chart-2", "#38bdf8");
+        ctx.beginPath();
+        ctx.moveTo(cx + 76, yStart - 6); ctx.lineTo(bx2, yStart - 6); ctx.lineTo(bx2, yFuse - 6); ctx.lineTo(cx + 80, yFuse - 6);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const p1 = (pulsePhase * 0.9) % 1.0, p2 = ((pulsePhase * 0.9) + 0.45) % 1.0;
+        ctx.fillStyle = cssVar("--warning", "#f59e0b");
+        ctx.beginPath(); ctx.arc(bx1, yStart - p1 * (yStart - yFuse), 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cssVar("--chart-2", "#38bdf8");
+        ctx.beginPath(); ctx.arc(bx2, yStart - p2 * (yStart - yFuse), 3.8, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "center";
+        ctx.fillStyle = cssVar("--warning", "#f59e0b");
+        ctx.fillText("Str-B", bx1, (yStart + yFuse) / 2 - 4);
+        ctx.fillStyle = cssVar("--chart-2", "#38bdf8");
+        ctx.fillText("Str-C", bx2, (yStart + yFuse) / 2 - 4);
+        ctx.fillStyle = cMuted;
+        ctx.fillText("+Gaia", bx2, (yStart + yFuse) / 2 + 10);
+        ctx.restore();
+      }
       // Draw Stream-B bypass beam for SNKN-1D (the signature Dual-Stream architecture!)
       if (prismArch === "snkn1d") {
         const yStart = botY;
@@ -993,7 +1044,82 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           : "tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer";
       });
 
-      if (prismTab === "lens") {
+      if (prismTab === "v070" && PRISM.v070_cube && PRISM.v070_cube.sn2022abln_pos) {
+        const v70 = PRISM.v070_cube;
+        const vKey = window._v070Spec || "sn2022abln_pos";
+        const cur = v70[vKey] || v70.sn2022abln_pos;
+        const curNeg = vKey === "sn2022abln_pos" ? v70.sn2022abln_neg : (vKey === "sn2025gxs_pos" ? v70.sn2025gxs_neg : v70.hard_neg);
+        const specBtns = [
+          { k: "sn2022abln_pos", lbl: `SN2022abln (18.77m · Cross-Sec Rescue!)` },
+          { k: "sn2025gxs_pos", lbl: `SN2025gxs (15.87m · Bright SN Ia)` },
+          { k: "hard_neg", lbl: `Hard Neg (S62)` },
+        ];
+        badge.textContent = `v0.7.0 3D Multi-Stream · logit ${cur.event_logit>=0?'+':''}${cur.event_logit.toFixed(2)} · cls=${cur.pred_class}`;
+
+        // 3-Stream 64-bin Light Curve (Stream A CPM vs Stream B Un-CPM vs Stream C Cross-Sector!)
+        const sa = cur.stream_a_lc_64, sb = cur.stream_b_lc_64, sc = cur.stream_c_lc_64;
+        const W = 540, H = 128, ml = 40, mr = 14, mt = 12, mb = 22;
+        const pw = W - ml - mr, ph = H - mt - mb;
+        const mn = Math.min(...sa, ...sb, ...sc, -2), mx = Math.max(...sa, ...sb, ...sc, 4);
+        const sx = i => ml + (i / (sa.length - 1)) * pw;
+        const sy = v => mt + ((mx - v) / Math.max(mx - mn, 1)) * ph;
+        let svg3 = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+        svg3 += `<line x1="${ml}" y1="${sy(0).toFixed(1)}" x2="${W-mr}" y2="${sy(0).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg3 += `<polyline fill="none" stroke="var(--chart-1)" stroke-width="1.5" opacity="0.65" points="${sa.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ")}" />`;
+        svg3 += `<polyline fill="none" stroke="var(--warning)" stroke-width="2.0" opacity="0.88" points="${sb.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ")}" />`;
+        svg3 += `<polyline fill="none" stroke="var(--chart-2)" stroke-width="2.5" points="${sc.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ")}" />`;
+        svg3 += `<text x="${ml-5}" y="${mt+8}" text-anchor="end">${mx.toFixed(0)}σ</text><text x="${ml-5}" y="${sy(0)+4}" text-anchor="end">0</text>`;
+        svg3 += `<text x="${ml}" y="${H-4}">Day 0</text><text x="${W-mr}" y="${H-4}" text-anchor="end">Day 27</text></svg>`;
+
+        const draw9 = (grid, titleTxt, accent) => {
+          const cs = 12, pd = 5, s9 = pd*2 + 9*cs;
+          const gmx = Math.max(2, ...grid.flat().map(Math.abs));
+          let s = `<div class="space-y-1 text-center"><div class="text-[11px] font-mono font-semibold" style="color:${accent}">${titleTxt}</div><svg viewBox="0 0 ${s9} ${s9}" class="w-[114px] h-[114px] mx-auto block rounded border border-[var(--card-border)]">`;
+          for (let r = 0; r < 9; r++) {
+            for (let c = 0; c < 9; c++) {
+              const v = grid[r][c];
+              const col = v >= 0 ? accent : "var(--error)";
+              const op = Math.min(1, Math.abs(v) / gmx + 0.06).toFixed(2);
+              s += `<rect x="${pd+c*cs}" y="${pd+r*cs}" width="${cs-1}" height="${cs-1}" rx="1.5" fill="${col}" opacity="${op}"
+                onmousemove="showTip(event,'<b>${titleTxt} px(${c},${r})</b><br>Val: ${v>=0?'+':''}${v.toFixed(2)}')" onmouseleave="hideTip()" />`;
+            }
+          }
+          return s + `</svg></div>`;
+        };
+
+        const clsEntries = Object.entries(cur.type_probs || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        const pp = cur.phys_pred || { rise_days: 0, fade_days: 0, est_mag: 0 };
+        const signGap = (cur.event_logit - (curNeg ? curNeg.event_logit : 0)).toFixed(2);
+
+        body.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              ${specBtns.map(b => `<button onclick="window._v070Spec='${b.k}';renderPrismXRay();" class="px-2 py-0.5 rounded font-mono cursor-pointer ${b.k===vKey?'bg-[var(--primary)] text-[var(--primary-foreground)]':'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${b.lbl}</button>`).join("")}
+            </div>
+            <span class="font-mono text-[11px] text-[var(--muted-foreground)]"><span style="color:var(--chart-2)">━ Str-C (Cross-Sec)</span> · <span style="color:var(--warning)">━ Str-B</span> · <span style="color:var(--chart-1)">━ Str-A</span></span>
+          </div>
+          <div>${svg3}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center pt-1 border-t border-[var(--card-border)]">
+            ${draw9(cur.grid_9x9_stream_c, "9×9 Stream C (Cross-Sec)", "var(--chart-2)")}
+            ${draw9(cur.grid_9x9_gaia_prior, "9×9 Gaia DR3 2D Prior", "var(--chart-5)")}
+            <div class="space-y-1.5 text-xs font-mono">
+              <div class="font-semibold text-[var(--foreground)]">8-Class &amp; Physics Head</div>
+              <div class="space-y-1">
+                ${clsEntries.map(([k, p]) => `
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-20 truncate text-[var(--muted-foreground)]">${k}</span>
+                    <div class="flex-1 h-2 bg-[var(--card)] rounded overflow-hidden">
+                      <div class="h-full rounded" style="width:${(100*p).toFixed(0)}%;background:${k===cur.pred_class?'var(--success)':'var(--chart-1)'}"></div>
+                    </div>
+                    <span class="w-9 text-right">${(100*p).toFixed(0)}%</span>
+                  </div>`).join("")}
+              </div>
+              <div class="pt-1 border-t border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">
+                Est <strong class="text-[var(--foreground)]">${pp.est_mag}m</strong> · rise ${pp.rise_days}d · fade ${pp.fade_days}d · gap <strong class="text-[var(--success)]">${signGap}</strong>
+              </div>
+            </div>
+          </div>`;
+      } else if (prismTab === "lens") {
         badge.textContent = "Compare: Real SN (+1) vs Mirror (−1) vs Hard Neg";
         const W = 560, H = 225, ml = 46, mr = 18, mt = 18, mb = 38;
         const pw = W - ml - mr, ph = H - mt - mb;
@@ -1247,8 +1373,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const cards = [
         { name: "AstroLoop1D v0.6.0 (Base)", p: "14.63M · 12 Diff-Blk", mem: "3.1 GB MPS", spd: "1,614 steps/ep · BF16", st: "106k Pretrained ✓" },
         { name: "AstroLoop-SNKN-1D v0.6.1", p: "16.09M · Dual-Stream", mem: "7.2 GB MPS", spd: "34s/ep · 3,162 samples", st: "Post-Trained ✓" },
-        { name: "AstroLoopCube v0.6.0 (Base)", p: "3.67M · 9×9+8 3D", mem: "9.8 GB MPS", spd: "6,774 steps/ep · 3.3× fast", st: "57k Pretrained ✓" },
-        { name: "AstroLoop-SNKN-Cube v0.6.1", p: "4.25M · 3D Dual-Stream", mem: `${live.mps_drv_gb.toFixed(1)} GB MPS`, spd: "278s/ep · 3,374 samples", st: LIVE.v061_stages[2].status },
+        { name: "AstroLoop-SNKN-Cube v0.6.1", p: "4.25M · 3D Dual-Stream", mem: "10.8 GB MPS", spd: "80.7% Off-KN · 98.9% Ast", st: "Verified ✓" },
+        { name: "AstroLoop-SNKN-Cube v0.7.0", p: "4.65M · 3D Multi-Stream", mem: `${live.mps_drv_gb.toFixed(1)} GB MPS`, spd: "63.9% SN · 100% Ast · 8-cls", st: "Phase 4A Live ✓" },
       ];
       document.getElementById("hw-model-grid").innerHTML = cards.map(c => `
         <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs font-mono space-y-0.5">

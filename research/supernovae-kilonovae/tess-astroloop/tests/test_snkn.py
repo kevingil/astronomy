@@ -473,3 +473,19 @@ def test_v070_cross_sector_fast200s_and_gaia_priors():
     assert out70.st_logits.shape == (2, 24, 81)
     assert out70.type_logits.shape == (2, 8)
     assert out70.phys_params.shape == (2, 3)
+
+
+def test_independent_dia_verifier_synthetic_kn_and_svg(tmp_path):
+    """Verify independent physics DIA verifier confirms injected KN, rejects quiet null, and renders SVG."""
+    from scripts.verify_with_tessreduce import run_independent_dia_verification
+
+    c_kn = _make_synthetic_tess_cube(seed=707, n_frames=360, thermal_amp=0.02, add_kn_mag=15.0)
+    svg_kn = tmp_path / "syn_kn_dia.svg"
+    res_kn = run_independent_dia_verification(c_kn, out_svg=svg_kn, label="SYN_KN")
+    assert res_kn["dia_verdict"] == "DIA_CONFIRMED", f"Expected DIA_CONFIRMED on 15m KN, got {res_kn}"
+    assert res_kn["peak_snr"] >= 8.0 and res_kn["psf_corr_5x5"] >= 0.70
+    assert svg_kn.exists() and "<svg" in svg_kn.read_text()
+
+    c_q = _make_synthetic_tess_cube(seed=707, n_frames=360, thermal_amp=0.02, add_kn_mag=None)
+    res_q = run_independent_dia_verification(c_q, label="SYN_QUIET")
+    assert res_q["dia_verdict"] == "DIA_REJECTED", f"Expected DIA_REJECTED on quiet cube, got {res_q}"

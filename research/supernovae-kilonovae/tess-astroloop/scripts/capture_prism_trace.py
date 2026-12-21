@@ -41,6 +41,7 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from scripts.train_v070_snkn import V070SidecarStore, extract_stream_c_cube, load_v070_cube
 from scripts.train_v071_snkn import load_v071_1d
 from snkn.config import CubeFeatureConfig, SequenceFeatureConfig
 from snkn.data.cube import load_cube_npz
@@ -53,6 +54,7 @@ from snkn.data.features import (
 )
 from snkn.memory import get_memory_stats
 from snkn.models.blocks import _apply_rotary_1d
+from snkn.models.v070_cube import TRANSIENT_CLASSES_V070
 from snkn.train import load_checkpoint
 
 
@@ -315,6 +317,139 @@ def main() -> None:
         "v060_cube_spat_q": _sample_weight_tile(mcube.core[0].spat_attn.q_proj.weight, 24) if hasattr(mcube.core[0], "spat_attn") else _sample_weight_tile(bb1d.coda[0].attn.q_proj.weight, 24),
     }
 
+    # --- v0.7.0 Multi-Stream 3D Cube Trace (Stream A + B + Cross-Sector Stream C + Gaia 2D Priors + 8-class + Physics) ---
+    v070_trace: dict[str, Any] = {}
+    v070_ckpt = ROOT / "checkpoints" / "astroloop_snkn_cube_v070.pt"
+    if v070_ckpt.exists():
+        m_v070 = load_v070_cube(v070_ckpt, device).eval()
+        sidecars = V070SidecarStore()
+        w_tiles["v070_cube_fuse"] = _sample_weight_tile(m_v070.fuse_proj[0].weight, 24)
+
+        faint_rec = next((r for r in audit_recs if r["meta"]["sn_name"] == "SN2022abln"), audit_recs[-1])
+        faint_cube = load_cube_npz(ROOT / faint_rec["path"])
+
+        def _trace_v070_cube(cube, lookup_cid: str, sign: int = 1) -> dict[str, Any]:
+            cl = prepare_difference_cube(cube, sign=sign, apply_v5_cpm=True)
+            f = extract_spatiotemporal_cube(cube, cfg=cube_cfg, sign=sign, clean=cl)
+            sb = extract_stream_b_cube(cl, n_time_bins=cube_cfg.n_time_bins, core_size=cube_cfg.core_size)
+            xref_p = sidecars.xref_path(lookup_cid)
+            sc = extract_stream_c_cube(cube, cl, xref_p, sign=sign, n_time_bins=cube_cfg.n_time_bins, core_size=cube_cfg.core_size)
+            gp = sidecars.gaia_prior(cube, f["core_origin_xy"], core_size=cube_cfg.core_size, psf_sigma=cl.psf_sigma)
+
+            tok_a = torch.from_numpy(f["tokens"]).unsqueeze(0)
+            tok_b = torch.from_numpy(sb).unsqueeze(0)
+            tok_c = torch.from_numpy(sc).unsqueeze(0)
+            gaia_p = torch.from_numpy(gp).unsqueeze(0)
+            tms = torch.from_numpy(f["times"]).unsqueeze(0)
+            coords = torch.from_numpy(f["coords"]).unsqueeze(0)
+            is_outer = torch.from_numpy(f["is_outer"]).unsqueeze(0)
+            val = torch.from_numpy(f["mask"]).unsqueeze(0)
+
+            with torch.no_grad():
+                B, L, S, _ = tok_a.shape
+                n_core = tok_b.shape[2]
+                tok_m = tok_a.clone()
+                tok_m[:, :, :n_core, 0] = 0.0
+                pm = torch.zeros((B, L, S))
+                pm[:, :, :n_core] = val.unsqueeze(-1)
+                out_bb = m_v070.backbone(
+                    tok_in=tok_m, times=tms, coords=coords, is_outer=is_outer, valid=val, pred_mask=pm, n_loops=1, return_all_steps=False
+                )
+                sig = torch.exp(out_bb.log_sigma).clamp(min=0.05)
+                z_3d = ((tok_a[..., 0] - out_bb.mu) / sig).clamp(-25.0, 25.0)
+                cf_3d = torch.stack([z_3d, out_bb.log_sigma], dim=-1)
+                tb_f = torch.zeros((B, L, S, 3)); tb_f[:, :, :n_core, :] = tok_b
+                tc_f = torch.zeros((B, L, S, 3)); tc_f[:, :, :n_core, :] = tok_c
+                gp_f = torch.zeros((B, L, S, 2)); gp_f[:, :, :n_core, :] = gaia_p.unsqueeze(1).expand(B, L, n_core, 2)
+                out_f = is_outer.float().unsqueeze(1).unsqueeze(-1).expand(B, L, S, 1)
+                h = m_v070.fuse_proj(torch.cat([m_v070.pre_proj(out_bb.final_hidden), cf_3d, tok_a, tb_f, tc_f, gp_f, out_f], dim=-1))
+
+                t_cos, t_sin = m_v070.t_rope.compute_cos_sin(tms)
+                t_cos = t_cos.unsqueeze(1).expand(B, S, 1, L, -1).reshape(B * S, 1, L, -1)
+                t_sin = t_sin.unsqueeze(1).expand(B, S, 1, L, -1).reshape(B * S, 1, L, -1)
+                s_cos, s_sin = m_v070.s_rope.compute_cos_sin(coords)
+                s_cos = s_cos.unsqueeze(1).expand(B, L, 1, S, -1).reshape(B * L, 1, S, -1)
+                s_sin = s_sin.unsqueeze(1).expand(B, L, 1, S, -1).reshape(B * L, 1, S, -1)
+                key_ok = val > 0.5
+                t_mask = key_ok.unsqueeze(1).expand(B, S, L).reshape(B * S, 1, 1, L)
+
+                v70_head_layers = []
+                for hi, blk in enumerate(m_v070.head_blocks):
+                    h = blk(h, t_rope=(t_cos, t_sin), s_rope=(s_cos, s_sin), t_attn_mask=t_mask)
+                    hn = m_v070.head_norm(h)
+                    hc = hn[:, :, :n_core, :]
+                    stl = m_v070.st_head(hc).squeeze(-1)
+                    stm = torch.where(key_ok.unsqueeze(-1).expand(B, L, n_core), stl, torch.full_like(stl, -30.0))
+                    fl = stm.reshape(B, -1)
+                    smax = fl.max(dim=1).values
+                    slse = torch.logsumexp(fl, dim=1) - float(np.log(max(L * n_core, 1)))
+                    aw = torch.softmax(fl, dim=1)
+                    hp = torch.sum(hc.reshape(B, L * n_core, -1) * aw.unsqueeze(-1), dim=1)
+                    fp = torch.cat([hp, smax.unsqueeze(-1), slse.unsqueeze(-1)], dim=-1)
+                    rl = m_v070.pool_head(fp).squeeze(-1)
+                    ev_l = float((m_v070.logit_cap * torch.tanh(rl / m_v070.logit_cap)).item())
+                    t_lam = _compute_diff_lambda(blk.temp_attn) if hasattr(blk, "temp_attn") else 0.0
+                    s_lam = _compute_diff_lambda(blk.spat_attn) if hasattr(blk, "spat_attn") else 0.0
+                    v70_head_layers.append(
+                        {
+                            "name": f"v070-Head-{hi+1}",
+                            "stage": "v070_head",
+                            "temp_lambda": round(t_lam, 4),
+                            "spat_lambda": round(s_lam, 4),
+                            "l2_norm": round(float(h.norm(dim=-1).mean().item()), 2),
+                            "event_logit": round(ev_l, 3),
+                            "event_prob": round(float(torch.sigmoid(torch.tensor(ev_l)).item()), 4),
+                        }
+                    )
+                t_probs = torch.softmax(m_v070.type_head(fp), dim=-1)[0].tolist()
+                phys = m_v070.phys_head(fp)[0].tolist()
+                pred_cls = TRANSIENT_CLASSES_V070[int(np.argmax(t_probs))]
+                rise_d = round(float(np.expm1(max(phys[0], 0.0))), 2)
+                fade_d = round(float(np.expm1(max(phys[1], 0.0))), 2)
+                est_mag = round(float(17.5 + 2.0 * phys[2]), 2)
+
+            pk_b = int(np.argmax(np.mean(sc[:, :, 0], axis=1))) if xref_p is not None else int(np.argmax(np.mean(sb[:, :, 0], axis=1)))
+            grid_c = sc[pk_b, :81, 0].reshape(9, 9)
+            grid_g = gp[:, 0].reshape(9, 9)
+            # Peak pixel light curves (64 bins)
+            pk_px = int(np.argmax(np.abs(sc[pk_b, :81, 0]))) if xref_p is not None else 40
+            return {
+                "has_xref": xref_p is not None,
+                "event_logit": v70_head_layers[-1]["event_logit"],
+                "event_prob": v70_head_layers[-1]["event_prob"],
+                "pred_class": pred_cls,
+                "type_probs": {TRANSIENT_CLASSES_V070[i]: round(float(p), 3) for i, p in enumerate(t_probs)},
+                "phys_pred": {"rise_days": rise_d, "fade_days": fade_d, "est_mag": est_mag},
+                "head_layers": v70_head_layers,
+                "stream_c_lc_64": _downsample_1d(sc[:, pk_px, 0], 64),
+                "stream_b_lc_64": _downsample_1d(sb[:, pk_px, 0], 64),
+                "stream_a_lc_64": _downsample_1d(f["tokens"][:, pk_px, 0], 64),
+                "grid_9x9_stream_c": [[round(float(v), 2) for v in row] for row in grid_c],
+                "grid_9x9_gaia_prior": [[round(float(v), 2) for v in row] for row in grid_g],
+            }
+
+        v070_trace = {
+            "params": sum(p.numel() for p in m_v070.parameters()),
+            "faint_sn_meta": {
+                "name": faint_rec["meta"]["sn_name"],
+                "mag": faint_rec["meta"]["mag"],
+                "sector": faint_rec["sector"],
+                "offset_arcsec": faint_rec["meta"]["offset_arcsec"],
+            },
+            "sn2025gxs_pos": _trace_v070_cube(sn_cube, sn_rec["cube_id"], +1),
+            "sn2025gxs_neg": _trace_v070_cube(sn_cube, sn_rec["cube_id"], -1),
+            "sn2022abln_pos": _trace_v070_cube(faint_cube, faint_rec["cube_id"], +1),
+            "sn2022abln_neg": _trace_v070_cube(faint_cube, faint_rec["cube_id"], -1),
+            "hard_neg": _trace_v070_cube(hn_cube, hn_rec["cube_id"], +1),
+        }
+        print(
+            f"  v0.7.0 3D Cube: SN2025gxs logit={v070_trace['sn2025gxs_pos']['event_logit']:+.2f} "
+            f"(cls={v070_trace['sn2025gxs_pos']['pred_class']}, mag~{v070_trace['sn2025gxs_pos']['phys_pred']['est_mag']}) | "
+            f"SN2022abln (18.77m) logit={v070_trace['sn2022abln_pos']['event_logit']:+.2f} "
+            f"(cls={v070_trace['sn2022abln_pos']['pred_class']}, xref={v070_trace['sn2022abln_pos']['has_xref']})",
+            flush=True,
+        )
+
     trace = {
         "specimen_sn": {
             "name": sn_rec["meta"]["sn_name"],
@@ -332,6 +467,7 @@ def main() -> None:
             "v060_1d_params": sum(p.numel() for p in bb1d.parameters()),
             "v061_snkn_1d_params": sum(p.numel() for p in m_snkn.parameters()),
             "v060_cube_params": sum(p.numel() for p in mcube.parameters()),
+            "v070_snkn_cube_params": v070_trace.get("params", 0),
         },
         "real_sn_pos": tr_sn_pos,
         "real_sn_neg": tr_sn_neg,
@@ -343,6 +479,7 @@ def main() -> None:
             "outer_8_comp": [round(float(v), 2) for v in outer_vals],
             "layers": cube_layers,
         },
+        "v070_cube": v070_trace,
         "weight_tiles_24x24": w_tiles,
     }
 
