@@ -56,9 +56,58 @@ sys.path.insert(0, str(ROOT))
 
 from snkn.data.cross_sector import check_multi_sector_persistence
 from snkn.data.cube import standardize_cube_30m
-from snkn.data.fast200s import extract_native_fast_zoom, summarize_fast_zoom
+from snkn.data.fast200s import extract_fast200s_tensor, extract_native_fast_zoom, summarize_fast_zoom
 from snkn.data.tess_ingest import fetch_tesscut_cube
 from snkn.physics import make_tess_epsf
+
+_FAST200S_NET_CACHE: dict[str, Any] = {}
+
+
+def _score_fast200s_neural(c_raw, t_pk: float, x_px: float, y_px: float) -> dict[str, Any]:
+    """Run trained AstroFast200sNet v0.7.1 on CPU (<5ms, zero MPS memory) for native 200s/600s cutouts."""
+    ckpt = ROOT / "checkpoints" / "astroloop_fast200s_v071.pt"
+    if not ckpt.exists():
+        return {"available": False}
+    tens = extract_fast200s_tensor(c_raw, t_pk, x_px, y_px, n_bins=256, half_window_hours=12.0, sign=1)
+    if tens is None or float(tens["cadence_sec"]) > 900.0:
+        return {"available": False}
+    try:
+        import torch
+        from snkn.models.fast200s_net import AstroFast200sNet, FAST200S_CLASSES
+
+        if "model" not in _FAST200S_NET_CACHE:
+            d = torch.load(ckpt, map_location="cpu", weights_only=False)
+            cfg = d.get("cfg", {})
+            net = AstroFast200sNet(**cfg).eval()
+            net.load_state_dict(d["state_dict"])
+            _FAST200S_NET_CACHE["model"] = net
+            _FAST200S_NET_CACHE["classes"] = d.get("classes", list(FAST200S_CLASSES))
+            _FAST200S_NET_CACHE["th01"] = float(d.get("metrics", {}).get("th01", 3.56))
+        net = _FAST200S_NET_CACHE["model"]
+        classes = _FAST200S_NET_CACHE["classes"]
+        with torch.no_grad():
+            x = torch.from_numpy(tens["x"]).unsqueeze(0)
+            tm = torch.from_numpy(tens["times"]).unsqueeze(0)
+            mk = torch.from_numpy(tens["mask"]).unsqueeze(0)
+            out = net(x, tm, mk)
+            probs = torch.softmax(out.class_logits, dim=-1)[0].tolist()
+            sbo_l = float(out.sbo_event_logit[0].item())
+            mo = out.morph_pred[0].tolist()
+        top_i = int(np.argmax(probs))
+        return {
+            "available": True,
+            "cadence_sec": round(float(tens["cadence_sec"]), 1),
+            "pred_class": classes[top_i],
+            "pred_prob": round(float(probs[top_i]), 3),
+            "sbo_logit": round(sbo_l, 3),
+            "is_sbo_grb_candidate": bool(sbo_l >= _FAST200S_NET_CACHE["th01"]),
+            "class_probs": {classes[i]: round(float(probs[i]), 3) for i in range(len(classes))},
+            "est_rise_min": round(float(np.expm1(max(mo[0], 0.0))), 1),
+            "est_fwhm_min": round(float(np.expm1(max(mo[1], 0.0))), 1),
+            "est_fade_min": round(float(np.expm1(max(mo[2], 0.0))), 1),
+        }
+    except Exception as e:
+        return {"available": False, "error": str(e)}
 
 
 def _query_vizier_radius(ra: float, dec: float, catalog: str, radius_arcsec: float, cols: list[str] | None = None) -> list[dict[str, Any]]:
@@ -181,14 +230,17 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     c = None
     ra_tr, dec_tr = ra_host, dec_host
     fast_zoom_info: dict[str, Any] = {"available": False}
+    fast_nn_info: dict[str, Any] = {"available": False}
     if c_raw is not None:
-        # v0.7.0 Native 200s/600s fast-cadence zoom (separates fast M-dwarf flares from hours/days SNe/KNe!)
+        # v0.7.0/v0.7.1 Native 200s/600s fast-cadence zoom + AstroFast200sNet neural SBO/GRB/flare/gap branch!
         try:
             fz = extract_native_fast_zoom(c_raw, t_pk, x_px, y_px, half_window_hours=12.0)
             fast_zoom_info = summarize_fast_zoom(fz)
+            fast_nn_info = _score_fast200s_neural(c_raw, t_pk, x_px, y_px)
         except Exception:
             pass
         report["fast_200s_zoom"] = fast_zoom_info
+        report["fast_200s_neural"] = fast_nn_info
         c = standardize_cube_30m(c_raw)
         if c is not None and "wcs_hdr" in c.meta:
             try:
@@ -341,12 +393,22 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
         verdict = "VETTED_ASTEROID"
         a0 = skybot_ok[0]
         reasons.append(f"IMCCE SkyBoT asteroid: {a0.get('Name')} ({a0.get('Class')}, V={a0.get('Vmag')}, d={a0.get('Dist_arcsec')}\")")
-    elif fast_zoom_info.get("is_fast_stellar_flare"):
+    elif fast_zoom_info.get("is_fast_stellar_flare") or (
+        fast_nn_info.get("available") and fast_nn_info.get("pred_class") == "mdwarf_flare" and float(fast_nn_info.get("pred_prob", 0.0)) >= 0.88
+    ):
         verdict = "VETTED_STELLAR_FLARE"
-        reasons.append(
-            f"Native {fast_zoom_info['cadence_sec']:.0f}s fast stellar flare: "
-            f"FWHM={fast_zoom_info['fwhm_minutes']}m, rise={fast_zoom_info['rise_minutes']}m, SNR={fast_zoom_info['peak_snr_native']}"
-        )
+        if fast_zoom_info.get("is_fast_stellar_flare"):
+            reasons.append(
+                f"Native {fast_zoom_info['cadence_sec']:.0f}s fast stellar flare: "
+                f"FWHM={fast_zoom_info['fwhm_minutes']}m, rise={fast_zoom_info['rise_minutes']}m, SNR={fast_zoom_info['peak_snr_native']}"
+            )
+        if fast_nn_info.get("available"):
+            reasons.append(
+                f"AstroFast200sNet v0.7.1: {fast_nn_info['pred_class']} (p={fast_nn_info['pred_prob']}, FWHM~{fast_nn_info['est_fwhm_min']}m)"
+            )
+    elif fast_nn_info.get("available") and fast_nn_info.get("pred_class") == "artifact_gap_glint" and float(fast_nn_info.get("pred_prob", 0.0)) >= 0.92:
+        verdict = "VETTED_INSTRUMENTAL"
+        reasons.append(f"AstroFast200sNet v0.7.1: post-gap/glint artifact (p={fast_nn_info['pred_prob']})")
     elif vsx_ok or asassn_ok or var_gaia:
         verdict = "VETTED_VAR_STAR"
         if vsx_ok:

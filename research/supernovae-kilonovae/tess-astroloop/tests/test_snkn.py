@@ -489,3 +489,43 @@ def test_independent_dia_verifier_synthetic_kn_and_svg(tmp_path):
     c_q = _make_synthetic_tess_cube(seed=707, n_frames=360, thermal_amp=0.02, add_kn_mag=None)
     res_q = run_independent_dia_verification(c_q, label="SYN_QUIET")
     assert res_q["dia_verdict"] == "DIA_REJECTED", f"Expected DIA_REJECTED on quiet cube, got {res_q}"
+
+
+def test_v071_fast200s_tensor_and_neural_branch():
+    """Verify native 200s zoom tensor sign equivariance, post-orbit-gap timer, and AstroFast200sNet."""
+    from snkn.data.fast200s import extract_fast200s_tensor
+    from snkn.models.fast200s_net import AstroFast200sNet
+    from snkn.physics import make_tess_epsf
+
+    rng = np.random.default_rng(4242)
+    # Build synthetic native 200s cube with a 0.25-day half-orbit downlink gap right before t=3204.7!
+    t1 = np.arange(3200.0, 3204.45, 200.0 / 86400.0)
+    t2 = np.arange(3204.70, 3210.0, 200.0 / 86400.0)
+    t_all = np.concatenate([t1, t2])
+    H, W = 17, 17
+    fl = np.full((len(t_all), H, W), 120.0, dtype=np.float32) + rng.normal(0, 1.0, (len(t_all), H, W)).astype(np.float32)
+    psf = make_tess_epsf((H, W), 8.0, 8.0, sigma=0.85)
+    dt_m = (t_all - 3205.0) * 1440.0
+    fl += np.where(dt_m >= 0, 120.0 * (1.0 - np.exp(-dt_m / 30.0)) * np.exp(-dt_m / 180.0), 0.0)[:, None, None] * psf[None]
+    cube = CutoutCube("SBO_FAST", t_all, fl, np.ones_like(fl), np.zeros(len(t_all), np.int32), (8.0, 8.0), 120.0, -45.0, 95)
+
+    fp = extract_fast200s_tensor(cube, 3205.05, 8.0, 8.0, n_bins=256, sign=1)
+    fm = extract_fast200s_tensor(cube, 3205.05, 8.0, 8.0, n_bins=256, sign=-1)
+    assert fp is not None and fm is not None
+    assert fp["x"].shape == (256, 32)
+    # Strict sign equivariance: 5x5 pixel channels (0..24) flip sign; context/gap channels (25..31) are invariant!
+    assert np.allclose(fp["x"][:, :25], -fm["x"][:, :25], atol=1e-4)
+    assert np.allclose(fp["x"][:, 25:], fm["x"][:, 25:], atol=1e-5)
+    # Post-orbit-gap timer channel (ch 28) is active (>0.5) right after the 0.25d gap!
+    assert float(fp["x"][:, 28].max()) > 0.5
+
+    net = AstroFast200sNet(in_channels=32, d_model=64, n_heads=4, n_layers=2)
+    x_t = torch.from_numpy(np.stack([fp["x"], fm["x"]]))
+    t_t = torch.from_numpy(np.stack([fp["times"], fm["times"]]))
+    m_t = torch.from_numpy(np.stack([fp["mask"], fm["mask"]]))
+    out = net(x_t, t_t, m_t)
+    assert out.sbo_event_logit.shape == (2,) and float(out.sbo_event_logit.detach().abs().max().item()) <= 8.0
+    assert out.class_logits.shape == (2, 4) and out.morph_pred.shape == (2, 3) and out.time_logits.shape == (2, 256)
+    loss = out.sbo_event_logit.pow(2).mean() + out.class_logits.pow(2).mean() + out.morph_pred.pow(2).mean()
+    loss.backward()
+    assert any(p.grad is not None and torch.isfinite(p.grad).all() for p in net.parameters())
