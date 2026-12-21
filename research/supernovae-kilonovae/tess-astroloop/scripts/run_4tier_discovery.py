@@ -169,6 +169,8 @@ def query_alerce_ztf(ra: float, dec: float, t_peak_btjd: float, radius_arcsec: f
             fm = it.get("firstmjd")
             lm = it.get("lastmjd")
             is_coinc = fm is not None and lm is not None and (fm - 25.0 <= mjd_peak <= lm + 25.0)
+            ztf_span = (float(lm) - float(fm)) if (fm is not None and lm is not None) else 0.0
+            is_short_transient = ztf_span <= 450.0 and fm is not None and abs(mjd_peak - float(fm)) <= 150.0
             coinc = "*COINC*" if is_coinc else ""
             parts.append(f"{oid}(n={nd}{coinc})")
             if is_coinc and nd >= 3 and not auto_sn:
@@ -179,10 +181,11 @@ def query_alerce_ztf(ra: float, dec: float, t_peak_btjd: float, radius_arcsec: f
                     for p in probs:
                         cname = str(p.get("class_name", ""))
                         pval = float(p.get("probability", 0.0))
-                        if cname.startswith("SN") and pval >= 0.45:
+                        if cname.startswith("SN") and pval >= 0.45 and is_short_transient:
                             auto_sn = f"ALeRCE:{oid}({cname}:{pval:.2f})"
-                        elif cname in ("VS", "Periodic-Other", "LPV", "E", "RRL", "DSCT", "CEP") and pval >= 0.75 and not auto_vs:
-                            auto_vs = f"ALeRCE:{oid}({cname}:{pval:.2f})"
+                        elif (cname in ("VS", "Periodic-Other", "LPV", "E", "RRL", "DSCT", "CEP") and pval >= 0.75) or (ztf_span > 450.0 and nd >= 15):
+                            if not auto_vs:
+                                auto_vs = f"ALeRCE:{oid}({cname if pval >= 0.5 else 'MULTI_YR_VAR'}:{pval:.2f})"
                 except Exception:
                     pass
         return ";".join(parts), auto_sn, auto_vs

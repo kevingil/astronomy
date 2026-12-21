@@ -634,6 +634,8 @@ def main() -> None:
     ap.add_argument("--cpu-workers", type=int, default=16, help="Parallel CPU threads for Stage-1 full-CCD DIA")
     ap.add_argument("--max-cands-per-ccd", type=int, default=500, help="Max Stage-1 PSF candidates sent to MPS v0.7.2 per CCD")
     ap.add_argument("--mps-frac", type=float, default=0.68, help="MPS memory fraction cap (safe <=0.72)")
+    ap.add_argument("--vet-workers", type=int, default=8, help="Parallel CPU/network threads for Stage-2 candidate vetting")
+    ap.add_argument("--min-abs-b", type=float, default=12.0, help="Skip dense Galactic midplane CCDs with |b_center| < min-abs-b (deg)")
     ap.add_argument("--max-ccds", type=int, default=0, help="Optional limit on number of CCDs to run (0=all)")
     ap.add_argument("--force", action="store_true", help="Re-run even if CCD is already marked done")
     args = ap.parse_args()
@@ -682,7 +684,7 @@ def main() -> None:
     print(f"Loaded Known-SN Ground-Truth Ledger: {len(ledger):,} SNe for automatic live per-CCD completeness tracking!", flush=True)
 
     hub = DiscoveryHub(ROOT / "runs" / "discovery_hub.db")
-    viz_limiter = TokenBucketRateLimiter(rate_per_sec=1.8, burst=5, name="vizier_ffi")
+    viz_limiter = TokenBucketRateLimiter(rate_per_sec=4.5, burst=10, name="vizier_ffi")
     vizier = Vizier(columns=["*"], row_limit=5)
     vizier.VIZIER_SERVER = "vizier.cfa.harvard.edu"
     vizier.TIMEOUT = 15
@@ -742,6 +744,18 @@ def main() -> None:
             )
             base_hdr = astro_fits.Header.fromstring(ffi["wcs_str"], sep="\n")
             base_wcs = WCS(base_hdr)
+            sc_ctr = base_wcs.pixel_to_world(1024.0, 1024.0)
+            ccd_abs_b = abs(float(sc_ctr.galactic.b.deg))
+            if args.min_abs_b > 0.0 and ccd_abs_b < args.min_abs_b:
+                print(
+                    f"  [FFI {jid}] SKIP Galactic midplane (|b_ctr|={ccd_abs_b:.1f}° < {args.min_abs_b:.1f}°; RA={sc_ctr.ra.deg:.1f}, Dec={sc_ctr.dec.deg:.1f})",
+                    flush=True,
+                )
+                del ffi
+                gc.collect()
+                ffi_db.execute("INSERT OR REPLACE INTO ccd_jobs (job_id, sector, camera, ccd, status) VALUES (?,?,?,?,?)", (jid, sec, cam, ccd, "skip_galplane"))
+                ffi_db.commit()
+                continue
 
             # Stage 1: 14-core CPU Full-CCD DIA Scan across all 4.19M pixels (144 deg^2!)
             cands, good_mask, s1_sec = stage1_ccd_dia_scan(ffi, cpu_workers=args.cpu_workers, max_cands=args.max_cands_per_ccd)
@@ -828,12 +842,14 @@ def main() -> None:
                     flush=True,
                 )
 
-            # Stage 2: Score ALL blind Stage-1 PSF candidates on M5 Max MPS with v0.7.2!
+            # Stage 2: Fast MPS v0.7.2 scoring on ALL blind Stage-1 candidates, then 8-thread PARALLEL vetting!
             t_s2 = time.time()
             s2_triggers = 0
             s2_novels = 0
             upserts = []
-            scored_rows = []
+            scored_map: dict[str, tuple[float, float, float, float, str]] = {}
+            to_vet: list[tuple[CutoutCube, dict[str, Any], dict[str, Any], float]] = []
+
             for idx_c, cand in enumerate(cands):
                 cid = f"FFI_{jid}_C{idx_c:03d}"
                 tc, ra_c, dec_c = crop_17x17_from_ccd(ffi, base_hdr, base_wcs, cand["col"], cand["row"], cid)
@@ -843,11 +859,9 @@ def main() -> None:
                 s3 = float(ev[0].score) if ev else -99.0
                 win = ev[0] if ev else None
                 s3_sc = s3 * cscale
-                # Trigger if v0.7.2 crosses live_th OR ultra-clean high-SNR Stage-1 PSF rescue (near threshold >=1.85, excluding Day-0 ramp!)
                 not_day0 = (float(win.t_peak) - t_min) >= 1.8 if win is not None else False
                 high_snr_rescue = (not_day0 and cand["s1_snr"] >= 16.0 and cand["s1_psf_r"] >= 0.72 and cand.get("s1_frac_amp", 0.0) >= 0.05 and s3 >= 1.85)
                 triggered = bool(win is not None and (s3 >= live_th or high_snr_rescue))
-                disp = "QUIET"
                 off_as = float(win.offset_arcsec) if win is not None else 0.0
 
                 sc_gal = SkyCoord(ra_c, dec_c, unit="deg")
@@ -866,6 +880,7 @@ def main() -> None:
                         "priority": round(float(cand["s1_snr"]), 2),
                     }
                 )
+                scored_map[cid] = (0.0, s3, s3_sc, off_as, "QUIET")
 
                 if triggered and win is not None:
                     s2_triggers += 1
@@ -895,47 +910,61 @@ def main() -> None:
                         "y_px": float(win.y_px),
                         "track": "ffi_v072_cube",
                     }
-                    vet = vet_candidate_upgraded(tc, row, vizier, viz_limiter, hub=hub)
-                    disp = str(vet.get("disposition", "REJECTED:vet_err"))
-                    is_nov = int(vet.get("is_novel", 0))
-                    if is_nov:
-                        s2_novels += 1
-                        tot_novels += 1
-                        print(
-                            f"  ★ [FFI NOVEL] {cid} (S{sec}, RA={ra_c:.4f}, Dec={dec_c:.4f}, |b|={abs_b:.1f}°) "
-                            f"v072={s3:+.2f} s1_snr={cand['s1_snr']:.1f} psf={cand['s1_psf_r']:.2f} t={win.t_peak:.2f} mag~{win.peak_mag:.1f}",
-                            flush=True,
+                    to_vet.append((tc, row, cand, abs_b))
+
+            mps_sec = round(time.time() - t_s2, 1)
+            if to_vet:
+                def _vet_one(item: tuple[CutoutCube, dict[str, Any], dict[str, Any], float]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], float]:
+                    tc_i, row_i, cand_i, ab_i = item
+                    v_local = Vizier(columns=["*"], row_limit=5)
+                    v_local.VIZIER_SERVER = "vizier.cfa.harvard.edu"
+                    v_local.TIMEOUT = 15
+                    return row_i, vet_candidate_upgraded(tc_i, row_i, v_local, viz_limiter, hub=None), cand_i, ab_i
+
+                with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.vet_workers)) as vex:
+                    for row, vet, cand, abs_b in vex.map(_vet_one, to_vet):
+                        cid = row["cube_id"]
+                        disp = str(vet.get("disposition", "REJECTED:vet_err"))
+                        is_nov = int(vet.get("is_novel", 0))
+                        scored_map[cid] = (0.0, row["score_3d"], row["unified_score"], row["offset_arcsec"], disp)
+                        if is_nov:
+                            s2_novels += 1
+                            tot_novels += 1
+                            print(
+                                f"  ★ [FFI NOVEL] {cid} (S{sec}, RA={row['ra']:.4f}, Dec={row['dec']:.4f}, |b|={abs_b:.1f}°) "
+                                f"v072={row['score_3d']:+.2f} s1_snr={cand['s1_snr']:.1f} psf={cand['s1_psf_r']:.2f} t={row['t_peak']:.2f} mag~{row['peak_mag']:.1f}",
+                                flush=True,
+                            )
+                        elif disp.startswith("KNOWN_SN:"):
+                            print(f"  ✓ [FFI KNOWN_SN] {cid} (S{sec}) v072={row['score_3d']:+.2f} -> {disp}", flush=True)
+                        hub.record_detection(
+                            {
+                                **row,
+                                "disposition": disp,
+                                "is_novel": is_nov,
+                                "bda_snr": float(vet.get("bda_snr", 0.0)),
+                                "dipole_ratio": float(vet.get("dipole_ratio", 0.0)),
+                                "host_df": float(vet.get("host_df", 0.0)),
+                                "comp_df": float(vet.get("comp_df", 0.0)),
+                                "local_sky_exc": float(vet.get("local_sky_exc", 0.0)),
+                                "catalog_matches": str(vet.get("catalog_matches", "")),
+                                "ztf_summary": str(vet.get("ztf_summary", "")),
+                                "vet_json": json.dumps({**vet, "stage1_ffi": cand}),
+                            }
                         )
-                    elif disp.startswith("KNOWN_SN:"):
-                        print(f"  ✓ [FFI KNOWN_SN] {cid} (S{sec}) v072={s3:+.2f} -> {disp}", flush=True)
-                    hub.record_detection(
-                        {
-                            **row,
-                            "disposition": disp,
-                            "is_novel": is_nov,
-                            "bda_snr": float(vet.get("bda_snr", 0.0)),
-                            "dipole_ratio": float(vet.get("dipole_ratio", 0.0)),
-                            "host_df": float(vet.get("host_df", 0.0)),
-                            "comp_df": float(vet.get("comp_df", 0.0)),
-                            "local_sky_exc": float(vet.get("local_sky_exc", 0.0)),
-                            "catalog_matches": str(vet.get("catalog_matches", "")),
-                            "ztf_summary": str(vet.get("ztf_summary", "")),
-                            "vet_json": json.dumps({**vet, "stage1_ffi": cand}),
-                        }
-                    )
-                    for cat in vet.get("reason_cats", []):
-                        if cat in REFLECTION_MAP:
-                            obs, fix = REFLECTION_MAP[cat]
-                            hub.log_reflection(f"artifact_{cat}", f"{obs} (latest: {cid} S{sec}, v072={s3:.2f})", fix, tier=TIER_NAME, cube_id=cid)
+                        for cat in vet.get("reason_cats", []):
+                            if cat in REFLECTION_MAP:
+                                obs, fix = REFLECTION_MAP[cat]
+                                hub.log_reflection(f"artifact_{cat}", f"{obs} (latest: {cid} S{sec}, v072={row['score_3d']:.2f})", fix, tier=TIER_NAME, cube_id=cid)
 
-                scored_rows.append((cid, 0.0, s3, s3_sc, off_as, disp))
-
+            scored_rows = [(cid, *vals) for cid, vals in scored_map.items()]
             if upserts:
                 hub.upsert_targets(upserts)
                 for cid, s1v, s3v, unv, oas, dp in scored_rows:
                     hub.mark_target_done(cid, s1v, s3v, unv, oas, dp)
 
             s2_sec = round(time.time() - t_s2, 1)
+            print(f"  [Stage 2 MPS+Vet] mps={mps_sec}s | parallel_vet({len(to_vet)})={round(s2_sec-mps_sec,1)}s | nov={s2_novels}", flush=True)
             ccds_done += 1
             tot_area += 144.0
             tot_kn_sn += len(known_on_ccd)
