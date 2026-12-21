@@ -430,6 +430,8 @@ def vet_candidate_upgraded(
         reason_cats.append("pointing_dipole")
     if img_snr < 4.5:
         reasons.append(f"weak_bda_snr({img_snr:.1f})")
+    if raw_pk_eps < 0.8:
+        reasons.append(f"sub_threshold_raw_flux({raw_pk_eps:.2f})")
     if nbr4_ratio < 0.30 and img_snr >= 4.5:
         reasons.append(f"single_pixel_ccd_trap(4nbr={nbr4_ratio:.2f})")
     if psf_corr < 0.45 and img_snr >= 4.5:
