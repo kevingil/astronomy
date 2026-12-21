@@ -1,6 +1,7 @@
 # Draft SkyDex PR — `tic-45918514`
 
-**Target repo:** `macrogrants/skydex` (staged locally awaiting explicit user go-ahead before opening external PR)
+**Draft PR:** https://github.com/macrogrants/skydex/pull/2870 (Live preview: https://skydex.org/pr/2870)
+**Fork branch:** `kevingil:finding/tic-45918514` → `macrogrants/skydex:main`
 
 ## Title
 `Add TIC 45918514 (TYC 7698-1777-1): 31.11-day composite ellipsoidal giant binary candidate`
