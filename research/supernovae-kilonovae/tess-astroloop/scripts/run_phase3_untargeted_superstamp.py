@@ -257,6 +257,7 @@ def main() -> None:
     ap.add_argument("--mast-rate", type=float, default=0.8)
     ap.add_argument("--mps-frac", type=float, default=0.58)
     ap.add_argument("--max-stamps", type=int, default=0)
+    ap.add_argument("--cube-only", action="store_true", help="Score primary 3D Cube on all tiles & run 1D only on triggered tiles (~2x faster!)")
     args = ap.parse_args()
 
     # 1. Load or build super-stamp sky plan
@@ -363,10 +364,14 @@ def main() -> None:
 
                 for tc, ra_t, dec_t in tiles:
                     try:
-                        ev1 = det_1d.detect(tc, sign=1)
                         ev3 = det_cube.detect(tc, sign=1)
-                        s1 = float(ev1[0].score) if ev1 else -99.0
                         s3 = float(ev3[0].score) if ev3 else -99.0
+                        if args.cube_only and s3 < live_th_cube:
+                            s1 = 0.0
+                            ev1 = []
+                        else:
+                            ev1 = det_1d.detect(tc, sign=1)
+                            s1 = float(ev1[0].score) if ev1 else -99.0
                         s3_sc = s3 * cscale
                         unif = max(s3_sc, s1)
                         # Prefer 3D Cube localization whenever Cube crosses threshold (essential for untargeted tiles!)
