@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT_DIR = Path("/Users/kgil/.gemini/antigravity/brain/b97b63cd-d6ed-4d5d-92d5-e5289cb1787b")
 OUT_HTML = ARTIFACT_DIR / "scanning_dashboard.html"
+DEFAULT_OUT = OUT_HTML  # Backwards-compatible alias for run_full_ffi_discovery.py / run_4tier_discovery.py
 
 
 def _fmt_eta(rem_min: float | None, now_local: dt.datetime) -> str:
@@ -684,6 +685,16 @@ renderRefs();
 </body>
 </html>
 """
+
+
+def render_dashboard(db_path: Path | None = None, out_path: Path | None = None) -> Path:
+    """Backwards-compatible entrypoint used by discovery runners."""
+    payload = gather_payload()
+    html = HTML.replace("__DATA_JSON__", json.dumps(payload))
+    dest = Path(out_path) if out_path is not None else OUT_HTML
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(html)
+    return dest
 
 
 def main() -> None:
