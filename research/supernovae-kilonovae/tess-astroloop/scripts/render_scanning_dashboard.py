@@ -172,7 +172,19 @@ def gather_payload() -> dict:
         con.row_factory = sqlite3.Row
         counts["targets_done"] = int(con.execute("SELECT COUNT(*) FROM targets WHERE status='done'").fetchone()[0])
         counts["targets_total"] = int(con.execute("SELECT COUNT(*) FROM targets").fetchone()[0])
-        counts["known_sn"] = int(con.execute("SELECT COUNT(*) FROM detections WHERE disposition LIKE 'KNOWN_SN%' OR disposition LIKE 'VETTED_KNOWN_SN%'").fetchone()[0])
+        counts["known_sn_true_epoch"] = int(
+            con.execute(
+                "SELECT COUNT(*) FROM detections WHERE (disposition LIKE 'KNOWN_SN%' OR disposition LIKE 'VETTED_KNOWN_SN%') "
+                "AND NOT (sector >= 100 AND disposition LIKE '%ZTF1%') AND NOT (sector >= 100 AND disposition LIKE '%ZTF20%')"
+            ).fetchone()[0]
+        )
+        counts["known_sn_ztf_hist"] = int(
+            con.execute(
+                "SELECT COUNT(*) FROM detections WHERE disposition LIKE 'KNOWN_SN%' "
+                "AND sector >= 100 AND (disposition LIKE '%ZTF1%' OR disposition LIKE '%ZTF20%')"
+            ).fetchone()[0]
+        )
+        counts["known_sn"] = counts["known_sn_true_epoch"]
         counts["known_agn"] = int(con.execute("SELECT COUNT(*) FROM detections WHERE disposition LIKE 'KNOWN_AGN%'").fetchone()[0])
         counts["known_var"] = int(con.execute("SELECT COUNT(*) FROM detections WHERE disposition LIKE 'KNOWN_VAR%' OR disposition='VETTED_VAR_STAR'").fetchone()[0])
         counts["flares"] = int(con.execute("SELECT COUNT(*) FROM detections WHERE disposition='VETTED_STELLAR_FLARE'").fetchone()[0])
@@ -181,10 +193,10 @@ def gather_payload() -> dict:
         counts["queued_novel"] = int(con.execute("SELECT COUNT(*) FROM detections WHERE disposition='NOVEL_CANDIDATE'").fetchone()[0])
         counts["instrumental"] = int(con.execute("SELECT COUNT(*) FROM detections WHERE disposition='VETTED_INSTRUMENTAL' OR disposition LIKE 'REJECTED:%'").fetchone()[0])
 
-        # Fetch capped representative triage table (all novel/real + all SN + all AGN + top 120 vars/flares + top 80 recent rejected)
+        # Only show true-epoch Known SNe in the Known SNe tab (exclude 2018-2020 ZTF stamp matches on 2026 Sector 111!)
         queries = [
             "SELECT id, cube_id, sector, ra, dec, t_peak, duration_days, peak_mag, unified_score, disposition FROM detections WHERE disposition IN ('VETTED_REAL_CANDIDATE','NOVEL_CANDIDATE') ORDER BY unified_score DESC LIMIT 100",
-            "SELECT id, cube_id, sector, ra, dec, t_peak, duration_days, peak_mag, unified_score, disposition FROM detections WHERE disposition LIKE 'KNOWN_SN%' OR disposition LIKE 'VETTED_KNOWN_SN%' ORDER BY unified_score DESC LIMIT 100",
+            "SELECT id, cube_id, sector, ra, dec, t_peak, duration_days, peak_mag, unified_score, disposition FROM detections WHERE (disposition LIKE 'KNOWN_SN%' OR disposition LIKE 'VETTED_KNOWN_SN%') AND NOT (sector >= 100 AND (disposition LIKE '%ZTF1%' OR disposition LIKE '%ZTF20%')) ORDER BY unified_score DESC LIMIT 100",
             "SELECT id, cube_id, sector, ra, dec, t_peak, duration_days, peak_mag, unified_score, disposition FROM detections WHERE disposition LIKE 'KNOWN_AGN%' ORDER BY unified_score DESC LIMIT 100",
             "SELECT id, cube_id, sector, ra, dec, t_peak, duration_days, peak_mag, unified_score, disposition FROM detections WHERE disposition IN ('VETTED_VAR_STAR','VETTED_STELLAR_FLARE','VETTED_ASTEROID') OR disposition LIKE 'KNOWN_VAR%' ORDER BY unified_score DESC LIMIT 140",
             "SELECT id, cube_id, sector, ra, dec, t_peak, duration_days, peak_mag, unified_score, disposition FROM detections WHERE disposition='VETTED_INSTRUMENTAL' ORDER BY id DESC LIMIT 100",
@@ -267,17 +279,31 @@ def gather_payload() -> dict:
         ra = (ra_g + math.pi / 2.0 + math.atan2(y, x)) % (2.0 * math.pi)
         gal_curve.append([round(math.degrees(ra), 1), round(math.degrees(dec), 1)])
 
-    # Discovery Index (>100% when novel findings exceed misses!)
+    # Brutally honest combined SN metrics across ALL evaluated real TESS SNe:
+    # 1. Neural recall across N = 72 Sealed Lockbox + N = sn_comp["total"] Live Phase-6 FFI SNe
+    lb_caught, lb_tot = 43, 72
+    comb_neural_hit = lb_caught + sn_comp["s2"]
+    comb_neural_tot = lb_tot + sn_comp["total"]
+    comb_neural_pct = round(100.0 * comb_neural_hit / max(comb_neural_tot, 1), 1)
     bright_tot = max(sn_comp["bright_total"], 1)
     bright_s2_pct = round(100.0 * sn_comp["bright_s2"] / bright_tot, 1)
     all_tot = max(sn_comp["total"], 1)
     all_s2_pct = round(100.0 * sn_comp["s2"] / all_tot, 1)
-    # Effective Discovery Index on bright SNe + merged novel findings
-    disc_index_pct = round(100.0 * (sn_comp["bright_s2"] + counts["skydex_merged"]) / bright_tot, 1)
+    # 2. TRUE End-to-End blind sky recovery across Wave 1-4 (20 in-footprint SNe) + Phase 6 (sn_comp["total"] SNe)
+    e2e_sn_caught = counts["known_sn_true_epoch"] + sn_comp["e2e"]
+    e2e_sn_total = 20 + sn_comp["total"]
+    e2e_sn_pct = round(100.0 * e2e_sn_caught / max(e2e_sn_total, 1), 1)
+    disc_index_pct = round(100.0 * (e2e_sn_caught + counts["skydex_merged"]) / max(e2e_sn_total, 1), 1)
 
     return {
         "generated_local": now_local.strftime("%Y-%m-%d %H:%M:%S PT"),
         "sn_comp": sn_comp,
+        "comb_neural_hit": comb_neural_hit,
+        "comb_neural_tot": comb_neural_tot,
+        "comb_neural_pct": comb_neural_pct,
+        "e2e_sn_caught": e2e_sn_caught,
+        "e2e_sn_total": e2e_sn_total,
+        "e2e_sn_pct": e2e_sn_pct,
         "bright_s2_pct": bright_s2_pct,
         "all_s2_pct": all_s2_pct,
         "disc_index_pct": disc_index_pct,
@@ -459,31 +485,31 @@ const sn = D.sn_comp, ffi = D.ffi, cnt = D.counts;
 document.getElementById("hdr-eta").textContent = `Phase 6 Sweep: ${ffi.eta_human}`;
 document.getElementById("hdr-ts").textContent = "Updated " + D.generated_local;
 
-// 4 North-Star KPI Cards
+// 4 Brutally Honest North-Star KPI Cards
 const kpis = [
   {
-    lbl: "Neural SN Recall (≤17.5m / All)",
-    val: `${D.bright_s2_pct}% / ${D.all_s2_pct}%`,
+    lbl: "TRUE End-to-End Blind SN Rate",
+    val: `${D.e2e_sn_pct}% (${D.e2e_sn_caught}/${D.e2e_sn_total})`,
+    col: D.e2e_sn_pct >= 50 ? "var(--emerald)" : "var(--rose)",
+    sub: `Phase 6 pre-v6.8: ${sn.e2e}/${sn.total} (S1=${sn.s1}/${sn.total}) · Wave 1–4: ${cnt.known_sn}/20 · Goal: >100% (+${cnt.skydex_merged} SkyDex = ${D.disc_index_pct}%)`,
+  },
+  {
+    lbl: `Neural Model SN Recall (N=${D.comb_neural_tot})`,
+    val: `${D.comb_neural_pct}% (${D.comb_neural_hit}/${D.comb_neural_tot})`,
     col: "var(--cyan)",
-    sub: `${sn.bright_s2}/${sn.bright_total} bright SNe · ${sn.s2}/${sn.total} all in-footprint SNe (≤18.8m)`,
+    sub: `Lockbox: 43/72 (59.7%) · Live FFI: ${sn.s2}/${sn.total} (${D.all_s2_pct}%, bright ≤17.5m: ${sn.bright_s2}/${sn.bright_total} = ${D.bright_s2_pct}%)`,
   },
   {
-    lbl: "Discovery Index (Goal >100%)",
-    val: `${D.disc_index_pct}%`,
-    col: D.disc_index_pct >= 100 ? "var(--amber)" : "var(--emerald)",
-    sub: `(${sn.bright_s2} bright SNe + ${cnt.skydex_merged} merged SkyDex novel) / ${sn.bright_total} known`,
-  },
-  {
-    lbl: "Real Sky Recoveries (SN · AGN · Var)",
+    lbl: "Real Sky Recoveries (True-Epoch)",
     val: `${cnt.known_sn} SN · ${cnt.known_agn} AGN`,
     col: "var(--violet)",
-    sub: `+ ${cnt.known_var.toLocaleString()} Vars · ${cnt.flares} Flares · ${cnt.asteroids} Asteroids · ${cnt.skydex_merged} SkyDex`,
+    sub: `+ ${cnt.known_var.toLocaleString()} Vars · ${cnt.flares} Flares · ${cnt.asteroids} Ast · ★ ${cnt.skydex_merged} SkyDex (excluded ${cnt.known_sn_ztf_hist||0} old-epoch ZTF matches)`,
   },
   {
-    lbl: "Vetter Queue & Sky Volume",
+    lbl: "Live Vetter Queue & Sky Volume",
     val: `${cnt.queued_novel} Queued`,
     col: cnt.queued_novel === 0 ? "var(--emerald)" : "var(--amber)",
-    sub: `${ffi.deg2_done.toLocaleString()} deg²-sec FFI · ${cnt.targets_done.toLocaleString()} total fields`,
+    sub: `${ffi.deg2_done.toLocaleString()} deg²-sec (${ffi.ccds_done} CCDs) · ${cnt.targets_done.toLocaleString()} total fields`,
   },
 ];
 document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
@@ -525,26 +551,27 @@ document.getElementById("ffi-stats").innerHTML = `
     grid += `<text x="${ml-6}" y="${(py+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>`;
   }
   const gw = pw / Math.max(bins.length, 1);
-  const bw = Math.min(26, (gw - 18) / 3);
+  const bw = Math.min(20, (gw - 18) / 4);
   let bars = "";
   bins.forEach((b, i) => {
     const cx = ml + gw * (i + 0.5);
     const pct2 = b.total ? Math.round(100 * b.s2 / b.total) : 0;
     bars += `<text x="${cx.toFixed(1)}" y="${H-17}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">${b.label}</text>`;
-    bars += `<text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle" fill="#38bdf8" font-size="9.5">Neural ${pct2}%</text>`;
-    [[b.total, "#334155", -1.1], [b.s2, "#38bdf8", 0.0], [b.s1, "#34d399", 1.1]].forEach(([val, col, off]) => {
+    bars += `<text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle" fill="#38bdf8" font-size="9.5">Neural ${pct2}% · E2E ${b.e2e}</text>`;
+    [[b.total, "#334155", -1.5], [b.s2, "#38bdf8", -0.5], [b.s1, "#34d399", 0.5], [b.e2e, "#fb7185", 1.5]].forEach(([val, col, off]) => {
       const bx = cx + off * bw - bw / 2;
       const by = sy(val);
       const bh = Math.max(1, mt + ph - by);
       bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/>`;
-      if (val > 0) bars += `<text x="${(bx+(bw-2)/2).toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" fill="${col==='#334155'?'#94a3b8':col}" font-size="9.5" font-weight="600">${val}</text>`;
+      if (val > 0) bars += `<text x="${(bx+(bw-2)/2).toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" fill="${col==='#334155'?'#94a3b8':col}" font-size="9" font-weight="600">${val}</text>`;
     });
   });
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
     ${grid}${bars}
-    <text x="${ml}" y="14" fill="#94a3b8" font-size="10.5" font-weight="600">■ Known SNe in Footprint</text>
-    <text x="${ml+165}" y="14" fill="#38bdf8" font-size="10.5" font-weight="600">■ Stage-2 Neural Hit</text>
-    <text x="${ml+300}" y="14" fill="#34d399" font-size="10.5" font-weight="600">■ Stage-1 DIA Hit</text>
+    <text x="${ml}" y="14" fill="#94a3b8" font-size="10" font-weight="600">■ Known (${sn.total})</text>
+    <text x="${ml+98}" y="14" fill="#38bdf8" font-size="10" font-weight="600">■ Neural (${sn.s2})</text>
+    <text x="${ml+195}" y="14" fill="#34d399" font-size="10" font-weight="600">■ Stage-1 (${sn.s1})</text>
+    <text x="${ml+295}" y="14" fill="#fb7185" font-size="10" font-weight="600">■ End-to-End (${sn.e2e})</text>
   </svg>`;
 })();
 
