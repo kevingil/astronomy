@@ -355,6 +355,7 @@ def run_independent_dia_verification(
         pk_snr >= 3.5
         and psf_corr >= 0.35
         and axis_min_ratio >= 0.14
+        and abs(r_sky) <= 0.85
         and pk_flux_eps >= 1.2
         and r_comp < 0.72
         and neg_over_pos < 0.72

@@ -595,7 +595,10 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
             pass
 
     # Step 3d: Independent non-neural TESSreduce-style DIA confirmation + SVG finder chart!
-    if verdict == "VETTED_REAL_CANDIDATE" and c is not None:
+    if verdict == "VETTED_REAL_CANDIDATE" and c is None:
+        verdict = "NOVEL_CANDIDATE"
+        reasons.append("TESSCut unavailable for Independent DIA (fail-closed retry)")
+    elif verdict == "VETTED_REAL_CANDIDATE" and c is not None:
         try:
             from scripts.verify_with_tessreduce import run_independent_dia_verification
 
