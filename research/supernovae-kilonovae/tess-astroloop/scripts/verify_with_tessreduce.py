@@ -344,8 +344,8 @@ def run_independent_dia_verification(
         flags.append(f"compstar_thermal_breathing(r_comp={r_comp:.2f})")
     if neg_over_pos >= 0.72 and neg_depth_eps >= 3.0 * q_mad:
         flags.append(f"symmetric_ripple(neg/pos={neg_over_pos:.2f})")
-    if used_cross_sector and p05_eps > 0.50 * pk_flux_eps and in_sector_rise_eps < 5.0:
-        flags.append(f"cross_sector_dc_offset_mismatch(p05={p05_eps:.1f},pk={pk_flux_eps:.1f})")
+    if used_cross_sector and p05_eps > 0.50 * pk_flux_eps and in_sector_rise_eps < max(5.0, 0.25 * pk_flux_eps):
+        flags.append(f"cross_sector_dc_offset_mismatch(p05={p05_eps:.1f},pk={pk_flux_eps:.1f},rise={in_sector_rise_eps:.1f})")
     if abs(r_col_strap) >= 0.72 and pk_pix_eps < 15.0:
         flags.append(f"ccd_column_strap(r_col={r_col_strap:.2f})")
 
@@ -360,7 +360,7 @@ def run_independent_dia_verification(
         and r_comp < 0.72
         and neg_over_pos < 0.72
         and abs(r_col_strap) < 0.72
-        and not (used_cross_sector and p05_eps > 0.50 * pk_flux_eps and in_sector_rise_eps < 5.0)
+        and not (used_cross_sector and p05_eps > 0.50 * pk_flux_eps and in_sector_rise_eps < max(5.0, 0.25 * pk_flux_eps))
     ):
         dia_verdict = "DIA_MARGINAL"
     else:
