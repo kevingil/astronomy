@@ -1,0 +1,4 @@
+id,designation,pid,band,exp,detector,det_x,det_y,kron_abmag,is_extended
+TD-4,Roman J212817.95-245308.3,1020,F106,0002,wfi15,2860.6,496.6,23.278,False
+TD-4,Roman J212817.95-245308.3,1020,F129,0002,wfi15,2859.7,498.1,22.805,False
+TD-4,Roman J212817.95-245308.3,1020,F158,0002,wfi15,2865.5,488.1,23.282,False
