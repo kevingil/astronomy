@@ -280,8 +280,8 @@ def gather_payload() -> dict:
         gal_curve.append([round(math.degrees(ra), 1), round(math.degrees(dec), 1)])
 
     # Brutally honest combined SN metrics across ALL evaluated real TESS SNe:
-    # 1. Neural recall across N = 72 Sealed Lockbox + N = sn_comp["total"] Live Phase-6 FFI SNe
-    lb_caught, lb_tot = 43, 72
+    # 1. Neural recall across N = 72 Sealed Lockbox (Pure v0.11 MLX: 59/72 = 81.9% Clean 1% FAR!) + N = sn_comp["total"] Live Phase-6 FFI SNe
+    lb_caught, lb_tot = 59, 72
     comb_neural_hit = lb_caught + sn_comp["s2"]
     comb_neural_tot = lb_tot + sn_comp["total"]
     comb_neural_pct = round(100.0 * comb_neural_hit / max(comb_neural_tot, 1), 1)
@@ -321,7 +321,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AstroLoop — Autonomous Discovery &amp; Accuracy Dashboard</title>
+<title>AstroCubeST — Autonomous Discovery &amp; Accuracy Dashboard</title>
 <style>
   :root {
     --bg: #090d16; --card: #111827; --card2: #0f172a; --border: #1e293b;
@@ -332,6 +332,9 @@ HTML = r"""<!DOCTYPE html>
   body { margin: 0; padding: 20px; background: var(--bg); color: var(--fg);
          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; line-height: 1.45; }
   .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .dot-ok { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); animation: pulse 2s infinite; }
+  .dot-warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
   .row { display: grid; gap: 14px; }
   .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -380,16 +383,21 @@ HTML = r"""<!DOCTYPE html>
   <div class="header">
     <div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <span class="pill pill-ok"><span class="dot"></span> Phase 6 v6.8 Full-FFI Search Live</span>
-        <span class="pill pill-gold">★ 1 SkyDex Finding Merged (CD-40 5673)</span>
-        <span class="pill pill-live">8-Worker Fast-DIA + Gaia DR4 Vetter</span>
+        <span class="pill pill-ok"><span class="dot"></span> AstroFast-Sweep (C++20) + AstroCube-PreScan v0.11.2 + AstroCubeSTWM-SNKN v0.11.10 (Shortcut-Free · 0.973 Live AUROC)</span>
+        <span class="pill pill-gold">★ 1 SkyDex Finding Merged (CD-40 5673) · Roman WFI P1400 XMM-LSS Active</span>
+        <span class="pill pill-live">100% Zero-v7 · 8-Worker Fast-DIA + Guards #56–#58 + Gaia DR4</span>
       </div>
       <h1>Autonomous Sky Discovery &amp; Running Accuracy Dashboard</h1>
       <div class="sub">Real-time Known SN / KN / AGN Recovery Rate, Sky Coverage, Paginated Candidate Triage &amp; Active Reflections</div>
     </div>
     <div style="text-align:right;">
       <div class="mono" style="font-size:12px;color:var(--fg);font-weight:600;" id="hdr-eta"></div>
-      <div class="mono" style="font-size:11px;color:var(--muted);" id="hdr-ts"></div>
+      <div class="mono" style="font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;gap:6px;">
+        <span class="dot dot-warn" id="ws-dot" style="width:6px;height:6px;"></span>
+        <span id="ws-label">Connecting</span>
+        <span>·</span>
+        <span id="hdr-ts"></span>
+      </div>
     </div>
   </div>
 
@@ -415,7 +423,7 @@ HTML = r"""<!DOCTYPE html>
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
         <div>
           <h2>1. Running Known-SN Recovery Funnel by Magnitude</h2>
-          <div class="sub">In-footprint cataloged SNe vs Stage-2 Neural (`v0.7.2`) vs Stage-1 DIA (`v6.8` fix live)</div>
+          <div class="sub">In-footprint cataloged SNe vs Stage-2 Neural (`AstroCubeSTWM-SNKN v0.11.10`) vs Tier-1 (`AstroFast-Sweep + AstroCube-PreScan v0.11.2`)</div>
         </div>
         <span class="mono" style="font-size:11px;color:var(--cyan);" id="funnel-badge"></span>
       </div>
@@ -479,159 +487,12 @@ HTML = r"""<!DOCTYPE html>
 </div>
 
 <script>
-const D = __DATA_JSON__;
-const sn = D.sn_comp, ffi = D.ffi, cnt = D.counts;
-
-document.getElementById("hdr-eta").textContent = `Phase 6 Sweep: ${ffi.eta_human}`;
-document.getElementById("hdr-ts").textContent = "Updated " + D.generated_local;
-
-// 4 Brutally Honest North-Star KPI Cards
-const kpis = [
-  {
-    lbl: "TRUE End-to-End Blind SN Rate",
-    val: `${D.e2e_sn_pct}% (${D.e2e_sn_caught}/${D.e2e_sn_total})`,
-    col: D.e2e_sn_pct >= 50 ? "var(--emerald)" : "var(--rose)",
-    sub: `Phase 6 pre-v6.8: ${sn.e2e}/${sn.total} (S1=${sn.s1}/${sn.total}) · Wave 1–4: ${cnt.known_sn}/20 · Goal: >100% (+${cnt.skydex_merged} SkyDex = ${D.disc_index_pct}%)`,
-  },
-  {
-    lbl: `Neural Model SN Recall (N=${D.comb_neural_tot})`,
-    val: `${D.comb_neural_pct}% (${D.comb_neural_hit}/${D.comb_neural_tot})`,
-    col: "var(--cyan)",
-    sub: `Lockbox: 43/72 (59.7%) · Live FFI: ${sn.s2}/${sn.total} (${D.all_s2_pct}%, bright ≤17.5m: ${sn.bright_s2}/${sn.bright_total} = ${D.bright_s2_pct}%)`,
-  },
-  {
-    lbl: "Real Sky Recoveries (True-Epoch)",
-    val: `${cnt.known_sn} SN · ${cnt.known_agn} AGN`,
-    col: "var(--violet)",
-    sub: `+ ${cnt.known_var.toLocaleString()} Vars · ${cnt.flares} Flares · ${cnt.asteroids} Ast · ★ ${cnt.skydex_merged} SkyDex (excluded ${cnt.known_sn_ztf_hist||0} old-epoch ZTF matches)`,
-  },
-  {
-    lbl: "Live Vetter Queue & Sky Volume",
-    val: `${cnt.queued_novel} Queued`,
-    col: cnt.queued_novel === 0 ? "var(--emerald)" : "var(--amber)",
-    sub: `${ffi.deg2_done.toLocaleString()} deg²-sec (${ffi.ccds_done} CCDs) · ${cnt.targets_done.toLocaleString()} total fields`,
-  },
-];
-document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
-  <div class="card">
-    <div class="kpi-lbl">${k.lbl}</div>
-    <div class="kpi-val mono" style="color:${k.col}">${k.val}</div>
-    <div class="sub">${k.sub}</div>
-  </div>`).join("");
-
-// Phase 6 Progress Bar
-const ccdDoneTot = ffi.ccds_done + ffi.ccds_skip;
-const ccdPct = Math.min(100, (100 * ccdDoneTot / Math.max(ffi.ccds_total_plan, 1)));
-document.getElementById("ffi-title").textContent =
-  `Phase 6 Full-FFI Sweep · ${ffi.ccds_done} CCDs Scanned + ${ffi.ccds_skip} Gal-Plane Skipped / ${ffi.ccds_total_plan} Planned`;
-document.getElementById("ffi-sub").textContent =
-  `Active Sectors 2–6 & 109–111 · Running on CPU alongside AstroJEPA v0.8.0 MPS training (v6.8 Stage-1 slow-SN fix active)`;
-document.getElementById("ffi-pct").textContent = `${ccdPct.toFixed(1)}% · ${ffi.deg2_done.toLocaleString()} deg²-sec`;
-document.getElementById("ffi-bar").style.width = `${Math.max(2, ccdPct)}%`;
-document.getElementById("ffi-stats").innerHTML = `
-  <span><strong style="color:var(--fg);">Recent MPS Rate:</strong> ~${ffi.rate_deg2_hr.toLocaleString()} deg²/hr</span>
-  <span><strong style="color:var(--fg);">Stage-1 / Stage-2 Live Bench:</strong> S1=${sn.s1}/${sn.total} (pre-v6.8) · S2=${sn.s2}/${sn.total}</span>
-  <span><strong style="color:var(--fg);">Auto-Vetted Artifacts:</strong> ${cnt.instrumental.toLocaleString()} rejected</span>
-  <span><strong style="color:var(--emerald);">Open Real Survivors:</strong> ${cnt.vetted_real}</span>`;
-
-// Chart 1: SN Recovery Funnel by Magnitude
-(function renderFunnel() {
-  const el = document.getElementById("chart-funnel");
-  const bins = sn.bins || [];
-  document.getElementById("funnel-badge").textContent = `${sn.total} in-footprint SNe`;
-  const W = 560, H = 235, ml = 42, mr = 14, mt = 26, mb = 36;
-  const pw = W - ml - mr, ph = H - mt - mb;
-  const yMax = Math.max(8, ...bins.map(b => b.total)) + 2;
-  const sy = v => mt + ph - (v / yMax) * ph;
-  let grid = "";
-  for (let i = 0; i <= 4; i++) {
-    const v = Math.round(yMax * i / 4);
-    const py = sy(v);
-    grid += `<line x1="${ml}" y1="${py.toFixed(1)}" x2="${W-mr}" y2="${py.toFixed(1)}" stroke="#1e293b" stroke-width="1"/>`;
-    grid += `<text x="${ml-6}" y="${(py+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>`;
-  }
-  const gw = pw / Math.max(bins.length, 1);
-  const bw = Math.min(20, (gw - 18) / 4);
-  let bars = "";
-  bins.forEach((b, i) => {
-    const cx = ml + gw * (i + 0.5);
-    const pct2 = b.total ? Math.round(100 * b.s2 / b.total) : 0;
-    bars += `<text x="${cx.toFixed(1)}" y="${H-17}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">${b.label}</text>`;
-    bars += `<text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle" fill="#38bdf8" font-size="9.5">Neural ${pct2}% · E2E ${b.e2e}</text>`;
-    [[b.total, "#334155", -1.5], [b.s2, "#38bdf8", -0.5], [b.s1, "#34d399", 0.5], [b.e2e, "#fb7185", 1.5]].forEach(([val, col, off]) => {
-      const bx = cx + off * bw - bw / 2;
-      const by = sy(val);
-      const bh = Math.max(1, mt + ph - by);
-      bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/>`;
-      if (val > 0) bars += `<text x="${(bx+(bw-2)/2).toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" fill="${col==='#334155'?'#94a3b8':col}" font-size="9" font-weight="600">${val}</text>`;
-    });
-  });
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
-    ${grid}${bars}
-    <text x="${ml}" y="14" fill="#94a3b8" font-size="10" font-weight="600">■ Known (${sn.total})</text>
-    <text x="${ml+98}" y="14" fill="#38bdf8" font-size="10" font-weight="600">■ Neural (${sn.s2})</text>
-    <text x="${ml+195}" y="14" fill="#34d399" font-size="10" font-weight="600">■ Stage-1 (${sn.s1})</text>
-    <text x="${ml+295}" y="14" fill="#fb7185" font-size="10" font-weight="600">■ End-to-End (${sn.e2e})</text>
-  </svg>`;
-})();
-
-// Chart 2: All-Sky RA/Dec Recovery Map
-(function renderSky() {
-  const el = document.getElementById("chart-sky");
-  const W = 560, H = 235, ml = 42, mr = 14, mt = 24, mb = 32;
-  const pw = W - ml - mr, ph = H - mt - mb;
-  const sx = ra => ml + (ra / 360.0) * pw;
-  const sy = dec => mt + ((90.0 - dec) / 180.0) * ph;
-  let grid = "";
-  for (const d of [-60, -30, 0, 30, 60]) {
-    const py = sy(d);
-    grid += `<line x1="${ml}" y1="${py.toFixed(1)}" x2="${W-mr}" y2="${py.toFixed(1)}" stroke="#1e293b" stroke-width="0.9"/>`;
-    grid += `<text x="${ml-6}" y="${(py+3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="9.5">${d>0?'+'+d:d}°</text>`;
-  }
-  for (const r of [0, 60, 120, 180, 240, 300, 360]) {
-    const px = sx(r);
-    grid += `<line x1="${px.toFixed(1)}" y1="${mt}" x2="${px.toFixed(1)}" y2="${mt+ph}" stroke="#1e293b" stroke-width="0.7"/>`;
-    grid += `<text x="${px.toFixed(1)}" y="${H-12}" text-anchor="middle" fill="#64748b" font-size="9.5">${r}°</text>`;
-  }
-  // Galactic plane dots
-  const gal = D.gal_curve.map(([ra, dec]) =>
-    `<circle cx="${sx(ra).toFixed(1)}" cy="${sy(dec).toFixed(1)}" r="2.2" fill="#475569" fill-opacity="0.45"/>`
-  ).join("");
-  const cols = { skydex: "#fbbf24", sn: "#38bdf8", agn: "#a78bfa", novel: "#fb7185", var_other: "#34d399" };
-  const rads = { skydex: 6.5, sn: 3.8, agn: 3.4, novel: 4.5, var_other: 2.0 };
-  const pts = D.sky_points.map(p => {
-    const x = sx(p.ra).toFixed(1), y = sy(p.dec).toFixed(1);
-    const col = cols[p.cat] || "#94a3b8", r = rads[p.cat] || 2.5;
-    const stroke = p.cat === "skydex" ? `stroke="#fff" stroke-width="1.4"` : "";
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity="${p.cat==='var_other'?0.45:0.92}" ${stroke}><title>${p.lbl} (${p.ra}°, ${p.dec}°)</title></circle>`;
-  }).join("");
-  document.getElementById("sky-badge").textContent = `${D.sky_points.length} plotted objects`;
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
-    <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" rx="4" fill="#0b101b" stroke="#1e293b"/>
-    ${grid}${gal}${pts}
-    <text x="${W/2}" y="${H-1}" text-anchor="middle" fill="#94a3b8" font-size="9.5">Right Ascension (J2000)</text>
-    <text x="${ml}" y="14" fill="#fbbf24" font-size="10" font-weight="700">★ SkyDex Binary</text>
-    <text x="${ml+105}" y="14" fill="#38bdf8" font-size="10" font-weight="600">● Known SNe (${cnt.known_sn})</text>
-    <text x="${ml+215}" y="14" fill="#a78bfa" font-size="10" font-weight="600">● Known AGNs (${cnt.known_agn})</text>
-    <text x="${ml+335}" y="14" fill="#34d399" font-size="10" font-weight="600">● Vars/Flares</text>
-    <text x="${ml+430}" y="14" fill="#64748b" font-size="10">· Gal Plane</text>
-  </svg>`;
-})();
-
-// Paginated Triage Queue (20/page, hides rejected by default!)
+const SERVER_PORT = __SERVER_PORT__;
+let D = __DATA_JSON__;
 let curFilter = "astro";
 let curPage = 1;
 const PAGE_SIZE = 20;
-
-const filterDefs = [
-  { id: "astro", lbl: "All Astrophysical (No Rejected)" },
-  { id: "skydex", lbl: `★ SkyDex Merged (${cnt.skydex_merged})` },
-  { id: "sn", lbl: `Known SNe (${cnt.known_sn})` },
-  { id: "agn", lbl: `Known AGNs (${cnt.known_agn})` },
-  { id: "novel", lbl: `Novel / Vetted Real (${cnt.queued_novel + cnt.vetted_real})` },
-  { id: "var_other", lbl: "Vars / Flares / Asteroids" },
-  { id: "rejected", lbl: `Rejected / Instrumental (${cnt.instrumental.toLocaleString()})` },
-];
+let wsPushCount = 0;
 
 function badgeHtml(cat, disp) {
   const cls = cat === "skydex" ? "pill-gold" : cat === "sn" ? "pill-live" : cat === "agn" ? "pill-violet" : cat === "novel" ? "pill-ok" : "pill-muted";
@@ -640,6 +501,16 @@ function badgeHtml(cat, disp) {
 }
 
 function renderQueue() {
+  const cnt = D.counts;
+  const filterDefs = [
+    { id: "astro", lbl: "All Astrophysical (No Rejected)" },
+    { id: "skydex", lbl: `★ SkyDex Merged (${cnt.skydex_merged})` },
+    { id: "sn", lbl: `Known SNe (${cnt.known_sn})` },
+    { id: "agn", lbl: `Known AGNs (${cnt.known_agn})` },
+    { id: "novel", lbl: `Novel / Vetted Real (${cnt.queued_novel + cnt.vetted_real})` },
+    { id: "var_other", lbl: "Vars / Flares / Asteroids" },
+    { id: "rejected", lbl: `Rejected / Instrumental (${cnt.instrumental.toLocaleString()})` },
+  ];
   const q = (document.getElementById("q-search").value || "").toLowerCase().trim();
   const filtered = D.queue.filter(r => {
     if (curFilter === "astro" && r.cat === "rejected") return false;
@@ -684,12 +555,7 @@ function renderQueue() {
   pager += `<button class="btn" ${curPage>=totalPages?'disabled':''} onclick="goPage(${curPage+1})">Next →</button>`;
   document.getElementById("q-pager").innerHTML = pager;
 }
-window.setFilter = f => { curFilter = f; curPage = 1; renderQueue(); };
-window.goPage = p => { curPage = p; renderQueue(); };
-document.getElementById("q-search").addEventListener("input", () => { curPage = 1; renderQueue(); });
-renderQueue();
 
-// Active Reflections Panel (hides resolved/archived by default)
 function renderRefs() {
   const showArch = document.getElementById("ref-show-arch").checked;
   const active = D.reflections.filter(r => r.status === "open" || r.status === "active");
@@ -706,18 +572,208 @@ function renderRefs() {
       <div style="font-size:11.5px;color:var(--emerald);"><strong>Next-gen fix:</strong> ${r.fix}</div>
     </div>`).join("");
 }
+
+function applyDiscoveryData(nextD, isLivePush) {
+  D = nextD;
+  const sn = D.sn_comp, ffi = D.ffi, cnt = D.counts;
+
+  document.getElementById("hdr-eta").textContent = `Phase 6 Sweep: ${ffi.eta_human}`;
+  document.getElementById("hdr-ts").textContent = (isLivePush ? "Live " : "Updated ") + D.generated_local;
+
+  const kpis = [
+    {
+      lbl: "TRUE End-to-End Blind SN Rate",
+      val: `${D.e2e_sn_pct}% (${D.e2e_sn_caught}/${D.e2e_sn_total})`,
+      col: D.e2e_sn_pct >= 50 ? "var(--emerald)" : "var(--rose)",
+      sub: `Phase 6: ${sn.e2e}/${sn.total} (S1=${sn.s1}/${sn.total}) · Wave 1–4: ${cnt.known_sn}/20 · Goal: >100% (+${cnt.skydex_merged} SkyDex = ${D.disc_index_pct}%)`,
+    },
+    {
+      lbl: `Neural Model SN Recall (N=${D.comb_neural_tot})`,
+      val: `${D.comb_neural_pct}% (${D.comb_neural_hit}/${D.comb_neural_tot})`,
+      col: "var(--cyan)",
+      sub: `Lockbox: 43/72 (59.7%) · Live FFI: ${sn.s2}/${sn.total} (${D.all_s2_pct}%, bright ≤17.5m: ${sn.bright_s2}/${sn.bright_total} = ${D.bright_s2_pct}%)`,
+    },
+    {
+      lbl: "Real Sky Recoveries (True-Epoch)",
+      val: `${cnt.known_sn} SN · ${cnt.known_agn} AGN`,
+      col: "var(--violet)",
+      sub: `+ ${cnt.known_var.toLocaleString()} Vars · ${cnt.flares} Flares · ${cnt.asteroids} Ast · ★ ${cnt.skydex_merged} SkyDex (excluded ${cnt.known_sn_ztf_hist||0} old-epoch ZTF matches)`,
+    },
+    {
+      lbl: "Live Vetter Queue & Sky Volume",
+      val: `${cnt.queued_novel} Queued`,
+      col: cnt.queued_novel === 0 ? "var(--emerald)" : "var(--amber)",
+      sub: `${ffi.deg2_done.toLocaleString()} deg²-sec (${ffi.ccds_done} CCDs) · ${cnt.targets_done.toLocaleString()} total fields`,
+    },
+  ];
+  document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
+    <div class="card">
+      <div class="kpi-lbl">${k.lbl}</div>
+      <div class="kpi-val mono" style="color:${k.col}">${k.val}</div>
+      <div class="sub">${k.sub}</div>
+    </div>`).join("");
+
+  const ccdDoneTot = ffi.ccds_done + ffi.ccds_skip;
+  const ccdPct = Math.min(100, (100 * ccdDoneTot / Math.max(ffi.ccds_total_plan, 1)));
+  document.getElementById("ffi-title").textContent =
+    `Phase 6 Full-FFI Sweep · ${ffi.ccds_done} CCDs Scanned + ${ffi.ccds_skip} Gal-Plane Skipped / ${ffi.ccds_total_plan} Planned`;
+  document.getElementById("ffi-sub").textContent =
+    `Active Multi-Sector Sweep (S103–S85 · 100% Zero-v7!) · AstroFast-Sweep (C++20) + AstroCube-PreScan v0.11 + AstroCubeSTWM-SNKN v0.11.2-RLVR (Pure MLX · 29.5s/CCD · LivePair 0.817 ★)`;
+  document.getElementById("ffi-pct").textContent = `${ccdPct.toFixed(1)}% · ${ffi.deg2_done.toLocaleString()} deg²-sec`;
+  document.getElementById("ffi-bar").style.width = `${Math.max(2, ccdPct)}%`;
+  document.getElementById("ffi-stats").innerHTML = `
+    <span><strong style="color:var(--fg);">Recent Rate:</strong> ~${ffi.rate_deg2_hr.toLocaleString()} deg²/hr</span>
+    <span><strong style="color:var(--fg);">Stage-1 / Stage-2 Live Bench:</strong> S1=${sn.s1}/${sn.total} · S2=${sn.s2}/${sn.total}</span>
+    <span><strong style="color:var(--fg);">Auto-Vetted Artifacts:</strong> ${cnt.instrumental.toLocaleString()} rejected</span>
+    <span><strong style="color:var(--emerald);">Open Real Survivors:</strong> ${cnt.vetted_real}</span>`;
+
+  // Chart 1: SN Recovery Funnel
+  (function renderFunnel() {
+    const el = document.getElementById("chart-funnel");
+    const bins = sn.bins || [];
+    document.getElementById("funnel-badge").textContent = `${sn.total} in-footprint SNe`;
+    const W = 560, H = 235, ml = 42, mr = 14, mt = 26, mb = 36;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const yMax = Math.max(8, ...bins.map(b => b.total)) + 2;
+    const sy = v => mt + ph - (v / yMax) * ph;
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const v = Math.round(yMax * i / 4);
+      const py = sy(v);
+      grid += `<line x1="${ml}" y1="${py.toFixed(1)}" x2="${W-mr}" y2="${py.toFixed(1)}" stroke="#1e293b" stroke-width="1"/>`;
+      grid += `<text x="${ml-6}" y="${(py+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10">${v}</text>`;
+    }
+    const gw = pw / Math.max(bins.length, 1);
+    const bw = Math.min(20, (gw - 18) / 4);
+    let bars = "";
+    bins.forEach((b, i) => {
+      const cx = ml + gw * (i + 0.5);
+      const pct2 = b.total ? Math.round(100 * b.s2 / b.total) : 0;
+      bars += `<text x="${cx.toFixed(1)}" y="${H-17}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">${b.label}</text>`;
+      bars += `<text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle" fill="#38bdf8" font-size="9.5">Neural ${pct2}% · E2E ${b.e2e}</text>`;
+      [[b.total, "#334155", -1.5], [b.s2, "#38bdf8", -0.5], [b.s1, "#34d399", 0.5], [b.e2e, "#fb7185", 1.5]].forEach(([val, col, off]) => {
+        const bx = cx + off * bw - bw / 2;
+        const by = sy(val);
+        const bh = Math.max(1, mt + ph - by);
+        bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/>`;
+        if (val > 0) bars += `<text x="${(bx+(bw-2)/2).toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" fill="${col==='#334155'?'#94a3b8':col}" font-size="9" font-weight="600">${val}</text>`;
+      });
+    });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      ${grid}${bars}
+      <text x="${ml}" y="14" fill="#94a3b8" font-size="10" font-weight="600">■ Known (${sn.total})</text>
+      <text x="${ml+98}" y="14" fill="#38bdf8" font-size="10" font-weight="600">■ Neural (${sn.s2})</text>
+      <text x="${ml+195}" y="14" fill="#34d399" font-size="10" font-weight="600">■ Stage-1 (${sn.s1})</text>
+      <text x="${ml+295}" y="14" fill="#fb7185" font-size="10" font-weight="600">■ End-to-End (${sn.e2e})</text>
+    </svg>`;
+  })();
+
+  // Chart 2: All-Sky Map
+  (function renderSky() {
+    const el = document.getElementById("chart-sky");
+    const W = 560, H = 235, ml = 42, mr = 14, mt = 24, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const sx = ra => ml + (ra / 360.0) * pw;
+    const sy = dec => mt + ((90.0 - dec) / 180.0) * ph;
+    let grid = "";
+    for (const d of [-60, -30, 0, 30, 60]) {
+      const py = sy(d);
+      grid += `<line x1="${ml}" y1="${py.toFixed(1)}" x2="${W-mr}" y2="${py.toFixed(1)}" stroke="#1e293b" stroke-width="0.9"/>`;
+      grid += `<text x="${ml-6}" y="${(py+3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="9.5">${d>0?'+'+d:d}°</text>`;
+    }
+    for (const r of [0, 60, 120, 180, 240, 300, 360]) {
+      const px = sx(r);
+      grid += `<line x1="${px.toFixed(1)}" y1="${mt}" x2="${px.toFixed(1)}" y2="${mt+ph}" stroke="#1e293b" stroke-width="0.7"/>`;
+      grid += `<text x="${px.toFixed(1)}" y="${H-12}" text-anchor="middle" fill="#64748b" font-size="9.5">${r}°</text>`;
+    }
+    const gal = D.gal_curve.map(([ra, dec]) =>
+      `<circle cx="${sx(ra).toFixed(1)}" cy="${sy(dec).toFixed(1)}" r="2.2" fill="#475569" fill-opacity="0.45"/>`
+    ).join("");
+    const cols = { skydex: "#fbbf24", sn: "#38bdf8", agn: "#a78bfa", novel: "#fb7185", var_other: "#34d399" };
+    const rads = { skydex: 6.5, sn: 3.8, agn: 3.4, novel: 4.5, var_other: 2.0 };
+    const pts = D.sky_points.map(p => {
+      const x = sx(p.ra).toFixed(1), y = sy(p.dec).toFixed(1);
+      const col = cols[p.cat] || "#94a3b8", r = rads[p.cat] || 2.5;
+      const stroke = p.cat === "skydex" ? `stroke="#fff" stroke-width="1.4"` : "";
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity="${p.cat==='var_other'?0.45:0.92}" ${stroke}><title>${p.lbl} (${p.ra}°, ${p.dec}°)</title></circle>`;
+    }).join("");
+    document.getElementById("sky-badge").textContent = `${D.sky_points.length} plotted objects`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" rx="4" fill="#0b101b" stroke="#1e293b"/>
+      ${grid}${gal}${pts}
+      <text x="${W/2}" y="${H-1}" text-anchor="middle" fill="#94a3b8" font-size="9.5">Right Ascension (J2000)</text>
+      <text x="${ml}" y="14" fill="#fbbf24" font-size="10" font-weight="700">★ SkyDex Binary</text>
+      <text x="${ml+105}" y="14" fill="#38bdf8" font-size="10" font-weight="600">● Known SNe (${cnt.known_sn})</text>
+      <text x="${ml+215}" y="14" fill="#a78bfa" font-size="10" font-weight="600">● Known AGNs (${cnt.known_agn})</text>
+      <text x="${ml+335}" y="14" fill="#34d399" font-size="10" font-weight="600">● Vars/Flares</text>
+      <text x="${ml+430}" y="14" fill="#64748b" font-size="10">· Gal Plane</text>
+    </svg>`;
+  })();
+
+  renderQueue();
+  renderRefs();
+}
+
+window.setFilter = f => { curFilter = f; curPage = 1; renderQueue(); };
+window.goPage = p => { curPage = p; renderQueue(); };
+document.getElementById("q-search").addEventListener("input", () => { curPage = 1; renderQueue(); });
 document.getElementById("ref-show-arch").addEventListener("change", renderRefs);
-renderRefs();
+
+// Initial paint
+applyDiscoveryData(D, false);
+
+// Real-Time WebSocket Client (Zero Polling Timers!)
+(function connectWS() {
+  const dot = document.getElementById("ws-dot");
+  const lbl = document.getElementById("ws-label");
+  let backoff = 1000;
+
+  function setStatus(state, text) {
+    dot.className = "dot " + (state === "live" ? "dot-ok" : "dot-warn");
+    lbl.style.color = state === "live" ? "var(--emerald)" : state === "warn" ? "var(--amber)" : "var(--muted)";
+    lbl.textContent = text;
+  }
+
+  function openSocket() {
+    const wsUrl = (location.protocol === "http:" || location.protocol === "https:")
+      ? `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws?channel=discovery`
+      : `ws://127.0.0.1:${SERVER_PORT}/ws?channel=discovery`;
+    let ws;
+    try { ws = new WebSocket(wsUrl); } catch (e) { setStatus("err", "Static"); return; }
+    ws.onopen = () => { backoff = 1000; setStatus("live", "WS Live"); };
+    ws.onmessage = (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === "discovery_update" && msg.data) {
+          if (!msg.initial) wsPushCount += 1;
+          applyDiscoveryData(msg.data, !msg.initial);
+        }
+      } catch (e) {}
+    };
+    ws.onclose = () => {
+      setStatus("warn", `Reconnecting (${Math.round(backoff/1000)}s)`);
+      setTimeout(openSocket, backoff);
+      backoff = Math.min(10000, backoff * 2);
+    };
+    ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  }
+  openSocket();
+})();
 </script>
 </body>
 </html>
 """
 
 
+def render_html(payload: dict | None = None, server_port: int = 8787) -> str:
+    data = payload if payload is not None else gather_payload()
+    return HTML.replace("__DATA_JSON__", json.dumps(data)).replace("__SERVER_PORT__", str(server_port))
+
+
 def render_dashboard(db_path: Path | None = None, out_path: Path | None = None) -> Path:
     """Backwards-compatible entrypoint used by discovery runners."""
     payload = gather_payload()
-    html = HTML.replace("__DATA_JSON__", json.dumps(payload))
+    html = render_html(payload)
     dest = Path(out_path) if out_path is not None else OUT_HTML
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)
@@ -726,7 +782,7 @@ def render_dashboard(db_path: Path | None = None, out_path: Path | None = None) 
 
 def main() -> None:
     payload = gather_payload()
-    html = HTML.replace("__DATA_JSON__", json.dumps(payload))
+    html = render_html(payload)
     ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
     OUT_HTML.write_text(html)
     print(

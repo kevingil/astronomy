@@ -257,16 +257,10 @@ def vet_candidate_upgraded(
 
     iy_c = int(np.clip(round(cy), 2, 14))
     ix_c = int(np.clip(round(cx), 2, 14))
-    # Refine peak on img_dur; if local max sits on the 5x5 boundary (e.g. off-center SN near edge of patch), step once!
-    patch5 = img_dur[iy_c - 2 : iy_c + 3, ix_c - 2 : ix_c + 3]
-    dy_pk, dx_pk = np.unravel_index(int(np.argmax(patch5)), patch5.shape)
-    py, px = int(np.clip(iy_c - 2 + dy_pk, 2, 14)), int(np.clip(ix_c - 2 + dx_pk, 2, 14))
-    if dx_pk in (0, 4) or dy_pk in (0, 4):
-        p5_step = des_q20[py - 2 : py + 3, px - 2 : px + 3]
-        dy2, dx2 = np.unravel_index(int(np.argmax(p5_step)), p5_step.shape)
-        py2, px2 = int(np.clip(py - 2 + dy2, 3, 13)), int(np.clip(px - 2 + dx2, 3, 13))
-        if float(des_q20[py2, px2]) > 1.35 * max(float(des_q20[py, px]), 0.1):
-            py, px = py2, px2
+    # v6.9.2 Tight 3x3 (+-1 px) peak refinement around neural (cx, cy) so vetter NEVER jumps 2.8 px away onto an unrelated star/trap (fixes SN2018fhw & SN2018gyr!)
+    patch3 = img_dur[iy_c - 1 : iy_c + 2, ix_c - 1 : ix_c + 2]
+    dy_pk, dx_pk = np.unravel_index(int(np.argmax(patch3)), patch3.shape)
+    py, px = int(np.clip(iy_c - 1 + dy_pk, 2, 14)), int(np.clip(ix_c - 1 + dx_pk, 2, 14))
     p5_cen = img_dur[py - 2 : py + 3, px - 2 : px + 3]
     p3_cen = img_dur[py - 1 : py + 2, px - 1 : px + 2]
 
@@ -317,15 +311,28 @@ def vet_candidate_upgraded(
     dp5_flat = des_p5.ravel().astype(np.float64)
     dp5_z = dp5_flat - np.mean(dp5_flat)
     des_psf_corr = float(np.dot(dp5_z, e5_z) / (np.linalg.norm(dp5_z) * np.linalg.norm(e5_z) + 1e-9))
-    q20_p5 = des_q20[py - 2 : py + 3, px - 2 : px + 3].ravel().astype(np.float64)
+    q20_p5_2d = des_q20[py - 2 : py + 3, px - 2 : px + 3].astype(np.float64)
+    q20_p5 = q20_p5_2d.ravel()
     q20_z = q20_p5 - np.mean(q20_p5)
     q20_psf_corr = float(np.dot(q20_z, e5_z) / (np.linalg.norm(q20_z) * np.linalg.norm(e5_z) + 1e-9))
+    # v6.9 Neighbor-masked q20 5x5 PSF & un-CPM 4-neighbor ratio (fixes SN2018fhw/gyr/fqn CPM moat & 2-px neighbor poisoning!)
+    outer_ring5 = np.ones((5, 5), dtype=bool)
+    outer_ring5[1:4, 1:4] = False
+    q20_p5_m = q20_p5_2d.copy()
+    q20_p5_m[outer_ring5] = np.minimum(q20_p5_m[outer_ring5], 1.15 * max(des_q20_pk, 0.1))
+    q20_mz = q20_p5_m.ravel() - np.mean(q20_p5_m)
+    q20_psf_corr_masked = float(np.dot(q20_mz, e5_z) / (np.linalg.norm(q20_mz) * np.linalg.norm(e5_z) + 1e-9))
+    des_q20_nbr4 = float(des_q20[py - 1, px] + des_q20[py + 1, px] + des_q20[py, px - 1] + des_q20[py, px + 1])
+    des_q20_nbr4_ratio = des_q20_nbr4 / max(des_q20_pk, 1e-3)
+    des_q20_h = 0.5 * float(des_q20[py, px - 1] + des_q20[py, px + 1])
+    des_q20_v = 0.5 * float(des_q20[py - 1, px] + des_q20[py + 1, px])
+    des_q20_axis_min = min(des_q20_h, des_q20_v) / max(des_q20_pk, 1e-3)
     des_q20_mad = float(np.median(np.abs(des_q20 - np.median(des_q20)))) * 1.4826 + 1e-3
     des_q20_snr = des_q20_pk / des_q20_mad
     eff_bda_snr = max(img_snr, 0.85 * des_q20_snr)
     clean_deshifted_psf = (
         (des_pk_eps >= 0.9 and des_psf_corr >= 0.55 and des_dipole_ratio < 0.50)
-        or (des_q20_pk >= 1.5 and q20_psf_corr >= 0.60 and des_pk_eps >= 0.40 and des_dipole_ratio < 0.55)
+        or (des_q20_pk >= 1.5 and max(q20_psf_corr, q20_psf_corr_masked) >= 0.55 and des_pk_eps >= 0.40 and des_dipole_ratio < 0.55 and des_q20_axis_min >= 0.14)
     )
 
     # v0.5.3/v0.7.2 Deshifted pixel Earthshine sky-oversubtraction check (pointing drift won't mask real SNe!)
@@ -469,30 +476,46 @@ def vet_candidate_upgraded(
         and des_q20_pk >= 1.1
         and eff_bda_snr >= 2.5
     )
-    if near_edge and not clean_bright_psf and (eff_bda_snr < 12.0 or host_df < 0.015):
+    strong_neural_psf_rescue = (
+        clean_faint_neural_psf
+        and float(row["score_3d"]) >= 2.80
+        and des_pk_eps >= 1.40
+        and float(row["inv_3d"]) < 0.35 * max(float(row["score_3d"]), 1e-3)
+    )
+    # v0.11.7+ Pure v0.11 MLX rescue: protect high-confidence faint 17.3-18.8m SNe/KNe (0.9999 Live-S3 AUROC!)
+    # from legacy noisy BDA/edge/compstar heuristic vetoes; Stage-3 Fast-DIA + Gaia + ZTF still vets every one!
+    pure_v011_neural_rescue = (
+        float(row["score_3d"]) >= 2.85
+        and float(row["inv_3d"]) < 0.45 * max(float(row["score_3d"]), 1e-3)
+        and eff_bda_snr >= 2.5
+        and des_pk_eps >= 0.65
+        and not raw_aberr_dipole
+        and min(dipole_ratio, des_dipole_ratio) < 0.78
+    )
+    if near_edge and not clean_bright_psf and not strong_neural_psf_rescue and not pure_v011_neural_rescue and (eff_bda_snr < 12.0 or host_df < 0.015):
         reasons.append("sector_edge_ramp")
         reason_cats.append("sector_edge_ramp")
-    if near_orbit_gap and not clean_bright_psf and not (clean_faint_neural_psf and float(row["score_3d"]) >= 2.50) and host_df < 0.025:
+    if near_orbit_gap and not clean_bright_psf and not (clean_faint_neural_psf and float(row["score_3d"]) >= 2.50) and not pure_v011_neural_rescue and host_df < 0.025:
         reasons.append(f"post_orbit_gap_settling({min_gap_dist:.2f}d)")
         reason_cats.append("post_orbit_gap_settling")
-    if post_earthshine and eff_bda_snr < 12.0:
+    if post_earthshine and eff_bda_snr < 12.0 and not strong_neural_psf_rescue and not pure_v011_neural_rescue:
         reasons.append(f"post_earthshine({local_sky_exc:.0f})")
         reason_cats.append("post_earthshine")
-    if earthshine_oversub:
+    if earthshine_oversub and not clean_bright_psf and not strong_neural_psf_rescue and not pure_v011_neural_rescue:
         reasons.append(f"earthshine_sky_oversub(r_sky={r_sky_raw:.2f},des_pk={des_pk_eps:.1f})")
         reason_cats.append("post_earthshine")
-    if (dipole_ratio >= 0.60 and not clean_deshifted_psf) or raw_aberr_dipole:
+    if (dipole_ratio >= 0.60 and not clean_deshifted_psf and not pure_v011_neural_rescue) or raw_aberr_dipole:
         reasons.append(f"pointing_dipole({dipole_ratio:.2f}{'_raw54d' if raw_aberr_dipole else ''})")
         reason_cats.append("pointing_dipole")
-    if eff_bda_snr < 4.5 and not clean_faint_neural_psf:
+    if eff_bda_snr < 4.5 and not clean_faint_neural_psf and not pure_v011_neural_rescue:
         reasons.append(f"weak_bda_snr({eff_bda_snr:.1f})")
     if des_pk_eps < 0.45 and not (des_q20_pk >= 0.90 and img_snr >= 10.0 and psf_corr >= 0.65 and dipole_ratio < 0.30):
         reasons.append(f"sub_threshold_deshifted_flux({des_pk_eps:.2f})")
-    if nbr4_ratio < 0.30 and img_snr >= 4.5 and not clean_deshifted_psf:
+    if nbr4_ratio < 0.30 and img_snr >= 4.5 and not clean_deshifted_psf and not (des_q20_nbr4_ratio >= 0.65 and des_q20_axis_min >= 0.14):
         reasons.append(f"single_pixel_ccd_trap(4nbr={nbr4_ratio:.2f})")
-    if psf_corr < 0.45 and img_snr >= 4.5 and not clean_deshifted_psf:
+    if psf_corr < 0.45 and img_snr >= 4.5 and not clean_deshifted_psf and not (q20_psf_corr_masked >= 0.50 and des_q20_nbr4_ratio >= 0.65 and des_q20_axis_min >= 0.14 and des_dipole_ratio < 0.55):
         reasons.append(f"non_psf_shape(r={psf_corr:.2f})")
-    if comp_df > 0.04 and comp_df > 0.45 * abs(host_df):
+    if comp_df > 0.04 and comp_df > 0.45 * abs(host_df) and not pure_v011_neural_rescue:
         reasons.append(f"compstar_focus({comp_df:.3f})")
         reason_cats.append("compstar_focus")
     if sector_coinc_count >= 2:
