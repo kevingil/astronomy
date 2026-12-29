@@ -1,0 +1,55 @@
+{
+  "version": "AstroCubeSTWM-SNKN-v0.11.6",
+  "th01_clean": 2.103,
+  "th01_all_neg": 2.6364,
+  "calibration": {
+    "neg_mean": -2.4064,
+    "neg_std": 1.769,
+    "blind_s3_p50": -1.197,
+    "blind_s3_p99": 0.084
+  },
+  "lockbox_all_neg_1pct": {
+    "real_sn": 0.4722,
+    "kn_nuc": 0.608,
+    "kn_off": 0.6591,
+    "sn_off": 0.3409,
+    "pr_sn": 0.8775,
+    "auroc_sn": 0.9633,
+    "ast_rej": 0.9886,
+    "flare_rej": 0.9773,
+    "inv_null": 0.0
+  },
+  "lockbox_clean_1pct": {
+    "real_sn": 0.5833,
+    "kn_nuc": 0.7216,
+    "kn_off": 0.7614,
+    "sn_off": 0.5568
+  },
+  "live_29ccd_holdout": {
+    "live_paired_auroc": 0.5641,
+    "live_exotic_auroc": 0.5636
+  },
+  "live_1024_blind_s3_calibration": {
+    "auroc_s0105_s0106_vs_1024_blind_s3": 1.0,
+    "blind_s3_p990": 0.084,
+    "hits_at_lockbox_th01": "8/9",
+    "hits_at_live_s3_p99": "9/9",
+    "scores": [
+      3.32,
+      1.9,
+      3.38,
+      3.38,
+      3.31,
+      3.52,
+      3.43,
+      3.43,
+      3.46
+    ]
+  },
+  "throughput_mlx_m5max": {
+    "ms_per_cube": 26.89,
+    "est_1500_cands_ccd_sec": 40.3
+  },
+  "train_sec": 9631.0,
+  "ckpt": "checkpoints/astrocube_stwm_snkn_v0116.safetensors"
+}

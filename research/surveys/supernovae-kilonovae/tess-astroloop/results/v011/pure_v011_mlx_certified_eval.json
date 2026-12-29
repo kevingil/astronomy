@@ -1,0 +1,93 @@
+{
+  "version": "AstroCubeSTWM-SNKN-Pure-v0.11-MLX",
+  "members": [
+    {
+      "tag": "v0117",
+      "weight": 0.3,
+      "mu": -3.7149,
+      "sd": 2.6621
+    },
+    {
+      "tag": "v0116",
+      "weight": 0.25,
+      "mu": -2.4067,
+      "sd": 1.7687
+    },
+    {
+      "tag": "v0115",
+      "weight": 0.25,
+      "mu": -2.567,
+      "sd": 2.2538
+    },
+    {
+      "tag": "v0112",
+      "weight": 0.2,
+      "mu": -2.5433,
+      "sd": 2.0748
+    }
+  ],
+  "th01_clean": 2.0934,
+  "th01_all_neg": 2.1977,
+  "recommended_live_thresh": 2.55,
+  "lockbox_all_neg_1pct": {
+    "real_sn": 0.75,
+    "kn_nuc": 0.8182,
+    "kn_off": 0.8182,
+    "sn_off": 0.8068,
+    "pr_sn": 0.932,
+    "auroc_sn": 0.9782,
+    "ast_rej": 0.9886,
+    "flare_rej": 0.9773,
+    "inv_null": 0.0
+  },
+  "lockbox_clean_1pct": {
+    "real_sn": 0.8194,
+    "kn_nuc": 0.8523,
+    "kn_off": 0.8636,
+    "sn_off": 0.8182
+  },
+  "lockbox_benchmark_v2_exact_1pct": {
+    "thresh_far01_neg_clean_plus_inv": 2.035,
+    "real_sn": 0.8194,
+    "kn_nuc": 0.8636,
+    "kn_off": 0.9091,
+    "sn_off": 0.8523,
+    "ast_rej": 0.9886,
+    "flare_rej": 0.9432,
+    "pr_sn_vs_null": 0.9527,
+    "pr_kn_off_vs_null": 0.9796
+  },
+  "live_48ccd_holdout": {
+    "live_paired_auroc": 0.5778,
+    "live_exotic_auroc": 0.5731
+  },
+  "live_1024_blind_s3_calibration": {
+    "auroc_s0105_s0106_vs_1024_blind_s3": 0.9999,
+    "blind_s3_p50": 1.06,
+    "blind_s3_p990": 1.671,
+    "blind_s3_p995": 1.869,
+    "hits_at_lockbox_clean_th01": "9/9",
+    "hits_at_live_s3_p99": "9/9",
+    "scores": [
+      3.02,
+      2.41,
+      3.03,
+      3.1,
+      3.07,
+      3.1,
+      3.27,
+      3.24,
+      3.27
+    ]
+  },
+  "shifted_2_3px_lockbox_real_sn": {
+    "caught_clean_th01": "52/72 (72.2%)",
+    "caught_allneg_th01": "51/72 (70.8%)"
+  },
+  "throughput_mlx_m5max_gated": {
+    "tier2a_pass_rate_pct": 37.0,
+    "ms_per_cube": 69.77,
+    "est_1500_cands_ccd_sec": 104.7
+  },
+  "cert_sec": 291.1
+}

@@ -1,0 +1,40 @@
+{
+  "model": "AstroCube-PreScan-v0.11.2 (True AstroFast-Sweep Negatives)",
+  "harmonize": false,
+  "train_sec": 1253.4,
+  "blind_s0097_2_3_end_to_end_8000_to_1500": [
+    {
+      "name": "SN2025aaan",
+      "mag": 16.96,
+      "rank_in_8000": 1,
+      "hit_top1500": true
+    },
+    {
+      "name": "SN2025abyc",
+      "mag": 17.24,
+      "rank_in_8000": 29,
+      "hit_top1500": true
+    }
+  ],
+  "blind_s0105_s0106_vs_8000_real_sweep_auroc": 0.7967,
+  "blind_s0105_s0106_recall_top1500_of_8000": 0.8889,
+  "blind_s0105_s0106_recall_top2000_of_8000": 0.8889,
+  "lockbox_realsn_auroc": 0.6102,
+  "lockbox_realsn_recall_top12p5": 0.25,
+  "s0105_scores": [
+    -2.42,
+    -5.53,
+    -2.33,
+    1.71,
+    -2.31,
+    -2.01,
+    -2.42,
+    -2.41,
+    -2.3
+  ],
+  "sweep8000_p50_top1500_p95": [
+    -5.08,
+    -2.44,
+    -1.22
+  ]
+}
