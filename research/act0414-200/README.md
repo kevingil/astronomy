@@ -1,6 +1,6 @@
 # ACT J0414 emission knot
 
-[← Research](../) · [Archived draft](skydex/findings/muse-act0414-200.md) · [Reproduction files](skydex/findings/code/muse-act0414-200/) · [Independent image and catalog checks](../../research/ab/catalog/ACT.md)
+[← Research](../) · [Archived draft](skydex/findings/muse-act0414-200.md) · [Reproduction files](skydex/findings/code/muse-act0414-200/) · [Independent image and catalog checks](../surveys/ab/catalog/ACT.md)
 
 **Candidate compact emitter at z ≈ 0.71085.** On 16 November 2025 a faint oxygen line gave a precise prediction for a second, stronger one. MUSE recorded both in the same place on 24 November. Light from this gas took about 6.55 billion years to reach us in Planck18 cosmology.
 
@@ -18,6 +18,6 @@ The [cluster is a known lens](https://arxiv.org/pdf/2503.15330v1). The apparent 
 
 ## Submission decision
 
-**Research only. See the [current decision](../assessment/).** The [Archived draft](skydex/findings/muse-act0414-200.md) covers peak 200 only. The [separate peak 192](../../research/ab/catalog/ACT.md) still lacks a confirming line. No public SkyDex submission has been made.
+**Research only. See the [current decision](../surveys/assessment/).** The [Archived draft](skydex/findings/muse-act0414-200.md) covers peak 200 only. The [separate peak 192](../surveys/ab/catalog/ACT.md) still lacks a confirming line. No public SkyDex submission has been made.
 
-The archive replay reproduced z = 0.710852 from the stronger oxygen line and the controls on both nights. See the [verification script](skydex/findings/code/muse-act0414-200/verify.py) and [original catalog checks](../../research/ab/prior/checker.md).
+The archive replay reproduced z = 0.710852 from the stronger oxygen line and the controls on both nights. See the [verification script](skydex/findings/code/muse-act0414-200/verify.py) and [original catalog checks](../surveys/ab/prior/checker.md).

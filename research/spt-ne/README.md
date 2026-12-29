@@ -34,7 +34,7 @@ The nearest [VIS fluctuation](vis-116.csv) is narrower than the comparison PSF. 
 
 ![Trial 116 in Euclid and MUSE](field-116.png)
 
-Maps are 8.2″ across with west to the right and north up. Green circles mark the 0.6″ neighborhood of the grid position. Cyan marks show the original [catalog subset](../ab/catalog/catalog.csv), which excludes DR11. The upper panels use Euclid images. The lower panels show smoothed, sideband-subtracted line maps in independently scaled stretches. The label “weak” denotes [O III] 4959.
+Maps are 8.2″ across with west to the right and north up. Green circles mark the 0.6″ neighborhood of the grid position. Cyan marks show the original [catalog subset](../surveys/ab/catalog/catalog.csv), which excludes DR11. The upper panels use Euclid images. The lower panels show smoothed, sideband-subtracted line maps in independently scaled stretches. The label “weak” denotes [O III] 4959.
 
 ## Search accounting and limitations
 
@@ -44,7 +44,7 @@ Beyond 22″, six of eight positive and three of seven negative trials repeated.
 
 [Injection tests](injections.csv) recovered 1/13, 7/9 and 14/14 at peak levels 4, 10 and 25 in native flux units. This small test uses three real spectral sections and synthetic Gaussian sources around z ≈ 0.30. It omits the full-range local-noise correction. It does not measure survey completeness.
 
-The [first](prior.csv), [extended](extended.csv) and [follow-up](follow.csv) query logs record transport status. HTTP 200 can contain error XML or HTML. Successful checks include Euclid DR1 deep and wide, Q1, Gaia, NED, SIMBAD, the two Legacy brick files, selected INSPIRE queries, ESO program bibliography and SkyDex PR keywords. No complete priority audit was established. NOIRLab returned database errors, several VizieR queries failed, ADS needed authentication, MAST lookups failed, and CADC reported database exhaustion. The earlier [catalog snapshot](../ab/catalog/requests.csv) provides partial coverage. The failed viewer catalog calls were replaced by direct Tractor files. The SkyDex tree alone cannot exclude duplicates.
+The [first](prior.csv), [extended](extended.csv) and [follow-up](follow.csv) query logs record transport status. HTTP 200 can contain error XML or HTML. Successful checks include Euclid DR1 deep and wide, Q1, Gaia, NED, SIMBAD, the two Legacy brick files, selected INSPIRE queries, ESO program bibliography and SkyDex PR keywords. No complete priority audit was established. NOIRLab returned database errors, several VizieR queries failed, ADS needed authentication, MAST lookups failed, and CADC reported database exhaustion. The earlier [catalog snapshot](../surveys/ab/catalog/requests.csv) provides partial coverage. The failed viewer catalog calls were replaced by direct Tractor files. The SkyDex tree alone cannot exclude duplicates.
 
 ## Reproduce
 
@@ -75,7 +75,7 @@ python investigate.py
 python profiles.py
 ```
 
-[Deep imaging](imaging.csv) and [additional bands](extra-images.csv) use IRSA Euclid tile byte ranges. The initial [registration](../ab/muse/ne-offsets.csv) was checked separately for [early](discover-offsets.csv) and [late](validate-offsets.csv) observations. The two validation blocks share a date.
+[Deep imaging](imaging.csv) and [additional bands](extra-images.csv) use IRSA Euclid tile byte ranges. The initial [registration](../surveys/ab/muse/ne-offsets.csv) was checked separately for [early](discover-offsets.csv) and [late](validate-offsets.csv) observations. The two validation blocks share a date.
 
 ## Exploratory cross-checks after validation
 

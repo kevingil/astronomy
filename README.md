@@ -1,24 +1,25 @@
-# Astro
+# Astronomy
 
 Observations, measurements and reproducible searches for astronomical sources. The [research register](research/) keeps unresolved cases, known matches and rejected tests available for follow-up.
 
 ## Findings
 
-[One measurement for review](findings/) · [Decisions on all 15 previous reports](research/assessment/). No new submission has been sent.
+[Three merged SkyDex findings](findings/) · [Decisions on all 15 previous reports](research/surveys/assessment/).
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
+| [<img src="findings/roman-j022819-062746/images/solar_render.png" width="240" alt="Solar-Render 3D volumetric visualization and NASA Roman WFI discovery inset of Roman J022819.08-062746.7">](findings/roman-j022819-062746/) | **Roman J022819.08-062746.7** | A 23.3-mag off-nuclear supernova candidate discovered on the SE border of NASA Roman WFI Program 1400 (`XMM-LSS`), `1.26″` (`~9.7 kpc`) west of a `z ≈ 0.79` host galaxy with a `T_rest ≈ 10,800 K` five-band blackbody SED. Merged on [SkyDex](https://github.com/macrogrants/skydex/pull/4966). | [Read investigation](findings/roman-j022819-062746/) |
 | [<img src="findings/spt0411-pair/images/horologium.png" width="240" alt="One catalog outline and two peaks of light">](findings/spt0411-pair/) | **SPT J0411 · One galaxy or two?** | Two galaxies may overlap in one Euclid catalog entry. Their light may have left nearly 900 million years apart. | [Watch the animation](findings/spt0411-pair/) |
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 
 ## Open research
 
-[Submission queue](findings/queue.csv) · [Current assessment ledger and catalog checks](research/review/)
+[Submission queue](findings/queue.csv) · [Current assessment ledger and catalog checks](research/surveys/review/)
 
-- [ALMA and MUSE searches](research/ab/) include signed trials, prior identifications and the lens geometry test.
+- [ALMA and MUSE searches](research/surveys/ab/) include signed trials, prior identifications and the lens geometry test.
 - [Research handoffs](research/) include J0148 peak 8, F02-003 and previously cataloged galaxies with potential redshift measurements.
 - [Search register](research/REGISTER.md) lists what repeated, why a claim stopped and what could change the decision. [Download the CSV](research/cases.csv).
-- [Next searches](research/next/) lists public ALMA and MUSE observations, prior reports and tests to run before interpreting a signal.
+- [Next searches](research/surveys/next/) lists public ALMA and MUSE observations, prior reports and tests to run before interpreting a signal.
 
 Start work in `research/`. When a claim is ready to share, put the report and reproducible evidence under `findings/<project-name>/` and add it above. Keep a link to any public submission in the report.
 
@@ -28,7 +29,7 @@ Start work in `research/`. When a claim is ready to share, put the report and re
 | --- | --- | --- |
 | [finding-review](skills/finding-review/SKILL.md) | Is this object new? | Coordinates checks of identity, priority, distance and form. Unresolved cases can be shelved. |
 | [demo-recording](skills/demo-recording/SKILL.md) | Making or revising a public video of a finding | Plans the story, credits instruments, explains measurements and checks the finished cut at phone size. |
-| [SkyDex report-astro-discovery](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) | Can we report this observation? | Use the upstream skill. See the separate [50-position review](research/skydex/) for candidate measurements and remaining checks. |
+| [SkyDex report-astro-discovery](https://github.com/macrogrants/skydex/blob/main/report-astro-discovery.md) | Can we report this observation? | Use the upstream skill. See the separate [50-position review](research/surveys/skydex/) for candidate measurements and remaining checks. |
 | [xray-swarm](skills/xray-swarm/SKILL.md) | Starting an X-ray search across many fields | Divides the search into fields, sets selection criteria, and reserves observations for independent checks. Records which candidates passed or failed and why. |
 | [xray-vet](skills/xray-vet/SKILL.md) | Evaluating one X-ray candidate | Checks catalogs and prior reports, tests for detector artifacts, and assesses the evidence for variability, pulsations, and possible counterparts. |
 | [emission-line-vet](skills/emission-line-vet/SKILL.md) | Checking faint galaxies and possible lensed images | Isolates oxygen and hydrogen lines, tests nearby contaminants and checks whether a lens model explains repeated images. |

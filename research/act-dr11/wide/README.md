@@ -2,7 +2,7 @@
 
 [ACT 192 identification update](identity/) · Euclid Y and J support the visible source. No additional spectral line passed the spatial and two-night checks.
 
-[One-page comparison](wide.pdf) · [Original protocol](protocol.md) · [Candidate table](late.csv) · [Earlier ACT detections](../../ab/catalog/ACT.md) · [Local verification](check.py)
+[One-page comparison](wide.pdf) · [Original protocol](protocol.md) · [Candidate table](late.csv) · [Earlier ACT detections](../../surveys/ab/catalog/ACT.md) · [Local verification](check.py)
 
 **One additional emission candidate, wide trial 4.** The peak near 8566 Å repeats, but the weaker features do not yet establish a separate source with a secure redshift. Earlier trial 192 has a repeatable elongated optical image. Its distance still depends on identifying the two bright lines as [O II]. Neither case warrants a new-object claim.
 

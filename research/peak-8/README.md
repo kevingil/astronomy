@@ -2,7 +2,7 @@
 
 [← Research](../) · **Hold** · ICRS 27.170682°, +6.019328° · allow at least 0.1–0.2″ for registration
 
-Seven VLT/MUSE blocks from ESO 116.28RR.001 favor the northeast peak over nearby JWST F200W entry 5988 for [O III] 5007. Oxygen and Hβ support gas near **z ≈ 0.49958**. This is a different site from [the 7382.5 Å line](../lines/) and [Webb 5201](../redshifts/).
+Seven VLT/MUSE blocks from ESO 116.28RR.001 favor the northeast peak over nearby JWST F200W entry 5988 for [O III] 5007. Oxygen and Hβ support gas near **z ≈ 0.49958**. This is a different site from [the 7382.5 Å line](../surveys/lines/) and [Webb 5201](../surveys/redshifts/).
 
 ![MUSE maps, two-source fits and first-order residuals](deblend.png)
 

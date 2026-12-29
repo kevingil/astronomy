@@ -1,6 +1,6 @@
 # Northeast SPT outer field
 
-This expands the earlier [17″ search](../ab/muse/protocol.md). The original
+This expands the earlier [17″ search](../surveys/ab/muse/protocol.md). The original
 20.52″ cutouts and their continuum registration were previously examined.
 For conservative separation, require radius >22″ for fresh claims, with a
 further pixel overlap check on finalists. Inner detections are controls or

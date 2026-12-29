@@ -32,7 +32,7 @@ def clean(s):
 def link(t):
     k = t["id"]
     if "ten" in t["reports"].split():
-        return "review/ten/"
+        return "surveys/review/ten/"
     if "gas226" in t["reports"].split():
         return "spt-ne/kinematics/"
     if "single379" in t["reports"].split():
@@ -48,43 +48,43 @@ def link(t):
     if "sptstellar" in t["reports"].split():
         return "spt-ne/stellar/"
     if "eso399" in t["reports"].split():
-        return "more-muse/eso399/"
+        return "surveys/more-muse/eso399/"
     if "carousel" in t["reports"].split():
-        return "more-muse/des0603/"
+        return "surveys/more-muse/des0603/"
     if "erassmuse" in t["reports"].split():
-        return "more-muse/erass/"
+        return "surveys/more-muse/erass/"
     if "sptcarbon" in t["reports"].split():
         return "spt-ne/carbon/"
     if "sptwestb" in t["reports"].split():
-        return "more-muse/spt-west-b/"
+        return "surveys/more-muse/spt-west-b/"
     if "sptwest" in t["reports"].split():
-        return "more-muse/spt-west/"
+        return "surveys/more-muse/spt-west/"
     if "fcc224" in t["reports"].split():
-        return "more-muse/leda/"
+        return "surveys/more-muse/leda/"
     if "sptuv" in t["reports"].split():
         return "spt-ne/uv/"
     if "lrd1muse" in t["reports"].split():
-        return "more-muse/lrd1/"
+        return "surveys/more-muse/lrd1/"
     if "lrd2muse" in t["reports"].split():
-        return "more-muse/lrd2/"
+        return "surveys/more-muse/lrd2/"
     if "a370wfss" in t["reports"].split():
-        return "cross-grism/a370/"
+        return "surveys/cross-grism/a370/"
     if "hudf7336" in t["reports"].split():
-        return "cross-grism/hudf/"
+        return "surveys/cross-grism/hudf/"
     if "rebpair" in t["reports"].split():
-        return "cross-grism/rebels/"
+        return "surveys/cross-grism/rebels/"
     if "wfss" in t["reports"].split():
-        return "cross-grism/smacs/"
+        return "surveys/cross-grism/smacs/"
     if "blue" in t["reports"].split():
         return "blue/"
     if "jqsw" in t["reports"].split():
-        return "more-muse/j0100/"
+        return "surveys/more-muse/j0100/"
     if "north0421" in t["reports"].split():
-        return "more-muse/spt-north/"
+        return "surveys/more-muse/spt-north/"
     if "south0421" in t["reports"].split():
-        return "more-muse/south/"
+        return "surveys/more-muse/south/"
     if "udsifu" in t["reports"].split():
-        return "more-muse/uds/"
+        return "surveys/more-muse/uds/"
     if "ifu" in t["reports"].split():
         return "repeat-ifu/"
     if "oxygen" in t["reports"].split():
@@ -102,21 +102,21 @@ def link(t):
     if "sptne" in t["reports"].split():
         return "spt-ne/"
     if k == "SPT J0411 A and B identity":
-        return "ab/decision/"
+        return "surveys/ab/decision/"
     if "ab" in t["reports"].split():
-        return "ab/alma/" if t["track"] == "Millimeter" else "ab/muse/"
+        return "surveys/ab/alma/" if t["track"] == "Millimeter" else "surveys/ab/muse/"
     if k == "J0148 peak 8":
         return "peak-8/"
     if k == "F02-003":
         return "f02-003/"
     if k.startswith(("J0148 field", "COOL J0542 foreground", "COOL J0335 foreground")):
-        return "redshifts/"
+        return "surveys/redshifts/"
     if t["status"] == "Reopen" and t["track"] == "Distant emitters":
-        return "lines/"
+        return "surveys/lines/"
     if t["track"] == "X-ray" and (
         k.startswith(("BOSS1244 SW", "AT 2024qfm")) or (k.startswith("F") and "-" in k)
     ):
-        return "xray/"
+        return "surveys/xray/"
     return ""
 
 

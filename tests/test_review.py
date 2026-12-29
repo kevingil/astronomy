@@ -13,7 +13,7 @@ from xrayhunt import tap, xmatch
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills/finding-review/scripts"
-DATA = ROOT / "research/review"
+DATA = ROOT / "research/surveys/review"
 
 
 def module(path):
@@ -31,7 +31,7 @@ with patch.dict(sys.modules, catalogs=catalogs):
 
 class ReviewTests(unittest.TestCase):
     def test_skydex_screen_is_independent(self):
-        screen = module(ROOT / "research/skydex/check.py")
+        screen = module(ROOT / "research/surveys/skydex/check.py")
         rows = screen.review()
         selected = [r for r in rows if r["decision"] == "prepare"]
         self.assertEqual(len(rows), 50)
@@ -91,10 +91,10 @@ class ReviewTests(unittest.TestCase):
 
     def test_archived_packages(self):
         import hashlib
-        archived = build.read(ROOT / "research/assessment/packages.csv")
+        archived = build.read(ROOT / "research/surveys/assessment/packages.csv")
         self.assertEqual(len(archived), 15)
         self.assertEqual({r["id"] for r in archived},
-                         {r["report"] for r in build.read(ROOT / "research/assessment/retired.csv")})
+                         {r["report"] for r in build.read(ROOT / "research/surveys/assessment/retired.csv")})
         for item in archived:
             self.assertEqual(item["status"], "retired")
             self.assertTrue(item["report"].startswith("research/"))

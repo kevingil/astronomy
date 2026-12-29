@@ -2,11 +2,11 @@
 
 # J0454 SW · A candidate emitter behind a known quasar
 
-**Research only. See the [current decision](../assessment/).**
+**Research only. See the [current decision](../surveys/assessment/).**
 
 The bright quasar VDES J0454−4448 lies at redshift 6.0581. In archival JWST spectra, a compact patch of light appears 1.78″ southwest of it at three wavelengths. The two oxygen lines and Hα agree on a higher redshift of **about 6.333**. Their light has traveled for about **12.92 billion years**. We have a good measure of when the gas emitted this light. The age, size and nature of its host remain unknown.
 
-[SkyDex page draft](skydex/findings/jwst-j0454-sw.md) · [Reproduction files](skydex/findings/code/jwst-j0454-sw/) · [Review checklist](REVIEW.md) · [Research register](../../research/README.md)
+[SkyDex page draft](skydex/findings/jwst-j0454-sw.md) · [Reproduction files](skydex/findings/code/jwst-j0454-sw/) · [Review checklist](REVIEW.md) · [Research register](../README.md)
 
 ![Sky comparison and spectra at the southwest position](skydex/findings/assets/jwst-j0454-sw/sky.png)
 
