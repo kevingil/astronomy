@@ -15,6 +15,10 @@ Work only on the supplied positions. One coordinator owns the cohort, service lo
 
 For SkyDex pass the position, aliases, actual measured result, controls, contrary evidence, known sources and open checks. Group repeated detections before distributing work. Track a separate [claim assessment](../../research/surveys/skydex/) per position. For this repository use `python research/skydex/check.py --report spt0411-euclid-pair` to get one compact group. The discovery lease commands below handle the novelty queue only. Keep publication and external contact subject to explicit authorization.
 
+## One object or single localized sky region per finding
+
+Every entry in `findings/<slug>/` and every SkyDex submission PR must cover **one distinct astronomical object** or **one physically grouped / localized sky system in the same small region of the sky** (such as a star cluster, galaxy cluster, interacting binary, host galaxy + transient, close pair, overlapping superposition, or gravitationally lensed multiple images of the same source). **Never bundle unrelated objects from different parts of the sky** into a single `findings/` folder or SkyDex PR—file each object separately and cross-reference any shared search program or cohort in the text.
+
 ## Before moving research into findings
 
 Record what changes for another observer, which competing explanation was tested, and what remains uncertain. Keep a comparative measurement, useful bound or testable identification distinct from the detection itself. Repeating an extraction or passing the package checker alone does not establish scientific value. Require a reproducible path from observations to the primary measurement and label reused exposures. Group homogeneous detections from one search and track every held position in research. When replacing a queue, preserve the draft provenance and update the ledger and links. See the [worked example](../../research/surveys/assessment/).
