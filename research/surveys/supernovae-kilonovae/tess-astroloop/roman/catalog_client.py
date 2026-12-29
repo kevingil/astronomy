@@ -40,6 +40,8 @@ class RomanCatalogClient:
         for d in (self.cat_dir, self.asdf_dir, self.arch_dir, self.cutout_dir):
             d.mkdir(parents=True, exist_ok=True)
         self._viz_lock = threading.Lock()
+        self._tile_locks: dict[str, threading.Lock] = {}
+        self._viz_sem = threading.Semaphore(4)
         self._hsc_sem = threading.Semaphore(4)
         self._tns_lock = threading.Lock()
         self._arch_mem_cache: dict[str, dict[str, pd.DataFrame]] = {}
@@ -122,6 +124,10 @@ class RomanCatalogClient:
         with self._viz_lock:
             if tile_key in self._arch_mem_cache:
                 return self._arch_mem_cache[tile_key]
+            tlock = self._tile_locks.setdefault(tile_key, threading.Lock())
+        with tlock:
+            if tile_key in self._arch_mem_cache:
+                return self._arch_mem_cache[tile_key]
             if cp.exists() and cp.stat().st_size > 256:
                 try:
                     df_all = pq.read_table(cp).to_pandas()
@@ -134,18 +140,21 @@ class RomanCatalogClient:
             sc = SkyCoord(gra * u.deg, gdec * u.deg)
             v = Vizier(columns=["*"], row_limit=100000)
             v.VIZIER_SERVER = "vizier.cfa.harvard.edu"
-            v.TIMEOUT = 40
+            v.TIMEOUT = 20
 
             catalogs = [
                 ("des_dr2", "II/371/des_dr2", "RA_ICRS", "DE_ICRS", ["zmag", "rmag", "imag", "gmag"]),
                 ("legacy_dr9", "VII/292/south", "RAJ2000", "DEJ2000", ["zmag", "rmag", "gmag", "W1mag", "type"]),
-                ("ukidss_dxs", "II/319/dxs9", "RAJ2000", "DEJ2000", ["Jmag", "Kmag"]),
                 ("vista_vhs", "II/367/vhs_dr5", "RAJ2000", "DEJ2000", ["Jmag", "Hmag", "Ksmag", "Ymag"]),
-                ("ps1", "II/349/ps1", "RAJ2000", "DEJ2000", ["zmag", "ymag", "imag", "rmag", "gmag"]),
                 ("gaia_dr3", "I/355/gaiadr3", "RA_ICRS", "DE_ICRS", ["Gmag", "RPmag"]),
             ]
+            if abs(gdec + 4.5) <= 3.5:
+                catalogs.append(("ukidss_dxs", "II/319/dxs9", "RAJ2000", "DEJ2000", ["Jmag", "Kmag"]))
+            if gdec >= -30.5:
+                catalogs.append(("ps1", "II/349/ps1", "RAJ2000", "DEJ2000", ["zmag", "ymag", "imag", "rmag", "gmag"]))
             parts: list[pd.DataFrame] = []
-            for sname, vcat, rac, decc, mcols in catalogs:
+            with self._viz_sem:
+              for sname, vcat, rac, decc, mcols in catalogs:
                 for attempt in range(2):
                     try:
                         res = v.query_region(sc, radius=14.0 * u.arcmin, catalog=vcat)
