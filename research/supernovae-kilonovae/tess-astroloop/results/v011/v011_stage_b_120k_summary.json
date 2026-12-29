@@ -1,0 +1,24 @@
+{
+  "version": "AstroCubeSTWM-v0.11.0-StageB-120k-Phase1",
+  "contract_sha": "ee3193b6a2e43de6",
+  "train_cubes": 120064,
+  "train_live_s3": 32000,
+  "train_sec": 18744.0,
+  "best_val_nll_b": -1.9997,
+  "max_spike": 1.932,
+  "epoch_evals": [
+    {
+      "epoch": 1,
+      "step": 3752,
+      "val_nll_b": -1.9257,
+      "gate2_pm1_auroc": 0.8294
+    },
+    {
+      "epoch": 2,
+      "step": 7504,
+      "val_nll_b": -1.9997,
+      "gate2_pm1_auroc": 0.8229
+    }
+  ],
+  "ckpt": "checkpoints/astrocube_stwm_v011_120k_p1.safetensors"
+}

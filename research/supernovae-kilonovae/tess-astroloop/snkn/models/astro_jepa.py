@@ -638,8 +638,8 @@ class AstroJEPATransientHead(nn.Module):
         super().__init__()
         self.jepa = jepa
         self.logit_cap = float(logit_cap)
-        # Per-tubelet fusion: [enc_hidden_pos, enc_hidden_pos - enc_hidden_neg, E_+, E_-, dE, Stream B (3), Stream C (3), Gaia (2)]
-        in_dim = 2 * jepa.cfg.d_model + 3 + 3 + 3 + 2
+        # Per-tubelet fusion: [unmasked h_tgt_pos, h_tgt_pos - h_tgt_neg, signed z_res (2*d_latent), E_+, E_-, dE, Stream B (3), Stream C (3), Gaia (2)]
+        in_dim = 2 * jepa.cfg.d_model + jepa.z_dim + 3 + 3 + 3 + 2
         self.fuse = nn.Sequential(
             nn.Linear(in_dim, d_head),
             RMSNorm(d_head),
@@ -677,9 +677,16 @@ class AstroJEPATransientHead(nn.Module):
             valid=valid,
             n_core=n_core,
         )
-        h_pos = asym["enc_hidden_pos"][:, :, :n_core_p, :]
+        # v0.8.1 Bugfix: encode UNMASKED tok_a (+flux and -flux) through context_encoder so the head actually sees the 9x9 core flux!
+        # (compute_sign_asymmetric_energy masks 100% of core flux in tok_ctx, so out_pos.enc_hidden was blind to the core!)
+        tok_a_neg = tok_a.clone()
+        tok_a_neg[..., 0] = -tok_a_neg[..., 0]
+        _, h_unmasked_pos = self.jepa.context_encoder(tok_a, times, coords, is_outer, valid)
+        _, h_unmasked_neg = self.jepa.context_encoder(tok_a_neg, times, coords, is_outer, valid)
+        h_pos = h_unmasked_pos[:, :, :n_core_p, :]
         L_p = h_pos.shape[1]
-        h_diff = h_pos - asym["enc_hidden_neg"][:, :, :n_core_p, :]
+        h_diff = h_pos - h_unmasked_neg[:, :, :n_core_p, :]
+        z_res = asym["z_target_pos"][:, :, :n_core_p, :] - asym["z_pred_pos"][:, :, :n_core_p, :]
         e_feats = torch.stack([asym["energy_pos"], asym["energy_neg"], asym["delta_energy"]], dim=-1)
 
         def _pool_core(arr: torch.Tensor | None, ch: int) -> torch.Tensor:
@@ -700,7 +707,7 @@ class AstroJEPATransientHead(nn.Module):
             gp_p = g_s.unsqueeze(1).expand(B, L_p, n_core_p, 2)
 
         _, _, _, v_p, _ = emb.tokenize_meta(times, coords, is_outer, valid)
-        h = self.fuse(torch.cat([h_pos, h_diff, e_feats, tb_p, tc_p, gp_p], dim=-1))
+        h = self.fuse(torch.cat([h_pos, h_diff, z_res, e_feats, tb_p, tc_p, gp_p], dim=-1))
         st_logits = self.st_head(h).squeeze(-1)  # (B, L_p, n_core_p)
         key_ok = (v_p > 0.5).unsqueeze(-1).expand(B, L_p, n_core_p)
         st_masked = torch.where(key_ok, st_logits, torch.full_like(st_logits, -30.0))

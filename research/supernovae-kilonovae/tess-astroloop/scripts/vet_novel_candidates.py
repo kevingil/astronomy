@@ -30,6 +30,7 @@ Can run once (`--once`) or continuously in a daemon loop (`--watch --interval 18
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sqlite3
 import subprocess
@@ -289,8 +290,16 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
         "offset_arcsec": round(off_arcsec, 1),
     }
 
-    # 1. Fetch raw 17x17 TESSCut cube & compute exact WCS sky coordinate of (x_px, y_px)
+    # 1. Fetch raw 17x17 TESSCut cube (falling back to local saved FFI cube if MAST TESSCut times out!)
     c_raw = fetch_tesscut_cube(ra_host, dec_host, sector=sec, cube_id=cid, size=17, retries=3)
+    if c_raw is None:
+        loc_p = ROOT / "data" / "rlvr_live_feedback" / f"{cid}.npz"
+        if loc_p.exists():
+            try:
+                from snkn.data.cube import load_cube_npz
+                c_raw = load_cube_npz(loc_p)
+            except Exception:
+                c_raw = None
     c = None
     ra_tr, dec_tr = ra_host, dec_host
     fast_zoom_info: dict[str, Any] = {"available": False}
@@ -325,10 +334,60 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
             border = np.ones((H, W), dtype=bool)
             border[2 : H - 2, 2 : W - 2] = False
             sky_ts = np.nanmedian(fl[:, border], axis=1)
+
+            # Guard #56: Re-center (ix, iy) & WCS (ra_tr, dec_tr) to actual local peak pixel within +-3 px
+            # so Gaia DR4 / VSX cross-matches always inspect the true variable star / transient pixel!
+            if int(np.sum(ok)) >= 16:
+                fl_s_ok = fl[ok] - sky_ts[ok, None, None]
+                diff_ok = fl_s_ok - np.nanmedian(fl_s_ok, axis=0)[None]
+                y0_r, y1_r = max(1, iy - 3), min(H - 1, iy + 4)
+                x0_r, x1_r = max(1, ix - 3), min(W - 1, ix + 4)
+                p95_loc = np.nanpercentile(diff_ok[:, y0_r:y1_r, x0_r:x1_r], 95, axis=0)
+                if np.isfinite(p95_loc).any():
+                    ly_r, lx_r = np.unravel_index(int(np.nanargmax(p95_loc)), p95_loc.shape)
+                    ix_pk, iy_pk = x0_r + int(lx_r), y0_r + int(ly_r)
+                    if float(p95_loc[ly_r, lx_r]) > 1.5 * max(float(np.nanpercentile(diff_ok[:, iy, ix], 95)), 1.0):
+                        ix, iy = ix_pk, iy_pk
+                        if "wcs_hdr" in c.meta:
+                            try:
+                                from astropy.io.fits import Header
+                                wcs_r = WCS(Header.fromstring(c.meta["wcs_hdr"], sep="\n"))
+                                sc_r = wcs_r.pixel_to_world(float(ix), float(iy))
+                                ra_tr, dec_tr = float(sc_r.ra.deg), float(sc_r.dec.deg)
+                            except Exception:
+                                pass
+
             pix_ts = fl[:, iy, ix] - sky_ts
             host_x = int(np.clip(round(c.target_xy[0]), 1, W - 2))
             host_y = int(np.clip(round(c.target_xy[1]), 1, H - 2))
             host_ts = fl[:, host_y, host_x] - sky_ts
+
+            # Guard #57: Check Day-0 thermal focus settling ramp & 13.7d TESS orbit-sawtooth directly on pix_ts!
+            day0_focus_ramp = False
+            orbit_sawtooth_r = 0.0
+            if int(np.sum(ok)) >= 24:
+                t_ok = t[ok]
+                p_ok = pix_ts[ok]
+                med_pix_static = float(np.nanmedian(fl[ok, iy, ix] - sky_ts[ok]))
+                pk_idx_ok = int(np.nanargmax(p_ok))
+                dt_from_start = float(t_ok[pk_idx_ok] - t_ok[0])
+                # Monotonic decay peaking on Day 0 (<1.3d from sector start) on a bright static star (>80 e-/s)
+                if dt_from_start < 1.3 and med_pix_static >= 80.0:
+                    q_first = float(np.nanmedian(p_ok[: max(4, len(p_ok) // 6)]))
+                    q_mid = float(np.nanmedian(p_ok[len(p_ok) // 3 : (2 * len(p_ok)) // 3]))
+                    q_last = float(np.nanmedian(p_ok[(5 * len(p_ok)) // 6 :]))
+                    if q_first > q_mid > q_last:
+                        day0_focus_ramp = True
+                # 13.7-day TESS orbit-to-orbit sawtooth check (Orbit 1 vs Orbit 2 correlation!)
+                t_mid_sec = 0.5 * (t_ok[0] + t_ok[-1])
+                m_o1 = t_ok < t_mid_sec
+                m_o2 = t_ok >= t_mid_sec
+                if int(np.sum(m_o1)) >= 12 and int(np.sum(m_o2)) >= 12:
+                    g16 = np.linspace(0.0, 1.0, 16)
+                    y1 = np.interp(g16, (t_ok[m_o1] - t_ok[m_o1][0]) / max(t_ok[m_o1][-1] - t_ok[m_o1][0], 1e-3), p_ok[m_o1])
+                    y2 = np.interp(g16, (t_ok[m_o2] - t_ok[m_o2][0]) / max(t_ok[m_o2][-1] - t_ok[m_o2][0], 1e-3), p_ok[m_o2])
+                    if np.std(y1) > 1e-3 and np.std(y2) > 1e-3:
+                        orbit_sawtooth_r = float(np.corrcoef(y1, y2)[0, 1])
 
             # Before / During / After windows around t_pk
             win_dur = (np.abs(t - t_pk) <= max(0.75 * dur_d, 1.5)) & ok
@@ -385,6 +444,8 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
                     "pos_snr": round(pos_snr, 2),
                     "neg_snr": round(neg_snr, 2),
                     "baseline_step_sig": round(baseline_step_sig, 2),
+                    "day0_focus_ramp": bool(day0_focus_ramp),
+                    "orbit_sawtooth_r": round(orbit_sawtooth_r, 3),
                 }
 
     report["transient_ra_dec"] = [round(ra_tr, 5), round(dec_tr, 5)]
@@ -394,12 +455,18 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
     pf = report.get("pixel_forensics", {})
     inst_flags = []
     if pf:
+        if pf.get("day0_focus_ramp"):
+            inst_flags.append(f"day0_thermal_focus_ramp(static={pf.get('static_pix_eps')})")
+        if pf.get("orbit_sawtooth_r", 0.0) >= 0.72:
+            inst_flags.append(f"tess_13p7d_orbit_sawtooth(r={pf.get('orbit_sawtooth_r')})")
         if abs(pf.get("r_sky", 0.0)) >= 0.60 or (pf.get("sky_jump_eps", 0.0) > 150.0 and pf.get("raw_diff_pk_eps", 0.0) < 10.0):
             inst_flags.append(f"earthshine_glint(r_sky={pf['r_sky']},sky_jump={pf['sky_jump_eps']})")
         if pf.get("raw_psf_r", 1.0) < 0.35 or pf.get("nbr4_ratio", 1.0) < 0.25:
             inst_flags.append(f"raw_non_psf(r={pf.get('raw_psf_r')},4nbr={pf.get('nbr4_ratio')})")
-        if pf.get("raw_diff_pk_eps", 99.0) <= 1.0:
-            inst_flags.append(f"weak_raw_diff({pf.get('raw_diff_pk_eps')}e-/s)")
+        if pf.get("nbr4_ratio", 0.0) >= 3.35:
+            inst_flags.append(f"flat_earthshine_flash(4nbr={pf.get('nbr4_ratio')})")
+        if pf.get("raw_diff_pk_eps", 99.0) <= 1.0 or pf.get("pos_snr", 99.0) < 3.0:
+            inst_flags.append(f"weak_raw_diff(pk={pf.get('raw_diff_pk_eps')}e-/s,snr={pf.get('pos_snr')})")
         if pf.get("neg_snr", 0.0) >= 0.85 * max(pf.get("pos_snr", 1.0), 1.0) and pf.get("neg_snr", 0.0) >= 4.0:
             inst_flags.append(f"symmetric_oscillation(pos={pf.get('pos_snr')},neg={pf.get('neg_snr')})")
     if inst_flags:
@@ -495,6 +562,8 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
             inst_flags.append(f"earthshine_glint(r_sky={pf['r_sky']},sky_jump={pf['sky_jump_eps']})")
         if pf.get("raw_psf_r", 1.0) < 0.35 or pf.get("nbr4_ratio", 1.0) < 0.25:
             inst_flags.append(f"raw_non_psf(r={pf.get('raw_psf_r')},4nbr={pf.get('nbr4_ratio')})")
+        if pf.get("nbr4_ratio", 0.0) >= 3.35:
+            inst_flags.append(f"flat_earthshine_flash(4nbr={pf.get('nbr4_ratio')})")
         if pf.get("raw_diff_pk_eps", 99.0) <= 1.0:
             inst_flags.append(f"weak_raw_diff({pf.get('raw_diff_pk_eps')}e-/s)")
         if pf.get("neg_snr", 0.0) >= 0.85 * max(pf.get("pos_snr", 1.0), 1.0) and pf.get("neg_snr", 0.0) >= 4.0:
@@ -614,14 +683,99 @@ def forensic_vet_one(row: dict[str, Any]) -> dict[str, Any]:
                 label=cid,
             )
             report["independent_dia"] = dia_res
+            is_strap_w = bool(report.get("cross_sector_persistence", {}).get("is_strap_or_wing", False))
+            r_col_dia = abs(float(dia_res.get("r_col_strap", 0.0)))
+            gap_nn_p = (
+                float(fast_nn_info.get("pred_prob", 0.0))
+                if (fast_nn_info.get("available") and fast_nn_info.get("pred_class") == "artifact_gap_glint")
+                else 0.0
+            )
             if dia_res.get("dia_verdict") == "DIA_REJECTED":
                 verdict = "VETTED_INSTRUMENTAL"
                 reasons.append(f"Independent DIA rejected: {', '.join(dia_res.get('flags', []))}")
-            else:
+            elif (is_strap_w and (r_col_dia >= 0.50 or gap_nn_p >= 0.70)) or (r_col_dia >= 0.55 and gap_nn_p >= 0.70):
+                verdict = "VETTED_INSTRUMENTAL"
                 reasons.append(
-                    f"Independent DIA {dia_res['dia_verdict']}: "
-                    f"flux={dia_res['peak_flux_eps']}e-/s (T~{dia_res['tess_mag_est']}m, {dia_res['peak_snr']}σ, r_psf={dia_res['psf_corr_5x5']})"
+                    f"Dual end-of-orbit strap/gap ramp guard (#53): is_strap={is_strap_w}, "
+                    f"r_col={r_col_dia:.2f}, fast200s_gap_p={gap_nn_p:.3f}"
                 )
+            elif (
+                dia_res.get("dia_verdict") == "DIA_MARGINAL"
+                and abs(float(dia_res.get("r_sky", 0.0))) >= 0.70
+                and (r_col_dia >= 0.50 or float(dia_res.get("psf_corr_5x5", 1.0)) < 0.45)
+                and float(dia_res.get("psf_corr_5x5", 1.0)) < 0.55
+            ):
+                verdict = "VETTED_INSTRUMENTAL"
+                reasons.append(
+                    f"Compound Earthshine-modulated residual/strap (#54): "
+                    f"r_sky={dia_res.get('r_sky'):.2f}, r_col={r_col_dia:.2f}, psf={dia_res.get('psf_corr_5x5'):.2f}"
+                )
+            else:
+                # Rule #54b: Raw Earthshine-saturated CCD strap reflection (even when sky-plane subtraction flips DIA r_sky!)
+                raw_sky_corr, raw_sky_p95 = 0.0, 0.0
+                try:
+                    qm = (c.quality == 0) & np.isfinite(c.time)
+                    if int(np.sum(qm)) >= 20:
+                        flq = c.flux[qm]
+                        cy_c, cx_c = H_c // 2, W_c // 2
+                        c3_raw = np.nansum(flq[:, cy_c - 1 : cy_c + 2, cx_c - 1 : cx_c + 2], axis=(1, 2))
+                        sky_raw = np.nanmedian(flq, axis=(1, 2))
+                        c3_raw = c3_raw - np.nanmedian(c3_raw)
+                        sky_raw = sky_raw - np.nanmedian(sky_raw)
+                        raw_sky_p95 = float(np.nanpercentile(sky_raw, 95))
+                        if float(np.nanstd(c3_raw)) > 1e-3 and float(np.nanstd(sky_raw)) > 1e-3:
+                            raw_sky_corr = float(np.corrcoef(c3_raw, sky_raw)[0, 1])
+                except Exception:
+                    pass
+                if is_strap_w and r_col_dia >= 0.38 and raw_sky_corr >= 0.90 and raw_sky_p95 >= 150.0:
+                    verdict = "VETTED_INSTRUMENTAL"
+                    reasons.append(
+                        f"Raw Earthshine-saturated CCD strap reflection (#54b): "
+                        f"raw_r_sky={raw_sky_corr:.3f}, sky_p95={raw_sky_p95:.1f}, r_col={r_col_dia:.2f}, is_strap={is_strap_w}"
+                    )
+                else:
+                    # Rule #55: Adjacent 1-pixel opposing pointing-drift dipole on bright star (e.g. +8.5/-7.8 e-/s!)
+                    dip_adj_ratio = 0.0
+                    try:
+                        qm = (c.quality == 0) & np.isfinite(c.time)
+                        if int(np.sum(qm)) >= 20:
+                            flq = c.flux[qm]
+                            cy_c, cx_c = H_c // 2, W_c // 2
+                            yy_c, xx_c = np.mgrid[0:H_c, 0:W_c]
+                            sky_q = np.nanmedian(flq[:, (np.abs(yy_c - cy_c) >= 5) | (np.abs(xx_c - cx_c) >= 5)], axis=1)
+                            c3_sub = np.nansum(flq[:, cy_c - 1 : cy_c + 2, cx_c - 1 : cx_c + 2], axis=(1, 2)) - 9.0 * sky_q
+                            q_lo = c3_sub < np.nanpercentile(c3_sub, 35)
+                            q_hi = c3_sub > np.nanpercentile(c3_sub, 85)
+                            if int(np.sum(q_lo)) >= 5 and int(np.sum(q_hi)) >= 5:
+                                d_img = np.nanmedian(flq[q_hi], axis=0) - np.nanmedian(flq[q_lo], axis=0)
+                                d_img -= np.nanmedian(d_img[(np.abs(yy_c - cy_c) >= 5) | (np.abs(xx_c - cx_c) >= 5)])
+                                s5_d = d_img[cy_c - 2 : cy_c + 3, cx_c - 2 : cx_c + 3]
+                                py_5, px_5 = np.unravel_index(int(np.nanargmax(s5_d)), s5_d.shape)
+                                pk_v5 = float(s5_d[py_5, px_5])
+                                if pk_v5 > 2.0:
+                                    # Check immediate 4-neighbors in full d_img for opposing negative lobe!
+                                    gy_5, gx_5 = cy_c - 2 + int(py_5), cx_c - 2 + int(px_5)
+                                    adj4 = [
+                                        float(d_img[gy_5 + dy, gx_5 + dx])
+                                        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))
+                                        if 0 <= gy_5 + dy < H_c and 0 <= gx_5 + dx < W_c
+                                    ]
+                                    min_adj = min(adj4) if adj4 else 0.0
+                                    if min_adj < 0.0:
+                                        dip_adj_ratio = abs(min_adj) / pk_v5
+                    except Exception:
+                        pass
+                    if dip_adj_ratio >= 0.58 and float(dia_res.get("psf_corr_5x5", 1.0)) < 0.72:
+                        verdict = "VETTED_INSTRUMENTAL"
+                        reasons.append(
+                            f"Adjacent pointing-drift dipole on star (#55): "
+                            f"adj_neg/pos={dip_adj_ratio:.2f}, psf={dia_res.get('psf_corr_5x5'):.2f}"
+                        )
+                    else:
+                        reasons.append(
+                            f"Independent DIA {dia_res['dia_verdict']}: "
+                            f"flux={dia_res['peak_flux_eps']}e-/s (T~{dia_res['tess_mag_est']}m, {dia_res['peak_snr']}σ, r_psf={dia_res['psf_corr_5x5']})"
+                        )
         except Exception as e:
             report["independent_dia"] = {"error": str(e)}
 
@@ -708,6 +862,34 @@ def run_vet_pass(db_path: Path, dry_run: bool = False, workers: int = 8) -> list
                 )
                 con.commit()
                 con.close()
+                # Append Stage-4 Forensic Oracle verifiable reward for Online RLVR policy refinement!
+                try:
+                    verd = str(rep["verdict"])
+                    if verd in ("VETTED_REAL_CANDIDATE", "VETTED_KNOWN_SN") or verd.startswith("KNOWN_SN"):
+                        rew, lbl_r = 2.0, 1.0
+                    elif verd == "VETTED_INSTRUMENTAL":
+                        rew, lbl_r = -1.0, 0.0
+                    else:
+                        rew, lbl_r = -0.5, 0.0
+                    c_rel = f"data/rlvr_live_feedback/{row['cube_id']}.npz"
+                    rlvr_log = ROOT / "runs" / "rlvr_live_rewards.jsonl"
+                    with rlvr_log.open("a") as rfh:
+                        rfh.write(json.dumps({
+                            "utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                            "stage": "stage4_forensic_oracle",
+                            "cube_id": str(row["cube_id"]),
+                            "cube_path": c_rel if (ROOT / c_rel).exists() else "",
+                            "sector": int(row["sector"]),
+                            "ra": round(float(row["ra"]), 5),
+                            "dec": round(float(row["dec"]), 5),
+                            "score_3d": round(float(row["unified_score"]), 3),
+                            "verdict": verd,
+                            "reward": rew,
+                            "label": lbl_r,
+                            "reason": str(rep.get("reason", ""))[:180],
+                        }) + "\n")
+                except Exception:
+                    pass
                 n_updated += 1
                 if n_updated % 30 == 0:
                     subprocess.run(

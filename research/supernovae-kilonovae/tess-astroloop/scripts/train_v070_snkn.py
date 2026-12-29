@@ -585,6 +585,7 @@ class AstroLoopSNKNCubeV070Detector:
                     "est_fade_d": round(est_fade, 1),
                     "est_mag_nn": round(est_mag_nn, 2),
                     "has_cross_ref": bool(xp is not None),
+                    "relaiss_anomaly": round(float(out.relaiss_anomaly[0].float().item()), 3) if hasattr(out, "relaiss_anomaly") else 0.0,
                 },
             )
         ]

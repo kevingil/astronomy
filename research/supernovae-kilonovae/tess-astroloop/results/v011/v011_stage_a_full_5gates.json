@@ -1,0 +1,40 @@
+{
+  "version": "AstroCubeSTWM-v0.11.0-Phase1+Phase2-Villar-v12",
+  "phase1_ckpt": "checkpoints/astrocube_st_v011_stage_a.safetensors",
+  "phase2_ckpt": "checkpoints/astrocube_st_v011_villar_head.safetensors",
+  "contract_sha": "e5a73c4c98944580",
+  "phase2_train_sec": 397.3,
+  "gates": {
+    "gate1_erank": {
+      "value": 53.8,
+      "target": ">= 50.0",
+      "pass": true
+    },
+    "gate2_pm1_blindfold_auroc": {
+      "value": 0.8572,
+      "target": ">= 0.750",
+      "pass": true
+    },
+    "gate3_val_nll_b": {
+      "value": -1.7385,
+      "max_spike": 0.0,
+      "target": "< -1.50 & spike==0",
+      "pass": true
+    },
+    "gate4_unblindfold_lockbox_auroc": {
+      "value": 0.7999,
+      "dev_to_lockbox_zphys": 0.782,
+      "zeroshot_stmax": 0.7999,
+      "target": "> 0.834",
+      "pass": false
+    },
+    "gate5_domain_auroc": {
+      "value": 0.7395,
+      "z_inst_domain_auroc": 0.9263,
+      "target": "< 0.700",
+      "pass": false
+    },
+    "eval_sec": 46.3,
+    "all_passed": false
+  }
+}
