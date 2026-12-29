@@ -6,7 +6,7 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 [Twenty-one individual objects across 13 merged SkyDex PRs](findings/) *(1 object or single localized sky system per `findings/` folder)* · [Decisions on all 15 previous reports](research/surveys/assessment/).
 
-![All Ten NASA Roman Space Telescope Discoveries (7 Supernovae, 1 Nuclear Outburst, 5 Compact Red LRD Candidates, 5 Distant Methane T-Dwarfs)](findings/roman_10_discoveries_grid.jpg)
+![All Eighteen NASA Roman Space Telescope Discoveries (7 Supernovae, 1 Nuclear Outburst, 5 Compact Red F213 Candidates, 5 Distant Methane T-Dwarfs)](findings/roman_18_discoveries_grid.jpg)
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
