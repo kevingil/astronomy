@@ -1,13 +1,14 @@
-# Astro
+# Astronomy
 
 Observations, measurements and reproducible searches for astronomical sources. The [research register](research/) keeps unresolved cases, known matches and rejected tests available for follow-up.
 
 ## Findings
 
-[One measurement for review](findings/) · [Decisions on all 15 previous reports](research/surveys/assessment/). No new submission has been sent.
+[Three merged SkyDex findings](findings/) · [Decisions on all 15 previous reports](research/surveys/assessment/).
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
+| [<img src="findings/roman-j022819-062746/images/solar_render.png" width="240" alt="Solar-Render 3D volumetric visualization and NASA Roman WFI discovery inset of Roman J022819.08-062746.7">](findings/roman-j022819-062746/) | **Roman J022819.08-062746.7** | A 23.3-mag off-nuclear supernova candidate discovered on the SE border of NASA Roman WFI Program 1400 (`XMM-LSS`), `1.26″` (`~9.7 kpc`) west of a `z ≈ 0.79` host galaxy with a `T_rest ≈ 10,800 K` five-band blackbody SED. Merged on [SkyDex](https://github.com/macrogrants/skydex/pull/4966). | [Read investigation](findings/roman-j022819-062746/) |
 | [<img src="findings/spt0411-pair/images/horologium.png" width="240" alt="One catalog outline and two peaks of light">](findings/spt0411-pair/) | **SPT J0411 · One galaxy or two?** | Two galaxies may overlap in one Euclid catalog entry. Their light may have left nearly 900 million years apart. | [Watch the animation](findings/spt0411-pair/) |
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 
