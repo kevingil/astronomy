@@ -14,7 +14,7 @@
 - **Raw Float32 Coadd Audit:** `F087 = 141.3σ`, `F106 = 93.7σ`, `F146 = 134.4σ`, `F213 = 19.8σ`; **`0` NaN pixels**, **`0` zero-weight pixels**, and **`0/300` shifted-sky null** in every band
 - **Pre-Discovery Archival Blankness:** Completely undetected in empirically calibrated 8.2m Subaru HSC-SSP PDR3 (`g > 27.55`, `r > 26.41`, `z > 25.97 AB` at `3σ`; `|SNR| <= 0.66`; **`Δz >= 2.48 mag`** brightening) and DESI Legacy DR10 (`g > 26.42`, `r > 26.26`, `i > 25.76`, `z > 25.25 AB` at `3σ`; `|SNR| <= 0.78`), with every surrounding archival galaxy in a scale-matched `14.0"` field intact at its original pixel position
 - **Novelty Check (2026-12-31):** `0` matches in live TNS (`30"` cone, verified against `AT 2026astn` positive control), SkyDex main + open PRs, CfA SIMBAD, NED (nearest `VVDS 020355107` at `7.2"` SE), ALeRCE/ZTF, CatWISE2020, Pan-STARRS DR2, arXiv, and OpenAlex
-- **SkyDex Branch:** [`kevingil:finding/roman-p1400-j022325-041256`](https://github.com/kevingil/skydex/tree/finding/roman-p1400-j022325-041256)
+- **SkyDex PR:** [dexes-org/skydex#6078](https://github.com/dexes-org/skydex/pull/6078)
 
 ## Observatory Verification (`14.0" × 14.0"`, North Up / East Left)
 
