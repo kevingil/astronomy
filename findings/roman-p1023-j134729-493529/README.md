@@ -1,6 +1,6 @@
 # Roman J134729.81+493529.5 — Ultracool T4V Methane Brown Dwarf (212 pc)
 
-**SkyDex Submission:** Branch [`kevingil:finding/roman-p1023-j134729-493529`](https://github.com/dexes-org/skydex/compare/main...kevingil:skydex:finding/roman-p1023-j134729-493529) *(ready to open PR — `check_finding.py` exit `0`, 0 hard failures)*
+**SkyDex Submission:** [SkyDex PR #6087](https://github.com/dexes-org/skydex/pull/6087) · [Live Entry](https://skydex.org/roman-p1023-j134729-493529)
 
 ![4K Solar-Render visualization of Roman J134729.81+493529.5 surrounded by real Roman WFI field galaxies](images/solar_render.png)
 
