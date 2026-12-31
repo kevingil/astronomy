@@ -2,6 +2,8 @@
 
 Bright (`G = 11.14`, `V = 11.31`, `d ≈ 1.85 kpc`) candidate interacting emission-line ellipsoidal binary system (`P_orb = 31.1089 ± 0.0041 d`) hiding behind conflicting Gaia DR4 ML labels (`53.5% ELL` vs `84.4% Be/γ Cas`, zero Gaia orbits due to `57.8%` RVS emission lines) and `86.6%` TESS MIT QLP spline-detrending erasure.
 
+![Native 4K Solar-Render of CD-40 5673 (TIC 45918514) interacting emission-line binary](images/solar_render.png)
+
 ## Key Measured Results
 - **Coordinates (ICRS):** `RA = 149.86167°`, `Dec = -41.15370°` (`09h 59m 26.80s -41d 09m 13.3s`)
 - **Aliases:** `CD-40 5673`, `Hen 3-349`, `WRAY 15-480`, `TIC 45918514`, `TYC 7698-1777-1`, `CPD-40 4086`, `2MASS J09592680-4109133`, `Gaia DR4 5418810982964885632` (reassigned from DR3 `5418810982955369856`)
@@ -14,4 +16,5 @@ Bright (`G = 11.14`, `V = 11.31`, `d ≈ 1.85 kpc`) candidate interacting emissi
 - [Catalog closure log](catalogs.md)
 - [Draft SkyDex PR #2870](PR.md)
 - [Reproducible code & derived CSVs](skydex/findings/code/tic-45918514/)
+- [Native 4K Solar-Render (labeled)](images/solar_render.png) · [Unlabeled 4K Solar-Render](images/solar_render_clean.png)
 - [Artist's illustration (Discord/press-ready)](images/cd40-5673-binary-illustration.png)

@@ -6,7 +6,16 @@ Observations, measurements and reproducible searches for astronomical sources. T
 
 [Twenty-three individual objects across 15 SkyDex PRs](findings/) *(1 object or single localized sky system per `findings/` folder)* · [Decisions on all 15 previous reports](research/surveys/assessment/).
 
-![All Eighteen NASA Roman Space Telescope Discoveries (7 Supernovae, 1 Nuclear Outburst, 5 Compact Red F213 Candidates, 5 Distant Methane T-Dwarfs)](findings/roman_18_discoveries_grid.jpg)
+### NASA Roman Space Telescope Discoveries (20 Objects)
+
+**Supernovae & Transients (10):**
+![Ten NASA Roman Space Telescope Supernovae and Transients](findings/roman_snkn_discoveries_grid.jpg)
+
+**Ultracool Methane Brown Dwarfs (5):**
+![Five Distant T4V–T6V Methane Brown Dwarfs in NASA Roman](findings/roman_stars_discoveries_grid.jpg)
+
+**Compact Red `F213` / Little Red Dots (5):**
+![Five Compact Red F213 Little Red Dot Candidates in NASA Roman](findings/roman_lrd_discoveries_grid.jpg)
 
 | Image | Title | Description | Folder |
 | --- | --- | --- | --- |
@@ -30,7 +39,7 @@ Observations, measurements and reproducible searches for astronomical sources. T
 | [<img src="findings/roman-j034258-470415/images/solar_render.png" width="240" alt="Solar-Render 3D volumetric visualization and NASA Roman WFI multi-epoch difference inset of Roman J034258.44-470415.4">](findings/roman-j034258-470415/) | **Roman J034258.44-470415.4** | A 7-band actively rising (`+11.3 d`) high-redshift (`z ≈ 1.1`) supernova candidate in NASA Roman WFI Program 1089, `1.41″` (`~11.5 kpc`) west of a red DES host galaxy (`+39.2σ` `F106` / `+20.8σ` `F158` raw difference monopoles across 2 detectors). Merged on [SkyDex](https://github.com/macrogrants/skydex/pull/5005). | [Read investigation](findings/roman-j034258-470415/) |
 | [<img src="findings/roman-j033124-525200/images/solar_render.png" width="240" alt="Solar-Render 2.4m Fraunhofer PSF visualization and NASA Roman WFI discovery inset of Roman J033124.43-525200.5">](findings/roman-j033124-525200/) | **Roman J033124.43-525200.5** | A 23.3-mag five-band optical+IR hot thermal transient (`T_obs = 7,930 K`) in NASA Roman WFI Program 1061 (`Abell 3128`), `> 2.25 mag` brighter than Legacy DR10 (`r 5σ = 25.57`), verified across 35 individual exposures spanning `3,770` detector pixels. Merged on [SkyDex](https://github.com/macrogrants/skydex/pull/5004). | [Read investigation](findings/roman-j033124-525200/) |
 | [<img src="findings/roman-j022819-062746/images/solar_render.png" width="240" alt="Solar-Render 3D volumetric visualization and NASA Roman WFI discovery inset of Roman J022819.08-062746.7">](findings/roman-j022819-062746/) | **Roman J022819.08-062746.7** | A 23.3-mag off-nuclear supernova candidate discovered on the SE border of NASA Roman WFI Program 1400 (`XMM-LSS`), `1.26″` (`~9.7 kpc`) west of a `z ≈ 0.79` host galaxy with a `T_rest ≈ 10,800 K` five-band blackbody SED. Merged on [SkyDex](https://github.com/macrogrants/skydex/pull/4966). | [Read investigation](findings/roman-j022819-062746/) |
-| [<img src="findings/tic-45918514/images/cd40-5673-binary-toscale.png" width="240" alt="To-scale interacting binary model of CD-40 5673">](findings/tic-45918514/) | **CD-40 5673 (TIC 45918514)** | A bright emission-line star hides a 31.11-day interacting ellipsoidal binary across 11.5 years of Gaia DR4 and TESS photometry (`1.89×` red-rising wave). Merged on [SkyDex](https://github.com/macrogrants/skydex/pull/2870). | [Read investigation](findings/tic-45918514/) |
+| [<img src="findings/tic-45918514/images/solar_render.png" width="240" alt="Native 4K Solar-Render of CD-40 5673 (TIC 45918514) interacting binary">](findings/tic-45918514/) | **CD-40 5673 (TIC 45918514)** | A bright emission-line star hides a 31.11-day interacting ellipsoidal binary across 11.5 years of Gaia DR4 and TESS photometry (`1.89×` red-rising wave). Merged on [SkyDex](https://github.com/macrogrants/skydex/pull/2870). | [Read investigation](findings/tic-45918514/) |
 | [<img src="findings/spt0411-pair/images/horologium.png" width="240" alt="One catalog outline and two peaks of light">](findings/spt0411-pair/) | **SPT J0411 · One galaxy or two?** | Two galaxies may overlap in one Euclid catalog entry. Their light may have left nearly 900 million years apart. | [Watch the animation](findings/spt0411-pair/) |
 | [<img src="findings/chandra-j232121-115415/images/events.png" width="240" alt="Two Chandra event maps and the CFHT optical image">](findings/chandra-j232121-115415/) | **J232121.35+115414.9** | Eight Chandra observations point to a faint optical source in older CFHT images. We reported the candidate association to [Skydex](https://github.com/macrogrants/skydex/pull/1825). Its nature and distance remain unknown. | [Read investigation](findings/chandra-j232121-115415/) |
 

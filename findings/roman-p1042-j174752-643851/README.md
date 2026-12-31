@@ -7,7 +7,9 @@
 - **SkyDex Submission:** [WoshuaJolk/skydex#5768](https://github.com/WoshuaJolk/skydex/pull/5768)
 - **Offline Verification:** `python3 -I code/reproduce.py`
 
-![Orbital Solar-Render and real observatory verification cutouts of Roman J174752.10+643850.8](images/solar_render.png)
+![Native 4K Solar-Render of Roman J174752.10+643850.8 in its real P1042 field](images/solar_render.png)
+
+*Additional renders: [Unlabeled 4K Solar-Render](images/solar_render_clean.png) · [Photorealistic 16:9 blog header](images/blog_header_photoreal.jpg)*
 
 ## Evidence
 
